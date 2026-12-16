@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="探索《文明之旅》剧集、主题、人物、地点、制度和事件之间的关系。" />
+    <title>知识图谱 | 文明之旅</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3eee2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34' fill='%23a33a2b' font-family='serif'%3E%E6%96%87%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./graph.css" />
+  </head>
+  <body class="graph-page">
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <strong>文明之旅</strong>
+        <small>知识图谱</small>
+      </a>
+      <nav class="desktop-nav">
+        <a href="./index.html#program-timeline">编年</a>
+        <a href="./index.html#themes">主题</a>
+        <a aria-current="page" href="./graph">知识图谱</a>
+      </nav>
+    </header>
+    <main class="graph-shell">
+      <aside class="graph-controls" aria-label="图谱筛选">
+        <h1>文明知识图谱</h1>
+        <label class="graph-search-box">
+          <span>搜索</span>
+          <input id="graph-search" type="search" placeholder="年份、剧集、人物、制度或事件" />
+        </label>
+        <div id="graph-search-results" aria-live="polite"></div>
+        <fieldset id="graph-type-filters"><legend>节点类型</legend></fieldset>
+        <fieldset id="graph-theme-filters"><legend>主题</legend></fieldset>
+        <div class="graph-year-filter">
+          <label>从 <input id="graph-year-from" type="number" /></label>
+          <label>到 <input id="graph-year-to" type="number" /></label>
+        </div>
+        <button id="graph-reset" type="button">重置视图</button>
+      </aside>
+      <section class="global-graph-stage">
+        <div class="global-graph-toolbar">
+          <button id="graph-back" type="button">返回上一步</button>
+          <p id="graph-status" aria-live="polite"></p>
+        </div>
+        <p id="graph-mobile-list-intro" class="graph-mobile-list-intro">
+          移动端使用节点列表呈现当前关系，点选任意节点可继续查看它的一层关联。
+        </p>
+        <div id="graph-canvas" aria-describedby="graph-mobile-list-intro"></div>
+      </section>
+      <aside id="graph-detail" class="graph-detail" aria-live="polite"></aside>
+    </main>
+    <script type="module" src="./src/graph-page.ts"></script>
+  </body>
+</html>

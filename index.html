@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="《文明之旅》节目导览：按年份、主题、人物与论证线索进入宋代和欧亚文明现场。"
+    />
+    <title>文明之旅 | 节目导览</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3eee2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34' fill='%23a33a2b' font-family='serif'%3E%E6%96%87%3C/text%3E%3C/svg%3E" />
+    <link rel="preload" href="./assets/civilization-map-hero.webp" as="image" type="image/webp" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="主导航">
+      <a class="brand" href="#top">
+        <strong>文明之旅</strong>
+        <small>从公元 1000 年出发，逐年讲述文明史</small>
+      </a>
+      <nav class="desktop-nav">
+        <a href="#program-timeline">编年</a>
+        <a href="#themes">主题</a>
+        <a href="./graph">知识图谱</a>
+        <a href="#sources">关于</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="program-landing" aria-label="文明之旅节目首页">
+        <div class="program-hero-copy">
+          <span class="eyebrow">从一年进入文明</span>
+          <h1 class="program-overview-title">每一集，都是一个历史问题的现场。</h1>
+          <p class="program-overview-copy" id="overview-description"></p>
+          <ul class="story-hooks program-story-hooks">
+            <li>看问题：这一年真正卡住什么？</li>
+            <li>看现场：世界局势和中国现场如何互相照亮？</li>
+            <li>看走向：一个选择怎样影响之后的秩序？</li>
+          </ul>
+          <div class="program-stats" id="program-stats"></div>
+          <section class="program-latest-card" aria-label="最新一集入口">
+            <div class="program-meta" id="program-meta"></div>
+            <div class="editorial-year" id="program-screen-content"></div>
+          </section>
+        </div>
+
+        <figure class="editorial-hero-art">
+          <picture>
+            <source srcset="./assets/civilization-map-hero.webp" type="image/webp" />
+            <img src="./assets/civilization-map-hero.png" alt="公元 1000 年欧亚文明地图意象" />
+          </picture>
+          <div class="hero-route-layer" aria-hidden="true">
+            <span class="hero-route-point hero-route-point-a"></span>
+            <span class="hero-route-point hero-route-point-b"></span>
+            <span class="hero-route-point hero-route-point-c"></span>
+          </div>
+          <section class="hero-year-browser" aria-label="首页年份浏览">
+            <div class="hero-browser-summary">
+              <span>年度档案</span>
+              <strong id="hero-browser-year"></strong>
+              <div>
+                <p id="hero-browser-title"></p>
+                <small id="hero-browser-meta"></small>
+              </div>
+              <button type="button" id="hero-browser-read">进入本年</button>
+            </div>
+            <div class="hero-question-tiles" id="hero-question-tiles"></div>
+            <div class="hero-axis-shell">
+              <div class="hero-axis-labels">
+                <span>1000</span>
+                <span>文明时间线</span>
+                <span id="hero-axis-end"></span>
+              </div>
+              <div class="hero-mini-timeline" id="hero-mini-timeline"></div>
+            </div>
+          </section>
+        </figure>
+
+        <section class="program-timeline" id="program-timeline" aria-label="文明时间线">
+          <div class="program-section-title">
+            <h2>文明时间线 <span id="program-range"></span></h2>
+            <a href="./graph">进入全局图谱</a>
+          </div>
+          <div class="episode-filter" role="search" aria-label="查找节目">
+            <label class="episode-search-field" for="episode-search">
+              <span>搜索节目</span>
+              <input
+                id="episode-search"
+                type="search"
+                inputmode="search"
+                autocomplete="off"
+                placeholder="标题、问题、专题、人物或地点"
+              />
+            </label>
+            <label class="episode-theme-field" for="episode-theme-filter">
+              <span>主题</span>
+              <select id="episode-theme-filter"></select>
+            </label>
+            <button id="episode-filter-clear" type="button" hidden>清除筛选</button>
+            <div class="episode-filter-feedback">
+              <p id="episode-filter-status" aria-live="polite"></p>
+              <button id="episode-topic-filter" type="button" hidden></button>
+            </div>
+          </div>
+          <div class="program-year-axis" id="program-year-axis"></div>
+        </section>
+      </section>
+
+      <section class="reader-shell" id="reader" aria-label="文明之旅节目导览">
+        <nav class="reader-mobile-nav" aria-label="本页内容">
+          <a href="#episode-detail">本年内容</a>
+          <a href="#episode-graph">关系图</a>
+          <a href="#themes">主题</a>
+          <a href="#entity-section">实体</a>
+        </nav>
+        <section class="reader-focus" aria-label="本年阅读主线">
+          <article class="episode-detail" id="episode-detail" aria-live="polite"></article>
+
+          <aside class="reader-companion" aria-label="本年关系与上下文">
+            <section class="overview-section relation-section" id="episode-graph">
+              <div class="section-title graph-section-title">
+                <div>
+                  <span>本集关系图</span>
+                  <strong>从当前年份向外看</strong>
+                </div>
+                <div class="graph-actions">
+                  <button type="button" data-local-graph-home>返回本集</button>
+                  <a id="global-graph-link" href="./graph">在全局图谱中查看</a>
+                </div>
+              </div>
+              <div class="relation-graph" id="relation-graph" aria-live="polite"></div>
+              <aside class="local-graph-detail" id="local-graph-detail" aria-live="polite"></aside>
+            </section>
+          </aside>
+        </section>
+
+        <section class="overview-panel knowledge-explorer" aria-label="知识探索">
+          <header class="knowledge-explorer-heading">
+            <span>知识探索</span>
+            <h2>从本年出发，继续追踪长期问题</h2>
+            <p>主题、专题与实体不再挤在单集旁边，而是在阅读主线之后展开成完整的跨集知识入口。</p>
+          </header>
+
+          <section class="overview-section knowledge-themes" id="themes">
+            <div class="section-title">
+              <span>主题图谱</span>
+              <strong>按长期问题进入</strong>
+            </div>
+            <div class="theme-map" id="theme-map"></div>
+          </section>
+
+          <section class="overview-section knowledge-paths">
+            <div class="section-title">
+              <span>主题路径</span>
+              <strong>沿着问题继续追</strong>
+            </div>
+            <div class="theme-paths" id="theme-paths"></div>
+          </section>
+
+          <section class="overview-section knowledge-topics" id="topic-section">
+            <div class="section-title">
+              <span>二级专题</span>
+              <strong>把重复问题聚成稳定入口</strong>
+            </div>
+            <div class="theme-paths topic-paths" id="topic-paths"></div>
+          </section>
+
+          <section class="overview-section knowledge-entities" id="entity-section">
+            <div class="section-title">
+              <span>实体索引</span>
+              <strong>人物 / 地点 / 制度 / 事件</strong>
+            </div>
+            <div class="entity-index" id="entity-index"></div>
+          </section>
+        </section>
+      </section>
+
+      <section class="sources section-band" id="sources">
+        <div class="section-heading">
+          <div>
+            <h2>节目入口</h2>
+            <p>这里保留节目官方入口和公开播客入口，方便继续收听或核验标题、时长与发布日期。</p>
+          </div>
+        </div>
+        <ul class="source-list">
+          <li>
+            <a href="https://www.dedao.cn/course/detail?id=mlEA1baQN7WKeRBspoV8L9OgkryvYw" target="_blank" rel="noreferrer">得到课程主页</a>
+            <span>官方课程入口。</span>
+          </li>
+          <li>
+            <a href="https://feed.xyzfm.space/c46m9vpyxnup" target="_blank" rel="noreferrer">小宇宙 RSS</a>
+            <span>用于持续核验全部已发布单集的标题、发布时间、时长和官方来源。</span>
+          </li>
+          <li>
+            <a href="https://podcasts.apple.com/cn/podcast/%E6%96%87%E6%98%8E%E4%B9%8B%E6%97%85/id1820356085" target="_blank" rel="noreferrer">Apple Podcasts</a>
+            <span>节目简介、更新频率和公开播客入口。</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside
+      class="entity-drawer"
+      id="entity-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="entity-drawer-title"
+      aria-hidden="true"
+    ></aside>
+
+    <footer class="site-footer">
+      <span>《文明之旅》节目导览</span>
+      <span>从年份、问题和人物制度进入历史现场</span>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+name: Update latest Civilization Journey episode
+
+on:
+  schedule:
+    # GitHub Actions uses UTC. Run after the usual Wednesday release, then retry four hours later.
+    - cron: "0 4 * * 3"
+    - cron: "0 8 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-latest-civilization-episode
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.9
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Sync, refine, and rebuild the published archive
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+        run: bun run update:latest
+
+      - name: Verify source data and production build
+        run: bun run check && bun run check:health:online
+
+      - name: Commit a real content update
+        run: |
+          if git diff --quiet; then
+            echo "No new episode was published."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            data/wiki-data.ts \
+            data/reader-data.ts \
+            data/graph-page-data.ts \
+            knowledge/raw/episodes \
+            knowledge/wiki
+          git commit \
+            -m "chore(data): prevent the published archive from falling behind" \
+            -m "The scheduled source sync found a newer official episode, structured it with the configured OpenAI model, and rebuilt the reader data.\n\nConstraint: The program and official transcript are trusted as historically verified content; the model must stay grounded in that transcript\nConfidence: high\nScope-risk: narrow\nDirective: A raw episode without a wiki page is awaiting refinement; never commit a partial processing page when generation or validation fails\nTested: bun run check"
+          git push

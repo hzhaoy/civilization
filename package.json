@@ -1,0 +1,28 @@
+{
+  "name": "civilization-journey",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot ./index.html ./graph.html",
+    "sync:episodes": "bun scripts/sync-episodes.ts",
+    "refine:wiki": "bun scripts/refine-wiki.ts",
+    "sync:wiki-nav": "bun scripts/update-wiki-navigation.ts",
+    "check:wiki-nav": "bun scripts/update-wiki-navigation.ts --check",
+    "check:wiki": "bun scripts/lint-wiki.ts",
+    "check:health": "bun scripts/check-wiki-health.ts",
+    "check:health:online": "bun scripts/check-wiki-health.ts --online",
+    "query:wiki": "bun scripts/query-wiki.ts",
+    "update:latest": "bun run sync:episodes && bun run refine:wiki && bun run sync:wiki-nav && bun run build:data",
+    "check:raw": "bun scripts/check-raw-episodes.ts",
+    "build:data": "bun scripts/build-wiki-data.ts",
+    "check:data": "bun scripts/build-wiki-data.ts --check",
+    "build": "rm -rf dist && bun build ./index.html ./graph.html --outdir dist --target browser --production --splitting && cp dist/graph.html dist/graph",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check": "bun run check:raw && bun run check:wiki && bun run check:health && bun run check:wiki-nav && bun run check:data && bun run typecheck && bun test && bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.9",
+    "typescript": "^5.9.3"
+  }
+}
