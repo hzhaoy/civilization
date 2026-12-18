@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Page } from "playwright-core";
 import { launchReaderBrowser, serveReader } from "./browser-runtime.ts";
+import { checkReaderSearch } from "./test-reader-search.ts";
 import { checkShelf } from "./test-shelf.ts";
 import { checkRotation } from "./test-atlas-rotation.ts";
 import { catalog } from "../data/catalog.ts";
@@ -167,6 +168,12 @@ async function journey(page: Page) {
   await page.click("#prev");
   assert.equal(await page.locator(".tick.on span").innerText(), "1114");
   await page.click("#next");
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "next");
+  await page.keyboard.press("/");
+  await page.fill("dialog input", "1115");
+  await checkAccessibility(page);
+  await page.keyboard.press("Escape");
+  await page.waitForSelector("dialog", { state: "hidden" });
   await page.click("#search");
   await page.fill("dialog input", "1115");
   await page.click('dialog a[href="#read/1115"]');
@@ -285,6 +292,7 @@ try {
   const browser = await launchReaderBrowser();
   try {
     await checkShelf(browser, server.url.origin);
+    await checkReaderSearch(browser, server.url.origin);
     await checkVolumeRecovery(browser, server.url.origin);
     await checkArchiveLinks(browser, server.url.origin);
     for (const [width, height] of [[390, 844], [1440, 960], [320, 680], [768, 1024]] as const) {

@@ -91,6 +91,21 @@ try {
   for (const query of distinct) {
     assert.deepEqual(searchGraphNodes(plain, query), oldGraph.searchGraphNodes(original, query));
   }
+  // Prove parity for the same name list before measuring the indexed
+  // catalog. This is CPU time after loading the relevant lazy search shards.
+  const lookup = (term: string) => {
+    const rows = searchCatalog(select(term));
+    if (!Array.isArray(rows)) throw new Error("Expected a loaded search index");
+    return rows;
+  };
+  for (const query of distinct) {
+    await searchCatalog(select(query));
+    assert.deepEqual(lookup(query).map((e) => e.year),
+      oldSearch.filterEpisodes(episodes, select(query)).map((e) => e.year), "Catalog: " + query);
+  }
+  compare("Catalog with indexes loaded, " + distinct.length + " distinct people",
+    (i) => oldSearch.filterEpisodes(episodes, select(distinct[i % distinct.length]!)).length,
+    (i) => lookup(distinct[i % distinct.length]!).length, distinct.length);
   compare("Uncached graph search, " + distinct.length + " distinct people",
     (i) => oldGraph.searchGraphNodes(original, distinct[i % distinct.length]!).length,
     (i) => searchGraphNodes(plain, distinct[i % distinct.length]!).length, distinct.length);

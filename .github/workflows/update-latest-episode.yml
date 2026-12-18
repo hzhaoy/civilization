@@ -80,6 +80,7 @@ jobs:
             data/reader-data.ts \
             data/reader-context.ts \
             data/catalog.ts \
+            'data/search/terms-[0-9]*.ts' \
             'data/volumes/[0-9][0-9][0-9][0-9].ts' \
             data/graph-page-data.ts \
             knowledge/raw/episodes \

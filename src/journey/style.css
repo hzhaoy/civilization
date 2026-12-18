@@ -499,8 +499,17 @@ footer .wrap {
 .filters {
   display: flex;
   gap: 14px;
-  margin: 24px 0;
+  margin: 24px 0 10px;
 }
+.directory-actions {
+  min-height: 40px;
+  font-size: 14px;
+  color: #655948;
+  border-bottom: 1px solid var(--line);
+}
+.directory-actions button { padding: 8px; }
+.results[aria-busy] { opacity: .6; }
+.results .entry:focus-visible { outline-offset: -3px; }
 input,
 select,
 textarea {
@@ -527,7 +536,8 @@ dialog {
   border: 0;
   border-radius: 10px;
   color: inherit;
-  max-height: 80dvh;
+  max-height: 84dvh;
+  margin: min(12dvh, 108px) auto auto;
 }
 dialog::backdrop {
   background: #18221888;
@@ -535,11 +545,17 @@ dialog::backdrop {
 }
 dialog input {
   width: 100%;
-  margin: 16px 0;
+  margin: 16px 0 6px;
 }
 dialog .results {
   overflow: auto;
-  height: 43vh;
+  max-height: min(46dvh, max(88px, 84dvh - 222px));
+  min-height: min(104px, 16dvh);
+  overscroll-behavior: contain;
+}
+@media (max-height: 480px) {
+  dialog { margin-top: 3dvh; max-height: 94dvh; }
+  dialog .results { max-height: max(88px, 94dvh - 203px); }
 }
 .close {
   position: absolute;
