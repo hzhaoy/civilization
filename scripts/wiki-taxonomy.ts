@@ -1,3 +1,8 @@
+import fs from "node:fs";
+import path from "node:path";
+import type { Episode } from "../src/types.ts";
+import { promotionFile, readPromotionEntries } from "./entity-registry.ts";
+
 export interface TopicDefinition {
   readonly name: string;
   readonly parentTheme: "制度演化" | "权力交接" | "文明碰撞" | "人物命运";
@@ -196,12 +201,22 @@ const promotedEntityDefinitions = [
   promoted("朱熹", "人物", "南宋思想家，在北宋儒学、历史正统与经典形成叙事中反复出现。", "区分其对北宋材料的后见重构与自身思想影响。"),
 ] as const satisfies readonly EntityDefinition[];
 
-export const entityDefinitions: readonly EntityDefinition[] = [
+const curated: readonly EntityDefinition[] = [
   ...coreEntityDefinitions,
   ...promotedEntityDefinitions,
 ];
 
 export const entityPromotionMinEpisodes = 4;
+
+// Keep automatic, threshold-based additions as data. Only a reviewed code
+// change can define aliases or merge previously distinct identities.
+export function entityRegistry(root: string) {
+  const saved: unknown = JSON.parse(fs.readFileSync(path.join(root, promotionFile), "utf8"));
+  const additions = readPromotionEntries(saved, curated);
+  return { additions, definitions: [...curated, ...additions] as readonly EntityDefinition[] };
+}
+
+export const entityDefinitions = entityRegistry(path.resolve(import.meta.dir, "..")).definitions;
 
 function promoted(
   name: string,
@@ -235,4 +250,35 @@ for (const entity of entityDefinitions) {
 
 export function canonicalizeEntity(type: EntityDefinitionType, value: string): string {
   return canonicalNames.get(type + ":" + value) ?? value;
+}
+
+// Count a canonical identity only once per year, including aliases in the same chapter.
+export function entityOccurrences(
+  episodes: readonly (Pick<Episode, "year"> & Partial<Pick<Episode, "people" | "places" | "institutions" | "events">>)[],
+  registered?: ReadonlySet<string>,
+) {
+  const buckets = [
+    ["people", "人物"],
+    ["places", "地点"],
+    ["institutions", "制度"],
+    ["events", "事件"],
+  ] as const;
+  const byName = new Map<string, { name: string; type: EntityDefinitionType; years: number[] }>();
+
+  for (const episode of episodes) {
+    for (const [field, type] of buckets) {
+      for (const value of episode[field] ?? []) {
+        const name = canonicalizeEntity(type, value);
+        const key = `${type}:${name}`;
+        if (registered && !registered.has(key)) continue;
+        const current = byName.get(key) ?? { name, type, years: [] };
+        current.years.push(episode.year);
+        byName.set(key, current);
+      }
+    }
+  }
+
+  return [...byName.values()].map((item) => ({
+    ...item, years: [...new Set(item.years)].sort((a, b) => a - b),
+  }));
 }

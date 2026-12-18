@@ -42,5 +42,5 @@ bun run test:browser
 ## 自动检查与部署
 
 - [Verify archive and reader](.github/workflows/check.yml) 在面向 `main` 的 PR 和 `main` 更新时检查数据、构建及浏览器效果，保存截图和静态包。
-- [Update latest Civilization Journey episode](.github/workflows/update-latest-episode.yml) 计划在每周三北京时间 12:00 及 16:00 检查新节目。也可手动选择 `preview` 只读验证一集，或在 `main` 选择 `publish` 并留空年份。没有变更就不提交。
+- [Update latest Civilization Journey episode](.github/workflows/update-latest-episode.yml) 计划在每周三北京时间 12:00 及 16:00 检查新节目。也可手动选择 `preview` 只读验证单集或演练实体建页，或在 `main` 选择 `publish` 并留空两个预览输入。没有变更就不提交。
 - 仅部署经过核验的静态包。更新仓库不会自动替换独立 Sites 预览。见 [静态部署、回滚和性能复测](docs/reader-release.md)。

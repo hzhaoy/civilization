@@ -7,7 +7,7 @@ import { syncEpisodes } from "./sync-episodes.ts";
 
 export function updateLatest(
   root: string,
-  { get, env, generate }: Omit<RefinementOptions, "previewYear"> & { get?: Download } = {},
+  { get, env, generate }: Omit<RefinementOptions, "previewYear" | "previewEntity"> & { get?: Download } = {},
 ) {
   return archiveTransaction(root, async (stage) => {
     await syncEpisodes(stage, get);

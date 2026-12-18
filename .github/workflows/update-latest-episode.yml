@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Preview one transcript with Gemini or publish the full update on main"
+        description: "Preview an episode or entity with Gemini, or publish the full update on main"
         type: choice
         required: true
         options:
@@ -17,6 +17,10 @@ on:
         default: preview
       preview_year:
         description: "Preview only. Enter the four-digit episode year, or leave blank for the latest."
+        required: false
+        type: string
+      preview_entity:
+        description: "Preview only. Replay the first four episodes of an existing entity, e.g. 岳飞. Leave preview_year blank."
         required: false
         type: string
 
@@ -36,10 +40,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Reject a preview year in publish mode
-        if: ${{ inputs.preview_year != '' }}
+      - name: Reject preview inputs in publish mode
+        if: ${{ inputs.preview_year != '' || inputs.preview_entity != '' }}
         run: |
-          echo "::error::Publish mode requires an empty preview_year"
+          echo "::error::Publish mode requires empty preview inputs"
           exit 1
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -111,13 +115,22 @@ jobs:
         with:
           bun-version: 1.3.9
       - run: bun install --frozen-lockfile
-      - name: Validate one episode without publishing
+      - name: Validate an episode or entity without publishing
         env:
           WIKI_MODEL_PROVIDER: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           PREVIEW_YEAR: ${{ inputs.preview_year }}
+          PREVIEW_ENTITY: ${{ inputs.preview_entity }}
         run: |
+          if [[ -n "$PREVIEW_ENTITY" ]]; then
+            if [[ -n "$PREVIEW_YEAR" ]]; then
+              echo "::error::Choose one preview input"
+              exit 1
+            fi
+            bun run refine:wiki --preview-entity "$PREVIEW_ENTITY"
+            exit 0
+          fi
           if [[ -z "$PREVIEW_YEAR" ]]; then
             transcript=$(git ls-files 'knowledge/raw/episodes/[0-9][0-9][0-9][0-9].md' | tail -n 1)
             PREVIEW_YEAR=$(basename "$transcript" .md)
