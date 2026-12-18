@@ -1,3 +1,5 @@
+import { restoreJourney, readStep, escapeHtml as esc, officialLink } from "./state.ts";
+import { filterEpisodes } from "../search.ts";
 import jin from "../../assets/journey/jin.webp";
 import scene0 from "../../assets/journey/scene0.webp";
 import scene1 from "../../assets/journey/scene1.webp";
@@ -23,17 +25,13 @@ const icons = {
 };
 const icon = (i) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[i] + "</svg>";
 document.querySelectorAll("[data-i]").forEach((i) => (i.outerHTML = icon(i.dataset.i)));
-const ep = (y) => episodes.find((e) => e.year === Number(y)),
-  esc = (s) =>
-    String(s)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
-let state = { saved: [], read: [], done: [], notes: {}, places: {}, steps: {}, answers: {} };
+const byYear = new Map(episodes.map((episode) => [episode.year, episode]));
+const ep = (y) => byYear.get(Number(y));
+let stored = null;
 try {
-  Object.assign(state, JSON.parse(localStorage.getItem("journey-v1")));
+  stored = localStorage.getItem("journey-v1");
 } catch {}
+const state = restoreJourney(stored, episodes);
 let timeout;
 function toast(s) {
   $("#toast").textContent = s;
@@ -135,14 +133,14 @@ const heading = (title, intro) => '<div class="heading"><h1>' + title + "</h1><p
 const card = (e, route = "read") =>
   link(
     route + "/" + e.year,
-    '<div class="thumb"><img alt="" src="' +
+    '<div class="thumb"><img loading="lazy" decoding="async" alt="" src="' +
       art(e) +
       '"><b>' +
       e.year +
       " 年</b></div><h3>" +
-      e.title +
+      esc(e.title) +
       "</h3><p>" +
-      e.primaryTopic +
+      esc(e.primaryTopic) +
       "</p>",
     "card",
   );
@@ -154,9 +152,9 @@ const rows = (es, route = "read") =>
         "<b>" +
           e.year +
           "</b><span>" +
-          e.title +
+          esc(e.title) +
           "</span><small>" +
-          e.primaryTopic +
+          esc(e.primaryTopic) +
           "</small>" +
           icon("right"),
         "entry",
@@ -170,10 +168,11 @@ let current = 1115,
   shelf = "read";
 function home() {
   $("#navGraph").href = "./atlas#all/" + current;
+  $("#readerHome").href = "./index.html?year=" + current + "#reader";
   const e = ep(current),
     q = quiz[current],
     last = state.read[0];
-  const title = current === 1115 ? "金朝崛起，<br>为什么这么快？" : e.title;
+  const title = current === 1115 ? "金朝崛起，<br>为什么这么快？" : esc(e.title);
   const others = [1114, 1113, 1116, 1109, 1115].filter((y) => y !== current).slice(0, 4);
   main.innerHTML =
     '<section class="hero ' +
@@ -187,7 +186,7 @@ function home() {
     '">' +
     title +
     "</h1><p>" +
-    (q?.intro || e.coreQuestion) +
+    esc(q?.intro || e.coreQuestion) +
     '</p><div class="actions">' +
     action(
       "read/" + current,
@@ -209,7 +208,7 @@ function home() {
     icon("right") +
     '</button></div></section><div class="wrap">' +
     (last && last !== current && !state.done.includes(last)
-      ? link("read/" + last, "继续上次阅读　" + last + " 年 · " + ep(last).title + icon("right"), "resume")
+      ? link("read/" + last, "继续上次阅读　" + last + " 年 · " + esc(ep(last).title) + icon("right"), "resume")
       : "") +
     head("精选篇章", link("years", "全部 " + episodes.length + " 集 " + icon("right"), "mini")) +
     '<div class="cards">' +
@@ -240,7 +239,7 @@ function drawTrack() {
         '<button data-select="' +
         e.year +
         '" title="' +
-        e.title +
+        esc(e.title) +
         '" aria-pressed="' +
         (e.year === current) +
         '" class="tick ' +
@@ -248,26 +247,14 @@ function drawTrack() {
         '"><span>' +
         e.year +
         "</span><i></i><small>" +
-        (shorts[e.year - 1111] || e.title.replace(/[《》？]/g, "").slice(0, innerWidth < 400 ? 4 : 5)) +
+        (shorts[e.year - 1111] || esc(e.title.replace(/[《》？]/g, "").slice(0, innerWidth < 400 ? 4 : 5))) +
         "</small></button>",
     )
     .join("");
 }
 addEventListener("resize", drawTrack);
-const matches = (e, t) =>
-  [
-    e.year,
-    e.title,
-    e.coreQuestion,
-    e.primaryTopic,
-    ...e.people,
-    ...e.places,
-    ...e.events,
-    ...e.institutions,
-    ...e.themes,
-  ]
-    .join(" ")
-    .includes(t.trim());
+const resultsFor = (term, topic) =>
+  filterEpisodes(episodes, { theme: "全部", searchTerm: term, topic }).reverse();
 function years() {
   main.innerHTML =
     '<div class="wrap page">' +
@@ -284,20 +271,15 @@ function years() {
         Math.min(firstYear + 9 + i * 10, lastYear) +
         " 年</option>",
     ).join("") +
-    '</select><select aria-label="选择主题"><option value="">全部主题</option>' +
-    [...new Set(episodes.map((e) => e.primaryTopic))].map((t) => "<option>" + t + "</option>").join("") +
+    '</select><select aria-label="选择专题"><option value="">全部专题</option>' +
+    [...new Set(episodes.map((e) => e.primaryTopic))].map((t) => "<option>" + esc(t) + "</option>").join("") +
     '</select></div><div class="results"></div></div>';
   const [input, decade, topic] = document.querySelectorAll(".filters>*");
   const filter = () => {
     $(".results").innerHTML = rows(
-      episodes
-        .filter(
-          (e) =>
-            matches(e, input.value) &&
-            (!decade.value || e.year - (e.year % 10) == decade.value) &&
-            (!topic.value || e.primaryTopic === topic.value),
-        )
-        .reverse(),
+      resultsFor(input.value, topic.value).filter(
+        (e) => !decade.value || e.year - (e.year % 10) === Number(decade.value),
+      ),
     );
   };
   $(".filters").oninput = filter;
@@ -317,7 +299,7 @@ $("#search").onclick = () => {
   );
   const input = $("dialog input");
   input.oninput = () => {
-    $("dialog .results").innerHTML = rows(episodes.filter((e) => matches(e, input.value)).reverse());
+    $("dialog .results").innerHTML = rows(resultsFor(input.value));
   };
   input.oninput();
   input.focus();
@@ -344,7 +326,7 @@ function study() {
       .join("") +
     "</div>" +
     head("更多思考题", link("years", "全部篇章" + icon("right"), "mini")) +
-    rows(episodes.slice(-9, -3).reverse()) +
+    rows(episodes.filter((e) => !quiz[e.year]).slice(-6).reverse()) +
     "</div>";
 }
 function guess(e) {
@@ -353,7 +335,7 @@ function guess(e) {
     '<div class="narrow page">' +
     meta(e) +
     "<h1>" +
-    e.title +
+    esc(e.title) +
     '</h1><div class="panel"><h2>先猜一猜</h2><p>' +
     q.q +
     "</p>" +
@@ -390,8 +372,8 @@ function read(e, index) {
     steps = e.argumentSteps,
     q = quiz[y];
   state.read = [y, ...state.read.filter((n) => n !== y)];
-  if (index !== undefined && steps[index]) {
-    state.steps[y] = +index;
+  if (index !== undefined) {
+    state.steps[y] = index;
     mode = "step";
   }
   let k = state.steps[y] || 0;
@@ -402,9 +384,9 @@ function read(e, index) {
     '<button class="mini" id="mark">' +
     saveLabel() +
     "</button></div><h1>" +
-    e.title +
+    esc(e.title) +
     '</h1><p class="intro">' +
-    (q?.intro || e.coreQuestion) +
+    esc(q?.intro || e.coreQuestion) +
     '</p><div class="row control"><div class="tabs"><button data-mode="read">连续阅读</button><button data-mode="step">逐段研习</button></div>' +
     '<div class="mapLinks">' +
     link("graph/" + y, icon("graph") + "本集图谱", "mini") +
@@ -412,13 +394,20 @@ function read(e, index) {
     "</div>" +
     '</div><div id="body"></div></div>';
   function body() {
+    if (view === "read") {
+      const hash = "#read/" + y + (mode === "step" ? "/" + k : "");
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+    }
     document
       .querySelectorAll("[data-mode]")
-      .forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+      .forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === mode);
+        b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+      });
     const full = mode === "read",
       last = full || k === steps.length - 1;
     $("#body").innerHTML =
-      (full ? '<section class="passage"><h2>这一年</h2><p>' + e.chinaContext + "</p></section>" : "") +
+      (full ? '<section class="passage"><h2>这一年</h2><p>' + esc(e.chinaContext) + "</p></section>" : "") +
       steps
         .map((s, j) =>
           !full && k !== j
@@ -428,9 +417,9 @@ function read(e, index) {
               '"><h2><em>' +
               String(j + 1).padStart(2, "0") +
               "</em>" +
-              s.label +
+              esc(s.label) +
               "</h2><p>" +
-              s.detail +
+              esc(s.detail) +
               "</p></section>",
         )
         .join("") +
@@ -447,13 +436,13 @@ function read(e, index) {
           ">下一段</button></div>") +
       (last
         ? '<section class="panel"><h2>节目观点</h2><p>' +
-          e.thesis +
+          esc(e.thesis) +
           '</p><a class="inline" rel="noopener" target="_blank" href="' +
-          e.sourceUrls.officialCourse +
+          officialLink(e.sourceUrls.officialCourse) +
           '">核对第 ' +
           e.episodeNo +
           ' 集节目原稿 ↗</a></section><section class="passage"><h2>读完想一想</h2><p>' +
-          e.reviewPrompts[0] +
+          esc(e.reviewPrompts[0]) +
           '</p><textarea placeholder="写下你的想法，自动保存到我的书房…" aria-label="我的笔记">' +
           esc(state.notes[y] || "") +
           "</textarea></section>"
@@ -495,8 +484,9 @@ function read(e, index) {
     $(".control").scrollIntoView({ block: "start" });
   }
   $(".tabs").onclick = (ev) => {
-    if (ev.target.dataset.mode) {
-      mode = ev.target.dataset.mode;
+    const tab = ev.target.closest("button[data-mode]");
+    if (tab) {
+      mode = tab.dataset.mode;
       body();
       if (mode === "read")
         document.querySelector('[data-step="' + k + '"]').scrollIntoView({ block: "center" });
@@ -573,14 +563,16 @@ function route(url = currentPage()) {
   year = ep(y)?.year || 1115;
   view = v || "home";
   $("#navGraph").href = "./atlas#all/" + year;
+  $("#readerHome").href = "./index.html?year=" + year + "#reader";
   if (box.open) box.close();
   window.scrollTo(0, 0);
   if (view === "home") {
     current = year;
     home();
   } else if (view === "read") {
-    mode = k !== undefined ? "step" : state.lastMode || "read";
-    read(ep(year), k);
+    const step = readStep(k, ep(year).argumentSteps.length);
+    mode = step !== undefined ? "step" : state.lastMode;
+    read(ep(year), step);
   } else if (view === "years") years();
   else if (view === "graph" || view === "argument") {
     location.replace("./atlas#" + (view === "graph" ? "local" : "argument") + "/" + year);
@@ -656,6 +648,5 @@ addEventListener(
   },
   { passive: true },
 );
-addEventListener("popstate", () => route());
 addEventListener("hashchange", () => route());
 route();

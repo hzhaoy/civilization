@@ -1,3 +1,4 @@
+import { escapeHtml as esc, officialLink } from "./state.ts";
 import face0 from "../../assets/journey/face0.webp";
 import face1 from "../../assets/journey/face1.webp";
 import face2 from "../../assets/journey/face2.webp";
@@ -48,12 +49,6 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
   const ico = (k) =>
     '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="' + shapes[k] + '"/></svg>';
   document.querySelectorAll("[data-i]").forEach((e) => (e.outerHTML = ico(e.dataset.i)));
-  const esc = (t) =>
-    String(t)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
   const types = {
     person: "人物",
     event: "事件",
@@ -73,7 +68,8 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
   const faces = ["王安石", "苏轼", "司马光", "宋神宗", "范仲淹", "宋徽宗", "欧阳修", "宋仁宗", "完颜阿骨打"];
   const art = (i) => portraits[i];
   const N = ATLAS.nodes.map(([key, summary, aliases], i) => {
-    const [type, name] = key.split(":");
+    const split = key.indexOf(":");
+    const type = key.slice(0, split), name = key.slice(split + 1);
     return {
       i,
       key,
@@ -105,7 +101,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
   const label = (n) => n.name + (n.type === "episode" ? " 年" : "");
   const dot = (n) => '<i class="dot" style="--tone:' + n.c + '"></i>';
   const common = (a, b) => a.years.filter((y) => b.years.includes(y));
-  const home = find("王安石");
+  const home = byKey.get("person:王安石") || episode(lastYear);
   const editorial = [
     [
       "王安石",
@@ -184,7 +180,10 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     ["宋夏和议", 72, 529, 13],
     ["雕版印刷", 800, 340, 12],
   ];
-  const hubs = anchors.map(([name, x, y, r]) => Object.assign(find(name), { x, y, r, major: true }));
+  const hubs = anchors.flatMap(([name, x, y, r]) => {
+    const node = find(name);
+    return node ? [Object.assign(node, { x, y, r, major: true })] : [];
+  });
   let seed = 319;
   function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -995,7 +994,11 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
       input.blur();
       matches.hidden = true;
     }
-    if (e.key === "ArrowDown") matches.querySelector("button")?.focus();
+    if (matches.hidden || !input.value.trim()) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      matches.querySelector("button")?.focus();
+    }
     if (e.key === "Enter") {
       matches.querySelector("button")?.click();
       input.blur();
@@ -1012,7 +1015,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
   };
   document.addEventListener("pointerdown", (e) => {
     if (!e.target.closest(".search")) matches.hidden = true;
-    if (!e.target.closest("aside") && side.classList.contains("open")) side.classList.remove("open");
+    if (!e.target.closest("aside") && side.classList.contains("open")) dossier(false);
   });
   function magnify(f, p = origin()) {
     const q = pt(p);
@@ -1161,7 +1164,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     if (e.key === "Escape") {
       matches.hidden = true;
       document.body.classList.remove("immersive");
-      side.classList.remove("open");
+      if (side.classList.contains("open")) dossier(false);
       return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1998,7 +2001,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
       '<p class="desc">' +
       esc(intro) +
       '</p><a class="sourceLink" href="' +
-      e.sourceUrls.officialCourse +
+      officialLink(e.sourceUrls.officialCourse) +
       '" target="_blank" rel="noopener">核对节目原稿 ↗</a><div class="mapActions">' +
       point +
       further +
@@ -2072,11 +2075,11 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
   $("#newer").onclick = () => changeYear(year + 1);
 
   function start() {
-    let key = "";
+    let key = [];
     try {
-      key = decodeURIComponent(location.hash.slice(1));
+      key = location.hash.slice(1).split("/").map(decodeURIComponent);
     } catch {}
-    const [v, y, k] = key.split("/");
+    const [v, y, k] = key;
     const valid = episode(+y) ? +y : 1115;
     if (v === "argument" || v === "local") {
       switchView(v, valid, k || "", false, false);

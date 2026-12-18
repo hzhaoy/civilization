@@ -28,3 +28,34 @@ test("atlas refuses a dangling edge", () => {
     "Unknown graph endpoint",
   );
 });
+
+import { escapeHtml, officialLink, readStep, restoreJourney } from "../src/journey/state.ts";
+
+test("invalid reading positions, stale years and malformed local state cannot break the reader", () => {
+  const restore = (s: string | null) => restoreJourney(s, readerData.episodes);
+  expect(restore('bad json')).toEqual(restore(null));
+  expect(restore('{"read":"1000","done":false}')).toEqual(restore(null));
+  const state = restore(JSON.stringify({
+    read: [1115, 1115, 900, 9999], saved: [1000], notes: { 1115: "笔记", 1100: 1 },
+    steps: { 1000: -1, 1115: 5, 1001: 0 }, places: { 1115: "0" }, lastMode: "other",
+    answers: { 1115: 0, 1116: 3 },
+  }));
+  expect(state).toEqual({
+    read: [1115], saved: [1000], done: [], notes: { 1115: "笔记" }, steps: { 1001: 0 },
+    places: {}, lastMode: "read", answers: { 1115: 0 },
+  });
+  expect(readStep("0", 5)).toBe(0);
+  expect(readStep("4", 5)).toBe(4);
+  for (const key of ["5", "-1", "map", "constructor", "__proto__", "", "3.1", undefined]) {
+    expect(readStep(key, 5)).toBeUndefined();
+  }
+});
+
+test("journey renders content as text and only links to the official HTTPS course", () => {
+  expect(escapeHtml('"<测试>&')).toBe("&quot;&lt;测试&gt;&amp;");
+  const source = readerData.episodes[0]!.sourceUrls.officialCourse;
+  expect(officialLink(source)).toBe(source);
+  for (const value of ["javascript:alert(0)", "https://www.dedao.cn.example.com", "https://user@www.dedao.cn/fake"]) {
+    expect(officialLink(value)).toBe("https://www.dedao.cn/");
+  }
+});

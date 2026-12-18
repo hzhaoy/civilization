@@ -1056,7 +1056,8 @@ aside .rel > a {
     gap: 10px;
   }
   .switch {
-    width: 100%;
+    flex: 1 1 0;
+    min-width: 0;
     justify-content: space-between;
   }
   .switch button {
@@ -1078,6 +1079,9 @@ aside .rel > a {
     inset: 0;
     width: 100%;
     opacity: 0;
+  }
+  .top:focus-within .switch:has(+ .search:focus-within) {
+    visibility: hidden;
   }
   .top .search:focus-within {
     background: #102323;
@@ -1129,6 +1133,16 @@ aside .rel > a {
   }
 }
 @media (max-width: 415px) {
+  #filters {
+    justify-content: space-between;
+    padding-inline: 8px;
+    gap: 0;
+  }
+  #filters button {
+    font-size: 12px;
+    padding: 6px clamp(2px, 1vw, 5px);
+    gap: 3px;
+  }
   .switch button .ico {
     display: none;
   }
@@ -1143,4 +1157,10 @@ aside .rel > a {
   .bottom {
     padding-bottom: 7px;
   }
+}
+
+@media (max-width: 354px) {
+  #filters button .dot { width: 6px; height: 6px; }
+  .top { gap: 6px; padding-inline: 9px; }
+  .switch button { letter-spacing: 0; font-size: 13px; }
 }
