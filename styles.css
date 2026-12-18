@@ -1956,6 +1956,48 @@ img {
   margin: 10px 0 0;
 }
 
+.program-specials {
+  margin-block: 20px 28px;
+}
+
+.program-specials details {
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  line-height: 1.85;
+}
+
+.program-specials summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.program-specials small {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: 10px;
+}
+
+.program-specials p,
+.program-specials ol {
+  max-width: 48rem;
+  color: var(--ink-soft);
+}
+
+.program-specials ol { padding-inline-start: 1.4em; }
+
+.special-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.special-links a {
+  line-height: 44px;
+  color: var(--cinnabar);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .source-list {
   display: grid;
   gap: 1px;

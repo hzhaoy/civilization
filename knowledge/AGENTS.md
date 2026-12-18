@@ -11,6 +11,10 @@
 - `wiki/compounding-ledger.md` 是确定性覆盖账本，逐集列出必须进入复利事务的主题、主/次专题和已晋升实体。它用于证明处理范围，不表示来源可信度或页面状态。
 - `../data/` 是编译产物层。不要手写 `data/wiki-data.ts`；必须由 `scripts/build-wiki-data.ts` 从 `wiki/` 生成。
 
+## 非纪年节目
+
+得到目录还包含导读和宣传片。它们各自对应一对 `raw/specials/<slug>.md` 和 `wiki/specials/<slug>.md`，按官方文章链接区分，单独计数。原稿仍然不可改写。整理页的五个论证步骤按顺序标明原稿段号（从 1 起按空行分段）与该段的规范化 SHA-256。编译时校验摘要、段落、来源与延伸阅读年份，浏览器只收到整理文字、官方入口与延伸阅读。
+
 ## 单集字段
 
 每个 `wiki/episodes/<year>.md` 必须使用 YAML frontmatter，并包含这些字段：
@@ -98,9 +102,9 @@ transcriptStatus: "missing"
 ## 全自动精编配置
 
 - `bun run update:latest` 会依次执行来源同步、LLM 精编、主题导航同步和数据编译。
-- 只有存在“raw 已存在、wiki 尚不存在”的单集时才需要 `OPENAI_API_KEY`；raw/wiki 已齐全时不会调用模型。
+- 只有存在“raw 已存在、wiki 尚不存在”的正片时才需要精编密钥。raw/wiki 已齐全时不会调用模型。
 - `OPENAI_MODEL` 可覆盖默认模型 `gpt-5.6`，`OPENAI_BASE_URL` 可覆盖默认 Responses API 地址。
-- GitHub Actions 从仓库 Secret `OPENAI_API_KEY` 读取密钥，从可选变量 `OPENAI_MODEL` 读取模型名。密钥不得写进仓库或日志。
+- 设置 `WIKI_MODEL_PROVIDER=gemini`、`GEMINI_API_KEY` 可改用 Google Gemini，模型名可用 `GEMINI_MODEL` 覆盖。命令行默认使用 OpenAI。GitHub Actions 发布默认使用 `auto`，仅配置 Gemini 时选 Gemini，两个密钥齐全时选 OpenAI，调用失败不跨服务重试。预览只使用 Gemini。密钥仅配在本地环境或 GitHub Actions Secrets，禁止写进仓库或日志。
 - 自动精编采用整批事务式写入：全部模型结果和原稿证据校验通过后才创建页面；任一单集失败则整次任务失败，不提交部分结果。
 - 专题、实体和主题的模型补丁只能替换 `COMPOUND-SYNTHESIS` 保护区块；`sync:wiki-nav` 只能替换 `AUTO-GENERATED BACKLINKS` 区块，两条写入边界不得互相覆盖。
 - 新单集事务必须同时重建覆盖账本；账本必须与所有单集 frontmatter 和核心实体注册表精确一致，不能手写“已处理”结论替代逐集映射。
@@ -113,10 +117,10 @@ transcriptStatus: "missing"
 - `wiki/themes/` 是四个长期主题入口；`wiki/topics/` 是 12 个稳定二级专题；`wiki/entities/` 保存达到晋升规则或经人工策展保留的实体。
 - 这些页面的综合正文由 LLM 或人工维护。`<!-- AUTO-GENERATED BACKLINKS:START -->` 与 `<!-- AUTO-GENERATED BACKLINKS:END -->` 之间由 `sync:wiki-nav` 自动更新，脚本不得覆盖标记区块之外的正文。
 - `<!-- COMPOUND-SYNTHESIS:START -->` 与 `<!-- COMPOUND-SYNTHESIS:END -->` 之间是模型事务维护的累积综合。模型必须读取旧区块并返回完整替换版本，不能只追加本集摘要。
-- 1000—1116 年历史语料已经完成主/次专题语义策展。门禁要求每集恰有一个主专题、最多两个次专题，全部三个名额的单集不得超过总量 25%，平均专题数不得超过 2.25，并且 12 个专题都必须实际承担过主专题。
+- 1000—1135 年历史语料已经完成主/次专题语义策展。门禁要求每集恰有一个主专题、最多两个次专题，全部三个名额的单集不得超过总量 25%，平均专题数不得超过 2.25，并且 12 个专题都必须实际承担过主专题。
 - 实体晋升硬阈值是跨 4 集出现：达到阈值就必须在 `scripts/wiki-taxonomy.ts` 注册并创建实体页；阈值以下仍可因策展价值人工晋升。当前图谱的实体节点只直接连接单集，degree 与出现次数等价，因此在增加实体间关系边之前不伪设独立的中心度阈值。
 - 实体使用“类型 + 规范名”作为身份，别名定义在注册表并同步展示。例如地点“汴京”“汴梁”归一到“开封”；不同类型的同名实体仍保持独立。聚合实体还可用 `includes` 声明子事件/组成项，用 `relatedConcepts` 声明相关概念；两者不是别名，不参与强制归一。
-- 1000—1116 年当前共建立 70 个晋升实体页。所有页面都必须保有复利区块，并由覆盖账本证明每集的影响范围。
+- 第三季归档后共建立 87 个晋升实体页。所有页面都必须保有复利区块，并由覆盖账本证明每集的影响范围。
 - 阅读页中的专题必须作为独立精确筛选条件，并标明主专题，不得只依靠关键词模糊匹配；实体抽屉应展示简介、别名、包含范围、相关概念、观察视角、相关专题和关联单集依据链。
 
 ## 段落出处

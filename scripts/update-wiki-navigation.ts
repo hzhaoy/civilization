@@ -35,7 +35,7 @@ const data = buildWikiData(rootDir);
 const outputs = new Map<string, string>();
 outputs.set(
   path.join(wikiDir, "index.md"),
-  renderWikiIndex(data.episodes, defaultThemeSummaries, topicDefinitions, entityDefinitions),
+  renderWikiIndex(data.episodes, defaultThemeSummaries, topicDefinitions, entityDefinitions, data.specials),
 );
 outputs.set(
   path.join(wikiDir, "compounding-ledger.md"),

@@ -1,11 +1,88 @@
 import type { WikiData } from "../src/types.ts";
 
 export const wikiData = {
+  "specials": [
+    {
+      "slug": "guide",
+      "title": "导读：一个20年超长期的文化工程是怎么设计出来的？",
+      "sourceUrl": "https://www.dedao.cn/share/course/article?id=92GB1my8okM5VMny34JWgNnEe4Z73r",
+      "duration": "01:26:00",
+      "publishDate": "2024-03-07",
+      "coreQuestion": "怎样把每周讲一年的想法做成二十年的节目？",
+      "summary": "罗振宇把从公元1000年讲到1912年的计划拆成913期，每周推进一年。他借编年史的传统安排时间，从每年众多事件里找出改变局面的行动，又追问人物背后有哪些不容易看见的条件。让家庭、学校和书店能用这些材料做自己的事，是他为节目延续设计的另一重保障。",
+      "argumentSteps": [
+        {
+          "label": "每次只走一年",
+          "detail": "先排定每周一讲、每讲一年的进度，让长期计划落到可以按周完成的工作里。"
+        },
+        {
+          "label": "接续编年传统",
+          "detail": "把节目放进《资治通鉴》之后的时间里，让熟悉的编年方式成为选择和组织材料的依据。"
+        },
+        {
+          "label": "给解释标出边界",
+          "detail": "追问导致事件的隐藏条件，也问改变时间和地点后，原来的判断还是否成立。"
+        },
+        {
+          "label": "找出关键行动",
+          "detail": "统一度量衡使各地官俸可以比较。从这样一个动作入手，才能理解郡县制如何运转。"
+        },
+        {
+          "label": "让别人用得上",
+          "detail": "组织者把问题从自己怎样做好节目，转到怎样让参与者用它做成各自的事。"
+        }
+      ],
+      "relatedYears": [
+        1000,
+        1060,
+        1084,
+        1091
+      ]
+    },
+    {
+      "slug": "trailer",
+      "title": "《文明之旅》宣传片",
+      "sourceUrl": "https://www.dedao.cn/share/course/article?id=zl12vGeNAM0YVpPg38VdmxjOQBP5oL",
+      "duration": "00:18:17",
+      "publishDate": "2024-03-07",
+      "coreQuestion": "面对同一年成千上万件事，凭什么选出一个值得讲述的问题？",
+      "summary": "得到为宣传片配发的是先导片《中国贡献》的文字。罗振宇从选择史料的难处谈起，用岳飞的遭遇引出各国都面对的难题，国家既要依靠武力，又怎样约束掌兵的人？沿着历代解决办法的来路与后果，节目试着从不断流动的历史里找出仍值得后人借鉴的经验和可供比较的选择。",
+      "argumentSteps": [
+        {
+          "label": "先有取舍的尺度",
+          "detail": "价值观落到实际选择中，能帮助讲述者判断哪些材料值得继续追问。"
+        },
+        {
+          "label": "换一个看问题的尺度",
+          "detail": "把当时的争议放进更长的时间，看看具体制度给后来人留下了什么经验。"
+        },
+        {
+          "label": "从岳飞问到统兵",
+          "detail": "由皇权对武将的猜忌，追问国家怎样在倚重和控制军队之间安排制度。"
+        },
+        {
+          "label": "追溯解决办法",
+          "detail": "还原前人遇到的挑战、借用的办法和后来的修正，失败的尝试也能提供思路。"
+        },
+        {
+          "label": "河流与指纹",
+          "detail": "宣传片借河流表现历史持续变化，借指纹表现人们留下的创造和共同认可的成果。"
+        }
+      ],
+      "relatedYears": [
+        1000,
+        1056,
+        1061,
+        1132,
+        1134
+      ]
+    }
+  ],
   "program": {
     "title": "文明之旅",
     "host": "罗振宇",
     "yearRange": "1000-1912",
-    "seedRange": "1000-1116",
+    "seedRange": "1000-1135",
     "sourceUrls": {
       "officialCourse": "https://www.dedao.cn/course/detail?id=mlEA1baQN7WKeRBspoV8L9OgkryvYw",
       "applePodcasts": "https://podcasts.apple.com/cn/podcast/%E6%96%87%E6%98%8E%E4%B9%8B%E6%97%85/id1820356085",
@@ -131,9 +208,28 @@ export const wikiData = {
       1113,
       1114,
       1115,
-      1116
+      1116,
+      1117,
+      1118,
+      1119,
+      1120,
+      1121,
+      1122,
+      1123,
+      1124,
+      1125,
+      1126,
+      1127,
+      1128,
+      1129,
+      1130,
+      1131,
+      1132,
+      1133,
+      1134,
+      1135
     ],
-    "episodeCount": 117,
+    "episodeCount": 136,
     "themes": [
       {
         "name": "权力交接",
@@ -181,7 +277,20 @@ export const wikiData = {
           1113,
           1114,
           1115,
-          1116
+          1116,
+          1117,
+          1118,
+          1119,
+          1121,
+          1124,
+          1126,
+          1127,
+          1128,
+          1129,
+          1130,
+          1131,
+          1132,
+          1135
         ],
         "wikiPath": "knowledge/wiki/themes/权力交接.md"
       },
@@ -253,7 +362,15 @@ export const wikiData = {
           1110,
           1111,
           1112,
-          1113
+          1113,
+          1123,
+          1124,
+          1127,
+          1128,
+          1130,
+          1131,
+          1134,
+          1135
         ],
         "wikiPath": "knowledge/wiki/themes/人物命运.md"
       },
@@ -318,7 +435,14 @@ export const wikiData = {
           1113,
           1114,
           1115,
-          1116
+          1116,
+          1118,
+          1122,
+          1123,
+          1125,
+          1127,
+          1130,
+          1133
         ],
         "wikiPath": "knowledge/wiki/themes/文明碰撞.md"
       },
@@ -431,7 +555,18 @@ export const wikiData = {
           1113,
           1114,
           1115,
-          1116
+          1116,
+          1117,
+          1119,
+          1120,
+          1121,
+          1122,
+          1124,
+          1125,
+          1126,
+          1129,
+          1132,
+          1133
         ],
         "wikiPath": "knowledge/wiki/themes/制度演化.md"
       }
@@ -480,7 +615,16 @@ export const wikiData = {
           1108,
           1109,
           1113,
-          1116
+          1116,
+          1117,
+          1119,
+          1121,
+          1126,
+          1127,
+          1129,
+          1130,
+          1131,
+          1135
         ],
         "primaryYears": [
           1000,
@@ -498,7 +642,13 @@ export const wikiData = {
           1098,
           1100,
           1108,
-          1109
+          1109,
+          1119,
+          1121,
+          1126,
+          1129,
+          1131,
+          1135
         ],
         "secondaryYears": [
           1003,
@@ -523,7 +673,10 @@ export const wikiData = {
           1085,
           1102,
           1113,
-          1116
+          1116,
+          1117,
+          1127,
+          1130
         ],
         "wikiPath": "knowledge/wiki/topics/皇权与政治合法性.md"
       },
@@ -572,7 +725,9 @@ export const wikiData = {
           1109,
           1110,
           1111,
-          1112
+          1112,
+          1124,
+          1129
         ],
         "primaryYears": [
           1002,
@@ -592,7 +747,8 @@ export const wikiData = {
           1066,
           1080,
           1090,
-          1110
+          1110,
+          1124
         ],
         "secondaryYears": [
           1000,
@@ -617,7 +773,8 @@ export const wikiData = {
           1100,
           1109,
           1111,
-          1112
+          1112,
+          1129
         ],
         "wikiPath": "knowledge/wiki/topics/官僚制度与选官.md"
       },
@@ -650,7 +807,9 @@ export const wikiData = {
           1103,
           1104,
           1111,
-          1114
+          1114,
+          1120,
+          1132
         ],
         "primaryYears": [
           1011,
@@ -660,7 +819,8 @@ export const wikiData = {
           1072,
           1099,
           1103,
-          1111
+          1111,
+          1120
         ],
         "secondaryYears": [
           1005,
@@ -679,7 +839,8 @@ export const wikiData = {
           1078,
           1081,
           1104,
-          1114
+          1114,
+          1132
         ],
         "wikiPath": "knowledge/wiki/topics/财政货币与商业.md"
       },
@@ -712,7 +873,8 @@ export const wikiData = {
           1102,
           1103,
           1106,
-          1110
+          1110,
+          1124
         ],
         "primaryYears": [
           1037,
@@ -741,7 +903,8 @@ export const wikiData = {
           1094,
           1103,
           1106,
-          1110
+          1110,
+          1124
         ],
         "wikiPath": "knowledge/wiki/topics/改革、党争与政治沟通.md"
       },
@@ -768,7 +931,14 @@ export const wikiData = {
           1099,
           1108,
           1115,
-          1116
+          1116,
+          1118,
+          1122,
+          1125,
+          1126,
+          1127,
+          1128,
+          1132
         ],
         "primaryYears": [
           1004,
@@ -780,7 +950,12 @@ export const wikiData = {
           1061,
           1075,
           1081,
-          1083
+          1083,
+          1118,
+          1125,
+          1127,
+          1128,
+          1132
         ],
         "secondaryYears": [
           1014,
@@ -791,7 +966,9 @@ export const wikiData = {
           1099,
           1108,
           1115,
-          1116
+          1116,
+          1122,
+          1126
         ],
         "wikiPath": "knowledge/wiki/topics/战争、边防与外交.md"
       },
@@ -810,13 +987,20 @@ export const wikiData = {
           1045,
           1053,
           1115,
-          1116
+          1116,
+          1118,
+          1122,
+          1123,
+          1125,
+          1130
         ],
         "primaryYears": [
           1007,
           1027,
           1115,
-          1116
+          1116,
+          1122,
+          1130
         ],
         "secondaryYears": [
           1005,
@@ -825,7 +1009,10 @@ export const wikiData = {
           1032,
           1038,
           1045,
-          1053
+          1053,
+          1118,
+          1123,
+          1125
         ],
         "wikiPath": "knowledge/wiki/topics/辽宋夏金多国秩序.md"
       },
@@ -846,7 +1033,9 @@ export const wikiData = {
           1078,
           1089,
           1091,
-          1114
+          1114,
+          1121,
+          1128
         ],
         "primaryYears": [
           1001,
@@ -863,7 +1052,9 @@ export const wikiData = {
           1009,
           1052,
           1058,
-          1073
+          1073,
+          1121,
+          1128
         ],
         "wikiPath": "knowledge/wiki/topics/城市、交通与国家工程.md"
       },
@@ -875,15 +1066,20 @@ export const wikiData = {
           1062,
           1068,
           1073,
-          1079
+          1079,
+          1120,
+          1133
         ],
         "primaryYears": [
           1062,
           1068,
           1073,
-          1079
+          1079,
+          1133
         ],
-        "secondaryYears": [],
+        "secondaryYears": [
+          1120
+        ],
         "wikiPath": "knowledge/wiki/topics/法律、司法与社会治理.md"
       },
       {
@@ -900,7 +1096,12 @@ export const wikiData = {
           1095,
           1098,
           1104,
-          1107
+          1107,
+          1117,
+          1119,
+          1131,
+          1133,
+          1135
         ],
         "primaryYears": [
           1008,
@@ -911,10 +1112,15 @@ export const wikiData = {
           1088,
           1095,
           1104,
-          1107
+          1107,
+          1117
         ],
         "secondaryYears": [
-          1098
+          1098,
+          1119,
+          1131,
+          1133,
+          1135
         ],
         "wikiPath": "knowledge/wiki/topics/宗教、礼仪与政治象征.md"
       },
@@ -951,7 +1157,8 @@ export const wikiData = {
           1106,
           1107,
           1112,
-          1113
+          1113,
+          1134
         ],
         "primaryYears": [
           1014,
@@ -972,7 +1179,8 @@ export const wikiData = {
           1105,
           1106,
           1112,
-          1113
+          1113,
+          1134
         ],
         "secondaryYears": [
           1039,
@@ -1012,7 +1220,8 @@ export const wikiData = {
           1083,
           1094,
           1101,
-          1105
+          1105,
+          1134
         ],
         "primaryYears": [
           1025,
@@ -1036,7 +1245,8 @@ export const wikiData = {
           1083,
           1094,
           1101,
-          1105
+          1105,
+          1134
         ],
         "wikiPath": "knowledge/wiki/topics/家族、婚姻与社会流动.md"
       },
@@ -1051,11 +1261,13 @@ export const wikiData = {
           1047,
           1054,
           1095,
-          1096
+          1096,
+          1123
         ],
         "primaryYears": [
           1047,
-          1096
+          1096,
+          1123
         ],
         "secondaryYears": [
           1006,
@@ -1141,7 +1353,20 @@ export const wikiData = {
           1110,
           1111,
           1114,
-          1115
+          1115,
+          1117,
+          1120,
+          1121,
+          1124,
+          1125,
+          1126,
+          1127,
+          1128,
+          1129,
+          1131,
+          1132,
+          1134,
+          1135
         ],
         "aliases": [
           "汴京",
@@ -1191,6 +1416,45 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/宋仁宗.md"
       },
       {
+        "name": "宋真宗",
+        "type": "人物",
+        "years": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1008,
+          1009,
+          1011,
+          1012,
+          1013,
+          1015,
+          1016,
+          1017,
+          1018,
+          1020,
+          1021,
+          1022,
+          1023,
+          1028,
+          1029,
+          1033,
+          1098,
+          1114,
+          1117,
+          1125
+        ],
+        "aliases": [
+          "赵恒"
+        ],
+        "summary": "北宋第三位皇帝，其统治连接澶渊之盟、天书封禅与文官政治的早期定型。",
+        "lens": "把他放在战争后的合法性焦虑、君臣协作与制度惯性中阅读。",
+        "wikiPath": "knowledge/wiki/entities/宋真宗.md"
+      },
+      {
         "name": "苏轼",
         "type": "人物",
         "years": [
@@ -1230,43 +1494,6 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/苏轼.md"
       },
       {
-        "name": "宋真宗",
-        "type": "人物",
-        "years": [
-          1000,
-          1001,
-          1002,
-          1003,
-          1004,
-          1005,
-          1006,
-          1008,
-          1009,
-          1011,
-          1012,
-          1013,
-          1015,
-          1016,
-          1017,
-          1018,
-          1020,
-          1021,
-          1022,
-          1023,
-          1028,
-          1029,
-          1033,
-          1098,
-          1114
-        ],
-        "aliases": [
-          "赵恒"
-        ],
-        "summary": "北宋第三位皇帝，其统治连接澶渊之盟、天书封禅与文官政治的早期定型。",
-        "lens": "把他放在战争后的合法性焦虑、君臣协作与制度惯性中阅读。",
-        "wikiPath": "knowledge/wiki/entities/宋真宗.md"
-      },
-      {
         "name": "王安石",
         "type": "人物",
         "years": [
@@ -1294,7 +1521,8 @@ export const wikiData = {
           1103,
           1107,
           1111,
-          1112
+          1112,
+          1124
         ],
         "aliases": [
           "介甫",
@@ -1331,7 +1559,8 @@ export const wikiData = {
           1099,
           1103,
           1106,
-          1110
+          1110,
+          1124
         ],
         "aliases": [
           "君实",
@@ -1340,6 +1569,43 @@ export const wikiData = {
         "summary": "北宋政治家与史学家，在新旧法争论、政治伦理和历史书写中都具有持续影响。",
         "lens": "不要只把他当作改革反对者，还要观察其知识方法和责任观。",
         "wikiPath": "knowledge/wiki/entities/司马光.md"
+      },
+      {
+        "name": "宋徽宗",
+        "type": "人物",
+        "years": [
+          1026,
+          1098,
+          1100,
+          1102,
+          1103,
+          1104,
+          1106,
+          1108,
+          1109,
+          1110,
+          1111,
+          1113,
+          1114,
+          1115,
+          1117,
+          1118,
+          1119,
+          1120,
+          1121,
+          1122,
+          1124,
+          1125,
+          1126,
+          1127,
+          1135
+        ],
+        "aliases": [
+          "赵佶"
+        ],
+        "summary": "北宋第八位皇帝，其艺术、权术与用人共同进入北宋末年的制度失衡。",
+        "lens": "把个人偏好放进信息过滤、责任结构和边疆危机中综合理解。",
+        "wikiPath": "knowledge/wiki/entities/宋徽宗.md"
       },
       {
         "name": "宋神宗",
@@ -1368,7 +1634,8 @@ export const wikiData = {
           1096,
           1097,
           1102,
-          1108
+          1108,
+          1124
         ],
         "aliases": [
           "赵顼"
@@ -1376,6 +1643,52 @@ export const wikiData = {
         "summary": "北宋第六位皇帝，是熙宁变法的政治发动者，也是理解皇帝与改革集团关系的核心人物。",
         "lens": "区分改革意愿、最高决策权和行政控制力并非同一件事。",
         "wikiPath": "knowledge/wiki/entities/宋神宗.md"
+      },
+      {
+        "name": "科举",
+        "type": "制度",
+        "years": [
+          1000,
+          1012,
+          1017,
+          1018,
+          1019,
+          1025,
+          1028,
+          1037,
+          1039,
+          1041,
+          1046,
+          1049,
+          1056,
+          1057,
+          1058,
+          1083,
+          1105,
+          1112,
+          1116,
+          1122,
+          1129,
+          1133
+        ],
+        "aliases": [
+          "科举制"
+        ],
+        "summary": "以考试选官为核心的制度网络，持续重塑教育、家族策略、地域流动和政治文化。",
+        "lens": "同时观察开放机会、评价标准、备考产业和新的身份壁垒。",
+        "includes": [
+          "殿试",
+          "糊名",
+          "誊录",
+          "锁院",
+          "科举诗赋"
+        ],
+        "relatedConcepts": [
+          "士大夫政治",
+          "古文运动",
+          "雕版印刷"
+        ],
+        "wikiPath": "knowledge/wiki/entities/科举.md"
       },
       {
         "name": "北宋",
@@ -1404,7 +1717,7 @@ export const wikiData = {
           1107
         ],
         "aliases": [],
-        "summary": "1000—1116年多数单集的主要政治与空间背景。",
+        "summary": "公元1000年开篇至靖康之变前的主要政治与空间背景。",
         "lens": "把它作为政权与空间语境，而不是无差别的地名标签。",
         "wikiPath": "knowledge/wiki/entities/北宋.md"
       },
@@ -1431,7 +1744,8 @@ export const wikiData = {
           1067,
           1093,
           1112,
-          1113
+          1113,
+          1134
         ],
         "aliases": [
           "六一居士"
@@ -1439,49 +1753,6 @@ export const wikiData = {
         "summary": "北宋文坛与政坛枢纽人物，连接古文运动、史学、科举和士大夫网络。",
         "lens": "观察文化权威如何通过编辑、评价、提携和制度位置形成。",
         "wikiPath": "knowledge/wiki/entities/欧阳修.md"
-      },
-      {
-        "name": "科举",
-        "type": "制度",
-        "years": [
-          1000,
-          1012,
-          1017,
-          1018,
-          1019,
-          1025,
-          1028,
-          1037,
-          1039,
-          1041,
-          1046,
-          1049,
-          1056,
-          1057,
-          1058,
-          1083,
-          1105,
-          1112,
-          1116
-        ],
-        "aliases": [
-          "科举制"
-        ],
-        "summary": "以考试选官为核心的制度网络，持续重塑教育、家族策略、地域流动和政治文化。",
-        "lens": "同时观察开放机会、评价标准、备考产业和新的身份壁垒。",
-        "includes": [
-          "殿试",
-          "糊名",
-          "誊录",
-          "锁院",
-          "科举诗赋"
-        ],
-        "relatedConcepts": [
-          "士大夫政治",
-          "古文运动",
-          "雕版印刷"
-        ],
-        "wikiPath": "knowledge/wiki/entities/科举.md"
       },
       {
         "name": "苏辙",
@@ -1509,6 +1780,30 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/苏辙.md"
       },
       {
+        "name": "蔡京",
+        "type": "人物",
+        "years": [
+          1087,
+          1098,
+          1102,
+          1103,
+          1106,
+          1108,
+          1109,
+          1110,
+          1111,
+          1113,
+          1117,
+          1120,
+          1121,
+          1124
+        ],
+        "aliases": [],
+        "summary": "北宋末年宰相，既参与财政与福利扩张，也深陷权力集中和责任失灵。",
+        "lens": "把政策工具、皇帝偏好、官僚激励和道德评价拆开观察。",
+        "wikiPath": "knowledge/wiki/entities/蔡京.md"
+      },
+      {
         "name": "洛阳",
         "type": "地点",
         "years": [
@@ -1533,32 +1828,6 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/洛阳.md"
       },
       {
-        "name": "宋徽宗",
-        "type": "人物",
-        "years": [
-          1026,
-          1098,
-          1100,
-          1102,
-          1103,
-          1104,
-          1106,
-          1108,
-          1109,
-          1110,
-          1111,
-          1113,
-          1114,
-          1115
-        ],
-        "aliases": [
-          "赵佶"
-        ],
-        "summary": "北宋第八位皇帝，其艺术、权术与用人共同进入北宋末年的制度失衡。",
-        "lens": "把个人偏好放进信息过滤、责任结构和边疆危机中综合理解。",
-        "wikiPath": "knowledge/wiki/entities/宋徽宗.md"
-      },
-      {
         "name": "宋哲宗",
         "type": "人物",
         "years": [
@@ -1574,7 +1843,8 @@ export const wikiData = {
           1098,
           1099,
           1100,
-          1102
+          1102,
+          1131
         ],
         "aliases": [
           "赵煦"
@@ -1598,7 +1868,8 @@ export const wikiData = {
           1101,
           1102,
           1109,
-          1110
+          1110,
+          1124
         ],
         "aliases": [
           "子厚"
@@ -1606,6 +1877,92 @@ export const wikiData = {
         "summary": "北宋后期重要政治家，其强硬治理与新旧党争经历展示能力、立场和历史评价的复杂关系。",
         "lens": "区分政策能力、政治手段与后世标签，避免用奸忠二分代替分析。",
         "wikiPath": "knowledge/wiki/entities/章惇.md"
+      },
+      {
+        "name": "杭州",
+        "type": "地点",
+        "years": [
+          1028,
+          1049,
+          1079,
+          1089,
+          1114,
+          1120,
+          1128,
+          1129,
+          1131,
+          1132,
+          1133,
+          1134
+        ],
+        "aliases": [],
+        "summary": "宋代东南重要城市，连接地方治理、水利、文化与商业。",
+        "lens": "比较首都之外的城市能力和地方实践。",
+        "wikiPath": "knowledge/wiki/entities/杭州.md"
+      },
+      {
+        "name": "皇位继承",
+        "type": "制度",
+        "years": [
+          1000,
+          1020,
+          1022,
+          1033,
+          1042,
+          1056,
+          1065,
+          1085,
+          1100,
+          1119,
+          1128,
+          1131
+        ],
+        "aliases": [],
+        "summary": "皇室通过血缘、过继、名分和会议安排最高权力转移的制度组合。",
+        "lens": "区分法理名分、实际联盟和信息控制三条继承链。",
+        "includes": [
+          "过继",
+          "立储",
+          "继承会议"
+        ],
+        "relatedConcepts": [
+          "垂帘听政",
+          "祖宗家法"
+        ],
+        "wikiPath": "knowledge/wiki/entities/皇位继承.md"
+      },
+      {
+        "name": "宰相制度",
+        "type": "制度",
+        "years": [
+          1003,
+          1015,
+          1016,
+          1017,
+          1021,
+          1022,
+          1056,
+          1066,
+          1074,
+          1076,
+          1097,
+          1124
+        ],
+        "aliases": [
+          "宰相"
+        ],
+        "summary": "围绕中书、门下、参知政事等职位形成的最高文官协调机制。",
+        "lens": "不要只看官名，重点追踪议事权、封驳权与最终责任。",
+        "includes": [
+          "同中书门下平章事",
+          "参知政事",
+          "宰执会议"
+        ],
+        "relatedConcepts": [
+          "台谏",
+          "皇权"
+        ],
+        "wikiPath": "knowledge/wiki/entities/宰相制度.md"
       },
       {
         "name": "范仲淹",
@@ -1631,26 +1988,6 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/范仲淹.md"
       },
       {
-        "name": "蔡京",
-        "type": "人物",
-        "years": [
-          1087,
-          1098,
-          1102,
-          1103,
-          1106,
-          1108,
-          1109,
-          1110,
-          1111,
-          1113
-        ],
-        "aliases": [],
-        "summary": "北宋末年宰相，既参与财政与福利扩张，也深陷权力集中和责任失灵。",
-        "lens": "把政策工具、皇帝偏好、官僚激励和道德评价拆开观察。",
-        "wikiPath": "knowledge/wiki/entities/蔡京.md"
-      },
-      {
         "name": "寇准",
         "type": "人物",
         "years": [
@@ -1671,34 +2008,6 @@ export const wikiData = {
         "summary": "北宋初年政治家，在澶渊之盟和多次罢相中呈现决断力与政治生存能力的张力。",
         "lens": "比较危机决策中的正确选择与常态政治中的协作成本。",
         "wikiPath": "knowledge/wiki/entities/寇准.md"
-      },
-      {
-        "name": "皇位继承",
-        "type": "制度",
-        "years": [
-          1000,
-          1020,
-          1022,
-          1033,
-          1042,
-          1056,
-          1065,
-          1085,
-          1100
-        ],
-        "aliases": [],
-        "summary": "皇室通过血缘、过继、名分和会议安排最高权力转移的制度组合。",
-        "lens": "区分法理名分、实际联盟和信息控制三条继承链。",
-        "includes": [
-          "过继",
-          "立储",
-          "继承会议"
-        ],
-        "relatedConcepts": [
-          "垂帘听政",
-          "祖宗家法"
-        ],
-        "wikiPath": "knowledge/wiki/entities/皇位继承.md"
       },
       {
         "name": "台谏",
@@ -1728,6 +2037,25 @@ export const wikiData = {
           "祖宗家法"
         ],
         "wikiPath": "knowledge/wiki/entities/台谏.md"
+      },
+      {
+        "name": "童贯",
+        "type": "人物",
+        "years": [
+          1103,
+          1108,
+          1109,
+          1115,
+          1118,
+          1119,
+          1121,
+          1122,
+          1135
+        ],
+        "aliases": [],
+        "summary": "宋徽宗朝宦官将领，连接西北军功、宫廷授权与联金攻辽。",
+        "lens": "区分个人能力、非正式授权和制度失控。",
+        "wikiPath": "knowledge/wiki/entities/童贯.md"
       },
       {
         "name": "王旦",
@@ -1767,31 +2095,83 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/富弼.md"
       },
       {
-        "name": "宰相制度",
-        "type": "制度",
+        "name": "河北",
+        "type": "地点",
         "years": [
-          1003,
-          1016,
-          1017,
-          1056,
-          1066,
-          1074,
-          1076,
-          1097
+          1004,
+          1005,
+          1014,
+          1043,
+          1061,
+          1122,
+          1127,
+          1128
         ],
         "aliases": [],
-        "summary": "围绕中书、门下、参知政事等职位形成的最高文官协调机制。",
-        "lens": "不要只看官名，重点追踪议事权、封驳权与最终责任。",
+        "summary": "北宋北部边防与宋辽互动的核心区域。",
+        "lens": "从城防、民生、交通和长期和平共同理解边境。",
+        "wikiPath": "knowledge/wiki/entities/河北.md"
+      },
+      {
+        "name": "宋高宗",
+        "type": "人物",
+        "years": [
+          1110,
+          1128,
+          1129,
+          1130,
+          1131,
+          1132,
+          1133,
+          1135
+        ],
+        "aliases": [
+          "赵构"
+        ],
+        "summary": "南宋初年的皇帝，在辗转避敌中重建朝廷、财政与军队。",
+        "lens": "对照保全皇统、争取士人和供养军队所需的不同条件。",
+        "wikiPath": "knowledge/wiki/entities/宋高宗.md"
+      },
+      {
+        "name": "澶州",
+        "type": "地点",
+        "years": [
+          1004,
+          1005,
+          1015,
+          1032,
+          1048,
+          1119,
+          1125
+        ],
+        "aliases": [],
+        "summary": "澶渊之战与议和发生的黄河沿线战略节点。",
+        "lens": "把地理位置、皇帝亲征和外交谈判放在同一现场。",
+        "wikiPath": "knowledge/wiki/entities/澶州.md"
+      },
+      {
+        "name": "垂帘听政",
+        "type": "制度",
+        "years": [
+          1020,
+          1023,
+          1033,
+          1085,
+          1094,
+          1100,
+          1131
+        ],
+        "aliases": [],
+        "summary": "太后在幼主或权力过渡期主持政务的摄政安排。",
+        "lens": "同时观察临时授权、还政预期和母族风险。",
         "includes": [
-          "同中书门下平章事",
-          "参知政事",
-          "宰执会议"
+          "太后摄政",
+          "还政"
         ],
         "relatedConcepts": [
-          "台谏",
-          "皇权"
+          "皇位继承"
         ],
-        "wikiPath": "knowledge/wiki/entities/宰相制度.md"
+        "wikiPath": "knowledge/wiki/entities/垂帘听政.md"
       },
       {
         "name": "雕版印刷",
@@ -1836,6 +2216,23 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/韩琦.md"
       },
       {
+        "name": "禁军",
+        "type": "制度",
+        "years": [
+          1009,
+          1030,
+          1040,
+          1043,
+          1061,
+          1114,
+          1129
+        ],
+        "aliases": [],
+        "summary": "由中央直接掌握的常备军体系，是宋代军政结构的重要支柱。",
+        "lens": "连接财政负担、将兵关系、首都防卫和边疆动员。",
+        "wikiPath": "knowledge/wiki/entities/禁军.md"
+      },
+      {
         "name": "李元昊",
         "type": "人物",
         "years": [
@@ -1855,29 +2252,6 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/李元昊.md"
       },
       {
-        "name": "垂帘听政",
-        "type": "制度",
-        "years": [
-          1020,
-          1023,
-          1033,
-          1085,
-          1094,
-          1100
-        ],
-        "aliases": [],
-        "summary": "太后在幼主或权力过渡期主持政务的摄政安排。",
-        "lens": "同时观察临时授权、还政预期和母族风险。",
-        "includes": [
-          "太后摄政",
-          "还政"
-        ],
-        "relatedConcepts": [
-          "皇位继承"
-        ],
-        "wikiPath": "knowledge/wiki/entities/垂帘听政.md"
-      },
-      {
         "name": "范纯仁",
         "type": "人物",
         "years": [
@@ -1894,20 +2268,47 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/范纯仁.md"
       },
       {
-        "name": "禁军",
+        "name": "佛教",
         "type": "制度",
         "years": [
-          1009,
-          1030,
-          1040,
-          1043,
-          1061,
-          1114
+          1044,
+          1067,
+          1082,
+          1107,
+          1117,
+          1133
         ],
         "aliases": [],
-        "summary": "由中央直接掌握的常备军体系，是宋代军政结构的重要支柱。",
-        "lens": "连接财政负担、将兵关系、首都防卫和边疆动员。",
-        "wikiPath": "knowledge/wiki/entities/禁军.md"
+        "summary": "跨区域宗教传统，在北宋思想、艺术与社会生活中持续存在。",
+        "lens": "观察宗教组织、思想竞争和本土化表达。",
+        "wikiPath": "knowledge/wiki/entities/佛教.md"
+      },
+      {
+        "name": "靖康之变",
+        "type": "事件",
+        "years": [
+          1114,
+          1115,
+          1126,
+          1127,
+          1131,
+          1135
+        ],
+        "aliases": [
+          "靖康之耻"
+        ],
+        "summary": "金军两围开封、徽钦二帝被掳、北宋覆亡的一连串变故。",
+        "lens": "比较城防、和议、皇统与百姓生活变化的不同时间线。",
+        "includes": [
+          "开封保卫战",
+          "徽钦二帝北迁"
+        ],
+        "relatedConcepts": [
+          "宋钦宗",
+          "孟太后",
+          "宋高宗"
+        ],
+        "wikiPath": "knowledge/wiki/entities/靖康之变.md"
       },
       {
         "name": "辽圣宗",
@@ -1978,6 +2379,32 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/王钦若.md"
       },
       {
+        "name": "新旧党争",
+        "type": "制度",
+        "years": [
+          1085,
+          1087,
+          1094,
+          1097,
+          1102,
+          1124
+        ],
+        "aliases": [],
+        "summary": "围绕新法及其政治遗产形成并逐步身份化的长期派系冲突。",
+        "lens": "从具体政策分歧追踪到名单、清算与代际记忆。",
+        "includes": [
+          "熙宁变法",
+          "元祐更化",
+          "绍圣更化",
+          "元祐党人碑"
+        ],
+        "relatedConcepts": [
+          "王安石变法",
+          "台谏"
+        ],
+        "wikiPath": "knowledge/wiki/entities/新旧党争.md"
+      },
+      {
         "name": "赵匡胤",
         "type": "人物",
         "years": [
@@ -2022,6 +2449,21 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/祖宗之法.md"
       },
       {
+        "name": "蔡确",
+        "type": "人物",
+        "years": [
+          1085,
+          1087,
+          1093,
+          1097,
+          1124
+        ],
+        "aliases": [],
+        "summary": "神宗、哲宗之际的宰相，其命运连接新旧党争与文字罪。",
+        "lens": "比较政治立场、司法手段和身后翻案。",
+        "wikiPath": "knowledge/wiki/entities/蔡确.md"
+      },
+      {
         "name": "曾布",
         "type": "人物",
         "years": [
@@ -2037,21 +2479,6 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/曾布.md"
       },
       {
-        "name": "澶州",
-        "type": "地点",
-        "years": [
-          1004,
-          1005,
-          1015,
-          1032,
-          1048
-        ],
-        "aliases": [],
-        "summary": "澶渊之战与议和发生的黄河沿线战略节点。",
-        "lens": "把地理位置、皇帝亲征和外交谈判放在同一现场。",
-        "wikiPath": "knowledge/wiki/entities/澶州.md"
-      },
-      {
         "name": "丁谓",
         "type": "人物",
         "years": [
@@ -2065,36 +2492,6 @@ export const wikiData = {
         "summary": "真宗后期宰相，以行政能力、宫廷工程和政治倾轧著称。",
         "lens": "拆分解决问题的能力、手段边界与后世道德评价。",
         "wikiPath": "knowledge/wiki/entities/丁谓.md"
-      },
-      {
-        "name": "杭州",
-        "type": "地点",
-        "years": [
-          1028,
-          1049,
-          1079,
-          1089,
-          1114
-        ],
-        "aliases": [],
-        "summary": "宋代东南重要城市，连接地方治理、水利、文化与商业。",
-        "lens": "比较首都之外的城市能力和地方实践。",
-        "wikiPath": "knowledge/wiki/entities/杭州.md"
-      },
-      {
-        "name": "河北",
-        "type": "地点",
-        "years": [
-          1004,
-          1005,
-          1014,
-          1043,
-          1061
-        ],
-        "aliases": [],
-        "summary": "北宋北部边防与宋辽互动的核心区域。",
-        "lens": "从城防、民生、交通和长期和平共同理解边境。",
-        "wikiPath": "knowledge/wiki/entities/河北.md"
       },
       {
         "name": "雷州",
@@ -2159,6 +2556,40 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/司马迁.md"
       },
       {
+        "name": "宋钦宗",
+        "type": "人物",
+        "years": [
+          1119,
+          1126,
+          1127,
+          1130,
+          1131
+        ],
+        "aliases": [
+          "赵桓"
+        ],
+        "summary": "北宋末代皇帝，仓促继位后两度面对金军围城。",
+        "lens": "对照议和条件、任免和战守命令，辨认新君何时能够自行决定目标。",
+        "wikiPath": "knowledge/wiki/entities/宋钦宗.md"
+      },
+      {
+        "name": "苏州",
+        "type": "地点",
+        "years": [
+          1049,
+          1059,
+          1113,
+          1121,
+          1133
+        ],
+        "aliases": [
+          "平江府"
+        ],
+        "summary": "从义庄到应奉局，再到战时的田产管理，苏州留下多种地方治理经验。",
+        "lens": "比较宗族、朝廷和地方官怎样安排财物的归属与用途。",
+        "wikiPath": "knowledge/wiki/entities/苏州.md"
+      },
+      {
         "name": "文彦博",
         "type": "人物",
         "years": [
@@ -2191,29 +2622,34 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/西夏.md"
       },
       {
-        "name": "新旧党争",
-        "type": "制度",
+        "name": "燕京",
+        "type": "地点",
         "years": [
-          1085,
-          1087,
-          1094,
-          1097,
-          1102
+          1116,
+          1118,
+          1119,
+          1122,
+          1125
         ],
         "aliases": [],
-        "summary": "围绕新法及其政治遗产形成并逐步身份化的长期派系冲突。",
-        "lens": "从具体政策分歧追踪到名单、清算与代际记忆。",
-        "includes": [
-          "熙宁变法",
-          "元祐更化",
-          "绍圣更化",
-          "元祐党人碑"
+        "summary": "辽的南京，也是宋金联手灭辽后争夺的城池。",
+        "lens": "把城池交割、当地居民的归属与实际能否守城分开考察。",
+        "wikiPath": "knowledge/wiki/entities/燕京.md"
+      },
+      {
+        "name": "朱熹",
+        "type": "人物",
+        "years": [
+          1044,
+          1104,
+          1107,
+          1112,
+          1120
         ],
-        "relatedConcepts": [
-          "王安石变法",
-          "台谏"
-        ],
-        "wikiPath": "knowledge/wiki/entities/新旧党争.md"
+        "aliases": [],
+        "summary": "南宋思想家，在北宋儒学、历史正统与经典形成叙事中反复出现。",
+        "lens": "区分其对北宋材料的后见重构与自身思想影响。",
+        "wikiPath": "knowledge/wiki/entities/朱熹.md"
       },
       {
         "name": "包拯",
@@ -2232,20 +2668,6 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/包拯.md"
       },
       {
-        "name": "蔡确",
-        "type": "人物",
-        "years": [
-          1085,
-          1087,
-          1093,
-          1097
-        ],
-        "aliases": [],
-        "summary": "神宗、哲宗之际的宰相，其命运连接新旧党争与文字罪。",
-        "lens": "比较政治立场、司法手段和身后翻案。",
-        "wikiPath": "knowledge/wiki/entities/蔡确.md"
-      },
-      {
         "name": "程颐",
         "type": "人物",
         "years": [
@@ -2258,20 +2680,6 @@ export const wikiData = {
         "summary": "北宋思想家，理学形成与元祐政治的重要参与者。",
         "lens": "把学术主张、师生网络和政治礼法争论结合起来。",
         "wikiPath": "knowledge/wiki/entities/程颐.md"
-      },
-      {
-        "name": "佛教",
-        "type": "制度",
-        "years": [
-          1044,
-          1067,
-          1082,
-          1107
-        ],
-        "aliases": [],
-        "summary": "跨区域宗教传统，在北宋思想、艺术与社会生活中持续存在。",
-        "lens": "观察宗教组织、思想竞争和本土化表达。",
-        "wikiPath": "knowledge/wiki/entities/佛教.md"
       },
       {
         "name": "古文运动",
@@ -2339,6 +2747,20 @@ export const wikiData = {
         "summary": "苏轼等官员的南方贬谪地。",
         "lens": "连接政治惩罚、地方生活和文化创作。",
         "wikiPath": "knowledge/wiki/entities/惠州.md"
+      },
+      {
+        "name": "江南",
+        "type": "地点",
+        "years": [
+          1120,
+          1121,
+          1129,
+          1130
+        ],
+        "aliases": [],
+        "summary": "长江以南的财赋重地，宋室南渡后逐渐承担供养朝廷与驻军的任务。",
+        "lens": "沿物产、税收与驻军的流向，观察同一片土地如何从供给腹地变成政治中心。",
+        "wikiPath": "knowledge/wiki/entities/江南.md"
       },
       {
         "name": "江西",
@@ -2423,6 +2845,24 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/士大夫政治.md"
       },
       {
+        "name": "枢密院",
+        "type": "制度",
+        "years": [
+          1029,
+          1056,
+          1075,
+          1126
+        ],
+        "aliases": [],
+        "summary": "宋代掌管军务的中枢机构。",
+        "lens": "追踪用将、军令和具体守御事务分别落在谁手上。",
+        "relatedConcepts": [
+          "禁军",
+          "宰相制度"
+        ],
+        "wikiPath": "knowledge/wiki/entities/枢密院.md"
+      },
+      {
         "name": "四川",
         "type": "地点",
         "years": [
@@ -2439,18 +2879,37 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/四川.md"
       },
       {
-        "name": "童贯",
-        "type": "人物",
+        "name": "岁币",
+        "type": "制度",
         "years": [
-          1103,
-          1108,
-          1109,
-          1115
+          1005,
+          1042,
+          1118,
+          1125
         ],
         "aliases": [],
-        "summary": "宋徽宗朝宦官将领，连接西北军功、宫廷授权与联金攻辽。",
-        "lens": "区分个人能力、非正式授权和制度失控。",
-        "wikiPath": "knowledge/wiki/entities/童贯.md"
+        "summary": "宋与邻国在议和中约定的年度给付。",
+        "lens": "将支付规模、边防态势与对方继续开战的收益放在一起衡量。",
+        "relatedConcepts": [
+          "澶渊之盟"
+        ],
+        "wikiPath": "knowledge/wiki/entities/岁币.md"
+      },
+      {
+        "name": "天祚帝",
+        "type": "人物",
+        "years": [
+          1115,
+          1116,
+          1123,
+          1125
+        ],
+        "aliases": [
+          "耶律延禧"
+        ],
+        "summary": "辽朝最后一位皇帝，其逃亡与被俘牵动辽、金、宋三方。",
+        "lens": "比较皇帝失去军队、都城和号召力的次序。",
+        "wikiPath": "knowledge/wiki/entities/天祚帝.md"
       },
       {
         "name": "完颜阿骨打",
@@ -2544,6 +3003,34 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/萧太后.md"
       },
       {
+        "name": "扬州",
+        "type": "地点",
+        "years": [
+          1055,
+          1064,
+          1128,
+          1129
+        ],
+        "aliases": [],
+        "summary": "南北水路相接的城市，南宋初年高宗曾驻跸于此。",
+        "lens": "追问便利的交通和钱粮如何改变战时朝廷的选择。",
+        "wikiPath": "knowledge/wiki/entities/扬州.md"
+      },
+      {
+        "name": "岳飞",
+        "type": "人物",
+        "years": [
+          1119,
+          1131,
+          1132,
+          1134
+        ],
+        "aliases": [],
+        "summary": "由基层战阵中崛起的南宋将领，参与平乱直至收复襄阳一带。",
+        "lens": "从兵权、军功和朝廷的信任追踪一支能战之军如何形成。",
+        "wikiPath": "knowledge/wiki/entities/岳飞.md"
+      },
+      {
         "name": "张方平",
         "type": "人物",
         "years": [
@@ -2558,18 +3045,18 @@ export const wikiData = {
         "wikiPath": "knowledge/wiki/entities/张方平.md"
       },
       {
-        "name": "朱熹",
-        "type": "人物",
+        "name": "中山府",
+        "type": "地点",
         "years": [
-          1044,
-          1104,
-          1107,
-          1112
+          1113,
+          1119,
+          1126,
+          1127
         ],
         "aliases": [],
-        "summary": "南宋思想家，在北宋儒学、历史正统与经典形成叙事中反复出现。",
-        "lens": "区分其对北宋材料的后见重构与自身思想影响。",
-        "wikiPath": "knowledge/wiki/entities/朱熹.md"
+        "summary": "由定州升格的河北重镇，宋金交涉中的三镇之一。",
+        "lens": "从升府、许割到继续守城，看名义与实地控制怎样分离。",
+        "wikiPath": "knowledge/wiki/entities/中山府.md"
       },
       {
         "name": "部落联盟",
@@ -2587,6 +3074,15 @@ export const wikiData = {
           1004,
           1015,
           1032
+        ]
+      },
+      {
+        "name": "大名府",
+        "type": "地点",
+        "years": [
+          1017,
+          1042,
+          1130
         ]
       },
       {
@@ -2608,6 +3104,24 @@ export const wikiData = {
         ]
       },
       {
+        "name": "杜充",
+        "type": "人物",
+        "years": [
+          1129,
+          1130,
+          1132
+        ]
+      },
+      {
+        "name": "方腊起义",
+        "type": "事件",
+        "years": [
+          1103,
+          1120,
+          1121
+        ]
+      },
+      {
         "name": "高太后",
         "type": "人物",
         "years": [
@@ -2623,6 +3137,15 @@ export const wikiData = {
           1040,
           1107,
           1114
+        ]
+      },
+      {
+        "name": "郭药师",
+        "type": "人物",
+        "years": [
+          1116,
+          1122,
+          1125
         ]
       },
       {
@@ -2671,6 +3194,15 @@ export const wikiData = {
         ]
       },
       {
+        "name": "金太宗",
+        "type": "人物",
+        "years": [
+          1125,
+          1130,
+          1135
+        ]
+      },
+      {
         "name": "孔子",
         "type": "人物",
         "years": [
@@ -2686,6 +3218,15 @@ export const wikiData = {
           1027,
           1029,
           1032
+        ]
+      },
+      {
+        "name": "辽朝灭亡",
+        "type": "事件",
+        "years": [
+          1115,
+          1116,
+          1125
         ]
       },
       {
@@ -2716,6 +3257,15 @@ export const wikiData = {
         ]
       },
       {
+        "name": "免役法",
+        "type": "制度",
+        "years": [
+          1071,
+          1111,
+          1124
+        ]
+      },
+      {
         "name": "钱穆",
         "type": "人物",
         "years": [
@@ -2743,21 +3293,21 @@ export const wikiData = {
         ]
       },
       {
-        "name": "枢密院",
-        "type": "制度",
-        "years": [
-          1029,
-          1056,
-          1075
-        ]
-      },
-      {
         "name": "四时捺钵",
         "type": "制度",
         "years": [
           1007,
           1032,
           1116
+        ]
+      },
+      {
+        "name": "宋金联合攻辽",
+        "type": "事件",
+        "years": [
+          1108,
+          1109,
+          1118
         ]
       },
       {
@@ -2779,12 +3329,12 @@ export const wikiData = {
         ]
       },
       {
-        "name": "苏州",
+        "name": "太原",
         "type": "地点",
         "years": [
-          1049,
-          1059,
-          1113
+          1108,
+          1126,
+          1127
         ]
       },
       {
@@ -2813,6 +3363,43 @@ export const wikiData = {
           1082,
           1101
         ]
+      },
+      {
+        "name": "完颜宗翰",
+        "type": "人物",
+        "years": [
+          1125,
+          1127,
+          1130
+        ]
+      },
+      {
+        "name": "王安石变法",
+        "type": "事件",
+        "years": [
+          1076,
+          1093,
+          1124
+        ],
+        "aliases": [
+          "熙宁变法"
+        ],
+        "summary": "北宋熙宁年间启动的系统改革，涉及财政、军事、教育和基层治理。",
+        "lens": "沿着目标、工具、执行者、受影响群体和反馈机制逐层阅读。",
+        "includes": [
+          "青苗法",
+          "募役法",
+          "市易法",
+          "保甲法",
+          "方田均税法",
+          "科举改革"
+        ],
+        "relatedConcepts": [
+          "王安石",
+          "宋神宗",
+          "新旧党争"
+        ],
+        "wikiPath": "knowledge/wiki/entities/王安石变法.md"
       },
       {
         "name": "王韶",
@@ -2869,21 +3456,30 @@ export const wikiData = {
         ]
       },
       {
+        "name": "雁门关",
+        "type": "地点",
+        "years": [
+          1014,
+          1053,
+          1125
+        ]
+      },
+      {
+        "name": "耶律淳",
+        "type": "人物",
+        "years": [
+          1116,
+          1118,
+          1123
+        ]
+      },
+      {
         "name": "益州",
         "type": "地点",
         "years": [
           1001,
           1024,
           1052
-        ]
-      },
-      {
-        "name": "宰相",
-        "type": "制度",
-        "years": [
-          1015,
-          1021,
-          1022
         ]
       },
       {
@@ -2894,6 +3490,28 @@ export const wikiData = {
           1115,
           1116
         ]
+      },
+      {
+        "name": "种师道",
+        "type": "人物",
+        "years": [
+          1108,
+          1118,
+          1127
+        ]
+      },
+      {
+        "name": "宗泽",
+        "type": "人物",
+        "years": [
+          1128,
+          1129,
+          1132
+        ],
+        "aliases": [],
+        "summary": "靖康后主持开封防务、联络北方义军的东京留守。",
+        "lens": "把他的还都请求和招安做法放在同一个时间窗口中理解。",
+        "wikiPath": "knowledge/wiki/entities/宗泽.md"
       },
       {
         "name": "宗族",
@@ -3009,6 +3627,38 @@ export const wikiData = {
         ]
       },
       {
+        "name": "常备军",
+        "type": "制度",
+        "years": [
+          1120,
+          1128
+        ],
+        "aliases": [],
+        "summary": "平时也由财政持续供养的军队。",
+        "lens": "把养兵的财力、开封的消费和战场上能否按时发饷放在一起观察。",
+        "relatedConcepts": [
+          "禁军"
+        ],
+        "wikiPath": "knowledge/wiki/entities/常备军.md"
+      },
+      {
+        "name": "常胜军",
+        "type": "制度",
+        "years": [
+          1122,
+          1125
+        ],
+        "aliases": [],
+        "summary": "郭药师率领的部队，曾归宋驻守燕京，后转投金朝。",
+        "lens": "追踪降将如何从朝廷对其他人的承诺推测自己的前途。",
+        "relatedConcepts": [
+          "郭药师",
+          "燕京",
+          "张觉事件"
+        ],
+        "wikiPath": "knowledge/wiki/entities/常胜军.md"
+      },
+      {
         "name": "车盖亭诗案",
         "type": "事件",
         "years": [
@@ -3081,11 +3731,11 @@ export const wikiData = {
         ]
       },
       {
-        "name": "大名府",
-        "type": "地点",
+        "name": "道教",
+        "type": "制度",
         "years": [
-          1017,
-          1042
+          1117,
+          1133
         ]
       },
       {
@@ -3094,6 +3744,14 @@ export const wikiData = {
         "years": [
           1040,
           1042
+        ]
+      },
+      {
+        "name": "定州",
+        "type": "地点",
+        "years": [
+          1113,
+          1119
         ]
       },
       {
@@ -3145,6 +3803,14 @@ export const wikiData = {
         ]
       },
       {
+        "name": "方腊",
+        "type": "人物",
+        "years": [
+          1120,
+          1121
+        ]
+      },
+      {
         "name": "冯道",
         "type": "人物",
         "years": [
@@ -3169,6 +3835,14 @@ export const wikiData = {
         ]
       },
       {
+        "name": "富兰克林",
+        "type": "人物",
+        "years": [
+          1090,
+          1117
+        ]
+      },
+      {
         "name": "高丽",
         "type": "地点",
         "years": [
@@ -3190,6 +3864,14 @@ export const wikiData = {
         "years": [
           1093,
           1094
+        ]
+      },
+      {
+        "name": "艮岳",
+        "type": "地点",
+        "years": [
+          1109,
+          1117
         ]
       },
       {
@@ -3233,6 +3915,14 @@ export const wikiData = {
         ]
       },
       {
+        "name": "海上之盟",
+        "type": "制度",
+        "years": [
+          1115,
+          1118
+        ]
+      },
+      {
         "name": "韩绛",
         "type": "人物",
         "years": [
@@ -3254,6 +3944,14 @@ export const wikiData = {
         "years": [
           1048,
           1078
+        ]
+      },
+      {
+        "name": "河间",
+        "type": "地点",
+        "years": [
+          1126,
+          1127
         ]
       },
       {
@@ -3289,11 +3987,35 @@ export const wikiData = {
         ]
       },
       {
+        "name": "黄河",
+        "type": "地点",
+        "years": [
+          1078,
+          1126
+        ]
+      },
+      {
+        "name": "徽钦二帝北迁",
+        "type": "事件",
+        "years": [
+          1127,
+          1135
+        ]
+      },
+      {
         "name": "集体行动",
         "type": "制度",
         "years": [
           1095,
           1115
+        ]
+      },
+      {
+        "name": "夹山",
+        "type": "地点",
+        "years": [
+          1116,
+          1123
         ]
       },
       {
@@ -3313,6 +4035,14 @@ export const wikiData = {
         ]
       },
       {
+        "name": "金军南下",
+        "type": "事件",
+        "years": [
+          1125,
+          1126
+        ]
+      },
+      {
         "name": "金陵",
         "type": "地点",
         "years": [
@@ -3321,11 +4051,27 @@ export const wikiData = {
         ]
       },
       {
+        "name": "金石学",
+        "type": "制度",
+        "years": [
+          1067,
+          1134
+        ]
+      },
+      {
         "name": "君士坦丁堡",
         "type": "地点",
         "years": [
           1054,
           1095
+        ]
+      },
+      {
+        "name": "开封保卫战",
+        "type": "事件",
+        "years": [
+          1126,
+          1127
         ]
       },
       {
@@ -3353,12 +4099,34 @@ export const wikiData = {
         ]
       },
       {
+        "name": "李纲",
+        "type": "人物",
+        "years": [
+          1126,
+          1128
+        ]
+      },
+      {
         "name": "李沆",
         "type": "人物",
         "years": [
           1003,
           1022
         ]
+      },
+      {
+        "name": "李清照",
+        "type": "人物",
+        "years": [
+          1129,
+          1134
+        ],
+        "aliases": [
+          "易安居士"
+        ],
+        "summary": "宋代词人，与赵明诚共同搜求金石，在流离中写下《金石录后序》。",
+        "lens": "比较诗词、亲历记述和收藏取舍中的个人选择。",
+        "wikiPath": "knowledge/wiki/entities/李清照.md"
       },
       {
         "name": "李宪",
@@ -3385,14 +4153,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "辽朝灭亡",
-        "type": "事件",
-        "years": [
-          1115,
-          1116
-        ]
-      },
-      {
         "name": "辽道宗",
         "type": "人物",
         "years": [
@@ -3406,6 +4166,14 @@ export const wikiData = {
         "years": [
           1104,
           1111
+        ]
+      },
+      {
+        "name": "刘豫",
+        "type": "人物",
+        "years": [
+          1130,
+          1133
         ]
       },
       {
@@ -3425,11 +4193,34 @@ export const wikiData = {
         ]
       },
       {
-        "name": "免役法",
-        "type": "制度",
+        "name": "马扩",
+        "type": "人物",
         "years": [
-          1071,
-          1111
+          1122,
+          1128
+        ]
+      },
+      {
+        "name": "孟太后",
+        "type": "人物",
+        "years": [
+          1129,
+          1131
+        ],
+        "aliases": [
+          "元祐太后",
+          "孟皇后"
+        ],
+        "summary": "宋哲宗的皇后，靖康后两度临时主持朝局并归政。",
+        "lens": "留意太后的名号、诏书与撤帘时点怎样影响人们对皇位的承认。",
+        "wikiPath": "knowledge/wiki/entities/孟太后.md"
+      },
+      {
+        "name": "苗刘兵变",
+        "type": "事件",
+        "years": [
+          1129,
+          1131
         ]
       },
       {
@@ -3438,6 +4229,14 @@ export const wikiData = {
         "years": [
           1051,
           1061
+        ]
+      },
+      {
+        "name": "南北面官制",
+        "type": "制度",
+        "years": [
+          1116,
+          1123
         ]
       },
       {
@@ -3497,6 +4296,14 @@ export const wikiData = {
         ]
       },
       {
+        "name": "青州",
+        "type": "地点",
+        "years": [
+          1067,
+          1134
+        ]
+      },
+      {
         "name": "泉州",
         "type": "地点",
         "years": [
@@ -3521,6 +4328,14 @@ export const wikiData = {
         ]
       },
       {
+        "name": "绍兴",
+        "type": "地点",
+        "years": [
+          1131,
+          1132
+        ]
+      },
+      {
         "name": "神道碑",
         "type": "制度",
         "years": [
@@ -3537,11 +4352,19 @@ export const wikiData = {
         ]
       },
       {
-        "name": "宋金联合攻辽",
+        "name": "宋高宗南渡",
         "type": "事件",
         "years": [
-          1108,
-          1109
+          1128,
+          1129
+        ]
+      },
+      {
+        "name": "宋军攻燕京",
+        "type": "事件",
+        "years": [
+          1118,
+          1122
         ]
       },
       {
@@ -3569,14 +4392,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "岁币",
-        "type": "制度",
-        "years": [
-          1005,
-          1042
-        ]
-      },
-      {
         "name": "唐文宗",
         "type": "人物",
         "years": [
@@ -3601,46 +4416,27 @@ export const wikiData = {
         ]
       },
       {
-        "name": "天祚帝",
-        "type": "人物",
-        "years": [
-          1115,
-          1116
-        ]
-      },
-      {
-        "name": "王安石变法",
-        "type": "事件",
-        "years": [
-          1076,
-          1093
-        ],
-        "aliases": [
-          "熙宁变法"
-        ],
-        "summary": "北宋熙宁年间启动的系统改革，涉及财政、军事、教育和基层治理。",
-        "lens": "沿着目标、工具、执行者、受影响群体和反馈机制逐层阅读。",
-        "includes": [
-          "青苗法",
-          "募役法",
-          "市易法",
-          "保甲法",
-          "方田均税法",
-          "科举改革"
-        ],
-        "relatedConcepts": [
-          "王安石",
-          "宋神宗",
-          "新旧党争"
-        ],
-        "wikiPath": "knowledge/wiki/entities/王安石变法.md"
-      },
-      {
         "name": "王安石二次罢相",
         "type": "事件",
         "years": [
           1076,
           1077
+        ]
+      },
+      {
+        "name": "王夫之",
+        "type": "人物",
+        "years": [
+          1003,
+          1126
+        ]
+      },
+      {
+        "name": "王黼",
+        "type": "人物",
+        "years": [
+          1121,
+          1124
         ]
       },
       {
@@ -3684,6 +4480,14 @@ export const wikiData = {
         ]
       },
       {
+        "name": "襄阳",
+        "type": "地点",
+        "years": [
+          1029,
+          1134
+        ]
+      },
+      {
         "name": "向太后还政",
         "type": "事件",
         "years": [
@@ -3692,19 +4496,11 @@ export const wikiData = {
         ]
       },
       {
-        "name": "雁门关",
-        "type": "地点",
+        "name": "盐钞",
+        "type": "制度",
         "years": [
-          1014,
-          1053
-        ]
-      },
-      {
-        "name": "扬州",
-        "type": "地点",
-        "years": [
-          1055,
-          1064
+          1111,
+          1120
         ]
       },
       {
@@ -3713,6 +4509,14 @@ export const wikiData = {
         "years": [
           1007,
           1027
+        ]
+      },
+      {
+        "name": "耶律大石",
+        "type": "人物",
+        "years": [
+          1116,
+          1123
         ]
       },
       {
@@ -3729,6 +4533,14 @@ export const wikiData = {
         "years": [
           1047,
           1107
+        ]
+      },
+      {
+        "name": "应天府",
+        "type": "地点",
+        "years": [
+          1128,
+          1131
         ]
       },
       {
@@ -3785,6 +4597,22 @@ export const wikiData = {
         "years": [
           1053,
           1062
+        ]
+      },
+      {
+        "name": "赵良嗣",
+        "type": "人物",
+        "years": [
+          1115,
+          1118
+        ]
+      },
+      {
+        "name": "赵明诚",
+        "type": "人物",
+        "years": [
+          1129,
+          1134
         ]
       },
       {
@@ -3889,6 +4717,13 @@ export const wikiData = {
         "type": "事件",
         "years": [
           1105
+        ]
+      },
+      {
+        "name": "《金石录后序》写成",
+        "type": "事件",
+        "years": [
+          1134
         ]
       },
       {
@@ -4242,6 +5077,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "毕勒哥",
+        "type": "人物",
+        "years": [
+          1123
+        ]
+      },
+      {
         "name": "毕昇发明泥活字",
         "type": "事件",
         "years": [
@@ -4302,6 +5144,13 @@ export const wikiData = {
         "type": "地点",
         "years": [
           1078
+        ]
+      },
+      {
+        "name": "兵部",
+        "type": "制度",
+        "years": [
+          1126
         ]
       },
       {
@@ -4372,6 +5221,13 @@ export const wikiData = {
         "type": "事件",
         "years": [
           1113
+        ]
+      },
+      {
+        "name": "蔡京第四次拜相",
+        "type": "事件",
+        "years": [
+          1124
         ]
       },
       {
@@ -4578,6 +5434,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "差役",
+        "type": "制度",
+        "years": [
+          1120
+        ]
+      },
+      {
         "name": "差役法",
         "type": "制度",
         "years": [
@@ -4585,10 +5448,24 @@ export const wikiData = {
         ]
       },
       {
+        "name": "禅让",
+        "type": "制度",
+        "years": [
+          1126
+        ]
+      },
+      {
         "name": "澶渊议和",
         "type": "事件",
         "years": [
           1029
+        ]
+      },
+      {
+        "name": "澶渊之盟",
+        "type": "事件",
+        "years": [
+          1125
         ]
       },
       {
@@ -4631,6 +5508,13 @@ export const wikiData = {
         "type": "地点",
         "years": [
           1051
+        ]
+      },
+      {
+        "name": "陈遘",
+        "type": "人物",
+        "years": [
+          1127
         ]
       },
       {
@@ -4886,6 +5770,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "戴高乐",
+        "type": "人物",
+        "years": [
+          1129
+        ]
+      },
+      {
         "name": "当十钱",
         "type": "制度",
         "years": [
@@ -4925,6 +5816,13 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1009
+        ]
+      },
+      {
+        "name": "道录院",
+        "type": "制度",
+        "years": [
+          1117
         ]
       },
       {
@@ -5061,10 +5959,10 @@ export const wikiData = {
         ]
       },
       {
-        "name": "定州",
-        "type": "地点",
+        "name": "定州升中山府",
+        "type": "事件",
         "years": [
-          1113
+          1119
         ]
       },
       {
@@ -5114,6 +6012,13 @@ export const wikiData = {
         "type": "地点",
         "years": [
           1115
+        ]
+      },
+      {
+        "name": "东京留守",
+        "type": "制度",
+        "years": [
+          1128
         ]
       },
       {
@@ -5320,13 +6225,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "方腊起义",
-        "type": "事件",
-        "years": [
-          1103
-        ]
-      },
-      {
         "name": "坊市制",
         "type": "制度",
         "years": [
@@ -5523,13 +6421,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "富兰克林",
-        "type": "人物",
-        "years": [
-          1090
-        ]
-      },
-      {
         "name": "高固",
         "type": "人物",
         "years": [
@@ -5541,6 +6432,13 @@ export const wikiData = {
         "type": "事件",
         "years": [
           1055
+        ]
+      },
+      {
+        "name": "高俅",
+        "type": "人物",
+        "years": [
+          1135
         ]
       },
       {
@@ -5579,6 +6477,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "割地赔款",
+        "type": "制度",
+        "years": [
+          1127
+        ]
+      },
+      {
         "name": "格列高利七世",
         "type": "人物",
         "years": [
@@ -5586,10 +6491,17 @@ export const wikiData = {
         ]
       },
       {
-        "name": "艮岳",
-        "type": "地点",
+        "name": "艮岳兴建",
+        "type": "事件",
         "years": [
-          1109
+          1117
+        ]
+      },
+      {
+        "name": "耿南仲",
+        "type": "人物",
+        "years": [
+          1126
         ]
       },
       {
@@ -5653,6 +6565,13 @@ export const wikiData = {
         "type": "地点",
         "years": [
           1028
+        ]
+      },
+      {
+        "name": "古北口",
+        "type": "地点",
+        "years": [
+          1118
         ]
       },
       {
@@ -5796,6 +6715,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "傀儡政权",
+        "type": "制度",
+        "years": [
+          1130
+        ]
+      },
+      {
         "name": "郭皇后",
         "type": "人物",
         "years": [
@@ -5817,10 +6743,10 @@ export const wikiData = {
         ]
       },
       {
-        "name": "郭药师",
-        "type": "人物",
+        "name": "郭药师降宋",
+        "type": "事件",
         "years": [
-          1116
+          1122
         ]
       },
       {
@@ -5880,17 +6806,17 @@ export const wikiData = {
         ]
       },
       {
-        "name": "海上之盟",
-        "type": "制度",
-        "years": [
-          1115
-        ]
-      },
-      {
         "name": "韩非",
         "type": "人物",
         "years": [
           1103
+        ]
+      },
+      {
+        "name": "韩世忠",
+        "type": "人物",
+        "years": [
+          1131
         ]
       },
       {
@@ -5929,6 +6855,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "韩州",
+        "type": "地点",
+        "years": [
+          1135
+        ]
+      },
+      {
         "name": "汉朝",
         "type": "地点",
         "years": [
@@ -5964,6 +6897,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "杭州失陷",
+        "type": "事件",
+        "years": [
+          1120
+        ]
+      },
+      {
         "name": "好水川之战",
         "type": "事件",
         "years": [
@@ -5975,6 +6915,20 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1031
+        ]
+      },
+      {
+        "name": "和尚原",
+        "type": "地点",
+        "years": [
+          1131
+        ]
+      },
+      {
+        "name": "和尚原之战",
+        "type": "事件",
+        "years": [
+          1131
         ]
       },
       {
@@ -6104,6 +7058,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "虎思斡耳朵",
+        "type": "地点",
+        "years": [
+          1123
+        ]
+      },
+      {
         "name": "户籍制度",
         "type": "制度",
         "years": [
@@ -6115,6 +7076,13 @@ export const wikiData = {
         "type": "地点",
         "years": [
           1116
+        ]
+      },
+      {
+        "name": "花石纲",
+        "type": "制度",
+        "years": [
+          1121
         ]
       },
       {
@@ -6150,6 +7118,13 @@ export const wikiData = {
         "type": "地点",
         "years": [
           1078
+        ]
+      },
+      {
+        "name": "淮南",
+        "type": "地点",
+        "years": [
+          1132
         ]
       },
       {
@@ -6258,13 +7233,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "黄河",
-        "type": "地点",
-        "years": [
-          1078
-        ]
-      },
-      {
         "name": "黄河堤防",
         "type": "制度",
         "years": [
@@ -6307,6 +7275,20 @@ export const wikiData = {
         ]
       },
       {
+        "name": "黄天荡",
+        "type": "地点",
+        "years": [
+          1130
+        ]
+      },
+      {
+        "name": "黄天荡之战",
+        "type": "事件",
+        "years": [
+          1130
+        ]
+      },
+      {
         "name": "黄庭坚去世",
         "type": "事件",
         "years": [
@@ -6318,6 +7300,13 @@ export const wikiData = {
         "type": "地点",
         "years": [
           1048
+        ]
+      },
+      {
+        "name": "恢复花石纲",
+        "type": "事件",
+        "years": [
+          1121
         ]
       },
       {
@@ -6339,6 +7328,20 @@ export const wikiData = {
         "type": "事件",
         "years": [
           1106
+        ]
+      },
+      {
+        "name": "徽宗受封教主道君皇帝",
+        "type": "事件",
+        "years": [
+          1117
+        ]
+      },
+      {
+        "name": "婚姻",
+        "type": "制度",
+        "years": [
+          1134
         ]
       },
       {
@@ -6426,6 +7429,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "济南",
+        "type": "地点",
+        "years": [
+          1130
+        ]
+      },
+      {
         "name": "祭孔仪式",
         "type": "制度",
         "years": [
@@ -6444,13 +7454,6 @@ export const wikiData = {
         "type": "地点",
         "years": [
           1060
-        ]
-      },
-      {
-        "name": "夹山",
-        "type": "地点",
-        "years": [
-          1116
         ]
       },
       {
@@ -6514,6 +7517,13 @@ export const wikiData = {
         "type": "人物",
         "years": [
           1100
+        ]
+      },
+      {
+        "name": "建节升府",
+        "type": "制度",
+        "years": [
+          1119
         ]
       },
       {
@@ -6629,10 +7639,10 @@ export const wikiData = {
         ]
       },
       {
-        "name": "金石学",
-        "type": "制度",
+        "name": "金熙宗",
+        "type": "人物",
         "years": [
-          1067
+          1135
         ]
       },
       {
@@ -6685,20 +7695,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "靖康之变",
-        "type": "事件",
-        "years": [
-          1114
-        ]
-      },
-      {
-        "name": "靖康之耻",
-        "type": "事件",
-        "years": [
-          1115
-        ]
-      },
-      {
         "name": "九江",
         "type": "地点",
         "years": [
@@ -6717,6 +7713,13 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1103
+        ]
+      },
+      {
+        "name": "居庸关",
+        "type": "地点",
+        "years": [
+          1118
         ]
       },
       {
@@ -6748,6 +7751,20 @@ export const wikiData = {
         ]
       },
       {
+        "name": "军功制度",
+        "type": "制度",
+        "years": [
+          1135
+        ]
+      },
+      {
+        "name": "军器监",
+        "type": "制度",
+        "years": [
+          1126
+        ]
+      },
+      {
         "name": "军事后勤",
         "type": "制度",
         "years": [
@@ -6762,6 +7779,20 @@ export const wikiData = {
         ]
       },
       {
+        "name": "军政",
+        "type": "制度",
+        "years": [
+          1132
+        ]
+      },
+      {
+        "name": "卡拉卡拉",
+        "type": "人物",
+        "years": [
+          1119
+        ]
+      },
+      {
         "name": "卡诺莎",
         "type": "地点",
         "years": [
@@ -6773,6 +7804,13 @@ export const wikiData = {
         "type": "事件",
         "years": [
           1054
+        ]
+      },
+      {
+        "name": "卡特万之战",
+        "type": "事件",
+        "years": [
+          1123
         ]
       },
       {
@@ -6794,6 +7832,13 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1108
+        ]
+      },
+      {
+        "name": "开化县",
+        "type": "地点",
+        "years": [
+          1133
         ]
       },
       {
@@ -6867,6 +7912,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "可敦城",
+        "type": "地点",
+        "years": [
+          1123
+        ]
+      },
+      {
         "name": "克莱芒三世",
         "type": "人物",
         "years": [
@@ -6930,6 +7982,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "类省试",
+        "type": "制度",
+        "years": [
+          1129
+        ]
+      },
+      {
         "name": "礼部",
         "type": "地点",
         "years": [
@@ -6955,6 +8014,13 @@ export const wikiData = {
         "type": "人物",
         "years": [
           1000
+        ]
+      },
+      {
+        "name": "李处温",
+        "type": "人物",
+        "years": [
+          1122
         ]
       },
       {
@@ -7032,6 +8098,13 @@ export const wikiData = {
         "type": "人物",
         "years": [
           1099
+        ]
+      },
+      {
+        "name": "李清照南渡",
+        "type": "事件",
+        "years": [
+          1134
         ]
       },
       {
@@ -7259,6 +8332,20 @@ export const wikiData = {
         ]
       },
       {
+        "name": "林灵素",
+        "type": "人物",
+        "years": [
+          1117
+        ]
+      },
+      {
+        "name": "林灵素讲经",
+        "type": "事件",
+        "years": [
+          1117
+        ]
+      },
+      {
         "name": "林语堂",
         "type": "人物",
         "years": [
@@ -7291,6 +8378,20 @@ export const wikiData = {
         "type": "人物",
         "years": [
           1009
+        ]
+      },
+      {
+        "name": "刘光世",
+        "type": "人物",
+        "years": [
+          1132
+        ]
+      },
+      {
+        "name": "刘光世军查账",
+        "type": "事件",
+        "years": [
+          1132
         ]
       },
       {
@@ -7343,6 +8444,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "刘彦宗",
+        "type": "人物",
+        "years": [
+          1125
+        ]
+      },
+      {
         "name": "刘烨",
         "type": "人物",
         "years": [
@@ -7361,6 +8469,13 @@ export const wikiData = {
         "type": "人物",
         "years": [
           1105
+        ]
+      },
+      {
+        "name": "刘正彦",
+        "type": "人物",
+        "years": [
+          1129
         ]
       },
       {
@@ -7441,6 +8556,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "吕好问",
+        "type": "人物",
+        "years": [
+          1131
+        ]
+      },
+      {
         "name": "吕诲",
         "type": "人物",
         "years": [
@@ -7469,6 +8591,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "吕颐浩",
+        "type": "人物",
+        "years": [
+          1132
+        ]
+      },
+      {
         "name": "伦勃朗",
         "type": "人物",
         "years": [
@@ -7487,6 +8616,13 @@ export const wikiData = {
         "type": "地点",
         "years": [
           1054
+        ]
+      },
+      {
+        "name": "罗马帝国",
+        "type": "地点",
+        "years": [
+          1133
         ]
       },
       {
@@ -7529,6 +8665,20 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1030
+        ]
+      },
+      {
+        "name": "买扑",
+        "type": "制度",
+        "years": [
+          1120
+        ]
+      },
+      {
+        "name": "迈克尔·曼",
+        "type": "人物",
+        "years": [
+          1120
         ]
       },
       {
@@ -7637,6 +8787,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "苗傅",
+        "type": "人物",
+        "years": [
+          1129
+        ]
+      },
+      {
         "name": "民胞物与",
         "type": "制度",
         "years": [
@@ -7714,6 +8871,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "摩尼教",
+        "type": "制度",
+        "years": [
+          1133
+        ]
+      },
+      {
         "name": "莫高窟",
         "type": "地点",
         "years": [
@@ -7763,13 +8927,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "南北面官制",
-        "type": "制度",
-        "years": [
-          1116
-        ]
-      },
-      {
         "name": "南宋党籍推恩",
         "type": "事件",
         "years": [
@@ -7788,6 +8945,13 @@ export const wikiData = {
         "type": "地点",
         "years": [
           1012
+        ]
+      },
+      {
+        "name": "南阳",
+        "type": "地点",
+        "years": [
+          1128
         ]
       },
       {
@@ -7907,13 +9071,6 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1112
-        ]
-      },
-      {
-        "name": "平江府",
-        "type": "地点",
-        "years": [
-          1113
         ]
       },
       {
@@ -8218,10 +9375,10 @@ export const wikiData = {
         ]
       },
       {
-        "name": "青州",
+        "name": "青溪县",
         "type": "地点",
         "years": [
-          1067
+          1120
         ]
       },
       {
@@ -8274,6 +9431,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "庆源府",
+        "type": "地点",
+        "years": [
+          1119
+        ]
+      },
+      {
         "name": "囚徒困境",
         "type": "制度",
         "years": [
@@ -8285,6 +9449,13 @@ export const wikiData = {
         "type": "人物",
         "years": [
           1101
+        ]
+      },
+      {
+        "name": "衢州",
+        "type": "地点",
+        "years": [
+          1133
         ]
       },
       {
@@ -8369,6 +9540,13 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1051
+        ]
+      },
+      {
+        "name": "人质",
+        "type": "制度",
+        "years": [
+          1127
         ]
       },
       {
@@ -8582,6 +9760,20 @@ export const wikiData = {
         ]
       },
       {
+        "name": "邵青",
+        "type": "人物",
+        "years": [
+          1132
+        ]
+      },
+      {
+        "name": "邵青部改编",
+        "type": "事件",
+        "years": [
+          1132
+        ]
+      },
+      {
         "name": "邵雍",
         "type": "人物",
         "years": [
@@ -8607,6 +9799,13 @@ export const wikiData = {
         "type": "事件",
         "years": [
           1097
+        ]
+      },
+      {
+        "name": "绍兴和议",
+        "type": "事件",
+        "years": [
+          1135
         ]
       },
       {
@@ -8841,6 +10040,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "收复燕京",
+        "type": "事件",
+        "years": [
+          1119
+        ]
+      },
+      {
         "name": "手工业分工",
         "type": "制度",
         "years": [
@@ -8859,6 +10065,13 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1098
+        ]
+      },
+      {
+        "name": "受箓",
+        "type": "制度",
+        "years": [
+          1117
         ]
       },
       {
@@ -9058,10 +10271,24 @@ export const wikiData = {
         ]
       },
       {
+        "name": "宋徽宗禅位",
+        "type": "事件",
+        "years": [
+          1126
+        ]
+      },
+      {
         "name": "宋徽宗赐画蔡京",
         "type": "事件",
         "years": [
           1113
+        ]
+      },
+      {
+        "name": "宋徽宗去世",
+        "type": "事件",
+        "years": [
+          1135
         ]
       },
       {
@@ -9394,13 +10621,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "太原",
-        "type": "地点",
-        "years": [
-          1108
-        ]
-      },
-      {
         "name": "太原保卫战",
         "type": "事件",
         "years": [
@@ -9625,6 +10845,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "图拉真",
+        "type": "人物",
+        "years": [
+          1133
+        ]
+      },
+      {
         "name": "土地市场",
         "type": "制度",
         "years": [
@@ -9709,6 +10936,20 @@ export const wikiData = {
         ]
       },
       {
+        "name": "完颜昌",
+        "type": "人物",
+        "years": [
+          1130
+        ]
+      },
+      {
+        "name": "完颜宗望",
+        "type": "人物",
+        "years": [
+          1130
+        ]
+      },
+      {
         "name": "王安礼",
         "type": "人物",
         "years": [
@@ -9779,13 +11020,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "王夫之",
-        "type": "人物",
-        "years": [
-          1003
-        ]
-      },
-      {
         "name": "王珪",
         "type": "人物",
         "years": [
@@ -9835,6 +11069,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "王介儒",
+        "type": "人物",
+        "years": [
+          1122
+        ]
+      },
+      {
         "name": "王景",
         "type": "人物",
         "years": [
@@ -9870,6 +11111,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "王善",
+        "type": "人物",
+        "years": [
+          1132
+        ]
+      },
+      {
         "name": "王希孟",
         "type": "人物",
         "years": [
@@ -9888,6 +11136,13 @@ export const wikiData = {
         "type": "事件",
         "years": [
           1001
+        ]
+      },
+      {
+        "name": "王彦",
+        "type": "人物",
+        "years": [
+          1128
         ]
       },
       {
@@ -9975,6 +11230,20 @@ export const wikiData = {
         ]
       },
       {
+        "name": "伪齐建立",
+        "type": "事件",
+        "years": [
+          1130
+        ]
+      },
+      {
+        "name": "伪齐开科取士",
+        "type": "事件",
+        "years": [
+          1133
+        ]
+      },
+      {
         "name": "渭河",
         "type": "地点",
         "years": [
@@ -9993,6 +11262,13 @@ export const wikiData = {
         "type": "人物",
         "years": [
           1108
+        ]
+      },
+      {
+        "name": "温州",
+        "type": "地点",
+        "years": [
+          1117
         ]
       },
       {
@@ -10087,6 +11363,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "吴敏",
+        "type": "人物",
+        "years": [
+          1126
+        ]
+      },
+      {
         "name": "梧州",
         "type": "地点",
         "years": [
@@ -10105,6 +11388,13 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1101
+        ]
+      },
+      {
+        "name": "五国城",
+        "type": "地点",
+        "years": [
+          1135
         ]
       },
       {
@@ -10189,6 +11479,13 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1019
+        ]
+      },
+      {
+        "name": "西辽建立",
+        "type": "事件",
+        "years": [
+          1123
         ]
       },
       {
@@ -10304,13 +11601,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "襄阳",
-        "type": "地点",
-        "years": [
-          1029
-        ]
-      },
-      {
         "name": "祥瑞政治",
         "type": "制度",
         "years": [
@@ -10392,6 +11682,20 @@ export const wikiData = {
         "type": "事件",
         "years": [
           1099
+        ]
+      },
+      {
+        "name": "小普林尼",
+        "type": "人物",
+        "years": [
+          1133
+        ]
+      },
+      {
+        "name": "孝道",
+        "type": "制度",
+        "years": [
+          1135
         ]
       },
       {
@@ -10647,13 +11951,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "盐钞",
-        "type": "制度",
-        "years": [
-          1111
-        ]
-      },
-      {
         "name": "盐铁专卖",
         "type": "制度",
         "years": [
@@ -10675,10 +11972,17 @@ export const wikiData = {
         ]
       },
       {
-        "name": "燕京",
+        "name": "燕山",
         "type": "地点",
         "years": [
-          1116
+          1135
+        ]
+      },
+      {
+        "name": "燕云十六州",
+        "type": "地点",
+        "years": [
+          1118
         ]
       },
       {
@@ -10738,6 +12042,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "杨沂中",
+        "type": "人物",
+        "years": [
+          1133
+        ]
+      },
+      {
         "name": "杨亿",
         "type": "人物",
         "years": [
@@ -10780,13 +12091,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "耶律淳",
-        "type": "人物",
-        "years": [
-          1116
-        ]
-      },
-      {
         "name": "耶律淳即位",
         "type": "事件",
         "years": [
@@ -10794,10 +12098,10 @@ export const wikiData = {
         ]
       },
       {
-        "name": "耶律大石",
-        "type": "人物",
+        "name": "耶律大石西行",
+        "type": "事件",
         "years": [
-          1116
+          1123
         ]
       },
       {
@@ -10812,6 +12116,13 @@ export const wikiData = {
         "type": "事件",
         "years": [
           1116
+        ]
+      },
+      {
+        "name": "叶密立",
+        "type": "地点",
+        "years": [
+          1123
         ]
       },
       {
@@ -10892,6 +12203,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "因俗而治",
+        "type": "制度",
+        "years": [
+          1123
+        ]
+      },
+      {
         "name": "殷弘绪",
         "type": "人物",
         "years": [
@@ -10924,6 +12242,20 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1041
+        ]
+      },
+      {
+        "name": "应奉局",
+        "type": "制度",
+        "years": [
+          1121
+        ]
+      },
+      {
+        "name": "应奉司",
+        "type": "制度",
+        "years": [
+          1121
         ]
       },
       {
@@ -11004,6 +12336,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "幽燕",
+        "type": "地点",
+        "years": [
+          1122
+        ]
+      },
+      {
         "name": "幽云十六州",
         "type": "地点",
         "years": [
@@ -11036,6 +12375,13 @@ export const wikiData = {
         "type": "人物",
         "years": [
           1037
+        ]
+      },
+      {
+        "name": "余五婆",
+        "type": "人物",
+        "years": [
+          1133
         ]
       },
       {
@@ -11207,6 +12553,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "岳飞收复襄阳六郡",
+        "type": "事件",
+        "years": [
+          1134
+        ]
+      },
+      {
         "name": "岳阳楼",
         "type": "地点",
         "years": [
@@ -11270,6 +12623,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "张邦昌",
+        "type": "人物",
+        "years": [
+          1131
+        ]
+      },
+      {
         "name": "张方平论冗官",
         "type": "事件",
         "years": [
@@ -11281,6 +12641,20 @@ export const wikiData = {
         "type": "人物",
         "years": [
           1104
+        ]
+      },
+      {
+        "name": "张觉",
+        "type": "人物",
+        "years": [
+          1125
+        ]
+      },
+      {
+        "name": "张觉事件",
+        "type": "事件",
+        "years": [
+          1125
         ]
       },
       {
@@ -11302,6 +12676,13 @@ export const wikiData = {
         "type": "事件",
         "years": [
           1075
+        ]
+      },
+      {
+        "name": "张汝舟",
+        "type": "人物",
+        "years": [
+          1134
         ]
       },
       {
@@ -11368,10 +12749,24 @@ export const wikiData = {
         ]
       },
       {
+        "name": "长江",
+        "type": "地点",
+        "years": [
+          1129
+        ]
+      },
+      {
         "name": "长子继承制",
         "type": "制度",
         "years": [
           1095
+        ]
+      },
+      {
+        "name": "招安",
+        "type": "制度",
+        "years": [
+          1132
         ]
       },
       {
@@ -11389,17 +12784,10 @@ export const wikiData = {
         ]
       },
       {
-        "name": "赵构",
+        "name": "赵孟坚",
         "type": "人物",
         "years": [
-          1110
-        ]
-      },
-      {
-        "name": "赵良嗣",
-        "type": "人物",
-        "years": [
-          1115
+          1134
         ]
       },
       {
@@ -11438,6 +12826,20 @@ export const wikiData = {
         ]
       },
       {
+        "name": "赵州",
+        "type": "地点",
+        "years": [
+          1119
+        ]
+      },
+      {
+        "name": "赵州升庆源府",
+        "type": "事件",
+        "years": [
+          1119
+        ]
+      },
+      {
         "name": "赵宗实",
         "type": "人物",
         "years": [
@@ -11470,6 +12872,27 @@ export const wikiData = {
         "type": "事件",
         "years": [
           1094
+        ]
+      },
+      {
+        "name": "浙江",
+        "type": "地点",
+        "years": [
+          1121
+        ]
+      },
+      {
+        "name": "镇抚使制度",
+        "type": "制度",
+        "years": [
+          1132
+        ]
+      },
+      {
+        "name": "镇江",
+        "type": "地点",
+        "years": [
+          1132
         ]
       },
       {
@@ -11613,17 +13036,17 @@ export const wikiData = {
         ]
       },
       {
-        "name": "中山府",
-        "type": "地点",
-        "years": [
-          1113
-        ]
-      },
-      {
         "name": "中书省",
         "type": "地点",
         "years": [
           1016
+        ]
+      },
+      {
+        "name": "中亚",
+        "type": "地点",
+        "years": [
+          1123
         ]
       },
       {
@@ -11669,13 +13092,6 @@ export const wikiData = {
         ]
       },
       {
-        "name": "种师道",
-        "type": "人物",
-        "years": [
-          1108
-        ]
-      },
-      {
         "name": "重修唐史",
         "type": "事件",
         "years": [
@@ -11697,6 +13113,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "朱勔",
+        "type": "人物",
+        "years": [
+          1121
+        ]
+      },
+      {
         "name": "朱元璋",
         "type": "人物",
         "years": [
@@ -11711,6 +13134,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "转运使",
+        "type": "制度",
+        "years": [
+          1129
+        ]
+      },
+      {
         "name": "撰写《王安石赠太傅制》",
         "type": "事件",
         "years": [
@@ -11722,6 +13152,13 @@ export const wikiData = {
         "type": "制度",
         "years": [
           1047
+        ]
+      },
+      {
+        "name": "追捕余五婆",
+        "type": "事件",
+        "years": [
+          1133
         ]
       },
       {
@@ -11767,6 +13204,13 @@ export const wikiData = {
         ]
       },
       {
+        "name": "宗泽请还都",
+        "type": "事件",
+        "years": [
+          1128
+        ]
+      },
+      {
         "name": "最小阻力路径",
         "type": "制度",
         "years": [
@@ -11789,6 +13233,56 @@ export const wikiData = {
       }
     ],
     "log": [
+      {
+        "date": "2026-12-18",
+        "action": "llm-wiki",
+        "title": "补齐公元1117—1135年及两篇节目导览"
+      },
+      {
+        "date": "2026-12-04",
+        "action": "ingest",
+        "title": "自动同步公元1134-1135年最新节目"
+      },
+      {
+        "date": "2026-11-18",
+        "action": "ingest",
+        "title": "自动同步公元1133年最新节目"
+      },
+      {
+        "date": "2026-11-11",
+        "action": "ingest",
+        "title": "自动同步公元1132年最新节目"
+      },
+      {
+        "date": "2026-11-04",
+        "action": "ingest",
+        "title": "自动同步公元1131年最新节目"
+      },
+      {
+        "date": "2026-10-29",
+        "action": "ingest",
+        "title": "自动同步公元1130年最新节目"
+      },
+      {
+        "date": "2026-10-23",
+        "action": "ingest",
+        "title": "自动同步公元1126-1129年最新节目"
+      },
+      {
+        "date": "2026-09-23",
+        "action": "ingest",
+        "title": "自动同步公元1121-1125年最新节目"
+      },
+      {
+        "date": "2026-08-19",
+        "action": "ingest",
+        "title": "自动同步公元1118-1120年最新节目"
+      },
+      {
+        "date": "2026-07-29",
+        "action": "ingest",
+        "title": "自动同步公元1117年最新节目"
+      },
       {
         "date": "2026-07-27",
         "action": "episode-summary",
@@ -13165,6 +14659,215 @@ export const wikiData = {
           ]
         },
         {
+          "id": "episode:1117",
+          "type": "episode",
+          "label": "1117",
+          "subtitle": "宋徽宗为什么崇信道教？",
+          "year": 1117,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1117
+          ]
+        },
+        {
+          "id": "episode:1118",
+          "type": "episode",
+          "label": "1118",
+          "subtitle": "宋徽宗“联金灭辽”有错吗？",
+          "year": 1118,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1118
+          ]
+        },
+        {
+          "id": "episode:1119",
+          "type": "episode",
+          "label": "1119",
+          "subtitle": "宋徽宗为何如此爱“虚名”？",
+          "year": 1119,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1119
+          ]
+        },
+        {
+          "id": "episode:1120",
+          "type": "episode",
+          "label": "1120",
+          "subtitle": "大宋繁华的背面是什么？",
+          "year": 1120,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1120
+          ]
+        },
+        {
+          "id": "episode:1121",
+          "type": "episode",
+          "label": "1121",
+          "subtitle": "花石纲为什么停不下来？",
+          "year": 1121,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1121
+          ]
+        },
+        {
+          "id": "episode:1122",
+          "type": "episode",
+          "label": "1122",
+          "subtitle": "为什么大宋收复不了燕京？",
+          "year": 1122,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1122
+          ]
+        },
+        {
+          "id": "episode:1123",
+          "type": "episode",
+          "label": "1123",
+          "subtitle": "耶律大石如何复活大辽？",
+          "year": 1123,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1123
+          ]
+        },
+        {
+          "id": "episode:1124",
+          "type": "episode",
+          "label": "1124",
+          "subtitle": "宋徽宗为何重用蔡京？",
+          "year": 1124,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1124
+          ]
+        },
+        {
+          "id": "episode:1125",
+          "type": "episode",
+          "label": "1125",
+          "subtitle": "和平为什么会死？",
+          "year": 1125,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1125
+          ]
+        },
+        {
+          "id": "episode:1126",
+          "type": "episode",
+          "label": "1126",
+          "subtitle": "皇帝为什么不负责？",
+          "year": 1126,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1126
+          ]
+        },
+        {
+          "id": "episode:1127",
+          "type": "episode",
+          "label": "1127",
+          "subtitle": "靖康之耻究竟耻在哪里？",
+          "year": 1127,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1127
+          ]
+        },
+        {
+          "id": "episode:1128",
+          "type": "episode",
+          "label": "1128",
+          "subtitle": "赵构为什么不回开封？",
+          "year": 1128,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1128
+          ]
+        },
+        {
+          "id": "episode:1129",
+          "type": "episode",
+          "label": "1129",
+          "subtitle": "大宋为什么没散架？",
+          "year": 1129,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1129
+          ]
+        },
+        {
+          "id": "episode:1130",
+          "type": "episode",
+          "label": "1130",
+          "subtitle": "金朝为什么扶植刘豫当傀儡？",
+          "year": 1130,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1130
+          ]
+        },
+        {
+          "id": "episode:1131",
+          "type": "episode",
+          "label": "1131",
+          "subtitle": "孟太后为什么能拯救宋朝？",
+          "year": 1131,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1131
+          ]
+        },
+        {
+          "id": "episode:1132",
+          "type": "episode",
+          "label": "1132",
+          "subtitle": "南宋如何变“盗”为兵？",
+          "year": 1132,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
+          ]
+        },
+        {
+          "id": "episode:1133",
+          "type": "episode",
+          "label": "1133",
+          "subtitle": "谁在和朝廷争夺百姓？",
+          "year": 1133,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1133
+          ]
+        },
+        {
+          "id": "episode:1134",
+          "type": "episode",
+          "label": "1134",
+          "subtitle": "李清照真的一无所有了吗？",
+          "year": 1134,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1134
+          ]
+        },
+        {
+          "id": "episode:1135",
+          "type": "episode",
+          "label": "1135",
+          "subtitle": "宋徽宗为什么当不好皇帝？【第三季完更】",
+          "year": 1135,
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1135
+          ]
+        },
+        {
           "id": "event:1054年东西教会大分裂",
           "type": "event",
           "label": "1054年东西教会大分裂",
@@ -13312,6 +15015,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1084
+          ]
+        },
+        {
+          "id": "event:《金石录后序》写成",
+          "type": "event",
+          "label": "《金石录后序》写成",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1134
           ]
         },
         {
@@ -13515,6 +15228,26 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1098
+          ]
+        },
+        {
+          "id": "event:伪齐建立",
+          "type": "event",
+          "label": "伪齐建立",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1130
+          ]
+        },
+        {
+          "id": "event:伪齐开科取士",
+          "type": "event",
+          "label": "伪齐开科取士",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1133
           ]
         },
         {
@@ -13768,6 +15501,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:刘光世军查账",
+          "type": "event",
+          "label": "刘光世军查账",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
+          ]
+        },
+        {
           "id": "event:刘太后临朝称制",
           "type": "event",
           "label": "刘太后临朝称制",
@@ -13978,6 +15721,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:卡特万之战",
+          "type": "event",
+          "label": "卡特万之战",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1123
+          ]
+        },
+        {
           "id": "event:卡诺莎事件",
           "type": "event",
           "label": "卡诺莎事件",
@@ -14086,6 +15839,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1077
+          ]
+        },
+        {
+          "id": "event:和尚原之战",
+          "type": "event",
+          "label": "和尚原之战",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1131
           ]
         },
         {
@@ -14489,6 +16252,17 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:宋军攻燕京",
+          "type": "event",
+          "label": "宋军攻燕京",
+          "subtitle": "事件",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1118,
+            1122
+          ]
+        },
+        {
           "id": "event:宋初科举改革",
           "type": "event",
           "label": "宋初科举改革",
@@ -14537,6 +16311,26 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1099
+          ]
+        },
+        {
+          "id": "event:宋徽宗去世",
+          "type": "event",
+          "label": "宋徽宗去世",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1135
+          ]
+        },
+        {
+          "id": "event:宋徽宗禅位",
+          "type": "event",
+          "label": "宋徽宗禅位",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1126
           ]
         },
         {
@@ -14674,10 +16468,22 @@ export const wikiData = {
           "type": "event",
           "label": "宋金联合攻辽",
           "subtitle": "事件",
-          "weight": 2,
+          "weight": 3,
           "linkedEpisodeYears": [
             1108,
-            1109
+            1109,
+            1118
+          ]
+        },
+        {
+          "id": "event:宋高宗南渡",
+          "type": "event",
+          "label": "宋高宗南渡",
+          "subtitle": "事件",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1128,
+            1129
           ]
         },
         {
@@ -14701,6 +16507,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:宗泽请还都",
+          "type": "event",
+          "label": "宗泽请还都",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1128
+          ]
+        },
+        {
           "id": "event:官府经营城市商业",
           "type": "event",
           "label": "官府经营城市商业",
@@ -14719,6 +16535,16 @@ export const wikiData = {
           "linkedEpisodeYears": [
             1040,
             1042
+          ]
+        },
+        {
+          "id": "event:定州升中山府",
+          "type": "event",
+          "label": "定州升中山府",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1119
           ]
         },
         {
@@ -14789,6 +16615,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1111
+          ]
+        },
+        {
+          "id": "event:岳飞收复襄阳六郡",
+          "type": "event",
+          "label": "岳飞收复襄阳六郡",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1134
           ]
         },
         {
@@ -14972,6 +16808,17 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:开封保卫战",
+          "type": "event",
+          "label": "开封保卫战",
+          "subtitle": "事件",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1126,
+            1127
+          ]
+        },
+        {
           "id": "event:张尧佐授官争议",
           "type": "event",
           "label": "张尧佐授官争议",
@@ -14992,6 +16839,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:张觉事件",
+          "type": "event",
+          "label": "张觉事件",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1125
+          ]
+        },
+        {
           "id": "event:张骞出使西域",
           "type": "event",
           "label": "张骞出使西域",
@@ -15009,6 +16866,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1109
+          ]
+        },
+        {
+          "id": "event:徽宗受封教主道君皇帝",
+          "type": "event",
+          "label": "徽宗受封教主道君皇帝",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1117
           ]
         },
         {
@@ -15039,6 +16906,27 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1106
+          ]
+        },
+        {
+          "id": "event:徽钦二帝北迁",
+          "type": "event",
+          "label": "徽钦二帝北迁",
+          "subtitle": "事件",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1127,
+            1135
+          ]
+        },
+        {
+          "id": "event:恢复花石纲",
+          "type": "event",
+          "label": "恢复花石纲",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1121
           ]
         },
         {
@@ -15080,6 +16968,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1086
+          ]
+        },
+        {
+          "id": "event:收复燕京",
+          "type": "event",
+          "label": "收复燕京",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1119
           ]
         },
         {
@@ -15167,9 +17065,11 @@ export const wikiData = {
           "type": "event",
           "label": "方腊起义",
           "subtitle": "事件",
-          "weight": 1,
+          "weight": 3,
           "linkedEpisodeYears": [
-            1103
+            1103,
+            1120,
+            1121
           ]
         },
         {
@@ -15364,6 +17264,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:李清照南渡",
+          "type": "event",
+          "label": "李清照南渡",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1134
+          ]
+        },
+        {
           "id": "event:李迪落韵争议",
           "type": "event",
           "label": "李迪落韵争议",
@@ -15404,6 +17314,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:杭州失陷",
+          "type": "event",
+          "label": "杭州失陷",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1120
+          ]
+        },
+        {
           "id": "event:杯酒释兵权",
           "type": "event",
           "label": "杯酒释兵权",
@@ -15411,6 +17331,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1046
+          ]
+        },
+        {
+          "id": "event:林灵素讲经",
+          "type": "event",
+          "label": "林灵素讲经",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1117
           ]
         },
         {
@@ -15667,6 +17597,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:澶渊之盟",
+          "type": "event",
+          "label": "澶渊之盟",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1125
+          ]
+        },
+        {
           "id": "event:澶渊之盟后宋辽并立",
           "type": "event",
           "label": "澶渊之盟后宋辽并立",
@@ -15843,10 +17783,11 @@ export const wikiData = {
           "type": "event",
           "label": "王安石变法",
           "subtitle": "事件",
-          "weight": 2,
+          "weight": 3,
           "linkedEpisodeYears": [
             1076,
-            1093
+            1093,
+            1124
           ]
         },
         {
@@ -16130,6 +18071,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:绍兴和议",
+          "type": "event",
+          "label": "绍兴和议",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1135
+          ]
+        },
+        {
           "id": "event:绍圣改元元符",
           "type": "event",
           "label": "绍圣改元元符",
@@ -16170,6 +18121,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:耶律大石西行",
+          "type": "event",
+          "label": "耶律大石西行",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1123
+          ]
+        },
+        {
           "id": "event:耶律淳即位",
           "type": "event",
           "label": "耶律淳即位",
@@ -16187,6 +18148,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1027
+          ]
+        },
+        {
+          "id": "event:艮岳兴建",
+          "type": "event",
+          "label": "艮岳兴建",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1117
           ]
         },
         {
@@ -16267,6 +18238,17 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1097
+          ]
+        },
+        {
+          "id": "event:苗刘兵变",
+          "type": "event",
+          "label": "苗刘兵变",
+          "subtitle": "事件",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1129,
+            1131
           ]
         },
         {
@@ -16371,6 +18353,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:蔡京第四次拜相",
+          "type": "event",
+          "label": "蔡京第四次拜相",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1124
+          ]
+        },
+        {
           "id": "event:蔡确贬谪",
           "type": "event",
           "label": "蔡确贬谪",
@@ -16471,6 +18463,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:西辽建立",
+          "type": "event",
+          "label": "西辽建立",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1123
+          ]
+        },
+        {
           "id": "event:赵宗实与高滔滔成婚",
           "type": "event",
           "label": "赵宗实与高滔滔成婚",
@@ -16478,6 +18480,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1047
+          ]
+        },
+        {
+          "id": "event:赵州升庆源府",
+          "type": "event",
+          "label": "赵州升庆源府",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1119
           ]
         },
         {
@@ -16566,10 +18578,11 @@ export const wikiData = {
           "type": "event",
           "label": "辽朝灭亡",
           "subtitle": "事件",
-          "weight": 2,
+          "weight": 3,
           "linkedEpisodeYears": [
             1115,
-            1116
+            1116,
+            1125
           ]
         },
         {
@@ -16613,6 +18626,26 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:追捕余五婆",
+          "type": "event",
+          "label": "追捕余五婆",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1133
+          ]
+        },
+        {
+          "id": "event:邵青部改编",
+          "type": "event",
+          "label": "邵青部改编",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
+          ]
+        },
+        {
           "id": "event:郑侠进流民图",
           "type": "event",
           "label": "郑侠进流民图",
@@ -16633,6 +18666,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "event:郭药师降宋",
+          "type": "event",
+          "label": "郭药师降宋",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1122
+          ]
+        },
+        {
           "id": "event:重修唐史",
           "type": "event",
           "label": "重修唐史",
@@ -16640,6 +18683,17 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1060
+          ]
+        },
+        {
+          "id": "event:金军南下",
+          "type": "event",
+          "label": "金军南下",
+          "subtitle": "事件",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1125,
+            1126
           ]
         },
         {
@@ -16717,19 +18771,14 @@ export const wikiData = {
           "type": "event",
           "label": "靖康之变",
           "subtitle": "事件",
-          "weight": 1,
+          "weight": 6,
           "linkedEpisodeYears": [
-            1114
-          ]
-        },
-        {
-          "id": "event:靖康之耻",
-          "type": "event",
-          "label": "靖康之耻",
-          "subtitle": "事件",
-          "weight": 1,
-          "linkedEpisodeYears": [
-            1115
+            1114,
+            1115,
+            1126,
+            1127,
+            1131,
+            1135
           ]
         },
         {
@@ -16791,6 +18840,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1116
+          ]
+        },
+        {
+          "id": "event:黄天荡之战",
+          "type": "event",
+          "label": "黄天荡之战",
+          "subtitle": "事件",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1130
           ]
         },
         {
@@ -16897,6 +18956,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "institution:东京留守",
+          "type": "institution",
+          "label": "东京留守",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1128
+          ]
+        },
+        {
           "id": "institution:东正教会",
           "type": "institution",
           "label": "东正教会",
@@ -16985,6 +19054,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1055
+          ]
+        },
+        {
+          "id": "institution:买扑",
+          "type": "institution",
+          "label": "买扑",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1120
           ]
         },
         {
@@ -17109,6 +19188,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "institution:人质",
+          "type": "institution",
+          "label": "人质",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1127
+          ]
+        },
+        {
           "id": "institution:仁",
           "type": "institution",
           "label": "仁",
@@ -17133,12 +19222,14 @@ export const wikiData = {
           "type": "institution",
           "label": "佛教",
           "subtitle": "制度",
-          "weight": 4,
+          "weight": 6,
           "linkedEpisodeYears": [
             1044,
             1067,
             1082,
-            1107
+            1107,
+            1117,
+            1133
           ]
         },
         {
@@ -17220,6 +19311,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1054
+          ]
+        },
+        {
+          "id": "institution:傀儡政权",
+          "type": "institution",
+          "label": "傀儡政权",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1130
           ]
         },
         {
@@ -17327,10 +19428,11 @@ export const wikiData = {
           "type": "institution",
           "label": "免役法",
           "subtitle": "制度",
-          "weight": 2,
+          "weight": 3,
           "linkedEpisodeYears": [
             1071,
-            1111
+            1111,
+            1124
           ]
         },
         {
@@ -17405,6 +19507,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "institution:兵部",
+          "type": "institution",
+          "label": "兵部",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1126
+          ]
+        },
+        {
           "id": "institution:内引奏事",
           "type": "institution",
           "label": "内引奏事",
@@ -17432,6 +19544,36 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1081
+          ]
+        },
+        {
+          "id": "institution:军功制度",
+          "type": "institution",
+          "label": "军功制度",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1135
+          ]
+        },
+        {
+          "id": "institution:军器监",
+          "type": "institution",
+          "label": "军器监",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1126
+          ]
+        },
+        {
+          "id": "institution:军政",
+          "type": "institution",
+          "label": "军政",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
           ]
         },
         {
@@ -17536,6 +19678,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "institution:割地赔款",
+          "type": "institution",
+          "label": "割地赔款",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1127
+          ]
+        },
+        {
           "id": "institution:务全大体诏",
           "type": "institution",
           "label": "务全大体诏",
@@ -17601,9 +19753,10 @@ export const wikiData = {
           "type": "institution",
           "label": "南北面官制",
           "subtitle": "制度",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1116
+            1116,
+            1123
           ]
         },
         {
@@ -17675,6 +19828,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1098
+          ]
+        },
+        {
+          "id": "institution:受箓",
+          "type": "institution",
+          "label": "受箓",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1117
           ]
         },
         {
@@ -17861,6 +20024,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "institution:因俗而治",
+          "type": "institution",
+          "label": "因俗而治",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1123
+          ]
+        },
+        {
           "id": "institution:团练副使",
           "type": "institution",
           "label": "团练副使",
@@ -18026,14 +20199,15 @@ export const wikiData = {
           "type": "institution",
           "label": "垂帘听政",
           "subtitle": "制度",
-          "weight": 6,
+          "weight": 7,
           "linkedEpisodeYears": [
             1020,
             1023,
             1033,
             1085,
             1094,
-            1100
+            1100,
+            1131
           ]
         },
         {
@@ -18314,6 +20488,26 @@ export const wikiData = {
           ]
         },
         {
+          "id": "institution:婚姻",
+          "type": "institution",
+          "label": "婚姻",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1134
+          ]
+        },
+        {
+          "id": "institution:孝道",
+          "type": "institution",
+          "label": "孝道",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1135
+          ]
+        },
+        {
           "id": "institution:学堂诵读",
           "type": "institution",
           "label": "学堂诵读",
@@ -18556,18 +20750,6 @@ export const wikiData = {
           ]
         },
         {
-          "id": "institution:宰相",
-          "type": "institution",
-          "label": "宰相",
-          "subtitle": "制度",
-          "weight": 3,
-          "linkedEpisodeYears": [
-            1015,
-            1021,
-            1022
-          ]
-        },
-        {
           "id": "institution:宰相任用",
           "type": "institution",
           "label": "宰相任用",
@@ -18582,16 +20764,20 @@ export const wikiData = {
           "type": "institution",
           "label": "宰相制度",
           "subtitle": "制度",
-          "weight": 8,
+          "weight": 12,
           "linkedEpisodeYears": [
             1003,
+            1015,
             1016,
             1017,
+            1021,
+            1022,
             1056,
             1066,
             1074,
             1076,
-            1097
+            1097,
+            1124
           ]
         },
         {
@@ -18759,10 +20945,12 @@ export const wikiData = {
           "type": "institution",
           "label": "岁币",
           "subtitle": "制度",
-          "weight": 2,
+          "weight": 4,
           "linkedEpisodeYears": [
             1005,
-            1042
+            1042,
+            1118,
+            1125
           ]
         },
         {
@@ -18814,6 +21002,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1091
+          ]
+        },
+        {
+          "id": "institution:差役",
+          "type": "institution",
+          "label": "差役",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1120
           ]
         },
         {
@@ -18877,6 +21075,17 @@ export const wikiData = {
           ]
         },
         {
+          "id": "institution:常备军",
+          "type": "institution",
+          "label": "常备军",
+          "subtitle": "制度",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1120,
+            1128
+          ]
+        },
+        {
           "id": "institution:常平仓",
           "type": "institution",
           "label": "常平仓",
@@ -18884,6 +21093,17 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1103
+          ]
+        },
+        {
+          "id": "institution:常胜军",
+          "type": "institution",
+          "label": "常胜军",
+          "subtitle": "制度",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1122,
+            1125
           ]
         },
         {
@@ -18938,6 +21158,26 @@ export const wikiData = {
           ]
         },
         {
+          "id": "institution:应奉司",
+          "type": "institution",
+          "label": "应奉司",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1121
+          ]
+        },
+        {
+          "id": "institution:应奉局",
+          "type": "institution",
+          "label": "应奉局",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1121
+          ]
+        },
+        {
           "id": "institution:府兵制",
           "type": "institution",
           "label": "府兵制",
@@ -18977,6 +21217,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1102
+          ]
+        },
+        {
+          "id": "institution:建节升府",
+          "type": "institution",
+          "label": "建节升府",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1119
           ]
         },
         {
@@ -19132,6 +21382,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "institution:招安",
+          "type": "institution",
+          "label": "招安",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
+          ]
+        },
+        {
           "id": "institution:按察保举",
           "type": "institution",
           "label": "按察保举",
@@ -19179,6 +21439,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1069
+          ]
+        },
+        {
+          "id": "institution:摩尼教",
+          "type": "institution",
+          "label": "摩尼教",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1133
           ]
         },
         {
@@ -19337,13 +21607,14 @@ export const wikiData = {
           "type": "institution",
           "label": "新旧党争",
           "subtitle": "制度",
-          "weight": 5,
+          "weight": 6,
           "linkedEpisodeYears": [
             1085,
             1087,
             1094,
             1097,
-            1102
+            1102,
+            1124
           ]
         },
         {
@@ -19443,11 +21714,12 @@ export const wikiData = {
           "type": "institution",
           "label": "枢密院",
           "subtitle": "制度",
-          "weight": 3,
+          "weight": 4,
           "linkedEpisodeYears": [
             1029,
             1056,
-            1075
+            1075,
+            1126
           ]
         },
         {
@@ -19707,9 +21979,10 @@ export const wikiData = {
           "type": "institution",
           "label": "海上之盟",
           "subtitle": "制度",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1115
+            1115,
+            1118
           ]
         },
         {
@@ -19869,7 +22142,7 @@ export const wikiData = {
           "type": "institution",
           "label": "皇位继承",
           "subtitle": "制度",
-          "weight": 9,
+          "weight": 12,
           "linkedEpisodeYears": [
             1000,
             1020,
@@ -19879,7 +22152,10 @@ export const wikiData = {
             1056,
             1065,
             1085,
-            1100
+            1100,
+            1119,
+            1128,
+            1131
           ]
         },
         {
@@ -19967,9 +22243,10 @@ export const wikiData = {
           "type": "institution",
           "label": "盐钞",
           "subtitle": "制度",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1111
+            1111,
+            1120
           ]
         },
         {
@@ -20113,14 +22390,25 @@ export const wikiData = {
           "type": "institution",
           "label": "禁军",
           "subtitle": "制度",
-          "weight": 6,
+          "weight": 7,
           "linkedEpisodeYears": [
             1009,
             1030,
             1040,
             1043,
             1061,
-            1114
+            1114,
+            1129
+          ]
+        },
+        {
+          "id": "institution:禅让",
+          "type": "institution",
+          "label": "禅让",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1126
           ]
         },
         {
@@ -20138,7 +22426,7 @@ export const wikiData = {
           "type": "institution",
           "label": "科举",
           "subtitle": "制度",
-          "weight": 19,
+          "weight": 22,
           "linkedEpisodeYears": [
             1000,
             1012,
@@ -20158,7 +22446,10 @@ export const wikiData = {
             1083,
             1105,
             1112,
-            1116
+            1116,
+            1122,
+            1129,
+            1133
           ]
         },
         {
@@ -20239,6 +22530,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1096
+          ]
+        },
+        {
+          "id": "institution:类省试",
+          "type": "institution",
+          "label": "类省试",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1129
           ]
         },
         {
@@ -20424,6 +22725,16 @@ export const wikiData = {
           "linkedEpisodeYears": [
             1001,
             1108
+          ]
+        },
+        {
+          "id": "institution:花石纲",
+          "type": "institution",
+          "label": "花石纲",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1121
           ]
         },
         {
@@ -20709,6 +23020,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "institution:转运使",
+          "type": "institution",
+          "label": "转运使",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1129
+          ]
+        },
+        {
           "id": "institution:软法律",
           "type": "institution",
           "label": "软法律",
@@ -20809,6 +23130,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "institution:道录院",
+          "type": "institution",
+          "label": "道录院",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1117
+          ]
+        },
+        {
           "id": "institution:道德政治",
           "type": "institution",
           "label": "道德政治",
@@ -20816,6 +23147,17 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1037
+          ]
+        },
+        {
+          "id": "institution:道教",
+          "type": "institution",
+          "label": "道教",
+          "subtitle": "制度",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1117,
+            1133
           ]
         },
         {
@@ -20885,9 +23227,10 @@ export const wikiData = {
           "type": "institution",
           "label": "金石学",
           "subtitle": "制度",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1067
+            1067,
+            1134
           ]
         },
         {
@@ -20918,6 +23261,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1002
+          ]
+        },
+        {
+          "id": "institution:镇抚使制度",
+          "type": "institution",
+          "label": "镇抚使制度",
+          "subtitle": "制度",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
           ]
         },
         {
@@ -21223,6 +23576,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:余五婆",
+          "type": "person",
+          "label": "余五婆",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1133
+          ]
+        },
+        {
           "id": "person:余靖",
           "type": "person",
           "label": "余靖",
@@ -21316,6 +23679,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:刘光世",
+          "type": "person",
+          "label": "刘光世",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
+          ]
+        },
+        {
           "id": "person:刘备",
           "type": "person",
           "label": "刘备",
@@ -21341,6 +23714,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:刘彦宗",
+          "type": "person",
+          "label": "刘彦宗",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1125
+          ]
+        },
+        {
           "id": "person:刘承珪",
           "type": "person",
           "label": "刘承珪",
@@ -21358,6 +23741,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1031
+          ]
+        },
+        {
+          "id": "person:刘正彦",
+          "type": "person",
+          "label": "刘正彦",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1129
           ]
         },
         {
@@ -21400,6 +23793,17 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1105
+          ]
+        },
+        {
+          "id": "person:刘豫",
+          "type": "person",
+          "label": "刘豫",
+          "subtitle": "人物",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1130,
+            1133
           ]
         },
         {
@@ -21446,6 +23850,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:卡拉卡拉",
+          "type": "person",
+          "label": "卡拉卡拉",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1119
+          ]
+        },
+        {
           "id": "person:参寥",
           "type": "person",
           "label": "参寥",
@@ -21470,7 +23884,7 @@ export const wikiData = {
           "type": "person",
           "label": "司马光",
           "subtitle": "人物",
-          "weight": 24,
+          "weight": 25,
           "linkedEpisodeYears": [
             1023,
             1025,
@@ -21495,7 +23909,8 @@ export const wikiData = {
             1099,
             1103,
             1106,
-            1110
+            1110,
+            1124
           ]
         },
         {
@@ -21571,6 +23986,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:吕好问",
+          "type": "person",
+          "label": "吕好问",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1131
+          ]
+        },
+        {
           "id": "person:吕惠卿",
           "type": "person",
           "label": "吕惠卿",
@@ -21611,6 +24036,26 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1066
+          ]
+        },
+        {
+          "id": "person:吕颐浩",
+          "type": "person",
+          "label": "吕颐浩",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
+          ]
+        },
+        {
+          "id": "person:吴敏",
+          "type": "person",
+          "label": "吴敏",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1126
           ]
         },
         {
@@ -21718,6 +24163,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:图拉真",
+          "type": "person",
+          "label": "图拉真",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1133
+          ]
+        },
+        {
           "id": "person:大格列高利",
           "type": "person",
           "label": "大格列高利",
@@ -21732,10 +24187,12 @@ export const wikiData = {
           "type": "person",
           "label": "天祚帝",
           "subtitle": "人物",
-          "weight": 2,
+          "weight": 4,
           "linkedEpisodeYears": [
             1115,
-            1116
+            1116,
+            1123,
+            1125
           ]
         },
         {
@@ -21791,6 +24248,17 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:孟太后",
+          "type": "person",
+          "label": "孟太后",
+          "subtitle": "人物",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1129,
+            1131
+          ]
+        },
+        {
           "id": "person:孟浩然",
           "type": "person",
           "label": "孟浩然",
@@ -21841,7 +24309,7 @@ export const wikiData = {
           "type": "person",
           "label": "宋哲宗",
           "subtitle": "人物",
-          "weight": 13,
+          "weight": 14,
           "linkedEpisodeYears": [
             1085,
             1086,
@@ -21855,7 +24323,8 @@ export const wikiData = {
             1098,
             1099,
             1100,
-            1102
+            1102,
+            1131
           ]
         },
         {
@@ -21875,7 +24344,7 @@ export const wikiData = {
           "type": "person",
           "label": "宋徽宗",
           "subtitle": "人物",
-          "weight": 14,
+          "weight": 25,
           "linkedEpisodeYears": [
             1026,
             1098,
@@ -21890,7 +24359,18 @@ export const wikiData = {
             1111,
             1113,
             1114,
-            1115
+            1115,
+            1117,
+            1118,
+            1119,
+            1120,
+            1121,
+            1122,
+            1124,
+            1125,
+            1126,
+            1127,
+            1135
           ]
         },
         {
@@ -21898,7 +24378,7 @@ export const wikiData = {
           "type": "person",
           "label": "宋真宗",
           "subtitle": "人物",
-          "weight": 25,
+          "weight": 27,
           "linkedEpisodeYears": [
             1000,
             1001,
@@ -21924,7 +24404,9 @@ export const wikiData = {
             1029,
             1033,
             1098,
-            1114
+            1114,
+            1117,
+            1125
           ]
         },
         {
@@ -21942,7 +24424,7 @@ export const wikiData = {
           "type": "person",
           "label": "宋神宗",
           "subtitle": "人物",
-          "weight": 24,
+          "weight": 25,
           "linkedEpisodeYears": [
             1067,
             1068,
@@ -21967,7 +24449,8 @@ export const wikiData = {
             1096,
             1097,
             1102,
-            1108
+            1108,
+            1124
           ]
         },
         {
@@ -21982,6 +24465,69 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:宋钦宗",
+          "type": "person",
+          "label": "宋钦宗",
+          "subtitle": "人物",
+          "weight": 5,
+          "linkedEpisodeYears": [
+            1119,
+            1126,
+            1127,
+            1130,
+            1131
+          ]
+        },
+        {
+          "id": "person:宋高宗",
+          "type": "person",
+          "label": "宋高宗",
+          "subtitle": "人物",
+          "weight": 8,
+          "linkedEpisodeYears": [
+            1110,
+            1128,
+            1129,
+            1130,
+            1131,
+            1132,
+            1133,
+            1135
+          ]
+        },
+        {
+          "id": "person:完颜宗望",
+          "type": "person",
+          "label": "完颜宗望",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1130
+          ]
+        },
+        {
+          "id": "person:完颜宗翰",
+          "type": "person",
+          "label": "完颜宗翰",
+          "subtitle": "人物",
+          "weight": 3,
+          "linkedEpisodeYears": [
+            1125,
+            1127,
+            1130
+          ]
+        },
+        {
+          "id": "person:完颜昌",
+          "type": "person",
+          "label": "完颜昌",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1130
+          ]
+        },
+        {
           "id": "person:完颜阿骨打",
           "type": "person",
           "label": "完颜阿骨打",
@@ -21992,6 +24538,18 @@ export const wikiData = {
             1113,
             1115,
             1116
+          ]
+        },
+        {
+          "id": "person:宗泽",
+          "type": "person",
+          "label": "宗泽",
+          "subtitle": "人物",
+          "weight": 3,
+          "linkedEpisodeYears": [
+            1128,
+            1129,
+            1132
           ]
         },
         {
@@ -22018,9 +24576,10 @@ export const wikiData = {
           "type": "person",
           "label": "富兰克林",
           "subtitle": "人物",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1090
+            1090,
+            1117
           ]
         },
         {
@@ -22038,6 +24597,16 @@ export const wikiData = {
             1067,
             1070,
             1071
+          ]
+        },
+        {
+          "id": "person:小普林尼",
+          "type": "person",
+          "label": "小普林尼",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1133
           ]
         },
         {
@@ -22078,6 +24647,19 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1101
+          ]
+        },
+        {
+          "id": "person:岳飞",
+          "type": "person",
+          "label": "岳飞",
+          "subtitle": "人物",
+          "weight": 4,
+          "linkedEpisodeYears": [
+            1119,
+            1131,
+            1132,
+            1134
           ]
         },
         {
@@ -22174,6 +24756,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:张汝舟",
+          "type": "person",
+          "label": "张汝舟",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1134
+          ]
+        },
+        {
           "id": "person:张继先",
           "type": "person",
           "label": "张继先",
@@ -22194,6 +24786,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:张觉",
+          "type": "person",
+          "label": "张觉",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1125
+          ]
+        },
+        {
           "id": "person:张载",
           "type": "person",
           "label": "张载",
@@ -22202,6 +24804,16 @@ export const wikiData = {
           "linkedEpisodeYears": [
             1057,
             1107
+          ]
+        },
+        {
+          "id": "person:张邦昌",
+          "type": "person",
+          "label": "张邦昌",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1131
           ]
         },
         {
@@ -22255,6 +24867,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:戴高乐",
+          "type": "person",
+          "label": "戴高乐",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1129
+          ]
+        },
+        {
           "id": "person:房玄龄",
           "type": "person",
           "label": "房玄龄",
@@ -22296,6 +24918,17 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1031
+          ]
+        },
+        {
+          "id": "person:方腊",
+          "type": "person",
+          "label": "方腊",
+          "subtitle": "人物",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1120,
+            1121
           ]
         },
         {
@@ -22449,6 +25082,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:朱勔",
+          "type": "person",
+          "label": "朱勔",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1121
+          ]
+        },
+        {
           "id": "person:朱太妃",
           "type": "person",
           "label": "朱太妃",
@@ -22474,12 +25117,13 @@ export const wikiData = {
           "type": "person",
           "label": "朱熹",
           "subtitle": "人物",
-          "weight": 4,
+          "weight": 5,
           "linkedEpisodeYears": [
             1044,
             1104,
             1107,
-            1112
+            1112,
+            1120
           ]
         },
         {
@@ -22526,6 +25170,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1016
+          ]
+        },
+        {
+          "id": "person:李处温",
+          "type": "person",
+          "label": "李处温",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1122
           ]
         },
         {
@@ -22632,6 +25286,17 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:李清照",
+          "type": "person",
+          "label": "李清照",
+          "subtitle": "人物",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1129,
+            1134
+          ]
+        },
+        {
           "id": "person:李渊",
           "type": "person",
           "label": "李渊",
@@ -22692,6 +25357,17 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:李纲",
+          "type": "person",
+          "label": "李纲",
+          "subtitle": "人物",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1126,
+            1128
+          ]
+        },
+        {
           "id": "person:李继迁",
           "type": "person",
           "label": "李继迁",
@@ -22729,6 +25405,18 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1001
+          ]
+        },
+        {
+          "id": "person:杜充",
+          "type": "person",
+          "label": "杜充",
+          "subtitle": "人物",
+          "weight": 3,
+          "linkedEpisodeYears": [
+            1129,
+            1130,
+            1132
           ]
         },
         {
@@ -22823,6 +25511,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:杨沂中",
+          "type": "person",
+          "label": "杨沂中",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1133
+          ]
+        },
+        {
           "id": "person:杨炎",
           "type": "person",
           "label": "杨炎",
@@ -22840,6 +25538,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1051
+          ]
+        },
+        {
+          "id": "person:林灵素",
+          "type": "person",
+          "label": "林灵素",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1117
           ]
         },
         {
@@ -22937,7 +25645,7 @@ export const wikiData = {
           "type": "person",
           "label": "欧阳修",
           "subtitle": "人物",
-          "weight": 20,
+          "weight": 21,
           "linkedEpisodeYears": [
             1019,
             1026,
@@ -22958,7 +25666,8 @@ export const wikiData = {
             1067,
             1093,
             1112,
-            1113
+            1113,
+            1134
           ]
         },
         {
@@ -22981,6 +25690,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1006
+          ]
+        },
+        {
+          "id": "person:毕勒哥",
+          "type": "person",
+          "label": "毕勒哥",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1123
           ]
         },
         {
@@ -23103,6 +25822,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:王介儒",
+          "type": "person",
+          "label": "王介儒",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1122
+          ]
+        },
+        {
           "id": "person:王厚",
           "type": "person",
           "label": "王厚",
@@ -23110,6 +25839,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1108
+          ]
+        },
+        {
+          "id": "person:王善",
+          "type": "person",
+          "label": "王善",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
           ]
         },
         {
@@ -23137,9 +25876,10 @@ export const wikiData = {
           "type": "person",
           "label": "王夫之",
           "subtitle": "人物",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1003
+            1003,
+            1126
           ]
         },
         {
@@ -23147,7 +25887,7 @@ export const wikiData = {
           "type": "person",
           "label": "王安石",
           "subtitle": "人物",
-          "weight": 25,
+          "weight": 26,
           "linkedEpisodeYears": [
             1021,
             1047,
@@ -23173,7 +25913,8 @@ export const wikiData = {
             1103,
             1107,
             1111,
-            1112
+            1112,
+            1124
           ]
         },
         {
@@ -23214,6 +25955,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1010
+          ]
+        },
+        {
+          "id": "person:王彦",
+          "type": "person",
+          "label": "王彦",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1128
           ]
         },
         {
@@ -23395,6 +26146,17 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:王黼",
+          "type": "person",
+          "label": "王黼",
+          "subtitle": "人物",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1121,
+            1124
+          ]
+        },
+        {
           "id": "person:理查德·道金斯",
           "type": "person",
           "label": "理查德·道金斯",
@@ -23461,9 +26223,11 @@ export const wikiData = {
           "type": "person",
           "label": "种师道",
           "subtitle": "人物",
-          "weight": 1,
+          "weight": 3,
           "linkedEpisodeYears": [
-            1108
+            1108,
+            1118,
+            1127
           ]
         },
         {
@@ -23568,7 +26332,7 @@ export const wikiData = {
           "type": "person",
           "label": "章惇",
           "subtitle": "人物",
-          "weight": 12,
+          "weight": 13,
           "linkedEpisodeYears": [
             1055,
             1057,
@@ -23581,7 +26345,8 @@ export const wikiData = {
             1101,
             1102,
             1109,
-            1110
+            1110,
+            1124
           ]
         },
         {
@@ -23599,12 +26364,17 @@ export const wikiData = {
           "type": "person",
           "label": "童贯",
           "subtitle": "人物",
-          "weight": 4,
+          "weight": 9,
           "linkedEpisodeYears": [
             1103,
             1108,
             1109,
-            1115
+            1115,
+            1118,
+            1119,
+            1121,
+            1122,
+            1135
           ]
         },
         {
@@ -23682,9 +26452,10 @@ export const wikiData = {
           "type": "person",
           "label": "耶律大石",
           "subtitle": "人物",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1116
+            1116,
+            1123
           ]
         },
         {
@@ -23692,9 +26463,11 @@ export const wikiData = {
           "type": "person",
           "label": "耶律淳",
           "subtitle": "人物",
-          "weight": 1,
+          "weight": 3,
           "linkedEpisodeYears": [
-            1116
+            1116,
+            1118,
+            1123
           ]
         },
         {
@@ -23706,6 +26479,16 @@ export const wikiData = {
           "linkedEpisodeYears": [
             1007,
             1027
+          ]
+        },
+        {
+          "id": "person:耿南仲",
+          "type": "person",
+          "label": "耿南仲",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1126
           ]
         },
         {
@@ -23819,6 +26602,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1045
+          ]
+        },
+        {
+          "id": "person:苗傅",
+          "type": "person",
+          "label": "苗傅",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1129
           ]
         },
         {
@@ -23974,7 +26767,7 @@ export const wikiData = {
           "type": "person",
           "label": "蔡京",
           "subtitle": "人物",
-          "weight": 10,
+          "weight": 14,
           "linkedEpisodeYears": [
             1087,
             1098,
@@ -23985,7 +26778,11 @@ export const wikiData = {
             1109,
             1110,
             1111,
-            1113
+            1113,
+            1117,
+            1120,
+            1121,
+            1124
           ]
         },
         {
@@ -24003,12 +26800,13 @@ export const wikiData = {
           "type": "person",
           "label": "蔡确",
           "subtitle": "人物",
-          "weight": 4,
+          "weight": 5,
           "linkedEpisodeYears": [
             1085,
             1087,
             1093,
-            1097
+            1097,
+            1124
           ]
         },
         {
@@ -24127,6 +26925,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:赵孟坚",
+          "type": "person",
+          "label": "赵孟坚",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1134
+          ]
+        },
+        {
           "id": "person:赵宗实",
           "type": "person",
           "label": "赵宗实",
@@ -24148,6 +26956,17 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:赵明诚",
+          "type": "person",
+          "label": "赵明诚",
+          "subtitle": "人物",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1129,
+            1134
+          ]
+        },
+        {
           "id": "person:赵普",
           "type": "person",
           "label": "赵普",
@@ -24155,16 +26974,6 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1056
-          ]
-        },
-        {
-          "id": "person:赵构",
-          "type": "person",
-          "label": "赵构",
-          "subtitle": "人物",
-          "weight": 1,
-          "linkedEpisodeYears": [
-            1110
           ]
         },
         {
@@ -24192,9 +27001,10 @@ export const wikiData = {
           "type": "person",
           "label": "赵良嗣",
           "subtitle": "人物",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1115
+            1115,
+            1118
           ]
         },
         {
@@ -24247,6 +27057,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:迈克尔·曼",
+          "type": "person",
+          "label": "迈克尔·曼",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1120
+          ]
+        },
+        {
           "id": "person:述律平",
           "type": "person",
           "label": "述律平",
@@ -24264,6 +27084,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1107
+          ]
+        },
+        {
+          "id": "person:邵青",
+          "type": "person",
+          "label": "邵青",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
           ]
         },
         {
@@ -24311,9 +27141,33 @@ export const wikiData = {
           "type": "person",
           "label": "郭药师",
           "subtitle": "人物",
+          "weight": 3,
+          "linkedEpisodeYears": [
+            1116,
+            1122,
+            1125
+          ]
+        },
+        {
+          "id": "person:金太宗",
+          "type": "person",
+          "label": "金太宗",
+          "subtitle": "人物",
+          "weight": 3,
+          "linkedEpisodeYears": [
+            1125,
+            1130,
+            1135
+          ]
+        },
+        {
+          "id": "person:金熙宗",
+          "type": "person",
+          "label": "金熙宗",
+          "subtitle": "人物",
           "weight": 1,
           "linkedEpisodeYears": [
-            1116
+            1135
           ]
         },
         {
@@ -24492,6 +27346,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:陈遘",
+          "type": "person",
+          "label": "陈遘",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1127
+          ]
+        },
+        {
           "id": "person:陶渊明",
           "type": "person",
           "label": "陶渊明",
@@ -24521,6 +27385,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1068
+          ]
+        },
+        {
+          "id": "person:韩世忠",
+          "type": "person",
+          "label": "韩世忠",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1131
           ]
         },
         {
@@ -24633,6 +27507,17 @@ export const wikiData = {
           ]
         },
         {
+          "id": "person:马扩",
+          "type": "person",
+          "label": "马扩",
+          "subtitle": "人物",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1122,
+            1128
+          ]
+        },
+        {
           "id": "person:马歇尔·麦克卢汉",
           "type": "person",
           "label": "马歇尔·麦克卢汉",
@@ -24640,6 +27525,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1110
+          ]
+        },
+        {
+          "id": "person:高俅",
+          "type": "person",
+          "label": "高俅",
+          "subtitle": "人物",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1135
           ]
         },
         {
@@ -24911,6 +27806,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:中亚",
+          "type": "place",
+          "label": "中亚",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1123
+          ]
+        },
+        {
           "id": "place:中京",
           "type": "place",
           "label": "中京",
@@ -24957,9 +27862,12 @@ export const wikiData = {
           "type": "place",
           "label": "中山府",
           "subtitle": "地点",
-          "weight": 1,
+          "weight": 4,
           "linkedEpisodeYears": [
-            1113
+            1113,
+            1119,
+            1126,
+            1127
           ]
         },
         {
@@ -25011,6 +27919,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1053
+          ]
+        },
+        {
+          "id": "place:五国城",
+          "type": "place",
+          "label": "五国城",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1135
           ]
         },
         {
@@ -25253,6 +28171,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:南阳",
+          "type": "place",
+          "label": "南阳",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1128
+          ]
+        },
+        {
           "id": "place:博洛尼亚",
           "type": "place",
           "label": "博洛尼亚",
@@ -25294,6 +28222,36 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:古北口",
+          "type": "place",
+          "label": "古北口",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1118
+          ]
+        },
+        {
+          "id": "place:可敦城",
+          "type": "place",
+          "label": "可敦城",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1123
+          ]
+        },
+        {
+          "id": "place:叶密立",
+          "type": "place",
+          "label": "叶密立",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1123
+          ]
+        },
+        {
           "id": "place:后晋",
           "type": "place",
           "label": "后晋",
@@ -25332,6 +28290,16 @@ export const wikiData = {
           "linkedEpisodeYears": [
             1054,
             1095
+          ]
+        },
+        {
+          "id": "place:和尚原",
+          "type": "place",
+          "label": "和尚原",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1131
           ]
         },
         {
@@ -25445,10 +28413,11 @@ export const wikiData = {
           "type": "place",
           "label": "大名府",
           "subtitle": "地点",
-          "weight": 2,
+          "weight": 3,
           "linkedEpisodeYears": [
             1017,
-            1042
+            1042,
+            1130
           ]
         },
         {
@@ -25496,9 +28465,11 @@ export const wikiData = {
           "type": "place",
           "label": "太原",
           "subtitle": "地点",
-          "weight": 1,
+          "weight": 3,
           "linkedEpisodeYears": [
-            1108
+            1108,
+            1126,
+            1127
           ]
         },
         {
@@ -25506,9 +28477,10 @@ export const wikiData = {
           "type": "place",
           "label": "夹山",
           "subtitle": "地点",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1116
+            1116,
+            1123
           ]
         },
         {
@@ -25596,9 +28568,10 @@ export const wikiData = {
           "type": "place",
           "label": "定州",
           "subtitle": "地点",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1113
+            1113,
+            1119
           ]
         },
         {
@@ -25639,6 +28612,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1016
+          ]
+        },
+        {
+          "id": "place:居庸关",
+          "type": "place",
+          "label": "居庸关",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1118
           ]
         },
         {
@@ -25754,16 +28737,6 @@ export const wikiData = {
           ]
         },
         {
-          "id": "place:平江府",
-          "type": "place",
-          "label": "平江府",
-          "subtitle": "地点",
-          "weight": 1,
-          "linkedEpisodeYears": [
-            1113
-          ]
-        },
-        {
           "id": "place:幽云十六州",
           "type": "place",
           "label": "幽云十六州",
@@ -25771,6 +28744,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1004
+          ]
+        },
+        {
+          "id": "place:幽燕",
+          "type": "place",
+          "label": "幽燕",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1122
           ]
         },
         {
@@ -25814,6 +28797,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:庆源府",
+          "type": "place",
+          "label": "庆源府",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1119
+          ]
+        },
+        {
           "id": "place:庐州",
           "type": "place",
           "label": "庐州",
@@ -25821,6 +28814,17 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1062
+          ]
+        },
+        {
+          "id": "place:应天府",
+          "type": "place",
+          "label": "应天府",
+          "subtitle": "地点",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1128,
+            1131
           ]
         },
         {
@@ -25854,11 +28858,21 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:开化县",
+          "type": "place",
+          "label": "开化县",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1133
+          ]
+        },
+        {
           "id": "place:开封",
           "type": "place",
           "label": "开封",
           "subtitle": "地点",
-          "weight": 70,
+          "weight": 83,
           "linkedEpisodeYears": [
             1000,
             1002,
@@ -25929,7 +28943,20 @@ export const wikiData = {
             1110,
             1111,
             1114,
-            1115
+            1115,
+            1117,
+            1120,
+            1121,
+            1124,
+            1125,
+            1126,
+            1127,
+            1128,
+            1129,
+            1131,
+            1132,
+            1134,
+            1135
           ]
         },
         {
@@ -26021,10 +29048,12 @@ export const wikiData = {
           "type": "place",
           "label": "扬州",
           "subtitle": "地点",
-          "weight": 2,
+          "weight": 4,
           "linkedEpisodeYears": [
             1055,
-            1064
+            1064,
+            1128,
+            1129
           ]
         },
         {
@@ -26114,13 +29143,20 @@ export const wikiData = {
           "type": "place",
           "label": "杭州",
           "subtitle": "地点",
-          "weight": 5,
+          "weight": 12,
           "linkedEpisodeYears": [
             1028,
             1049,
             1079,
             1089,
-            1114
+            1114,
+            1120,
+            1128,
+            1129,
+            1131,
+            1132,
+            1133,
+            1134
           ]
         },
         {
@@ -26271,6 +29307,19 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:江南",
+          "type": "place",
+          "label": "江南",
+          "subtitle": "地点",
+          "weight": 4,
+          "linkedEpisodeYears": [
+            1120,
+            1121,
+            1129,
+            1130
+          ]
+        },
+        {
           "id": "place:江宁",
           "type": "place",
           "label": "江宁",
@@ -26350,13 +29399,16 @@ export const wikiData = {
           "type": "place",
           "label": "河北",
           "subtitle": "地点",
-          "weight": 5,
+          "weight": 8,
           "linkedEpisodeYears": [
             1004,
             1005,
             1014,
             1043,
-            1061
+            1061,
+            1122,
+            1127,
+            1128
           ]
         },
         {
@@ -26409,6 +29461,17 @@ export const wikiData = {
             1000,
             1036,
             1038
+          ]
+        },
+        {
+          "id": "place:河间",
+          "type": "place",
+          "label": "河间",
+          "subtitle": "地点",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1126,
+            1127
           ]
         },
         {
@@ -26499,6 +29562,26 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:济南",
+          "type": "place",
+          "label": "济南",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1130
+          ]
+        },
+        {
+          "id": "place:浙江",
+          "type": "place",
+          "label": "浙江",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1121
+          ]
+        },
+        {
           "id": "place:海南",
           "type": "place",
           "label": "海南",
@@ -26534,6 +29617,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:淮南",
+          "type": "place",
+          "label": "淮南",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
+          ]
+        },
+        {
           "id": "place:淮河",
           "type": "place",
           "label": "淮河",
@@ -26551,6 +29644,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1083
+          ]
+        },
+        {
+          "id": "place:温州",
+          "type": "place",
+          "label": "温州",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1117
           ]
         },
         {
@@ -26588,13 +29691,15 @@ export const wikiData = {
           "type": "place",
           "label": "澶州",
           "subtitle": "地点",
-          "weight": 5,
+          "weight": 7,
           "linkedEpisodeYears": [
             1004,
             1005,
             1015,
             1032,
-            1048
+            1048,
+            1119,
+            1125
           ]
         },
         {
@@ -26628,13 +29733,37 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:燕云十六州",
+          "type": "place",
+          "label": "燕云十六州",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1118
+          ]
+        },
+        {
           "id": "place:燕京",
           "type": "place",
           "label": "燕京",
           "subtitle": "地点",
+          "weight": 5,
+          "linkedEpisodeYears": [
+            1116,
+            1118,
+            1119,
+            1122,
+            1125
+          ]
+        },
+        {
+          "id": "place:燕山",
+          "type": "place",
+          "label": "燕山",
+          "subtitle": "地点",
           "weight": 1,
           "linkedEpisodeYears": [
-            1116
+            1135
           ]
         },
         {
@@ -26784,6 +29913,17 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:绍兴",
+          "type": "place",
+          "label": "绍兴",
+          "subtitle": "地点",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1131,
+            1132
+          ]
+        },
+        {
           "id": "place:绥州",
           "type": "place",
           "label": "绥州",
@@ -26814,6 +29954,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:罗马帝国",
+          "type": "place",
+          "label": "罗马帝国",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1133
+          ]
+        },
+        {
           "id": "place:翰林院",
           "type": "place",
           "label": "翰林院",
@@ -26838,9 +29988,10 @@ export const wikiData = {
           "type": "place",
           "label": "艮岳",
           "subtitle": "地点",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1109
+            1109,
+            1117
           ]
         },
         {
@@ -26858,11 +30009,13 @@ export const wikiData = {
           "type": "place",
           "label": "苏州",
           "subtitle": "地点",
-          "weight": 3,
+          "weight": 5,
           "linkedEpisodeYears": [
             1049,
             1059,
-            1113
+            1113,
+            1121,
+            1133
           ]
         },
         {
@@ -26956,6 +30109,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:虎思斡耳朵",
+          "type": "place",
+          "label": "虎思斡耳朵",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1123
+          ]
+        },
+        {
           "id": "place:蜀地",
           "type": "place",
           "label": "蜀地",
@@ -26977,13 +30140,24 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:衢州",
+          "type": "place",
+          "label": "衢州",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1133
+          ]
+        },
+        {
           "id": "place:襄阳",
           "type": "place",
           "label": "襄阳",
           "subtitle": "地点",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1029
+            1029,
+            1134
           ]
         },
         {
@@ -27105,6 +30279,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:赵州",
+          "type": "place",
+          "label": "赵州",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1119
+          ]
+        },
+        {
           "id": "place:辽",
           "type": "place",
           "label": "辽",
@@ -27181,6 +30365,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:镇江",
+          "type": "place",
+          "label": "镇江",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1132
+          ]
+        },
+        {
           "id": "place:镇江府",
           "type": "place",
           "label": "镇江府",
@@ -27199,6 +30393,16 @@ export const wikiData = {
           "linkedEpisodeYears": [
             1046,
             1114
+          ]
+        },
+        {
+          "id": "place:长江",
+          "type": "place",
+          "label": "长江",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1129
           ]
         },
         {
@@ -27256,10 +30460,11 @@ export const wikiData = {
           "type": "place",
           "label": "雁门关",
           "subtitle": "地点",
-          "weight": 2,
+          "weight": 3,
           "linkedEpisodeYears": [
             1014,
-            1053
+            1053,
+            1125
           ]
         },
         {
@@ -27312,9 +30517,20 @@ export const wikiData = {
           "type": "place",
           "label": "青州",
           "subtitle": "地点",
+          "weight": 2,
+          "linkedEpisodeYears": [
+            1067,
+            1134
+          ]
+        },
+        {
+          "id": "place:青溪县",
+          "type": "place",
+          "label": "青溪县",
+          "subtitle": "地点",
           "weight": 1,
           "linkedEpisodeYears": [
-            1067
+            1120
           ]
         },
         {
@@ -27325,6 +30541,16 @@ export const wikiData = {
           "weight": 1,
           "linkedEpisodeYears": [
             1099
+          ]
+        },
+        {
+          "id": "place:韩州",
+          "type": "place",
+          "label": "韩州",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1135
           ]
         },
         {
@@ -27419,6 +30645,16 @@ export const wikiData = {
           ]
         },
         {
+          "id": "place:黄天荡",
+          "type": "place",
+          "label": "黄天荡",
+          "subtitle": "地点",
+          "weight": 1,
+          "linkedEpisodeYears": [
+            1130
+          ]
+        },
+        {
           "id": "place:黄州",
           "type": "place",
           "label": "黄州",
@@ -27435,9 +30671,10 @@ export const wikiData = {
           "type": "place",
           "label": "黄河",
           "subtitle": "地点",
-          "weight": 1,
+          "weight": 2,
           "linkedEpisodeYears": [
-            1078
+            1078,
+            1126
           ]
         },
         {
@@ -27495,7 +30732,7 @@ export const wikiData = {
           "type": "theme",
           "label": "人物命运",
           "subtitle": "从个人处境进入时代，理解选择、性格、制度和偶然性怎样共同作用。",
-          "weight": 65,
+          "weight": 73,
           "linkedEpisodeYears": [
             1000,
             1002,
@@ -27561,7 +30798,15 @@ export const wikiData = {
             1110,
             1111,
             1112,
-            1113
+            1113,
+            1123,
+            1124,
+            1127,
+            1128,
+            1130,
+            1131,
+            1134,
+            1135
           ]
         },
         {
@@ -27569,7 +30814,7 @@ export const wikiData = {
           "type": "theme",
           "label": "制度演化",
           "subtitle": "追踪国家能力、法律、选官、财政、地方治理和知识制度如何在具体难题中变化。",
-          "weight": 106,
+          "weight": 117,
           "linkedEpisodeYears": [
             1000,
             1001,
@@ -27676,7 +30921,18 @@ export const wikiData = {
             1113,
             1114,
             1115,
-            1116
+            1116,
+            1117,
+            1119,
+            1120,
+            1121,
+            1122,
+            1124,
+            1125,
+            1126,
+            1129,
+            1132,
+            1133
           ]
         },
         {
@@ -27684,7 +30940,7 @@ export const wikiData = {
           "type": "theme",
           "label": "文明碰撞",
           "subtitle": "连接辽宋关系、欧亚世界、宗教贸易、战争交流与多元治理。",
-          "weight": 58,
+          "weight": 65,
           "linkedEpisodeYears": [
             1004,
             1005,
@@ -27743,7 +30999,14 @@ export const wikiData = {
             1113,
             1114,
             1115,
-            1116
+            1116,
+            1118,
+            1122,
+            1123,
+            1125,
+            1127,
+            1130,
+            1133
           ]
         },
         {
@@ -27751,7 +31014,7 @@ export const wikiData = {
           "type": "theme",
           "label": "权力交接",
           "subtitle": "观察皇权、君臣关系、合法性、党争与责任结构如何塑造政治选择。",
-          "weight": 43,
+          "weight": 56,
           "linkedEpisodeYears": [
             1000,
             1001,
@@ -27795,7 +31058,20 @@ export const wikiData = {
             1113,
             1114,
             1115,
-            1116
+            1116,
+            1117,
+            1118,
+            1119,
+            1121,
+            1124,
+            1126,
+            1127,
+            1128,
+            1129,
+            1130,
+            1131,
+            1132,
+            1135
           ]
         }
       ],
@@ -29559,9 +32835,9 @@ export const wikiData = {
           "type": "mentions_institution"
         },
         {
-          "id": "episode:1015|mentions_institution|institution:宰相",
+          "id": "episode:1015|mentions_institution|institution:宰相制度",
           "source": "episode:1015",
-          "target": "institution:宰相",
+          "target": "institution:宰相制度",
           "type": "mentions_institution"
         },
         {
@@ -30243,9 +33519,9 @@ export const wikiData = {
           "type": "mentions_institution"
         },
         {
-          "id": "episode:1021|mentions_institution|institution:宰相",
+          "id": "episode:1021|mentions_institution|institution:宰相制度",
           "source": "episode:1021",
-          "target": "institution:宰相",
+          "target": "institution:宰相制度",
           "type": "mentions_institution"
         },
         {
@@ -30375,9 +33651,9 @@ export const wikiData = {
           "type": "mentions_event"
         },
         {
-          "id": "episode:1022|mentions_institution|institution:宰相",
+          "id": "episode:1022|mentions_institution|institution:宰相制度",
           "source": "episode:1022",
-          "target": "institution:宰相",
+          "target": "institution:宰相制度",
           "type": "mentions_institution"
         },
         {
@@ -42813,6 +46089,12 @@ export const wikiData = {
           "type": "mentions_person"
         },
         {
+          "id": "episode:1110|mentions_person|person:宋高宗",
+          "source": "episode:1110",
+          "target": "person:宋高宗",
+          "type": "mentions_person"
+        },
+        {
           "id": "episode:1110|mentions_person|person:章惇",
           "source": "episode:1110",
           "target": "person:章惇",
@@ -42834,12 +46116,6 @@ export const wikiData = {
           "id": "episode:1110|mentions_person|person:詹姆斯·斯科特",
           "source": "episode:1110",
           "target": "person:詹姆斯·斯科特",
-          "type": "mentions_person"
-        },
-        {
-          "id": "episode:1110|mentions_person|person:赵构",
-          "source": "episode:1110",
-          "target": "person:赵构",
           "type": "mentions_person"
         },
         {
@@ -43539,12 +46815,6 @@ export const wikiData = {
           "type": "mentions_place"
         },
         {
-          "id": "episode:1113|mentions_place|place:平江府",
-          "source": "episode:1113",
-          "target": "place:平江府",
-          "type": "mentions_place"
-        },
-        {
           "id": "episode:1113|mentions_place|place:润州",
           "source": "episode:1113",
           "target": "place:润州",
@@ -43881,9 +47151,9 @@ export const wikiData = {
           "type": "mentions_event"
         },
         {
-          "id": "episode:1115|mentions_event|event:靖康之耻",
+          "id": "episode:1115|mentions_event|event:靖康之变",
           "source": "episode:1115",
-          "target": "event:靖康之耻",
+          "target": "event:靖康之变",
           "type": "mentions_event"
         },
         {
@@ -44281,6 +47551,2760 @@ export const wikiData = {
           "source": "episode:1116",
           "target": "episode:1115",
           "type": "related_episode"
+        },
+        {
+          "id": "episode:1117|has_theme|theme:制度演化",
+          "source": "episode:1117",
+          "target": "theme:制度演化",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1117|has_theme|theme:权力交接",
+          "source": "episode:1117",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1117|mentions_event|event:徽宗受封教主道君皇帝",
+          "source": "episode:1117",
+          "target": "event:徽宗受封教主道君皇帝",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1117|mentions_event|event:林灵素讲经",
+          "source": "episode:1117",
+          "target": "event:林灵素讲经",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1117|mentions_event|event:艮岳兴建",
+          "source": "episode:1117",
+          "target": "event:艮岳兴建",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1117|mentions_institution|institution:佛教",
+          "source": "episode:1117",
+          "target": "institution:佛教",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1117|mentions_institution|institution:受箓",
+          "source": "episode:1117",
+          "target": "institution:受箓",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1117|mentions_institution|institution:道录院",
+          "source": "episode:1117",
+          "target": "institution:道录院",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1117|mentions_institution|institution:道教",
+          "source": "episode:1117",
+          "target": "institution:道教",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1117|mentions_person|person:宋徽宗",
+          "source": "episode:1117",
+          "target": "person:宋徽宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1117|mentions_person|person:宋真宗",
+          "source": "episode:1117",
+          "target": "person:宋真宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1117|mentions_person|person:富兰克林",
+          "source": "episode:1117",
+          "target": "person:富兰克林",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1117|mentions_person|person:林灵素",
+          "source": "episode:1117",
+          "target": "person:林灵素",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1117|mentions_person|person:蔡京",
+          "source": "episode:1117",
+          "target": "person:蔡京",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1117|mentions_place|place:开封",
+          "source": "episode:1117",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1117|mentions_place|place:温州",
+          "source": "episode:1117",
+          "target": "place:温州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1117|mentions_place|place:艮岳",
+          "source": "episode:1117",
+          "target": "place:艮岳",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1117|related_episode|episode:1008",
+          "source": "episode:1117",
+          "target": "episode:1008",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1117|related_episode|episode:1109",
+          "source": "episode:1117",
+          "target": "episode:1109",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1117|related_episode|episode:1113",
+          "source": "episode:1117",
+          "target": "episode:1113",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1117|related_episode|episode:1121",
+          "source": "episode:1117",
+          "target": "episode:1121",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1117|related_episode|episode:1135",
+          "source": "episode:1117",
+          "target": "episode:1135",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1118|has_theme|theme:文明碰撞",
+          "source": "episode:1118",
+          "target": "theme:文明碰撞",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1118|has_theme|theme:权力交接",
+          "source": "episode:1118",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1118|mentions_event|event:宋军攻燕京",
+          "source": "episode:1118",
+          "target": "event:宋军攻燕京",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1118|mentions_event|event:宋金联合攻辽",
+          "source": "episode:1118",
+          "target": "event:宋金联合攻辽",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1118|mentions_institution|institution:岁币",
+          "source": "episode:1118",
+          "target": "institution:岁币",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1118|mentions_institution|institution:海上之盟",
+          "source": "episode:1118",
+          "target": "institution:海上之盟",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1118|mentions_person|person:宋徽宗",
+          "source": "episode:1118",
+          "target": "person:宋徽宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1118|mentions_person|person:种师道",
+          "source": "episode:1118",
+          "target": "person:种师道",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1118|mentions_person|person:童贯",
+          "source": "episode:1118",
+          "target": "person:童贯",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1118|mentions_person|person:耶律淳",
+          "source": "episode:1118",
+          "target": "person:耶律淳",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1118|mentions_person|person:赵良嗣",
+          "source": "episode:1118",
+          "target": "person:赵良嗣",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1118|mentions_place|place:古北口",
+          "source": "episode:1118",
+          "target": "place:古北口",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1118|mentions_place|place:居庸关",
+          "source": "episode:1118",
+          "target": "place:居庸关",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1118|mentions_place|place:燕云十六州",
+          "source": "episode:1118",
+          "target": "place:燕云十六州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1118|mentions_place|place:燕京",
+          "source": "episode:1118",
+          "target": "place:燕京",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1118|related_episode|episode:1005",
+          "source": "episode:1118",
+          "target": "episode:1005",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1118|related_episode|episode:1108",
+          "source": "episode:1118",
+          "target": "episode:1108",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1118|related_episode|episode:1115",
+          "source": "episode:1118",
+          "target": "episode:1115",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1118|related_episode|episode:1116",
+          "source": "episode:1118",
+          "target": "episode:1116",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1118|related_episode|episode:1122",
+          "source": "episode:1118",
+          "target": "episode:1122",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1118|related_episode|episode:1125",
+          "source": "episode:1118",
+          "target": "episode:1125",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1119|has_theme|theme:制度演化",
+          "source": "episode:1119",
+          "target": "theme:制度演化",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1119|has_theme|theme:权力交接",
+          "source": "episode:1119",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1119|mentions_event|event:定州升中山府",
+          "source": "episode:1119",
+          "target": "event:定州升中山府",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1119|mentions_event|event:收复燕京",
+          "source": "episode:1119",
+          "target": "event:收复燕京",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1119|mentions_event|event:赵州升庆源府",
+          "source": "episode:1119",
+          "target": "event:赵州升庆源府",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1119|mentions_institution|institution:建节升府",
+          "source": "episode:1119",
+          "target": "institution:建节升府",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1119|mentions_institution|institution:皇位继承",
+          "source": "episode:1119",
+          "target": "institution:皇位继承",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1119|mentions_person|person:卡拉卡拉",
+          "source": "episode:1119",
+          "target": "person:卡拉卡拉",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1119|mentions_person|person:宋徽宗",
+          "source": "episode:1119",
+          "target": "person:宋徽宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1119|mentions_person|person:宋钦宗",
+          "source": "episode:1119",
+          "target": "person:宋钦宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1119|mentions_person|person:岳飞",
+          "source": "episode:1119",
+          "target": "person:岳飞",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1119|mentions_person|person:童贯",
+          "source": "episode:1119",
+          "target": "person:童贯",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1119|mentions_place|place:中山府",
+          "source": "episode:1119",
+          "target": "place:中山府",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1119|mentions_place|place:定州",
+          "source": "episode:1119",
+          "target": "place:定州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1119|mentions_place|place:庆源府",
+          "source": "episode:1119",
+          "target": "place:庆源府",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1119|mentions_place|place:澶州",
+          "source": "episode:1119",
+          "target": "place:澶州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1119|mentions_place|place:燕京",
+          "source": "episode:1119",
+          "target": "place:燕京",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1119|mentions_place|place:赵州",
+          "source": "episode:1119",
+          "target": "place:赵州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1119|related_episode|episode:1005",
+          "source": "episode:1119",
+          "target": "episode:1005",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1119|related_episode|episode:1109",
+          "source": "episode:1119",
+          "target": "episode:1109",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1119|related_episode|episode:1117",
+          "source": "episode:1119",
+          "target": "episode:1117",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1119|related_episode|episode:1118",
+          "source": "episode:1119",
+          "target": "episode:1118",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1119|related_episode|episode:1122",
+          "source": "episode:1119",
+          "target": "episode:1122",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1120|has_theme|theme:制度演化",
+          "source": "episode:1120",
+          "target": "theme:制度演化",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1120|mentions_event|event:方腊起义",
+          "source": "episode:1120",
+          "target": "event:方腊起义",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1120|mentions_event|event:杭州失陷",
+          "source": "episode:1120",
+          "target": "event:杭州失陷",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1120|mentions_institution|institution:买扑",
+          "source": "episode:1120",
+          "target": "institution:买扑",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1120|mentions_institution|institution:差役",
+          "source": "episode:1120",
+          "target": "institution:差役",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1120|mentions_institution|institution:常备军",
+          "source": "episode:1120",
+          "target": "institution:常备军",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1120|mentions_institution|institution:盐钞",
+          "source": "episode:1120",
+          "target": "institution:盐钞",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1120|mentions_person|person:宋徽宗",
+          "source": "episode:1120",
+          "target": "person:宋徽宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1120|mentions_person|person:方腊",
+          "source": "episode:1120",
+          "target": "person:方腊",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1120|mentions_person|person:朱熹",
+          "source": "episode:1120",
+          "target": "person:朱熹",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1120|mentions_person|person:蔡京",
+          "source": "episode:1120",
+          "target": "person:蔡京",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1120|mentions_person|person:迈克尔·曼",
+          "source": "episode:1120",
+          "target": "person:迈克尔·曼",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1120|mentions_place|place:开封",
+          "source": "episode:1120",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1120|mentions_place|place:杭州",
+          "source": "episode:1120",
+          "target": "place:杭州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1120|mentions_place|place:江南",
+          "source": "episode:1120",
+          "target": "place:江南",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1120|mentions_place|place:青溪县",
+          "source": "episode:1120",
+          "target": "place:青溪县",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1120|related_episode|episode:1026",
+          "source": "episode:1120",
+          "target": "episode:1026",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1120|related_episode|episode:1061",
+          "source": "episode:1120",
+          "target": "episode:1061",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1120|related_episode|episode:1072",
+          "source": "episode:1120",
+          "target": "episode:1072",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1120|related_episode|episode:1114",
+          "source": "episode:1120",
+          "target": "episode:1114",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1120|related_episode|episode:1121",
+          "source": "episode:1120",
+          "target": "episode:1121",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1120|related_episode|episode:1127",
+          "source": "episode:1120",
+          "target": "episode:1127",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1121|has_theme|theme:制度演化",
+          "source": "episode:1121",
+          "target": "theme:制度演化",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1121|has_theme|theme:权力交接",
+          "source": "episode:1121",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1121|mentions_event|event:恢复花石纲",
+          "source": "episode:1121",
+          "target": "event:恢复花石纲",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1121|mentions_event|event:方腊起义",
+          "source": "episode:1121",
+          "target": "event:方腊起义",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1121|mentions_institution|institution:应奉司",
+          "source": "episode:1121",
+          "target": "institution:应奉司",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1121|mentions_institution|institution:应奉局",
+          "source": "episode:1121",
+          "target": "institution:应奉局",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1121|mentions_institution|institution:花石纲",
+          "source": "episode:1121",
+          "target": "institution:花石纲",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1121|mentions_person|person:宋徽宗",
+          "source": "episode:1121",
+          "target": "person:宋徽宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1121|mentions_person|person:方腊",
+          "source": "episode:1121",
+          "target": "person:方腊",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1121|mentions_person|person:朱勔",
+          "source": "episode:1121",
+          "target": "person:朱勔",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1121|mentions_person|person:王黼",
+          "source": "episode:1121",
+          "target": "person:王黼",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1121|mentions_person|person:童贯",
+          "source": "episode:1121",
+          "target": "person:童贯",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1121|mentions_person|person:蔡京",
+          "source": "episode:1121",
+          "target": "person:蔡京",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1121|mentions_place|place:开封",
+          "source": "episode:1121",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1121|mentions_place|place:江南",
+          "source": "episode:1121",
+          "target": "place:江南",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1121|mentions_place|place:浙江",
+          "source": "episode:1121",
+          "target": "place:浙江",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1121|mentions_place|place:苏州",
+          "source": "episode:1121",
+          "target": "place:苏州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1121|related_episode|episode:1009",
+          "source": "episode:1121",
+          "target": "episode:1009",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1121|related_episode|episode:1108",
+          "source": "episode:1121",
+          "target": "episode:1108",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1121|related_episode|episode:1109",
+          "source": "episode:1121",
+          "target": "episode:1109",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1121|related_episode|episode:1117",
+          "source": "episode:1121",
+          "target": "episode:1117",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1121|related_episode|episode:1120",
+          "source": "episode:1121",
+          "target": "episode:1120",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1121|related_episode|episode:1135",
+          "source": "episode:1121",
+          "target": "episode:1135",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1122|has_theme|theme:制度演化",
+          "source": "episode:1122",
+          "target": "theme:制度演化",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1122|has_theme|theme:文明碰撞",
+          "source": "episode:1122",
+          "target": "theme:文明碰撞",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1122|mentions_event|event:宋军攻燕京",
+          "source": "episode:1122",
+          "target": "event:宋军攻燕京",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1122|mentions_event|event:郭药师降宋",
+          "source": "episode:1122",
+          "target": "event:郭药师降宋",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1122|mentions_institution|institution:常胜军",
+          "source": "episode:1122",
+          "target": "institution:常胜军",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1122|mentions_institution|institution:科举",
+          "source": "episode:1122",
+          "target": "institution:科举",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1122|mentions_person|person:宋徽宗",
+          "source": "episode:1122",
+          "target": "person:宋徽宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1122|mentions_person|person:李处温",
+          "source": "episode:1122",
+          "target": "person:李处温",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1122|mentions_person|person:王介儒",
+          "source": "episode:1122",
+          "target": "person:王介儒",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1122|mentions_person|person:童贯",
+          "source": "episode:1122",
+          "target": "person:童贯",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1122|mentions_person|person:郭药师",
+          "source": "episode:1122",
+          "target": "person:郭药师",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1122|mentions_person|person:马扩",
+          "source": "episode:1122",
+          "target": "person:马扩",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1122|mentions_place|place:幽燕",
+          "source": "episode:1122",
+          "target": "place:幽燕",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1122|mentions_place|place:河北",
+          "source": "episode:1122",
+          "target": "place:河北",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1122|mentions_place|place:燕京",
+          "source": "episode:1122",
+          "target": "place:燕京",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1122|related_episode|episode:1007",
+          "source": "episode:1122",
+          "target": "episode:1007",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1122|related_episode|episode:1116",
+          "source": "episode:1122",
+          "target": "episode:1116",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1122|related_episode|episode:1118",
+          "source": "episode:1122",
+          "target": "episode:1118",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1122|related_episode|episode:1119",
+          "source": "episode:1122",
+          "target": "episode:1119",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1122|related_episode|episode:1125",
+          "source": "episode:1122",
+          "target": "episode:1125",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1122|related_episode|episode:1130",
+          "source": "episode:1122",
+          "target": "episode:1130",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1123|has_theme|theme:人物命运",
+          "source": "episode:1123",
+          "target": "theme:人物命运",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1123|has_theme|theme:文明碰撞",
+          "source": "episode:1123",
+          "target": "theme:文明碰撞",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1123|mentions_event|event:卡特万之战",
+          "source": "episode:1123",
+          "target": "event:卡特万之战",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1123|mentions_event|event:耶律大石西行",
+          "source": "episode:1123",
+          "target": "event:耶律大石西行",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1123|mentions_event|event:西辽建立",
+          "source": "episode:1123",
+          "target": "event:西辽建立",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1123|mentions_institution|institution:南北面官制",
+          "source": "episode:1123",
+          "target": "institution:南北面官制",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1123|mentions_institution|institution:因俗而治",
+          "source": "episode:1123",
+          "target": "institution:因俗而治",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1123|mentions_person|person:天祚帝",
+          "source": "episode:1123",
+          "target": "person:天祚帝",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1123|mentions_person|person:毕勒哥",
+          "source": "episode:1123",
+          "target": "person:毕勒哥",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1123|mentions_person|person:耶律大石",
+          "source": "episode:1123",
+          "target": "person:耶律大石",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1123|mentions_person|person:耶律淳",
+          "source": "episode:1123",
+          "target": "person:耶律淳",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1123|mentions_place|place:中亚",
+          "source": "episode:1123",
+          "target": "place:中亚",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1123|mentions_place|place:可敦城",
+          "source": "episode:1123",
+          "target": "place:可敦城",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1123|mentions_place|place:叶密立",
+          "source": "episode:1123",
+          "target": "place:叶密立",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1123|mentions_place|place:夹山",
+          "source": "episode:1123",
+          "target": "place:夹山",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1123|mentions_place|place:虎思斡耳朵",
+          "source": "episode:1123",
+          "target": "place:虎思斡耳朵",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1123|related_episode|episode:1007",
+          "source": "episode:1123",
+          "target": "episode:1007",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1123|related_episode|episode:1027",
+          "source": "episode:1123",
+          "target": "episode:1027",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1123|related_episode|episode:1047",
+          "source": "episode:1123",
+          "target": "episode:1047",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1123|related_episode|episode:1115",
+          "source": "episode:1123",
+          "target": "episode:1115",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1123|related_episode|episode:1116",
+          "source": "episode:1123",
+          "target": "episode:1116",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1123|related_episode|episode:1122",
+          "source": "episode:1123",
+          "target": "episode:1122",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1124|has_theme|theme:人物命运",
+          "source": "episode:1124",
+          "target": "theme:人物命运",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1124|has_theme|theme:制度演化",
+          "source": "episode:1124",
+          "target": "theme:制度演化",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1124|has_theme|theme:权力交接",
+          "source": "episode:1124",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1124|mentions_event|event:王安石变法",
+          "source": "episode:1124",
+          "target": "event:王安石变法",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1124|mentions_event|event:蔡京第四次拜相",
+          "source": "episode:1124",
+          "target": "event:蔡京第四次拜相",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1124|mentions_institution|institution:免役法",
+          "source": "episode:1124",
+          "target": "institution:免役法",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1124|mentions_institution|institution:宰相制度",
+          "source": "episode:1124",
+          "target": "institution:宰相制度",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1124|mentions_institution|institution:新旧党争",
+          "source": "episode:1124",
+          "target": "institution:新旧党争",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1124|mentions_person|person:司马光",
+          "source": "episode:1124",
+          "target": "person:司马光",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1124|mentions_person|person:宋徽宗",
+          "source": "episode:1124",
+          "target": "person:宋徽宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1124|mentions_person|person:宋神宗",
+          "source": "episode:1124",
+          "target": "person:宋神宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1124|mentions_person|person:王安石",
+          "source": "episode:1124",
+          "target": "person:王安石",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1124|mentions_person|person:王黼",
+          "source": "episode:1124",
+          "target": "person:王黼",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1124|mentions_person|person:章惇",
+          "source": "episode:1124",
+          "target": "person:章惇",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1124|mentions_person|person:蔡京",
+          "source": "episode:1124",
+          "target": "person:蔡京",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1124|mentions_person|person:蔡确",
+          "source": "episode:1124",
+          "target": "person:蔡确",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1124|mentions_place|place:开封",
+          "source": "episode:1124",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1124|related_episode|episode:1016",
+          "source": "episode:1124",
+          "target": "episode:1016",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1124|related_episode|episode:1069",
+          "source": "episode:1124",
+          "target": "episode:1069",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1124|related_episode|episode:1074",
+          "source": "episode:1124",
+          "target": "episode:1074",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1124|related_episode|episode:1103",
+          "source": "episode:1124",
+          "target": "episode:1103",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1124|related_episode|episode:1109",
+          "source": "episode:1124",
+          "target": "episode:1109",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1124|related_episode|episode:1121",
+          "source": "episode:1124",
+          "target": "episode:1121",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1124|related_episode|episode:1135",
+          "source": "episode:1124",
+          "target": "episode:1135",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1125|has_theme|theme:制度演化",
+          "source": "episode:1125",
+          "target": "theme:制度演化",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1125|has_theme|theme:文明碰撞",
+          "source": "episode:1125",
+          "target": "theme:文明碰撞",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1125|mentions_event|event:张觉事件",
+          "source": "episode:1125",
+          "target": "event:张觉事件",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1125|mentions_event|event:澶渊之盟",
+          "source": "episode:1125",
+          "target": "event:澶渊之盟",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1125|mentions_event|event:辽朝灭亡",
+          "source": "episode:1125",
+          "target": "event:辽朝灭亡",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1125|mentions_event|event:金军南下",
+          "source": "episode:1125",
+          "target": "event:金军南下",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1125|mentions_institution|institution:岁币",
+          "source": "episode:1125",
+          "target": "institution:岁币",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1125|mentions_institution|institution:常胜军",
+          "source": "episode:1125",
+          "target": "institution:常胜军",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1125|mentions_person|person:刘彦宗",
+          "source": "episode:1125",
+          "target": "person:刘彦宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1125|mentions_person|person:天祚帝",
+          "source": "episode:1125",
+          "target": "person:天祚帝",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1125|mentions_person|person:宋徽宗",
+          "source": "episode:1125",
+          "target": "person:宋徽宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1125|mentions_person|person:宋真宗",
+          "source": "episode:1125",
+          "target": "person:宋真宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1125|mentions_person|person:完颜宗翰",
+          "source": "episode:1125",
+          "target": "person:完颜宗翰",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1125|mentions_person|person:张觉",
+          "source": "episode:1125",
+          "target": "person:张觉",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1125|mentions_person|person:郭药师",
+          "source": "episode:1125",
+          "target": "person:郭药师",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1125|mentions_person|person:金太宗",
+          "source": "episode:1125",
+          "target": "person:金太宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1125|mentions_place|place:开封",
+          "source": "episode:1125",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1125|mentions_place|place:澶州",
+          "source": "episode:1125",
+          "target": "place:澶州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1125|mentions_place|place:燕京",
+          "source": "episode:1125",
+          "target": "place:燕京",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1125|mentions_place|place:雁门关",
+          "source": "episode:1125",
+          "target": "place:雁门关",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1125|related_episode|episode:1005",
+          "source": "episode:1125",
+          "target": "episode:1005",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1125|related_episode|episode:1115",
+          "source": "episode:1125",
+          "target": "episode:1115",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1125|related_episode|episode:1118",
+          "source": "episode:1125",
+          "target": "episode:1118",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1125|related_episode|episode:1122",
+          "source": "episode:1125",
+          "target": "episode:1122",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1125|related_episode|episode:1126",
+          "source": "episode:1125",
+          "target": "episode:1126",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1125|related_episode|episode:1127",
+          "source": "episode:1125",
+          "target": "episode:1127",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1125|related_episode|episode:1130",
+          "source": "episode:1125",
+          "target": "episode:1130",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1126|has_theme|theme:制度演化",
+          "source": "episode:1126",
+          "target": "theme:制度演化",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1126|has_theme|theme:权力交接",
+          "source": "episode:1126",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1126|mentions_event|event:宋徽宗禅位",
+          "source": "episode:1126",
+          "target": "event:宋徽宗禅位",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1126|mentions_event|event:开封保卫战",
+          "source": "episode:1126",
+          "target": "event:开封保卫战",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1126|mentions_event|event:金军南下",
+          "source": "episode:1126",
+          "target": "event:金军南下",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1126|mentions_event|event:靖康之变",
+          "source": "episode:1126",
+          "target": "event:靖康之变",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1126|mentions_institution|institution:兵部",
+          "source": "episode:1126",
+          "target": "institution:兵部",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1126|mentions_institution|institution:军器监",
+          "source": "episode:1126",
+          "target": "institution:军器监",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1126|mentions_institution|institution:枢密院",
+          "source": "episode:1126",
+          "target": "institution:枢密院",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1126|mentions_institution|institution:禅让",
+          "source": "episode:1126",
+          "target": "institution:禅让",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1126|mentions_person|person:吴敏",
+          "source": "episode:1126",
+          "target": "person:吴敏",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1126|mentions_person|person:宋徽宗",
+          "source": "episode:1126",
+          "target": "person:宋徽宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1126|mentions_person|person:宋钦宗",
+          "source": "episode:1126",
+          "target": "person:宋钦宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1126|mentions_person|person:李纲",
+          "source": "episode:1126",
+          "target": "person:李纲",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1126|mentions_person|person:王夫之",
+          "source": "episode:1126",
+          "target": "person:王夫之",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1126|mentions_person|person:耿南仲",
+          "source": "episode:1126",
+          "target": "person:耿南仲",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1126|mentions_place|place:中山府",
+          "source": "episode:1126",
+          "target": "place:中山府",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1126|mentions_place|place:太原",
+          "source": "episode:1126",
+          "target": "place:太原",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1126|mentions_place|place:开封",
+          "source": "episode:1126",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1126|mentions_place|place:河间",
+          "source": "episode:1126",
+          "target": "place:河间",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1126|mentions_place|place:黄河",
+          "source": "episode:1126",
+          "target": "place:黄河",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1126|related_episode|episode:1000",
+          "source": "episode:1126",
+          "target": "episode:1000",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1126|related_episode|episode:1100",
+          "source": "episode:1126",
+          "target": "episode:1100",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1126|related_episode|episode:1124",
+          "source": "episode:1126",
+          "target": "episode:1124",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1126|related_episode|episode:1125",
+          "source": "episode:1126",
+          "target": "episode:1125",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1126|related_episode|episode:1127",
+          "source": "episode:1126",
+          "target": "episode:1127",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1126|related_episode|episode:1128",
+          "source": "episode:1126",
+          "target": "episode:1128",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1126|related_episode|episode:1131",
+          "source": "episode:1126",
+          "target": "episode:1131",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1127|has_theme|theme:人物命运",
+          "source": "episode:1127",
+          "target": "theme:人物命运",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1127|has_theme|theme:文明碰撞",
+          "source": "episode:1127",
+          "target": "theme:文明碰撞",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1127|has_theme|theme:权力交接",
+          "source": "episode:1127",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1127|mentions_event|event:开封保卫战",
+          "source": "episode:1127",
+          "target": "event:开封保卫战",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1127|mentions_event|event:徽钦二帝北迁",
+          "source": "episode:1127",
+          "target": "event:徽钦二帝北迁",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1127|mentions_event|event:靖康之变",
+          "source": "episode:1127",
+          "target": "event:靖康之变",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1127|mentions_institution|institution:人质",
+          "source": "episode:1127",
+          "target": "institution:人质",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1127|mentions_institution|institution:割地赔款",
+          "source": "episode:1127",
+          "target": "institution:割地赔款",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1127|mentions_person|person:宋徽宗",
+          "source": "episode:1127",
+          "target": "person:宋徽宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1127|mentions_person|person:宋钦宗",
+          "source": "episode:1127",
+          "target": "person:宋钦宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1127|mentions_person|person:完颜宗翰",
+          "source": "episode:1127",
+          "target": "person:完颜宗翰",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1127|mentions_person|person:种师道",
+          "source": "episode:1127",
+          "target": "person:种师道",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1127|mentions_person|person:陈遘",
+          "source": "episode:1127",
+          "target": "person:陈遘",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1127|mentions_place|place:中山府",
+          "source": "episode:1127",
+          "target": "place:中山府",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1127|mentions_place|place:太原",
+          "source": "episode:1127",
+          "target": "place:太原",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1127|mentions_place|place:开封",
+          "source": "episode:1127",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1127|mentions_place|place:河北",
+          "source": "episode:1127",
+          "target": "place:河北",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1127|mentions_place|place:河间",
+          "source": "episode:1127",
+          "target": "place:河间",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1127|related_episode|episode:1005",
+          "source": "episode:1127",
+          "target": "episode:1005",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1127|related_episode|episode:1118",
+          "source": "episode:1127",
+          "target": "episode:1118",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1127|related_episode|episode:1125",
+          "source": "episode:1127",
+          "target": "episode:1125",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1127|related_episode|episode:1126",
+          "source": "episode:1127",
+          "target": "episode:1126",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1127|related_episode|episode:1128",
+          "source": "episode:1127",
+          "target": "episode:1128",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1127|related_episode|episode:1131",
+          "source": "episode:1127",
+          "target": "episode:1131",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1127|related_episode|episode:1135",
+          "source": "episode:1127",
+          "target": "episode:1135",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1128|has_theme|theme:人物命运",
+          "source": "episode:1128",
+          "target": "theme:人物命运",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1128|has_theme|theme:权力交接",
+          "source": "episode:1128",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1128|mentions_event|event:宋高宗南渡",
+          "source": "episode:1128",
+          "target": "event:宋高宗南渡",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1128|mentions_event|event:宗泽请还都",
+          "source": "episode:1128",
+          "target": "event:宗泽请还都",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1128|mentions_institution|institution:东京留守",
+          "source": "episode:1128",
+          "target": "institution:东京留守",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1128|mentions_institution|institution:常备军",
+          "source": "episode:1128",
+          "target": "institution:常备军",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1128|mentions_institution|institution:皇位继承",
+          "source": "episode:1128",
+          "target": "institution:皇位继承",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1128|mentions_person|person:宋高宗",
+          "source": "episode:1128",
+          "target": "person:宋高宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1128|mentions_person|person:宗泽",
+          "source": "episode:1128",
+          "target": "person:宗泽",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1128|mentions_person|person:李纲",
+          "source": "episode:1128",
+          "target": "person:李纲",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1128|mentions_person|person:王彦",
+          "source": "episode:1128",
+          "target": "person:王彦",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1128|mentions_person|person:马扩",
+          "source": "episode:1128",
+          "target": "person:马扩",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1128|mentions_place|place:南阳",
+          "source": "episode:1128",
+          "target": "place:南阳",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1128|mentions_place|place:应天府",
+          "source": "episode:1128",
+          "target": "place:应天府",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1128|mentions_place|place:开封",
+          "source": "episode:1128",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1128|mentions_place|place:扬州",
+          "source": "episode:1128",
+          "target": "place:扬州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1128|mentions_place|place:杭州",
+          "source": "episode:1128",
+          "target": "place:杭州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1128|mentions_place|place:河北",
+          "source": "episode:1128",
+          "target": "place:河北",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1128|related_episode|episode:1114",
+          "source": "episode:1128",
+          "target": "episode:1114",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1128|related_episode|episode:1126",
+          "source": "episode:1128",
+          "target": "episode:1126",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1128|related_episode|episode:1127",
+          "source": "episode:1128",
+          "target": "episode:1127",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1128|related_episode|episode:1129",
+          "source": "episode:1128",
+          "target": "episode:1129",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1128|related_episode|episode:1130",
+          "source": "episode:1128",
+          "target": "episode:1130",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1128|related_episode|episode:1132",
+          "source": "episode:1128",
+          "target": "episode:1132",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1129|has_theme|theme:制度演化",
+          "source": "episode:1129",
+          "target": "theme:制度演化",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1129|has_theme|theme:权力交接",
+          "source": "episode:1129",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1129|mentions_event|event:宋高宗南渡",
+          "source": "episode:1129",
+          "target": "event:宋高宗南渡",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1129|mentions_event|event:苗刘兵变",
+          "source": "episode:1129",
+          "target": "event:苗刘兵变",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1129|mentions_institution|institution:禁军",
+          "source": "episode:1129",
+          "target": "institution:禁军",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1129|mentions_institution|institution:科举",
+          "source": "episode:1129",
+          "target": "institution:科举",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1129|mentions_institution|institution:类省试",
+          "source": "episode:1129",
+          "target": "institution:类省试",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1129|mentions_institution|institution:转运使",
+          "source": "episode:1129",
+          "target": "institution:转运使",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1129|mentions_person|person:刘正彦",
+          "source": "episode:1129",
+          "target": "person:刘正彦",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1129|mentions_person|person:孟太后",
+          "source": "episode:1129",
+          "target": "person:孟太后",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1129|mentions_person|person:宋高宗",
+          "source": "episode:1129",
+          "target": "person:宋高宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1129|mentions_person|person:宗泽",
+          "source": "episode:1129",
+          "target": "person:宗泽",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1129|mentions_person|person:戴高乐",
+          "source": "episode:1129",
+          "target": "person:戴高乐",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1129|mentions_person|person:李清照",
+          "source": "episode:1129",
+          "target": "person:李清照",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1129|mentions_person|person:杜充",
+          "source": "episode:1129",
+          "target": "person:杜充",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1129|mentions_person|person:苗傅",
+          "source": "episode:1129",
+          "target": "person:苗傅",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1129|mentions_person|person:赵明诚",
+          "source": "episode:1129",
+          "target": "person:赵明诚",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1129|mentions_place|place:开封",
+          "source": "episode:1129",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1129|mentions_place|place:扬州",
+          "source": "episode:1129",
+          "target": "place:扬州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1129|mentions_place|place:杭州",
+          "source": "episode:1129",
+          "target": "place:杭州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1129|mentions_place|place:江南",
+          "source": "episode:1129",
+          "target": "place:江南",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1129|mentions_place|place:长江",
+          "source": "episode:1129",
+          "target": "place:长江",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1129|related_episode|episode:1000",
+          "source": "episode:1129",
+          "target": "episode:1000",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1129|related_episode|episode:1002",
+          "source": "episode:1129",
+          "target": "episode:1002",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1129|related_episode|episode:1126",
+          "source": "episode:1129",
+          "target": "episode:1126",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1129|related_episode|episode:1128",
+          "source": "episode:1129",
+          "target": "episode:1128",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1129|related_episode|episode:1131",
+          "source": "episode:1129",
+          "target": "episode:1131",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1129|related_episode|episode:1132",
+          "source": "episode:1129",
+          "target": "episode:1132",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1130|has_theme|theme:人物命运",
+          "source": "episode:1130",
+          "target": "theme:人物命运",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1130|has_theme|theme:文明碰撞",
+          "source": "episode:1130",
+          "target": "theme:文明碰撞",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1130|has_theme|theme:权力交接",
+          "source": "episode:1130",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1130|mentions_event|event:伪齐建立",
+          "source": "episode:1130",
+          "target": "event:伪齐建立",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1130|mentions_event|event:黄天荡之战",
+          "source": "episode:1130",
+          "target": "event:黄天荡之战",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1130|mentions_institution|institution:傀儡政权",
+          "source": "episode:1130",
+          "target": "institution:傀儡政权",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1130|mentions_person|person:刘豫",
+          "source": "episode:1130",
+          "target": "person:刘豫",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1130|mentions_person|person:宋钦宗",
+          "source": "episode:1130",
+          "target": "person:宋钦宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1130|mentions_person|person:宋高宗",
+          "source": "episode:1130",
+          "target": "person:宋高宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1130|mentions_person|person:完颜宗望",
+          "source": "episode:1130",
+          "target": "person:完颜宗望",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1130|mentions_person|person:完颜宗翰",
+          "source": "episode:1130",
+          "target": "person:完颜宗翰",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1130|mentions_person|person:完颜昌",
+          "source": "episode:1130",
+          "target": "person:完颜昌",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1130|mentions_person|person:杜充",
+          "source": "episode:1130",
+          "target": "person:杜充",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1130|mentions_person|person:金太宗",
+          "source": "episode:1130",
+          "target": "person:金太宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1130|mentions_place|place:大名府",
+          "source": "episode:1130",
+          "target": "place:大名府",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1130|mentions_place|place:江南",
+          "source": "episode:1130",
+          "target": "place:江南",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1130|mentions_place|place:济南",
+          "source": "episode:1130",
+          "target": "place:济南",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1130|mentions_place|place:黄天荡",
+          "source": "episode:1130",
+          "target": "place:黄天荡",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1130|related_episode|episode:1115",
+          "source": "episode:1130",
+          "target": "episode:1115",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1130|related_episode|episode:1122",
+          "source": "episode:1130",
+          "target": "episode:1122",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1130|related_episode|episode:1125",
+          "source": "episode:1130",
+          "target": "episode:1125",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1130|related_episode|episode:1127",
+          "source": "episode:1130",
+          "target": "episode:1127",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1130|related_episode|episode:1129",
+          "source": "episode:1130",
+          "target": "episode:1129",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1130|related_episode|episode:1133",
+          "source": "episode:1130",
+          "target": "episode:1133",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1131|has_theme|theme:人物命运",
+          "source": "episode:1131",
+          "target": "theme:人物命运",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1131|has_theme|theme:权力交接",
+          "source": "episode:1131",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1131|mentions_event|event:和尚原之战",
+          "source": "episode:1131",
+          "target": "event:和尚原之战",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1131|mentions_event|event:苗刘兵变",
+          "source": "episode:1131",
+          "target": "event:苗刘兵变",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1131|mentions_event|event:靖康之变",
+          "source": "episode:1131",
+          "target": "event:靖康之变",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1131|mentions_institution|institution:垂帘听政",
+          "source": "episode:1131",
+          "target": "institution:垂帘听政",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1131|mentions_institution|institution:皇位继承",
+          "source": "episode:1131",
+          "target": "institution:皇位继承",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1131|mentions_person|person:吕好问",
+          "source": "episode:1131",
+          "target": "person:吕好问",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1131|mentions_person|person:孟太后",
+          "source": "episode:1131",
+          "target": "person:孟太后",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1131|mentions_person|person:宋哲宗",
+          "source": "episode:1131",
+          "target": "person:宋哲宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1131|mentions_person|person:宋钦宗",
+          "source": "episode:1131",
+          "target": "person:宋钦宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1131|mentions_person|person:宋高宗",
+          "source": "episode:1131",
+          "target": "person:宋高宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1131|mentions_person|person:岳飞",
+          "source": "episode:1131",
+          "target": "person:岳飞",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1131|mentions_person|person:张邦昌",
+          "source": "episode:1131",
+          "target": "person:张邦昌",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1131|mentions_person|person:韩世忠",
+          "source": "episode:1131",
+          "target": "person:韩世忠",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1131|mentions_place|place:和尚原",
+          "source": "episode:1131",
+          "target": "place:和尚原",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1131|mentions_place|place:应天府",
+          "source": "episode:1131",
+          "target": "place:应天府",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1131|mentions_place|place:开封",
+          "source": "episode:1131",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1131|mentions_place|place:杭州",
+          "source": "episode:1131",
+          "target": "place:杭州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1131|mentions_place|place:绍兴",
+          "source": "episode:1131",
+          "target": "place:绍兴",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1131|related_episode|episode:1023",
+          "source": "episode:1131",
+          "target": "episode:1023",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1131|related_episode|episode:1033",
+          "source": "episode:1131",
+          "target": "episode:1033",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1131|related_episode|episode:1094",
+          "source": "episode:1131",
+          "target": "episode:1094",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1131|related_episode|episode:1100",
+          "source": "episode:1131",
+          "target": "episode:1100",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1131|related_episode|episode:1127",
+          "source": "episode:1131",
+          "target": "episode:1127",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1131|related_episode|episode:1129",
+          "source": "episode:1131",
+          "target": "episode:1129",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1132|has_theme|theme:制度演化",
+          "source": "episode:1132",
+          "target": "theme:制度演化",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1132|has_theme|theme:权力交接",
+          "source": "episode:1132",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1132|mentions_event|event:刘光世军查账",
+          "source": "episode:1132",
+          "target": "event:刘光世军查账",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1132|mentions_event|event:邵青部改编",
+          "source": "episode:1132",
+          "target": "event:邵青部改编",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1132|mentions_institution|institution:军政",
+          "source": "episode:1132",
+          "target": "institution:军政",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1132|mentions_institution|institution:招安",
+          "source": "episode:1132",
+          "target": "institution:招安",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1132|mentions_institution|institution:镇抚使制度",
+          "source": "episode:1132",
+          "target": "institution:镇抚使制度",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1132|mentions_person|person:刘光世",
+          "source": "episode:1132",
+          "target": "person:刘光世",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1132|mentions_person|person:吕颐浩",
+          "source": "episode:1132",
+          "target": "person:吕颐浩",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1132|mentions_person|person:宋高宗",
+          "source": "episode:1132",
+          "target": "person:宋高宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1132|mentions_person|person:宗泽",
+          "source": "episode:1132",
+          "target": "person:宗泽",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1132|mentions_person|person:岳飞",
+          "source": "episode:1132",
+          "target": "person:岳飞",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1132|mentions_person|person:杜充",
+          "source": "episode:1132",
+          "target": "person:杜充",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1132|mentions_person|person:王善",
+          "source": "episode:1132",
+          "target": "person:王善",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1132|mentions_person|person:邵青",
+          "source": "episode:1132",
+          "target": "person:邵青",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1132|mentions_place|place:开封",
+          "source": "episode:1132",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1132|mentions_place|place:杭州",
+          "source": "episode:1132",
+          "target": "place:杭州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1132|mentions_place|place:淮南",
+          "source": "episode:1132",
+          "target": "place:淮南",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1132|mentions_place|place:绍兴",
+          "source": "episode:1132",
+          "target": "place:绍兴",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1132|mentions_place|place:镇江",
+          "source": "episode:1132",
+          "target": "place:镇江",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1132|related_episode|episode:1000",
+          "source": "episode:1132",
+          "target": "episode:1000",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1132|related_episode|episode:1061",
+          "source": "episode:1132",
+          "target": "episode:1061",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1132|related_episode|episode:1120",
+          "source": "episode:1132",
+          "target": "episode:1120",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1132|related_episode|episode:1128",
+          "source": "episode:1132",
+          "target": "episode:1128",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1132|related_episode|episode:1129",
+          "source": "episode:1132",
+          "target": "episode:1129",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1132|related_episode|episode:1133",
+          "source": "episode:1132",
+          "target": "episode:1133",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1133|has_theme|theme:制度演化",
+          "source": "episode:1133",
+          "target": "theme:制度演化",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1133|has_theme|theme:文明碰撞",
+          "source": "episode:1133",
+          "target": "theme:文明碰撞",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1133|mentions_event|event:伪齐开科取士",
+          "source": "episode:1133",
+          "target": "event:伪齐开科取士",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1133|mentions_event|event:追捕余五婆",
+          "source": "episode:1133",
+          "target": "event:追捕余五婆",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1133|mentions_institution|institution:佛教",
+          "source": "episode:1133",
+          "target": "institution:佛教",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1133|mentions_institution|institution:摩尼教",
+          "source": "episode:1133",
+          "target": "institution:摩尼教",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1133|mentions_institution|institution:科举",
+          "source": "episode:1133",
+          "target": "institution:科举",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1133|mentions_institution|institution:道教",
+          "source": "episode:1133",
+          "target": "institution:道教",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1133|mentions_person|person:余五婆",
+          "source": "episode:1133",
+          "target": "person:余五婆",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1133|mentions_person|person:刘豫",
+          "source": "episode:1133",
+          "target": "person:刘豫",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1133|mentions_person|person:图拉真",
+          "source": "episode:1133",
+          "target": "person:图拉真",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1133|mentions_person|person:宋高宗",
+          "source": "episode:1133",
+          "target": "person:宋高宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1133|mentions_person|person:小普林尼",
+          "source": "episode:1133",
+          "target": "person:小普林尼",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1133|mentions_person|person:杨沂中",
+          "source": "episode:1133",
+          "target": "person:杨沂中",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1133|mentions_place|place:开化县",
+          "source": "episode:1133",
+          "target": "place:开化县",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1133|mentions_place|place:杭州",
+          "source": "episode:1133",
+          "target": "place:杭州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1133|mentions_place|place:罗马帝国",
+          "source": "episode:1133",
+          "target": "place:罗马帝国",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1133|mentions_place|place:苏州",
+          "source": "episode:1133",
+          "target": "place:苏州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1133|mentions_place|place:衢州",
+          "source": "episode:1133",
+          "target": "place:衢州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1133|related_episode|episode:1036",
+          "source": "episode:1133",
+          "target": "episode:1036",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1133|related_episode|episode:1103",
+          "source": "episode:1133",
+          "target": "episode:1103",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1133|related_episode|episode:1120",
+          "source": "episode:1133",
+          "target": "episode:1120",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1133|related_episode|episode:1129",
+          "source": "episode:1133",
+          "target": "episode:1129",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1133|related_episode|episode:1130",
+          "source": "episode:1133",
+          "target": "episode:1130",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1133|related_episode|episode:1132",
+          "source": "episode:1133",
+          "target": "episode:1132",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1134|has_theme|theme:人物命运",
+          "source": "episode:1134",
+          "target": "theme:人物命运",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1134|mentions_event|event:《金石录后序》写成",
+          "source": "episode:1134",
+          "target": "event:《金石录后序》写成",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1134|mentions_event|event:岳飞收复襄阳六郡",
+          "source": "episode:1134",
+          "target": "event:岳飞收复襄阳六郡",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1134|mentions_event|event:李清照南渡",
+          "source": "episode:1134",
+          "target": "event:李清照南渡",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1134|mentions_institution|institution:婚姻",
+          "source": "episode:1134",
+          "target": "institution:婚姻",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1134|mentions_institution|institution:金石学",
+          "source": "episode:1134",
+          "target": "institution:金石学",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1134|mentions_person|person:岳飞",
+          "source": "episode:1134",
+          "target": "person:岳飞",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1134|mentions_person|person:张汝舟",
+          "source": "episode:1134",
+          "target": "person:张汝舟",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1134|mentions_person|person:李清照",
+          "source": "episode:1134",
+          "target": "person:李清照",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1134|mentions_person|person:欧阳修",
+          "source": "episode:1134",
+          "target": "person:欧阳修",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1134|mentions_person|person:赵孟坚",
+          "source": "episode:1134",
+          "target": "person:赵孟坚",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1134|mentions_person|person:赵明诚",
+          "source": "episode:1134",
+          "target": "person:赵明诚",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1134|mentions_place|place:开封",
+          "source": "episode:1134",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1134|mentions_place|place:杭州",
+          "source": "episode:1134",
+          "target": "place:杭州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1134|mentions_place|place:襄阳",
+          "source": "episode:1134",
+          "target": "place:襄阳",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1134|mentions_place|place:青州",
+          "source": "episode:1134",
+          "target": "place:青州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1134|related_episode|episode:1041",
+          "source": "episode:1134",
+          "target": "episode:1041",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1134|related_episode|episode:1067",
+          "source": "episode:1134",
+          "target": "episode:1067",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1134|related_episode|episode:1101",
+          "source": "episode:1134",
+          "target": "episode:1101",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1134|related_episode|episode:1106",
+          "source": "episode:1134",
+          "target": "episode:1106",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1134|related_episode|episode:1127",
+          "source": "episode:1134",
+          "target": "episode:1127",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1134|related_episode|episode:1129",
+          "source": "episode:1134",
+          "target": "episode:1129",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1135|has_theme|theme:人物命运",
+          "source": "episode:1135",
+          "target": "theme:人物命运",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1135|has_theme|theme:权力交接",
+          "source": "episode:1135",
+          "target": "theme:权力交接",
+          "type": "has_theme"
+        },
+        {
+          "id": "episode:1135|mentions_event|event:宋徽宗去世",
+          "source": "episode:1135",
+          "target": "event:宋徽宗去世",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1135|mentions_event|event:徽钦二帝北迁",
+          "source": "episode:1135",
+          "target": "event:徽钦二帝北迁",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1135|mentions_event|event:绍兴和议",
+          "source": "episode:1135",
+          "target": "event:绍兴和议",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1135|mentions_event|event:靖康之变",
+          "source": "episode:1135",
+          "target": "event:靖康之变",
+          "type": "mentions_event"
+        },
+        {
+          "id": "episode:1135|mentions_institution|institution:军功制度",
+          "source": "episode:1135",
+          "target": "institution:军功制度",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1135|mentions_institution|institution:孝道",
+          "source": "episode:1135",
+          "target": "institution:孝道",
+          "type": "mentions_institution"
+        },
+        {
+          "id": "episode:1135|mentions_person|person:宋徽宗",
+          "source": "episode:1135",
+          "target": "person:宋徽宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1135|mentions_person|person:宋高宗",
+          "source": "episode:1135",
+          "target": "person:宋高宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1135|mentions_person|person:童贯",
+          "source": "episode:1135",
+          "target": "person:童贯",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1135|mentions_person|person:金太宗",
+          "source": "episode:1135",
+          "target": "person:金太宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1135|mentions_person|person:金熙宗",
+          "source": "episode:1135",
+          "target": "person:金熙宗",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1135|mentions_person|person:高俅",
+          "source": "episode:1135",
+          "target": "person:高俅",
+          "type": "mentions_person"
+        },
+        {
+          "id": "episode:1135|mentions_place|place:五国城",
+          "source": "episode:1135",
+          "target": "place:五国城",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1135|mentions_place|place:开封",
+          "source": "episode:1135",
+          "target": "place:开封",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1135|mentions_place|place:燕山",
+          "source": "episode:1135",
+          "target": "place:燕山",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1135|mentions_place|place:韩州",
+          "source": "episode:1135",
+          "target": "place:韩州",
+          "type": "mentions_place"
+        },
+        {
+          "id": "episode:1135|related_episode|episode:1100",
+          "source": "episode:1135",
+          "target": "episode:1100",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1135|related_episode|episode:1108",
+          "source": "episode:1135",
+          "target": "episode:1108",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1135|related_episode|episode:1109",
+          "source": "episode:1135",
+          "target": "episode:1109",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1135|related_episode|episode:1117",
+          "source": "episode:1135",
+          "target": "episode:1117",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1135|related_episode|episode:1121",
+          "source": "episode:1135",
+          "target": "episode:1121",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1135|related_episode|episode:1124",
+          "source": "episode:1135",
+          "target": "episode:1124",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1135|related_episode|episode:1126",
+          "source": "episode:1135",
+          "target": "episode:1126",
+          "type": "related_episode"
+        },
+        {
+          "id": "episode:1135|related_episode|episode:1127",
+          "source": "episode:1135",
+          "target": "episode:1127",
+          "type": "related_episode"
         }
       ],
       "adjacency": {
@@ -44290,6 +50314,9 @@ export const wikiData = {
           "episode:1020",
           "episode:1085",
           "episode:1114",
+          "episode:1126",
+          "episode:1129",
+          "episode:1132",
           "event:五代阴影",
           "event:宋真宗继位",
           "event:王均之乱",
@@ -44347,6 +50374,7 @@ export const wikiData = {
           "episode:1001",
           "episode:1003",
           "episode:1018",
+          "episode:1129",
           "event:宋初科举改革",
           "event:王曾连中三元",
           "institution:殿试",
@@ -44425,6 +50453,10 @@ export const wikiData = {
           "episode:1029",
           "episode:1032",
           "episode:1055",
+          "episode:1118",
+          "episode:1119",
+          "episode:1125",
+          "episode:1127",
           "event:宋辽议和",
           "event:河北战后休养",
           "institution:兄弟之国",
@@ -44467,6 +50499,8 @@ export const wikiData = {
           "episode:1010",
           "episode:1027",
           "episode:1116",
+          "episode:1122",
+          "episode:1123",
           "event:中京建成",
           "event:澶渊之盟后宋辽并立",
           "institution:五京制度",
@@ -44488,6 +50522,7 @@ export const wikiData = {
           "episode:1005",
           "episode:1009",
           "episode:1022",
+          "episode:1117",
           "event:天书降临",
           "event:泰山封禅",
           "institution:天书",
@@ -44507,6 +50542,7 @@ export const wikiData = {
         "episode:1009": [
           "episode:1008",
           "episode:1011",
+          "episode:1121",
           "event:全国大建道观",
           "event:玉清昭应宫开建",
           "institution:三司",
@@ -44635,7 +50671,7 @@ export const wikiData = {
           "event:寇准早年升迁",
           "event:澶渊之战",
           "institution:天子门生",
-          "institution:宰相",
+          "institution:宰相制度",
           "institution:政治网络",
           "institution:科举扩招",
           "person:宋太宗",
@@ -44651,6 +50687,7 @@ export const wikiData = {
         "episode:1016": [
           "episode:1015",
           "episode:1017",
+          "episode:1124",
           "event:安史之乱后官爵贬值",
           "event:宰相官名演化",
           "institution:三省制",
@@ -44767,7 +50804,7 @@ export const wikiData = {
           "event:丁谓贬崖州",
           "event:王安石出生",
           "institution:三司",
-          "institution:宰相",
+          "institution:宰相制度",
           "institution:神道碑",
           "institution:谥号",
           "person:丁谓",
@@ -44793,7 +50830,7 @@ export const wikiData = {
           "event:刘皇后成为刘太后",
           "event:宋仁宗即位",
           "event:宋真宗去世",
-          "institution:宰相",
+          "institution:宰相制度",
           "institution:异论相搅",
           "institution:皇位继承",
           "institution:祖宗之法",
@@ -44814,6 +50851,7 @@ export const wikiData = {
           "episode:1029",
           "episode:1033",
           "episode:1035",
+          "episode:1131",
           "event:仁宗朝平稳过渡",
           "event:刘太后临朝称制",
           "event:宋真宗驾崩",
@@ -44872,6 +50910,7 @@ export const wikiData = {
         "episode:1026": [
           "episode:1024",
           "episode:1030",
+          "episode:1120",
           "event:宋代茶叶专卖改革",
           "event:宋夏贸易制裁",
           "event:茶引制度形成",
@@ -44895,6 +50934,7 @@ export const wikiData = {
           "episode:1031",
           "episode:1032",
           "episode:1036",
+          "episode:1123",
           "event:耶律阿保机灭渤海",
           "event:辽圣宗去世",
           "event:辽朝继承制度转型",
@@ -45033,6 +51073,7 @@ export const wikiData = {
           "episode:1023",
           "episode:1032",
           "episode:1034",
+          "episode:1131",
           "event:刘太后去世",
           "event:刘太后衮服谒庙",
           "event:宋仁宗亲政",
@@ -45105,6 +51146,7 @@ export const wikiData = {
           "episode:1027",
           "episode:1035",
           "episode:1037",
+          "episode:1133",
           "event:敦煌文书流散",
           "event:藏经洞发现",
           "event:藏经洞封闭",
@@ -45232,6 +51274,7 @@ export const wikiData = {
           "episode:1039",
           "episode:1040",
           "episode:1042",
+          "episode:1134",
           "event:《古今图书集成》铜活字印刷",
           "event:《武英殿聚珍版丛书》刊印",
           "event:毕昇发明泥活字",
@@ -45391,6 +51434,7 @@ export const wikiData = {
           "episode:1046",
           "episode:1048",
           "episode:1096",
+          "episode:1123",
           "event:查理曼帝国分裂",
           "event:西罗马帝国解体",
           "event:赵宗实与高滔滔成婚",
@@ -45790,6 +51834,8 @@ export const wikiData = {
           "episode:1062",
           "episode:1071",
           "episode:1073",
+          "episode:1120",
+          "episode:1132",
           "event:嘉祐三札",
           "event:宋代军制改革",
           "institution:保甲法",
@@ -45945,6 +51991,7 @@ export const wikiData = {
           "episode:1072",
           "episode:1083",
           "episode:1084",
+          "episode:1134",
           "event:六一居士",
           "event:欧阳修离京",
           "event:濮议余波",
@@ -45998,6 +52045,7 @@ export const wikiData = {
           "episode:1072",
           "episode:1074",
           "episode:1076",
+          "episode:1124",
           "event:延和殿财政争论",
           "event:王安石拜参知政事",
           "event:青苗法推行",
@@ -46070,6 +52118,7 @@ export const wikiData = {
           "episode:1071",
           "episode:1073",
           "episode:1074",
+          "episode:1120",
           "event:官府经营城市商业",
           "event:市易务追收欠款",
           "event:市易法推行",
@@ -46118,6 +52167,7 @@ export const wikiData = {
           "episode:1072",
           "episode:1073",
           "episode:1075",
+          "episode:1124",
           "event:新法继续推行",
           "event:熙宁七年旱灾",
           "event:王安石首次罢相",
@@ -46545,6 +52595,7 @@ export const wikiData = {
           "episode:1098",
           "episode:1100",
           "episode:1107",
+          "episode:1131",
           "event:元祐党人清算",
           "event:哲宗亲政",
           "event:废高太后动议",
@@ -46763,6 +52814,9 @@ export const wikiData = {
           "episode:1101",
           "episode:1102",
           "episode:1109",
+          "episode:1126",
+          "episode:1131",
+          "episode:1135",
           "event:元符继承会议",
           "event:向太后垂帘",
           "event:哲宗驾崩",
@@ -46802,6 +52856,7 @@ export const wikiData = {
           "episode:1107",
           "episode:1112",
           "episode:1113",
+          "episode:1134",
           "event:广州引水建议",
           "event:海南流放",
           "event:秦观去世",
@@ -46868,6 +52923,8 @@ export const wikiData = {
           "episode:1104",
           "episode:1108",
           "episode:1109",
+          "episode:1124",
+          "episode:1133",
           "event:崇宁福利推广",
           "event:常平仓挪用",
           "event:方腊起义",
@@ -46978,6 +53035,7 @@ export const wikiData = {
           "episode:1109",
           "episode:1110",
           "episode:1111",
+          "episode:1134",
           "event:1106年彗星",
           "event:元祐党人碑三次立碑",
           "event:徽宗毁碑",
@@ -47049,6 +53107,9 @@ export const wikiData = {
           "episode:1104",
           "episode:1107",
           "episode:1109",
+          "episode:1118",
+          "episode:1121",
+          "episode:1135",
           "event:太原保卫战",
           "event:宋金联合攻辽",
           "event:收复积石军",
@@ -47088,6 +53149,11 @@ export const wikiData = {
           "episode:1106",
           "episode:1108",
           "episode:1110",
+          "episode:1117",
+          "episode:1119",
+          "episode:1121",
+          "episode:1124",
+          "episode:1135",
           "event:向太后还政",
           "event:宋金联合攻辽",
           "event:御笔扩张",
@@ -47138,11 +53204,11 @@ export const wikiData = {
           "institution:诺门克拉图拉",
           "person:司马光",
           "person:宋徽宗",
+          "person:宋高宗",
           "person:章惇",
           "person:苏轼",
           "person:蔡京",
           "person:詹姆斯·斯科特",
-          "person:赵构",
           "person:赵汀阳",
           "person:马歇尔·麦克卢汉",
           "person:黄庭坚",
@@ -47239,6 +53305,7 @@ export const wikiData = {
           "episode:1114",
           "episode:1115",
           "episode:1116",
+          "episode:1117",
           "event:《千里江山图》创作",
           "event:公主改称帝姬",
           "event:宋徽宗赐画蔡京",
@@ -47266,7 +53333,6 @@ export const wikiData = {
           "place:中山府",
           "place:定州",
           "place:宣和殿",
-          "place:平江府",
           "place:润州",
           "place:白山黑水",
           "place:苏州",
@@ -47281,6 +53347,8 @@ export const wikiData = {
           "episode:1078",
           "episode:1113",
           "episode:1115",
+          "episode:1120",
+          "episode:1128",
           "event:《东京梦华录》成书",
           "event:北宋沿袭开封为都",
           "event:后周定都开封",
@@ -47322,13 +53390,17 @@ export const wikiData = {
           "episode:1113",
           "episode:1114",
           "episode:1116",
+          "episode:1118",
+          "episode:1123",
+          "episode:1125",
+          "episode:1130",
           "event:出河店之战",
           "event:宁江州之战",
           "event:护步达冈之战",
           "event:辽朝灭亡",
           "event:达鲁古城之战",
           "event:金朝建国",
-          "event:靖康之耻",
+          "event:靖康之变",
           "event:黄龙府陷落",
           "institution:北宋",
           "institution:基本团体",
@@ -47366,6 +53438,9 @@ export const wikiData = {
           "episode:1010",
           "episode:1113",
           "episode:1115",
+          "episode:1118",
+          "episode:1122",
+          "episode:1123",
           "event:东京陷落",
           "event:护步达冈之战",
           "event:耶律余睹降金",
@@ -47396,6 +53471,521 @@ export const wikiData = {
           "place:辽河平原",
           "theme:制度演化",
           "theme:文明碰撞",
+          "theme:权力交接"
+        ],
+        "episode:1117": [
+          "episode:1008",
+          "episode:1109",
+          "episode:1113",
+          "episode:1119",
+          "episode:1121",
+          "episode:1135",
+          "event:徽宗受封教主道君皇帝",
+          "event:林灵素讲经",
+          "event:艮岳兴建",
+          "institution:佛教",
+          "institution:受箓",
+          "institution:道录院",
+          "institution:道教",
+          "person:宋徽宗",
+          "person:宋真宗",
+          "person:富兰克林",
+          "person:林灵素",
+          "person:蔡京",
+          "place:开封",
+          "place:温州",
+          "place:艮岳",
+          "theme:制度演化",
+          "theme:权力交接"
+        ],
+        "episode:1118": [
+          "episode:1005",
+          "episode:1108",
+          "episode:1115",
+          "episode:1116",
+          "episode:1119",
+          "episode:1122",
+          "episode:1125",
+          "episode:1127",
+          "event:宋军攻燕京",
+          "event:宋金联合攻辽",
+          "institution:岁币",
+          "institution:海上之盟",
+          "person:宋徽宗",
+          "person:种师道",
+          "person:童贯",
+          "person:耶律淳",
+          "person:赵良嗣",
+          "place:古北口",
+          "place:居庸关",
+          "place:燕云十六州",
+          "place:燕京",
+          "theme:文明碰撞",
+          "theme:权力交接"
+        ],
+        "episode:1119": [
+          "episode:1005",
+          "episode:1109",
+          "episode:1117",
+          "episode:1118",
+          "episode:1122",
+          "event:定州升中山府",
+          "event:收复燕京",
+          "event:赵州升庆源府",
+          "institution:建节升府",
+          "institution:皇位继承",
+          "person:卡拉卡拉",
+          "person:宋徽宗",
+          "person:宋钦宗",
+          "person:岳飞",
+          "person:童贯",
+          "place:中山府",
+          "place:定州",
+          "place:庆源府",
+          "place:澶州",
+          "place:燕京",
+          "place:赵州",
+          "theme:制度演化",
+          "theme:权力交接"
+        ],
+        "episode:1120": [
+          "episode:1026",
+          "episode:1061",
+          "episode:1072",
+          "episode:1114",
+          "episode:1121",
+          "episode:1127",
+          "episode:1132",
+          "episode:1133",
+          "event:方腊起义",
+          "event:杭州失陷",
+          "institution:买扑",
+          "institution:差役",
+          "institution:常备军",
+          "institution:盐钞",
+          "person:宋徽宗",
+          "person:方腊",
+          "person:朱熹",
+          "person:蔡京",
+          "person:迈克尔·曼",
+          "place:开封",
+          "place:杭州",
+          "place:江南",
+          "place:青溪县",
+          "theme:制度演化"
+        ],
+        "episode:1121": [
+          "episode:1009",
+          "episode:1108",
+          "episode:1109",
+          "episode:1117",
+          "episode:1120",
+          "episode:1124",
+          "episode:1135",
+          "event:恢复花石纲",
+          "event:方腊起义",
+          "institution:应奉司",
+          "institution:应奉局",
+          "institution:花石纲",
+          "person:宋徽宗",
+          "person:方腊",
+          "person:朱勔",
+          "person:王黼",
+          "person:童贯",
+          "person:蔡京",
+          "place:开封",
+          "place:江南",
+          "place:浙江",
+          "place:苏州",
+          "theme:制度演化",
+          "theme:权力交接"
+        ],
+        "episode:1122": [
+          "episode:1007",
+          "episode:1116",
+          "episode:1118",
+          "episode:1119",
+          "episode:1123",
+          "episode:1125",
+          "episode:1130",
+          "event:宋军攻燕京",
+          "event:郭药师降宋",
+          "institution:常胜军",
+          "institution:科举",
+          "person:宋徽宗",
+          "person:李处温",
+          "person:王介儒",
+          "person:童贯",
+          "person:郭药师",
+          "person:马扩",
+          "place:幽燕",
+          "place:河北",
+          "place:燕京",
+          "theme:制度演化",
+          "theme:文明碰撞"
+        ],
+        "episode:1123": [
+          "episode:1007",
+          "episode:1027",
+          "episode:1047",
+          "episode:1115",
+          "episode:1116",
+          "episode:1122",
+          "event:卡特万之战",
+          "event:耶律大石西行",
+          "event:西辽建立",
+          "institution:南北面官制",
+          "institution:因俗而治",
+          "person:天祚帝",
+          "person:毕勒哥",
+          "person:耶律大石",
+          "person:耶律淳",
+          "place:中亚",
+          "place:可敦城",
+          "place:叶密立",
+          "place:夹山",
+          "place:虎思斡耳朵",
+          "theme:人物命运",
+          "theme:文明碰撞"
+        ],
+        "episode:1124": [
+          "episode:1016",
+          "episode:1069",
+          "episode:1074",
+          "episode:1103",
+          "episode:1109",
+          "episode:1121",
+          "episode:1126",
+          "episode:1135",
+          "event:王安石变法",
+          "event:蔡京第四次拜相",
+          "institution:免役法",
+          "institution:宰相制度",
+          "institution:新旧党争",
+          "person:司马光",
+          "person:宋徽宗",
+          "person:宋神宗",
+          "person:王安石",
+          "person:王黼",
+          "person:章惇",
+          "person:蔡京",
+          "person:蔡确",
+          "place:开封",
+          "theme:人物命运",
+          "theme:制度演化",
+          "theme:权力交接"
+        ],
+        "episode:1125": [
+          "episode:1005",
+          "episode:1115",
+          "episode:1118",
+          "episode:1122",
+          "episode:1126",
+          "episode:1127",
+          "episode:1130",
+          "event:张觉事件",
+          "event:澶渊之盟",
+          "event:辽朝灭亡",
+          "event:金军南下",
+          "institution:岁币",
+          "institution:常胜军",
+          "person:刘彦宗",
+          "person:天祚帝",
+          "person:宋徽宗",
+          "person:宋真宗",
+          "person:完颜宗翰",
+          "person:张觉",
+          "person:郭药师",
+          "person:金太宗",
+          "place:开封",
+          "place:澶州",
+          "place:燕京",
+          "place:雁门关",
+          "theme:制度演化",
+          "theme:文明碰撞"
+        ],
+        "episode:1126": [
+          "episode:1000",
+          "episode:1100",
+          "episode:1124",
+          "episode:1125",
+          "episode:1127",
+          "episode:1128",
+          "episode:1129",
+          "episode:1131",
+          "episode:1135",
+          "event:宋徽宗禅位",
+          "event:开封保卫战",
+          "event:金军南下",
+          "event:靖康之变",
+          "institution:兵部",
+          "institution:军器监",
+          "institution:枢密院",
+          "institution:禅让",
+          "person:吴敏",
+          "person:宋徽宗",
+          "person:宋钦宗",
+          "person:李纲",
+          "person:王夫之",
+          "person:耿南仲",
+          "place:中山府",
+          "place:太原",
+          "place:开封",
+          "place:河间",
+          "place:黄河",
+          "theme:制度演化",
+          "theme:权力交接"
+        ],
+        "episode:1127": [
+          "episode:1005",
+          "episode:1118",
+          "episode:1120",
+          "episode:1125",
+          "episode:1126",
+          "episode:1128",
+          "episode:1130",
+          "episode:1131",
+          "episode:1134",
+          "episode:1135",
+          "event:开封保卫战",
+          "event:徽钦二帝北迁",
+          "event:靖康之变",
+          "institution:人质",
+          "institution:割地赔款",
+          "person:宋徽宗",
+          "person:宋钦宗",
+          "person:完颜宗翰",
+          "person:种师道",
+          "person:陈遘",
+          "place:中山府",
+          "place:太原",
+          "place:开封",
+          "place:河北",
+          "place:河间",
+          "theme:人物命运",
+          "theme:文明碰撞",
+          "theme:权力交接"
+        ],
+        "episode:1128": [
+          "episode:1114",
+          "episode:1126",
+          "episode:1127",
+          "episode:1129",
+          "episode:1130",
+          "episode:1132",
+          "event:宋高宗南渡",
+          "event:宗泽请还都",
+          "institution:东京留守",
+          "institution:常备军",
+          "institution:皇位继承",
+          "person:宋高宗",
+          "person:宗泽",
+          "person:李纲",
+          "person:王彦",
+          "person:马扩",
+          "place:南阳",
+          "place:应天府",
+          "place:开封",
+          "place:扬州",
+          "place:杭州",
+          "place:河北",
+          "theme:人物命运",
+          "theme:权力交接"
+        ],
+        "episode:1129": [
+          "episode:1000",
+          "episode:1002",
+          "episode:1126",
+          "episode:1128",
+          "episode:1130",
+          "episode:1131",
+          "episode:1132",
+          "episode:1133",
+          "episode:1134",
+          "event:宋高宗南渡",
+          "event:苗刘兵变",
+          "institution:禁军",
+          "institution:科举",
+          "institution:类省试",
+          "institution:转运使",
+          "person:刘正彦",
+          "person:孟太后",
+          "person:宋高宗",
+          "person:宗泽",
+          "person:戴高乐",
+          "person:李清照",
+          "person:杜充",
+          "person:苗傅",
+          "person:赵明诚",
+          "place:开封",
+          "place:扬州",
+          "place:杭州",
+          "place:江南",
+          "place:长江",
+          "theme:制度演化",
+          "theme:权力交接"
+        ],
+        "episode:1130": [
+          "episode:1115",
+          "episode:1122",
+          "episode:1125",
+          "episode:1127",
+          "episode:1128",
+          "episode:1129",
+          "episode:1133",
+          "event:伪齐建立",
+          "event:黄天荡之战",
+          "institution:傀儡政权",
+          "person:刘豫",
+          "person:宋钦宗",
+          "person:宋高宗",
+          "person:完颜宗望",
+          "person:完颜宗翰",
+          "person:完颜昌",
+          "person:杜充",
+          "person:金太宗",
+          "place:大名府",
+          "place:江南",
+          "place:济南",
+          "place:黄天荡",
+          "theme:人物命运",
+          "theme:文明碰撞",
+          "theme:权力交接"
+        ],
+        "episode:1131": [
+          "episode:1023",
+          "episode:1033",
+          "episode:1094",
+          "episode:1100",
+          "episode:1126",
+          "episode:1127",
+          "episode:1129",
+          "event:和尚原之战",
+          "event:苗刘兵变",
+          "event:靖康之变",
+          "institution:垂帘听政",
+          "institution:皇位继承",
+          "person:吕好问",
+          "person:孟太后",
+          "person:宋哲宗",
+          "person:宋钦宗",
+          "person:宋高宗",
+          "person:岳飞",
+          "person:张邦昌",
+          "person:韩世忠",
+          "place:和尚原",
+          "place:应天府",
+          "place:开封",
+          "place:杭州",
+          "place:绍兴",
+          "theme:人物命运",
+          "theme:权力交接"
+        ],
+        "episode:1132": [
+          "episode:1000",
+          "episode:1061",
+          "episode:1120",
+          "episode:1128",
+          "episode:1129",
+          "episode:1133",
+          "event:刘光世军查账",
+          "event:邵青部改编",
+          "institution:军政",
+          "institution:招安",
+          "institution:镇抚使制度",
+          "person:刘光世",
+          "person:吕颐浩",
+          "person:宋高宗",
+          "person:宗泽",
+          "person:岳飞",
+          "person:杜充",
+          "person:王善",
+          "person:邵青",
+          "place:开封",
+          "place:杭州",
+          "place:淮南",
+          "place:绍兴",
+          "place:镇江",
+          "theme:制度演化",
+          "theme:权力交接"
+        ],
+        "episode:1133": [
+          "episode:1036",
+          "episode:1103",
+          "episode:1120",
+          "episode:1129",
+          "episode:1130",
+          "episode:1132",
+          "event:伪齐开科取士",
+          "event:追捕余五婆",
+          "institution:佛教",
+          "institution:摩尼教",
+          "institution:科举",
+          "institution:道教",
+          "person:余五婆",
+          "person:刘豫",
+          "person:图拉真",
+          "person:宋高宗",
+          "person:小普林尼",
+          "person:杨沂中",
+          "place:开化县",
+          "place:杭州",
+          "place:罗马帝国",
+          "place:苏州",
+          "place:衢州",
+          "theme:制度演化",
+          "theme:文明碰撞"
+        ],
+        "episode:1134": [
+          "episode:1041",
+          "episode:1067",
+          "episode:1101",
+          "episode:1106",
+          "episode:1127",
+          "episode:1129",
+          "event:《金石录后序》写成",
+          "event:岳飞收复襄阳六郡",
+          "event:李清照南渡",
+          "institution:婚姻",
+          "institution:金石学",
+          "person:岳飞",
+          "person:张汝舟",
+          "person:李清照",
+          "person:欧阳修",
+          "person:赵孟坚",
+          "person:赵明诚",
+          "place:开封",
+          "place:杭州",
+          "place:襄阳",
+          "place:青州",
+          "theme:人物命运"
+        ],
+        "episode:1135": [
+          "episode:1100",
+          "episode:1108",
+          "episode:1109",
+          "episode:1117",
+          "episode:1121",
+          "episode:1124",
+          "episode:1126",
+          "episode:1127",
+          "event:宋徽宗去世",
+          "event:徽钦二帝北迁",
+          "event:绍兴和议",
+          "event:靖康之变",
+          "institution:军功制度",
+          "institution:孝道",
+          "person:宋徽宗",
+          "person:宋高宗",
+          "person:童贯",
+          "person:金太宗",
+          "person:金熙宗",
+          "person:高俅",
+          "place:五国城",
+          "place:开封",
+          "place:燕山",
+          "place:韩州",
+          "theme:人物命运",
           "theme:权力交接"
         ],
         "event:1054年东西教会大分裂": [
@@ -47442,6 +54032,9 @@ export const wikiData = {
         ],
         "event:《资治通鉴》成书": [
           "episode:1084"
+        ],
+        "event:《金石录后序》写成": [
+          "episode:1134"
         ],
         "event:《集韵》修成": [
           "episode:1039"
@@ -47505,6 +54098,12 @@ export const wikiData = {
         ],
         "event:传国玉玺失踪": [
           "episode:1098"
+        ],
+        "event:伪齐建立": [
+          "episode:1130"
+        ],
+        "event:伪齐开科取士": [
+          "episode:1133"
         ],
         "event:侬智高之乱": [
           "episode:1052"
@@ -47581,6 +54180,9 @@ export const wikiData = {
         "event:出河店之战": [
           "episode:1115"
         ],
+        "event:刘光世军查账": [
+          "episode:1132"
+        ],
         "event:刘太后临朝称制": [
           "episode:1023"
         ],
@@ -47644,6 +54246,9 @@ export const wikiData = {
         "event:博洛尼亚大学八百周年庆典": [
           "episode:1088"
         ],
+        "event:卡特万之战": [
+          "episode:1123"
+        ],
         "event:卡诺莎事件": [
           "episode:1054"
         ],
@@ -47677,6 +54282,9 @@ export const wikiData = {
         ],
         "event:吕惠卿与王安石决裂": [
           "episode:1077"
+        ],
+        "event:和尚原之战": [
+          "episode:1131"
         ],
         "event:哲宗亲政": [
           "episode:1094"
@@ -47798,6 +54406,10 @@ export const wikiData = {
         "event:宋军以车制骑": [
           "episode:1030"
         ],
+        "event:宋军攻燕京": [
+          "episode:1118",
+          "episode:1122"
+        ],
         "event:宋初科举改革": [
           "episode:1002"
         ],
@@ -47813,6 +54425,12 @@ export const wikiData = {
         ],
         "event:宋夏贸易禁运": [
           "episode:1099"
+        ],
+        "event:宋徽宗去世": [
+          "episode:1135"
+        ],
+        "event:宋徽宗禅位": [
+          "episode:1126"
         ],
         "event:宋徽宗赐画蔡京": [
           "episode:1113"
@@ -47855,7 +54473,12 @@ export const wikiData = {
         ],
         "event:宋金联合攻辽": [
           "episode:1108",
-          "episode:1109"
+          "episode:1109",
+          "episode:1118"
+        ],
+        "event:宋高宗南渡": [
+          "episode:1128",
+          "episode:1129"
         ],
         "event:完颜阿骨打成为女真部落领袖": [
           "episode:1113"
@@ -47863,12 +54486,18 @@ export const wikiData = {
         "event:宗室加官": [
           "episode:1035"
         ],
+        "event:宗泽请还都": [
+          "episode:1128"
+        ],
         "event:官府经营城市商业": [
           "episode:1072"
         ],
         "event:定川寨之战": [
           "episode:1040",
           "episode:1042"
+        ],
+        "event:定州升中山府": [
+          "episode:1119"
         ],
         "event:宰相官名演化": [
           "episode:1016"
@@ -47890,6 +54519,9 @@ export const wikiData = {
         ],
         "event:岑水场铜产下降": [
           "episode:1111"
+        ],
+        "event:岳飞收复襄阳六郡": [
+          "episode:1134"
         ],
         "event:崇宁福利推广": [
           "episode:1103"
@@ -47945,17 +54577,27 @@ export const wikiData = {
         "event:开京焚毁": [
           "episode:1010"
         ],
+        "event:开封保卫战": [
+          "episode:1126",
+          "episode:1127"
+        ],
         "event:张尧佐授官争议": [
           "episode:1051"
         ],
         "event:张方平论冗官": [
           "episode:1046"
         ],
+        "event:张觉事件": [
+          "episode:1125"
+        ],
         "event:张骞出使西域": [
           "episode:1075"
         ],
         "event:御笔扩张": [
           "episode:1109"
+        ],
+        "event:徽宗受封教主道君皇帝": [
+          "episode:1117"
         ],
         "event:徽宗改元大观": [
           "episode:1107"
@@ -47965,6 +54607,13 @@ export const wikiData = {
         ],
         "event:徽宗毁碑": [
           "episode:1106"
+        ],
+        "event:徽钦二帝北迁": [
+          "episode:1127",
+          "episode:1135"
+        ],
+        "event:恢复花石纲": [
+          "episode:1121"
         ],
         "event:意大利统一": [
           "episode:1088"
@@ -47978,6 +54627,9 @@ export const wikiData = {
         ],
         "event:撰写《王安石赠太傅制》": [
           "episode:1086"
+        ],
+        "event:收复燕京": [
+          "episode:1119"
         ],
         "event:收复积石军": [
           "episode:1108"
@@ -48004,7 +54656,9 @@ export const wikiData = {
           "episode:1074"
         ],
         "event:方腊起义": [
-          "episode:1103"
+          "episode:1103",
+          "episode:1120",
+          "episode:1121"
         ],
         "event:旧臣离开中枢": [
           "episode:1070"
@@ -48064,6 +54718,9 @@ export const wikiData = {
         "event:李沆独相": [
           "episode:1003"
         ],
+        "event:李清照南渡": [
+          "episode:1134"
+        ],
         "event:李迪落韵争议": [
           "episode:1039"
         ],
@@ -48076,8 +54733,14 @@ export const wikiData = {
         "event:杨延昭去世": [
           "episode:1014"
         ],
+        "event:杭州失陷": [
+          "episode:1120"
+        ],
         "event:杯酒释兵权": [
           "episode:1046"
+        ],
+        "event:林灵素讲经": [
+          "episode:1117"
         ],
         "event:林逋去世": [
           "episode:1028"
@@ -48157,6 +54820,9 @@ export const wikiData = {
           "episode:1015",
           "episode:1032"
         ],
+        "event:澶渊之盟": [
+          "episode:1125"
+        ],
         "event:澶渊之盟后宋辽并立": [
           "episode:1007"
         ],
@@ -48212,7 +54878,8 @@ export const wikiData = {
         ],
         "event:王安石变法": [
           "episode:1076",
-          "episode:1093"
+          "episode:1093",
+          "episode:1124"
         ],
         "event:王安石拜参知政事": [
           "episode:1069"
@@ -48298,6 +54965,9 @@ export const wikiData = {
         "event:第一次宋夏战争": [
           "episode:1040"
         ],
+        "event:绍兴和议": [
+          "episode:1135"
+        ],
         "event:绍圣改元元符": [
           "episode:1098"
         ],
@@ -48310,11 +54980,17 @@ export const wikiData = {
         "event:耶律余睹降金": [
           "episode:1116"
         ],
+        "event:耶律大石西行": [
+          "episode:1123"
+        ],
         "event:耶律淳即位": [
           "episode:1116"
         ],
         "event:耶律阿保机灭渤海": [
           "episode:1027"
+        ],
+        "event:艮岳兴建": [
+          "episode:1117"
         ],
         "event:苏轼作品禁毁": [
           "episode:1106"
@@ -48339,6 +55015,10 @@ export const wikiData = {
         ],
         "event:苏辙贬雷州": [
           "episode:1097"
+        ],
+        "event:苗刘兵变": [
+          "episode:1129",
+          "episode:1131"
         ],
         "event:英宗立为皇子": [
           "episode:1065"
@@ -48371,6 +55051,9 @@ export const wikiData = {
         "event:蔡京第三次拜相": [
           "episode:1113"
         ],
+        "event:蔡京第四次拜相": [
+          "episode:1124"
+        ],
         "event:蔡确贬谪": [
           "episode:1093"
         ],
@@ -48401,8 +55084,14 @@ export const wikiData = {
         "event:西罗马帝国解体": [
           "episode:1047"
         ],
+        "event:西辽建立": [
+          "episode:1123"
+        ],
         "event:赵宗实与高滔滔成婚": [
           "episode:1047"
+        ],
+        "event:赵州升庆源府": [
+          "episode:1119"
         ],
         "event:踏白城之战": [
           "episode:1075"
@@ -48431,7 +55120,8 @@ export const wikiData = {
         ],
         "event:辽朝灭亡": [
           "episode:1115",
-          "episode:1116"
+          "episode:1116",
+          "episode:1125"
         ],
         "event:辽朝继承制度转型": [
           "episode:1027"
@@ -48445,14 +55135,27 @@ export const wikiData = {
         "event:述律平掌权": [
           "episode:1032"
         ],
+        "event:追捕余五婆": [
+          "episode:1133"
+        ],
+        "event:邵青部改编": [
+          "episode:1132"
+        ],
         "event:郑侠进流民图": [
           "episode:1074"
         ],
         "event:郭皇后被废": [
           "episode:1034"
         ],
+        "event:郭药师降宋": [
+          "episode:1122"
+        ],
         "event:重修唐史": [
           "episode:1060"
+        ],
+        "event:金军南下": [
+          "episode:1125",
+          "episode:1126"
         ],
         "event:金朝建国": [
           "episode:1115"
@@ -48476,10 +55179,12 @@ export const wikiData = {
           "episode:1069"
         ],
         "event:靖康之变": [
-          "episode:1114"
-        ],
-        "event:靖康之耻": [
-          "episode:1115"
+          "episode:1114",
+          "episode:1115",
+          "episode:1126",
+          "episode:1127",
+          "episode:1131",
+          "episode:1135"
         ],
         "event:韩忠彦罢相": [
           "episode:1102"
@@ -48499,6 +55204,9 @@ export const wikiData = {
         ],
         "event:高永昌起兵": [
           "episode:1116"
+        ],
+        "event:黄天荡之战": [
+          "episode:1130"
         ],
         "event:黄庭坚去世": [
           "episode:1105"
@@ -48533,6 +55241,9 @@ export const wikiData = {
         "institution:三省制": [
           "episode:1016"
         ],
+        "institution:东京留守": [
+          "episode:1128"
+        ],
         "institution:东正教会": [
           "episode:1054"
         ],
@@ -48560,6 +55271,9 @@ export const wikiData = {
         ],
         "institution:书籍出境管制": [
           "episode:1055"
+        ],
+        "institution:买扑": [
+          "episode:1120"
         ],
         "institution:二府": [
           "episode:1056"
@@ -48598,6 +55312,9 @@ export const wikiData = {
         "institution:人祭": [
           "episode:1050"
         ],
+        "institution:人质": [
+          "episode:1127"
+        ],
         "institution:仁": [
           "episode:1107"
         ],
@@ -48608,7 +55325,9 @@ export const wikiData = {
           "episode:1044",
           "episode:1067",
           "episode:1082",
-          "episode:1107"
+          "episode:1107",
+          "episode:1117",
+          "episode:1133"
         ],
         "institution:作品禁毁": [
           "episode:1106"
@@ -48634,6 +55353,9 @@ export const wikiData = {
         ],
         "institution:修道院": [
           "episode:1054"
+        ],
+        "institution:傀儡政权": [
+          "episode:1130"
         ],
         "institution:儒学": [
           "episode:1067"
@@ -48667,7 +55389,8 @@ export const wikiData = {
         ],
         "institution:免役法": [
           "episode:1071",
-          "episode:1111"
+          "episode:1111",
+          "episode:1124"
         ],
         "institution:党籍": [
           "episode:1106"
@@ -48691,6 +55414,9 @@ export const wikiData = {
         "institution:关羽崇拜": [
           "episode:1104"
         ],
+        "institution:兵部": [
+          "episode:1126"
+        ],
         "institution:内引奏事": [
           "episode:1013"
         ],
@@ -48699,6 +55425,15 @@ export const wikiData = {
         ],
         "institution:军事后勤": [
           "episode:1081"
+        ],
+        "institution:军功制度": [
+          "episode:1135"
+        ],
+        "institution:军器监": [
+          "episode:1126"
+        ],
+        "institution:军政": [
+          "episode:1132"
         ],
         "institution:军队治理": [
           "episode:1001"
@@ -48731,6 +55466,9 @@ export const wikiData = {
         "institution:制胜联盟": [
           "episode:1032"
         ],
+        "institution:割地赔款": [
+          "episode:1127"
+        ],
         "institution:务全大体诏": [
           "episode:1087"
         ],
@@ -48751,7 +55489,8 @@ export const wikiData = {
           "episode:1007"
         ],
         "institution:南北面官制": [
-          "episode:1116"
+          "episode:1116",
+          "episode:1123"
         ],
         "institution:博洛尼亚大学": [
           "episode:1088"
@@ -48774,6 +55513,9 @@ export const wikiData = {
         ],
         "institution:受宝仪式": [
           "episode:1098"
+        ],
+        "institution:受箓": [
+          "episode:1117"
         ],
         "institution:口语文化": [
           "episode:1014"
@@ -48839,6 +55581,9 @@ export const wikiData = {
           "episode:1032",
           "episode:1116"
         ],
+        "institution:因俗而治": [
+          "episode:1123"
+        ],
         "institution:团练副使": [
           "episode:1082"
         ],
@@ -48894,7 +55639,8 @@ export const wikiData = {
           "episode:1033",
           "episode:1085",
           "episode:1094",
-          "episode:1100"
+          "episode:1100",
+          "episode:1131"
         ],
         "institution:城防体系": [
           "episode:1004"
@@ -48984,6 +55730,12 @@ export const wikiData = {
         "institution:奸臣传": [
           "episode:1093"
         ],
+        "institution:婚姻": [
+          "episode:1134"
+        ],
+        "institution:孝道": [
+          "episode:1135"
+        ],
         "institution:学堂诵读": [
           "episode:1039"
         ],
@@ -49058,23 +55810,22 @@ export const wikiData = {
         "institution:宰执会议": [
           "episode:1100"
         ],
-        "institution:宰相": [
-          "episode:1015",
-          "episode:1021",
-          "episode:1022"
-        ],
         "institution:宰相任用": [
           "episode:1012"
         ],
         "institution:宰相制度": [
           "episode:1003",
+          "episode:1015",
           "episode:1016",
           "episode:1017",
+          "episode:1021",
+          "episode:1022",
           "episode:1056",
           "episode:1066",
           "episode:1074",
           "episode:1076",
-          "episode:1097"
+          "episode:1097",
+          "episode:1124"
         ],
         "institution:宰辅制度": [
           "episode:1063"
@@ -49126,7 +55877,9 @@ export const wikiData = {
         ],
         "institution:岁币": [
           "episode:1005",
-          "episode:1042"
+          "episode:1042",
+          "episode:1118",
+          "episode:1125"
         ],
         "institution:崇宁": [
           "episode:1102"
@@ -49143,6 +55896,9 @@ export const wikiData = {
         ],
         "institution:工程标准化": [
           "episode:1091"
+        ],
+        "institution:差役": [
+          "episode:1120"
         ],
         "institution:差役法": [
           "episode:1071"
@@ -49162,8 +55918,16 @@ export const wikiData = {
         "institution:帝姬": [
           "episode:1113"
         ],
+        "institution:常备军": [
+          "episode:1120",
+          "episode:1128"
+        ],
         "institution:常平仓": [
           "episode:1103"
+        ],
+        "institution:常胜军": [
+          "episode:1122",
+          "episode:1125"
         ],
         "institution:平章军国重事": [
           "episode:1090"
@@ -49181,6 +55945,12 @@ export const wikiData = {
         "institution:床子弩": [
           "episode:1004"
         ],
+        "institution:应奉司": [
+          "episode:1121"
+        ],
+        "institution:应奉局": [
+          "episode:1121"
+        ],
         "institution:府兵制": [
           "episode:1061",
           "episode:1073"
@@ -49194,6 +55964,9 @@ export const wikiData = {
         ],
         "institution:建中靖国": [
           "episode:1102"
+        ],
+        "institution:建节升府": [
+          "episode:1119"
         ],
         "institution:开封府": [
           "episode:1062"
@@ -49242,6 +56015,9 @@ export const wikiData = {
         "institution:手工业分工": [
           "episode:1006"
         ],
+        "institution:招安": [
+          "episode:1132"
+        ],
         "institution:按察保举": [
           "episode:1043"
         ],
@@ -49256,6 +56032,9 @@ export const wikiData = {
         ],
         "institution:提举常平司": [
           "episode:1069"
+        ],
+        "institution:摩尼教": [
+          "episode:1133"
         ],
         "institution:政教二元结构": [
           "episode:1054"
@@ -49308,7 +56087,8 @@ export const wikiData = {
           "episode:1087",
           "episode:1094",
           "episode:1097",
-          "episode:1102"
+          "episode:1102",
+          "episode:1124"
         ],
         "institution:新法": [
           "episode:1070",
@@ -49342,7 +56122,8 @@ export const wikiData = {
         "institution:枢密院": [
           "episode:1029",
           "episode:1056",
-          "episode:1075"
+          "episode:1075",
+          "episode:1126"
         ],
         "institution:榷场": [
           "episode:1005"
@@ -49422,7 +56203,8 @@ export const wikiData = {
           "episode:1040"
         ],
         "institution:海上之盟": [
-          "episode:1115"
+          "episode:1115",
+          "episode:1118"
         ],
         "institution:涟漪效应": [
           "episode:1031"
@@ -49480,7 +56262,10 @@ export const wikiData = {
           "episode:1056",
           "episode:1065",
           "episode:1085",
-          "episode:1100"
+          "episode:1100",
+          "episode:1119",
+          "episode:1128",
+          "episode:1131"
         ],
         "institution:皇后册立": [
           "episode:1034"
@@ -49507,7 +56292,8 @@ export const wikiData = {
           "episode:1074"
         ],
         "institution:盐钞": [
-          "episode:1111"
+          "episode:1111",
+          "episode:1120"
         ],
         "institution:盐铁专卖": [
           "episode:1099"
@@ -49560,7 +56346,11 @@ export const wikiData = {
           "episode:1040",
           "episode:1043",
           "episode:1061",
-          "episode:1114"
+          "episode:1114",
+          "episode:1129"
+        ],
+        "institution:禅让": [
+          "episode:1126"
         ],
         "institution:私塾": [
           "episode:1018"
@@ -49584,7 +56374,10 @@ export const wikiData = {
           "episode:1083",
           "episode:1105",
           "episode:1112",
-          "episode:1116"
+          "episode:1116",
+          "episode:1122",
+          "episode:1129",
+          "episode:1133"
         ],
         "institution:科举仕途": [
           "episode:1064"
@@ -49609,6 +56402,9 @@ export const wikiData = {
         ],
         "institution:笔记体": [
           "episode:1096"
+        ],
+        "institution:类省试": [
+          "episode:1129"
         ],
         "institution:糊名": [
           "episode:1002",
@@ -49668,6 +56464,9 @@ export const wikiData = {
         "institution:节度使": [
           "episode:1001",
           "episode:1108"
+        ],
+        "institution:花石纲": [
+          "episode:1121"
         ],
         "institution:范氏义庄": [
           "episode:1049"
@@ -49755,6 +56554,9 @@ export const wikiData = {
         "institution:身份组织": [
           "episode:1080"
         ],
+        "institution:转运使": [
+          "episode:1129"
+        ],
         "institution:软法律": [
           "episode:1104"
         ],
@@ -49785,8 +56587,15 @@ export const wikiData = {
         "institution:选择性激励": [
           "episode:1095"
         ],
+        "institution:道录院": [
+          "episode:1117"
+        ],
         "institution:道德政治": [
           "episode:1037"
+        ],
+        "institution:道教": [
+          "episode:1117",
+          "episode:1133"
         ],
         "institution:道观体系": [
           "episode:1009"
@@ -49809,7 +56618,8 @@ export const wikiData = {
           "episode:1073"
         ],
         "institution:金石学": [
-          "episode:1067"
+          "episode:1067",
+          "episode:1134"
         ],
         "institution:钱荒": [
           "episode:1111"
@@ -49819,6 +56629,9 @@ export const wikiData = {
         ],
         "institution:锁院": [
           "episode:1002"
+        ],
+        "institution:镇抚使制度": [
+          "episode:1132"
         ],
         "institution:长子继承制": [
           "episode:1095"
@@ -49919,6 +56732,9 @@ export const wikiData = {
         "person:伦勃朗": [
           "episode:1058"
         ],
+        "person:余五婆": [
+          "episode:1133"
+        ],
         "person:余靖": [
           "episode:1037"
         ],
@@ -49949,6 +56765,9 @@ export const wikiData = {
         "person:列维-布留尔": [
           "episode:1053"
         ],
+        "person:刘光世": [
+          "episode:1132"
+        ],
         "person:刘备": [
           "episode:1104",
           "episode:1111"
@@ -49960,11 +56779,17 @@ export const wikiData = {
           "episode:1033",
           "episode:1034"
         ],
+        "person:刘彦宗": [
+          "episode:1125"
+        ],
         "person:刘承珪": [
           "episode:1009"
         ],
         "person:刘敬": [
           "episode:1031"
+        ],
+        "person:刘正彦": [
+          "episode:1129"
         ],
         "person:刘浦江": [
           "episode:1115"
@@ -49980,6 +56805,10 @@ export const wikiData = {
         "person:刘禹锡": [
           "episode:1105"
         ],
+        "person:刘豫": [
+          "episode:1130",
+          "episode:1133"
+        ],
         "person:刘邦": [
           "episode:1114"
         ],
@@ -49994,6 +56823,9 @@ export const wikiData = {
         ],
         "person:华隧": [
           "episode:1041"
+        ],
+        "person:卡拉卡拉": [
+          "episode:1119"
         ],
         "person:参寥": [
           "episode:1082"
@@ -50025,7 +56857,8 @@ export const wikiData = {
           "episode:1099",
           "episode:1103",
           "episode:1106",
-          "episode:1110"
+          "episode:1110",
+          "episode:1124"
         ],
         "person:司马谈": [
           "episode:1084"
@@ -50057,6 +56890,9 @@ export const wikiData = {
           "episode:1042",
           "episode:1043"
         ],
+        "person:吕好问": [
+          "episode:1131"
+        ],
         "person:吕惠卿": [
           "episode:1069",
           "episode:1074",
@@ -50071,6 +56907,12 @@ export const wikiData = {
         ],
         "person:吕诲": [
           "episode:1066"
+        ],
+        "person:吕颐浩": [
+          "episode:1132"
+        ],
+        "person:吴敏": [
+          "episode:1126"
         ],
         "person:吴璘": [
           "episode:1115"
@@ -50106,12 +56948,17 @@ export const wikiData = {
         "person:商鞅": [
           "episode:1103"
         ],
+        "person:图拉真": [
+          "episode:1133"
+        ],
         "person:大格列高利": [
           "episode:1054"
         ],
         "person:天祚帝": [
           "episode:1115",
-          "episode:1116"
+          "episode:1116",
+          "episode:1123",
+          "episode:1125"
         ],
         "person:奥尔森": [
           "episode:1115"
@@ -50129,6 +56976,10 @@ export const wikiData = {
         ],
         "person:孟元老": [
           "episode:1114"
+        ],
+        "person:孟太后": [
+          "episode:1129",
+          "episode:1131"
         ],
         "person:孟浩然": [
           "episode:1115"
@@ -50175,7 +57026,8 @@ export const wikiData = {
           "episode:1098",
           "episode:1099",
           "episode:1100",
-          "episode:1102"
+          "episode:1102",
+          "episode:1131"
         ],
         "person:宋太宗": [
           "episode:1000",
@@ -50196,7 +57048,18 @@ export const wikiData = {
           "episode:1111",
           "episode:1113",
           "episode:1114",
-          "episode:1115"
+          "episode:1115",
+          "episode:1117",
+          "episode:1118",
+          "episode:1119",
+          "episode:1120",
+          "episode:1121",
+          "episode:1122",
+          "episode:1124",
+          "episode:1125",
+          "episode:1126",
+          "episode:1127",
+          "episode:1135"
         ],
         "person:宋真宗": [
           "episode:1000",
@@ -50223,7 +57086,9 @@ export const wikiData = {
           "episode:1029",
           "episode:1033",
           "episode:1098",
-          "episode:1114"
+          "episode:1114",
+          "episode:1117",
+          "episode:1125"
         ],
         "person:宋祁": [
           "episode:1060"
@@ -50252,17 +57117,51 @@ export const wikiData = {
           "episode:1096",
           "episode:1097",
           "episode:1102",
-          "episode:1108"
+          "episode:1108",
+          "episode:1124"
         ],
         "person:宋英宗": [
           "episode:1065",
           "episode:1066"
+        ],
+        "person:宋钦宗": [
+          "episode:1119",
+          "episode:1126",
+          "episode:1127",
+          "episode:1130",
+          "episode:1131"
+        ],
+        "person:宋高宗": [
+          "episode:1110",
+          "episode:1128",
+          "episode:1129",
+          "episode:1130",
+          "episode:1131",
+          "episode:1132",
+          "episode:1133",
+          "episode:1135"
+        ],
+        "person:完颜宗望": [
+          "episode:1130"
+        ],
+        "person:完颜宗翰": [
+          "episode:1125",
+          "episode:1127",
+          "episode:1130"
+        ],
+        "person:完颜昌": [
+          "episode:1130"
         ],
         "person:完颜阿骨打": [
           "episode:1095",
           "episode:1113",
           "episode:1115",
           "episode:1116"
+        ],
+        "person:宗泽": [
+          "episode:1128",
+          "episode:1129",
+          "episode:1132"
         ],
         "person:寇准": [
           "episode:1004",
@@ -50277,7 +57176,8 @@ export const wikiData = {
           "episode:1039"
         ],
         "person:富兰克林": [
-          "episode:1090"
+          "episode:1090",
+          "episode:1117"
         ],
         "person:富弼": [
           "episode:1042",
@@ -50288,6 +57188,9 @@ export const wikiData = {
           "episode:1067",
           "episode:1070",
           "episode:1071"
+        ],
+        "person:小普林尼": [
+          "episode:1133"
         ],
         "person:小梁太后": [
           "episode:1099"
@@ -50300,6 +57203,12 @@ export const wikiData = {
         ],
         "person:屈原": [
           "episode:1101"
+        ],
+        "person:岳飞": [
+          "episode:1119",
+          "episode:1131",
+          "episode:1132",
+          "episode:1134"
         ],
         "person:嵇康": [
           "episode:1028"
@@ -50331,15 +57240,24 @@ export const wikiData = {
           "episode:1079",
           "episode:1111"
         ],
+        "person:张汝舟": [
+          "episode:1134"
+        ],
         "person:张继先": [
           "episode:1104"
         ],
         "person:张良": [
           "episode:1114"
         ],
+        "person:张觉": [
+          "episode:1125"
+        ],
         "person:张载": [
           "episode:1057",
           "episode:1107"
+        ],
+        "person:张邦昌": [
+          "episode:1131"
         ],
         "person:张骞": [
           "episode:1075"
@@ -50356,6 +57274,9 @@ export const wikiData = {
         "person:徐霞客": [
           "episode:1028"
         ],
+        "person:戴高乐": [
+          "episode:1129"
+        ],
         "person:房玄龄": [
           "episode:1016"
         ],
@@ -50371,6 +57292,10 @@ export const wikiData = {
         ],
         "person:文成公主": [
           "episode:1031"
+        ],
+        "person:方腊": [
+          "episode:1120",
+          "episode:1121"
         ],
         "person:施爱东": [
           "episode:1062"
@@ -50424,6 +57349,9 @@ export const wikiData = {
         "person:朱元璋": [
           "episode:1104"
         ],
+        "person:朱勔": [
+          "episode:1121"
+        ],
         "person:朱太妃": [
           "episode:1094",
           "episode:1100"
@@ -50435,7 +57363,8 @@ export const wikiData = {
           "episode:1044",
           "episode:1104",
           "episode:1107",
-          "episode:1112"
+          "episode:1112",
+          "episode:1120"
         ],
         "person:李乾顺": [
           "episode:1099"
@@ -50454,6 +57383,9 @@ export const wikiData = {
         ],
         "person:李光弼": [
           "episode:1016"
+        ],
+        "person:李处温": [
+          "episode:1122"
         ],
         "person:李太后": [
           "episode:1000"
@@ -50488,6 +57420,10 @@ export const wikiData = {
         "person:李淳风": [
           "episode:1045"
         ],
+        "person:李清照": [
+          "episode:1129",
+          "episode:1134"
+        ],
         "person:李渊": [
           "episode:1046"
         ],
@@ -50506,6 +57442,10 @@ export const wikiData = {
         "person:李约瑟": [
           "episode:1096"
         ],
+        "person:李纲": [
+          "episode:1126",
+          "episode:1128"
+        ],
         "person:李继迁": [
           "episode:1038"
         ],
@@ -50517,6 +57457,11 @@ export const wikiData = {
         ],
         "person:李顺": [
           "episode:1001"
+        ],
+        "person:杜充": [
+          "episode:1129",
+          "episode:1130",
+          "episode:1132"
         ],
         "person:杜如晦": [
           "episode:1016"
@@ -50546,11 +57491,17 @@ export const wikiData = {
         "person:杨文广": [
           "episode:1014"
         ],
+        "person:杨沂中": [
+          "episode:1133"
+        ],
         "person:杨炎": [
           "episode:1111"
         ],
         "person:杨辉": [
           "episode:1051"
+        ],
+        "person:林灵素": [
+          "episode:1117"
         ],
         "person:林语堂": [
           "episode:1112"
@@ -50599,7 +57550,8 @@ export const wikiData = {
           "episode:1067",
           "episode:1093",
           "episode:1112",
-          "episode:1113"
+          "episode:1113",
+          "episode:1134"
         ],
         "person:武则天": [
           "episode:1033",
@@ -50608,6 +57560,9 @@ export const wikiData = {
         ],
         "person:殷弘绪": [
           "episode:1006"
+        ],
+        "person:毕勒哥": [
+          "episode:1123"
         ],
         "person:毕士安": [
           "episode:1004"
@@ -50651,8 +57606,14 @@ export const wikiData = {
           "episode:1052",
           "episode:1056"
         ],
+        "person:王介儒": [
+          "episode:1122"
+        ],
         "person:王厚": [
           "episode:1108"
+        ],
+        "person:王善": [
+          "episode:1132"
         ],
         "person:王国维": [
           "episode:1050"
@@ -50661,7 +57622,8 @@ export const wikiData = {
           "episode:1001"
         ],
         "person:王夫之": [
-          "episode:1003"
+          "episode:1003",
+          "episode:1126"
         ],
         "person:王安石": [
           "episode:1021",
@@ -50688,7 +57650,8 @@ export const wikiData = {
           "episode:1103",
           "episode:1107",
           "episode:1111",
-          "episode:1112"
+          "episode:1112",
+          "episode:1124"
         ],
         "person:王安礼": [
           "episode:1058"
@@ -50701,6 +57664,9 @@ export const wikiData = {
         ],
         "person:王建": [
           "episode:1010"
+        ],
+        "person:王彦": [
+          "episode:1128"
         ],
         "person:王政君": [
           "episode:1098"
@@ -50768,6 +57734,10 @@ export const wikiData = {
           "episode:1075",
           "episode:1077"
         ],
+        "person:王黼": [
+          "episode:1121",
+          "episode:1124"
+        ],
         "person:理查德·道金斯": [
           "episode:1106"
         ],
@@ -50789,7 +57759,9 @@ export const wikiData = {
           "episode:1083"
         ],
         "person:种师道": [
-          "episode:1108"
+          "episode:1108",
+          "episode:1118",
+          "episode:1127"
         ],
         "person:种放": [
           "episode:1083"
@@ -50837,7 +57809,8 @@ export const wikiData = {
           "episode:1101",
           "episode:1102",
           "episode:1109",
-          "episode:1110"
+          "episode:1110",
+          "episode:1124"
         ],
         "person:章楶": [
           "episode:1099"
@@ -50846,7 +57819,12 @@ export const wikiData = {
           "episode:1103",
           "episode:1108",
           "episode:1109",
-          "episode:1115"
+          "episode:1115",
+          "episode:1118",
+          "episode:1119",
+          "episode:1121",
+          "episode:1122",
+          "episode:1135"
         ],
         "person:竺可桢": [
           "episode:1096"
@@ -50870,14 +57848,20 @@ export const wikiData = {
           "episode:1116"
         ],
         "person:耶律大石": [
-          "episode:1116"
+          "episode:1116",
+          "episode:1123"
         ],
         "person:耶律淳": [
-          "episode:1116"
+          "episode:1116",
+          "episode:1118",
+          "episode:1123"
         ],
         "person:耶律阿保机": [
           "episode:1007",
           "episode:1027"
+        ],
+        "person:耿南仲": [
+          "episode:1126"
         ],
         "person:胡旦": [
           "episode:1000"
@@ -50942,6 +57926,9 @@ export const wikiData = {
         ],
         "person:苏颂": [
           "episode:1045"
+        ],
+        "person:苗傅": [
+          "episode:1129"
         ],
         "person:英诺森三世": [
           "episode:1054"
@@ -51010,7 +57997,11 @@ export const wikiData = {
           "episode:1109",
           "episode:1110",
           "episode:1111",
-          "episode:1113"
+          "episode:1113",
+          "episode:1117",
+          "episode:1120",
+          "episode:1121",
+          "episode:1124"
         ],
         "person:蔡卞": [
           "episode:1100"
@@ -51019,7 +58010,8 @@ export const wikiData = {
           "episode:1085",
           "episode:1087",
           "episode:1093",
-          "episode:1097"
+          "episode:1097",
+          "episode:1124"
         ],
         "person:蔡絛": [
           "episode:1106"
@@ -51059,6 +58051,9 @@ export const wikiData = {
           "episode:1097",
           "episode:1114"
         ],
+        "person:赵孟坚": [
+          "episode:1134"
+        ],
         "person:赵宗实": [
           "episode:1047"
         ],
@@ -51066,11 +58061,12 @@ export const wikiData = {
           "episode:1053",
           "episode:1062"
         ],
+        "person:赵明诚": [
+          "episode:1129",
+          "episode:1134"
+        ],
         "person:赵普": [
           "episode:1056"
-        ],
-        "person:赵构": [
-          "episode:1110"
         ],
         "person:赵汀阳": [
           "episode:1110"
@@ -51079,7 +58075,8 @@ export const wikiData = {
           "episode:1104"
         ],
         "person:赵良嗣": [
-          "episode:1115"
+          "episode:1115",
+          "episode:1118"
         ],
         "person:辽兴宗": [
           "episode:1027",
@@ -51102,11 +58099,17 @@ export const wikiData = {
         "person:达尔文": [
           "episode:1096"
         ],
+        "person:迈克尔·曼": [
+          "episode:1120"
+        ],
         "person:述律平": [
           "episode:1032"
         ],
         "person:邵雍": [
           "episode:1107"
+        ],
+        "person:邵青": [
+          "episode:1132"
         ],
         "person:郑侠": [
           "episode:1074"
@@ -51121,7 +58124,17 @@ export const wikiData = {
           "episode:1034"
         ],
         "person:郭药师": [
-          "episode:1116"
+          "episode:1116",
+          "episode:1122",
+          "episode:1125"
+        ],
+        "person:金太宗": [
+          "episode:1125",
+          "episode:1130",
+          "episode:1135"
+        ],
+        "person:金熙宗": [
+          "episode:1135"
         ],
         "person:钦哀太后": [
           "episode:1032"
@@ -51179,6 +58192,9 @@ export const wikiData = {
         "person:陈禾": [
           "episode:1109"
         ],
+        "person:陈遘": [
+          "episode:1127"
+        ],
         "person:陶渊明": [
           "episode:1028",
           "episode:1082",
@@ -51189,6 +58205,9 @@ export const wikiData = {
         ],
         "person:韦阿大": [
           "episode:1068"
+        ],
+        "person:韩世忠": [
+          "episode:1131"
         ],
         "person:韩信": [
           "episode:1046"
@@ -51229,8 +58248,15 @@ export const wikiData = {
         "person:马克斯·韦伯": [
           "episode:1093"
         ],
+        "person:马扩": [
+          "episode:1122",
+          "episode:1128"
+        ],
         "person:马歇尔·麦克卢汉": [
           "episode:1110"
+        ],
+        "person:高俅": [
+          "episode:1135"
         ],
         "person:高固": [
           "episode:1001"
@@ -51318,6 +58344,9 @@ export const wikiData = {
         "place:中书省": [
           "episode:1016"
         ],
+        "place:中亚": [
+          "episode:1123"
+        ],
         "place:中京": [
           "episode:1007",
           "episode:1115",
@@ -51333,7 +58362,10 @@ export const wikiData = {
           "episode:1062"
         ],
         "place:中山府": [
-          "episode:1113"
+          "episode:1113",
+          "episode:1119",
+          "episode:1126",
+          "episode:1127"
         ],
         "place:临安": [
           "episode:1114"
@@ -51350,6 +58382,9 @@ export const wikiData = {
         ],
         "place:五台山": [
           "episode:1053"
+        ],
+        "place:五国城": [
+          "episode:1135"
         ],
         "place:亳州": [
           "episode:1011",
@@ -51443,6 +58478,9 @@ export const wikiData = {
         "place:南唐": [
           "episode:1012"
         ],
+        "place:南阳": [
+          "episode:1128"
+        ],
         "place:博洛尼亚": [
           "episode:1088"
         ],
@@ -51456,6 +58494,15 @@ export const wikiData = {
           "episode:1047",
           "episode:1107"
         ],
+        "place:古北口": [
+          "episode:1118"
+        ],
+        "place:可敦城": [
+          "episode:1123"
+        ],
+        "place:叶密立": [
+          "episode:1123"
+        ],
         "place:后晋": [
           "episode:1060"
         ],
@@ -51468,6 +58515,9 @@ export const wikiData = {
         "place:君士坦丁堡": [
           "episode:1054",
           "episode:1095"
+        ],
+        "place:和尚原": [
+          "episode:1131"
         ],
         "place:咸阳": [
           "episode:1098"
@@ -51507,7 +58557,8 @@ export const wikiData = {
         ],
         "place:大名府": [
           "episode:1017",
-          "episode:1042"
+          "episode:1042",
+          "episode:1130"
         ],
         "place:大宋": [
           "episode:1099"
@@ -51522,10 +58573,13 @@ export const wikiData = {
           "episode:1043"
         ],
         "place:太原": [
-          "episode:1108"
+          "episode:1108",
+          "episode:1126",
+          "episode:1127"
         ],
         "place:夹山": [
-          "episode:1116"
+          "episode:1116",
+          "episode:1123"
         ],
         "place:契丹草原": [
           "episode:1032"
@@ -51552,7 +58606,8 @@ export const wikiData = {
           "episode:1042"
         ],
         "place:定州": [
-          "episode:1113"
+          "episode:1113",
+          "episode:1119"
         ],
         "place:宜州": [
           "episode:1105"
@@ -51565,6 +58620,9 @@ export const wikiData = {
         ],
         "place:尚书省": [
           "episode:1016"
+        ],
+        "place:居庸关": [
+          "episode:1118"
         ],
         "place:山西": [
           "episode:1104"
@@ -51601,11 +58659,11 @@ export const wikiData = {
         "place:平夏城": [
           "episode:1099"
         ],
-        "place:平江府": [
-          "episode:1113"
-        ],
         "place:幽云十六州": [
           "episode:1004"
+        ],
+        "place:幽燕": [
+          "episode:1122"
         ],
         "place:广南": [
           "episode:1056"
@@ -51619,8 +58677,15 @@ export const wikiData = {
         "place:广源州": [
           "episode:1052"
         ],
+        "place:庆源府": [
+          "episode:1119"
+        ],
         "place:庐州": [
           "episode:1062"
+        ],
+        "place:应天府": [
+          "episode:1128",
+          "episode:1131"
         ],
         "place:延和殿": [
           "episode:1069"
@@ -51630,6 +58695,9 @@ export const wikiData = {
         ],
         "place:开京": [
           "episode:1010"
+        ],
+        "place:开化县": [
+          "episode:1133"
         ],
         "place:开封": [
           "episode:1000",
@@ -51701,7 +58769,20 @@ export const wikiData = {
           "episode:1110",
           "episode:1111",
           "episode:1114",
-          "episode:1115"
+          "episode:1115",
+          "episode:1117",
+          "episode:1120",
+          "episode:1121",
+          "episode:1124",
+          "episode:1125",
+          "episode:1126",
+          "episode:1127",
+          "episode:1128",
+          "episode:1129",
+          "episode:1131",
+          "episode:1132",
+          "episode:1134",
+          "episode:1135"
         ],
         "place:开封府": [
           "episode:1013"
@@ -51733,7 +58814,9 @@ export const wikiData = {
         ],
         "place:扬州": [
           "episode:1055",
-          "episode:1064"
+          "episode:1064",
+          "episode:1128",
+          "episode:1129"
         ],
         "place:护步达冈": [
           "episode:1116"
@@ -51766,7 +58849,14 @@ export const wikiData = {
           "episode:1049",
           "episode:1079",
           "episode:1089",
-          "episode:1114"
+          "episode:1114",
+          "episode:1120",
+          "episode:1128",
+          "episode:1129",
+          "episode:1131",
+          "episode:1132",
+          "episode:1133",
+          "episode:1134"
         ],
         "place:桂林": [
           "episode:1106",
@@ -51817,6 +58907,12 @@ export const wikiData = {
         "place:汉朝": [
           "episode:1031"
         ],
+        "place:江南": [
+          "episode:1120",
+          "episode:1121",
+          "episode:1129",
+          "episode:1130"
+        ],
         "place:江宁": [
           "episode:1012",
           "episode:1076",
@@ -51848,7 +58944,10 @@ export const wikiData = {
           "episode:1005",
           "episode:1014",
           "episode:1043",
-          "episode:1061"
+          "episode:1061",
+          "episode:1122",
+          "episode:1127",
+          "episode:1128"
         ],
         "place:河南许昌": [
           "episode:1112"
@@ -51866,6 +58965,10 @@ export const wikiData = {
           "episode:1000",
           "episode:1036",
           "episode:1038"
+        ],
+        "place:河间": [
+          "episode:1126",
+          "episode:1127"
         ],
         "place:泉州": [
           "episode:1051",
@@ -51905,6 +59008,12 @@ export const wikiData = {
         "place:洮州": [
           "episode:1108"
         ],
+        "place:济南": [
+          "episode:1130"
+        ],
+        "place:浙江": [
+          "episode:1121"
+        ],
         "place:海南": [
           "episode:1101",
           "episode:1112"
@@ -51919,11 +59028,17 @@ export const wikiData = {
           "episode:1109",
           "episode:1113"
         ],
+        "place:淮南": [
+          "episode:1132"
+        ],
         "place:淮河": [
           "episode:1078"
         ],
         "place:清涧城": [
           "episode:1083"
+        ],
+        "place:温州": [
+          "episode:1117"
         ],
         "place:渭河": [
           "episode:1048"
@@ -51939,7 +59054,9 @@ export const wikiData = {
           "episode:1005",
           "episode:1015",
           "episode:1032",
-          "episode:1048"
+          "episode:1048",
+          "episode:1119",
+          "episode:1125"
         ],
         "place:濮王府": [
           "episode:1065"
@@ -51950,8 +59067,18 @@ export const wikiData = {
         "place:熙河": [
           "episode:1075"
         ],
+        "place:燕云十六州": [
+          "episode:1118"
+        ],
         "place:燕京": [
-          "episode:1116"
+          "episode:1116",
+          "episode:1118",
+          "episode:1119",
+          "episode:1122",
+          "episode:1125"
+        ],
+        "place:燕山": [
+          "episode:1135"
         ],
         "place:玉清昭应宫": [
           "episode:1009",
@@ -52001,6 +59128,10 @@ export const wikiData = {
         "place:终南山": [
           "episode:1083"
         ],
+        "place:绍兴": [
+          "episode:1131",
+          "episode:1132"
+        ],
         "place:绥州": [
           "episode:1083"
         ],
@@ -52010,6 +59141,9 @@ export const wikiData = {
         "place:罗马": [
           "episode:1054"
         ],
+        "place:罗马帝国": [
+          "episode:1133"
+        ],
         "place:翰林院": [
           "episode:1019"
         ],
@@ -52017,7 +59151,8 @@ export const wikiData = {
           "episode:1095"
         ],
         "place:艮岳": [
-          "episode:1109"
+          "episode:1109",
+          "episode:1117"
         ],
         "place:苏堤": [
           "episode:1089"
@@ -52025,7 +59160,9 @@ export const wikiData = {
         "place:苏州": [
           "episode:1049",
           "episode:1059",
-          "episode:1113"
+          "episode:1113",
+          "episode:1121",
+          "episode:1133"
         ],
         "place:苏格兰": [
           "episode:1088"
@@ -52054,6 +59191,9 @@ export const wikiData = {
         "place:藏经洞": [
           "episode:1036"
         ],
+        "place:虎思斡耳朵": [
+          "episode:1123"
+        ],
         "place:蜀地": [
           "episode:1001"
         ],
@@ -52061,8 +59201,12 @@ export const wikiData = {
           "episode:1106",
           "episode:1110"
         ],
+        "place:衢州": [
+          "episode:1133"
+        ],
         "place:襄阳": [
-          "episode:1029"
+          "episode:1029",
+          "episode:1134"
         ],
         "place:西京": [
           "episode:1007",
@@ -52105,6 +59249,9 @@ export const wikiData = {
         "place:赤壁": [
           "episode:1082"
         ],
+        "place:赵州": [
+          "episode:1119"
+        ],
         "place:辽": [
           "episode:1027",
           "episode:1029",
@@ -52132,12 +59279,18 @@ export const wikiData = {
         "place:银川平原": [
           "episode:1040"
         ],
+        "place:镇江": [
+          "episode:1132"
+        ],
         "place:镇江府": [
           "episode:1113"
         ],
         "place:长安": [
           "episode:1046",
           "episode:1114"
+        ],
+        "place:长江": [
+          "episode:1129"
         ],
         "place:长白山": [
           "episode:1115"
@@ -52156,7 +59309,8 @@ export const wikiData = {
         ],
         "place:雁门关": [
           "episode:1014",
-          "episode:1053"
+          "episode:1053",
+          "episode:1125"
         ],
         "place:雄州": [
           "episode:1005"
@@ -52176,10 +59330,17 @@ export const wikiData = {
           "episode:1104"
         ],
         "place:青州": [
-          "episode:1067"
+          "episode:1067",
+          "episode:1134"
+        ],
+        "place:青溪县": [
+          "episode:1120"
         ],
         "place:青白盐产区": [
           "episode:1099"
+        ],
+        "place:韩州": [
+          "episode:1135"
         ],
         "place:韶州": [
           "episode:1111"
@@ -52209,13 +59370,17 @@ export const wikiData = {
         "place:黄土高原": [
           "episode:1048"
         ],
+        "place:黄天荡": [
+          "episode:1130"
+        ],
         "place:黄州": [
           "episode:1079",
           "episode:1082",
           "episode:1089"
         ],
         "place:黄河": [
-          "episode:1078"
+          "episode:1078",
+          "episode:1126"
         ],
         "place:黄龙府": [
           "episode:1115"
@@ -52297,7 +59462,15 @@ export const wikiData = {
           "episode:1110",
           "episode:1111",
           "episode:1112",
-          "episode:1113"
+          "episode:1113",
+          "episode:1123",
+          "episode:1124",
+          "episode:1127",
+          "episode:1128",
+          "episode:1130",
+          "episode:1131",
+          "episode:1134",
+          "episode:1135"
         ],
         "theme:制度演化": [
           "episode:1000",
@@ -52405,7 +59578,18 @@ export const wikiData = {
           "episode:1113",
           "episode:1114",
           "episode:1115",
-          "episode:1116"
+          "episode:1116",
+          "episode:1117",
+          "episode:1119",
+          "episode:1120",
+          "episode:1121",
+          "episode:1122",
+          "episode:1124",
+          "episode:1125",
+          "episode:1126",
+          "episode:1129",
+          "episode:1132",
+          "episode:1133"
         ],
         "theme:文明碰撞": [
           "episode:1004",
@@ -52465,7 +59649,14 @@ export const wikiData = {
           "episode:1113",
           "episode:1114",
           "episode:1115",
-          "episode:1116"
+          "episode:1116",
+          "episode:1118",
+          "episode:1122",
+          "episode:1123",
+          "episode:1125",
+          "episode:1127",
+          "episode:1130",
+          "episode:1133"
         ],
         "theme:权力交接": [
           "episode:1000",
@@ -52510,7 +59701,20 @@ export const wikiData = {
           "episode:1113",
           "episode:1114",
           "episode:1115",
-          "episode:1116"
+          "episode:1116",
+          "episode:1117",
+          "episode:1118",
+          "episode:1119",
+          "episode:1121",
+          "episode:1124",
+          "episode:1126",
+          "episode:1127",
+          "episode:1128",
+          "episode:1129",
+          "episode:1130",
+          "episode:1131",
+          "episode:1132",
+          "episode:1135"
         ]
       }
     }
@@ -52617,7 +59821,7 @@ export const wikiData = {
         "中国现场": "北宋国势即将上升，汴梁已能承接大规模科举人口流动；与此同时，辽宋战争、王均之乱和997年的继位风波说明五代乱世留下的政治恐惧仍未消散。 [^raw]",
         "论证地图": "1. 从欧亚大陆的断裂和宋朝即将兴盛的反差定位公元1000年。 [^raw]\n2. 由吕端去世回看997年的皇位继承风波。 [^raw]\n3. 用五代的武力逻辑解释参与者为何想改立年长皇子。 [^raw]\n4. 从“家事”与“国事”的边界解释政变为何如此草率。 [^raw]\n5. 以吕端维护既定太子说明法统、规则和士大夫责任已经成为新的秩序基础。 [^raw]",
         "关键实体": "- 人物：吕端、宋真宗、宋太宗、李太后、王继恩、赵元佐、李昌龄、胡旦 [^raw]\n- 地点：汴梁、河西走廊、欧亚大陆 [^raw]\n- 制度：科举、士大夫秩序、皇位继承、官僚体系 [^raw]\n- 事件：五代阴影、宋真宗继位、王均之乱、辽宋战争 [^raw]",
-        "关联": "- 下一集：[[1001]]\n- 相关主题：[[权力交接]]、[[制度演化]]、[[人物命运]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[官僚制度与选官]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1001]]、[[1020]]、[[1085]]、[[1114]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 下一集：[[1001]]\n- 相关主题：[[权力交接]]、[[制度演化]]、[[人物命运]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[官僚制度与选官]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1001]]、[[1020]]、[[1085]]、[[1114]]、[[1126]]、[[1129]]、[[1132]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 为什么李太后等人会认为改立年长皇子是在保护王朝，而不只是争夺利益？\n- 吕端的行动为什么能代表士大夫责任意识和皇权合法性的变化？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=Lpy0edZAG5mnK0wlo1XzD9BkoajY4x)整理；[本地原稿](../../raw/episodes/1000.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -52821,7 +60025,7 @@ export const wikiData = {
         "中国现场": "宋真宗殿试录取“连中三元”的王曾；宋初集中成熟的殿试、锁院、糊名、誊录，延续了宋太祖压制座主门生关系、强化“天子门生”的方向。 [^raw]",
         "论证地图": "1. 从王曾糊名殿试仍中状元说明程序的效果。 [^raw]\n2. 梳理殿试、锁院、糊名、誊录四项制度技术。 [^raw]\n3. 回看察举和九品中正为何难逃关系网络。 [^raw]\n4. 说明宋廷如何切断座主门生的私人恩情。 [^raw]\n5. 以自荐制和范仲淹的上升确认科举的制度突变。 [^raw]",
         "关键实体": "- 人物：王曾、陈恕、宋真宗、宋太祖、白居易、范仲淹 [^raw]\n- 地点：汴梁、礼部、贡院 [^raw]\n- 制度：殿试、锁院、糊名、誊录、科举自荐制 [^raw]\n- 事件：王曾连中三元、宋初科举改革 [^raw]",
-        "关联": "- 上一集：[[1001]]\n- 延伸：[[1018]]\n- 相关主题：[[制度演化]]、[[人物命运]]\n\n- 主专题：[[官僚制度与选官]]\n- 次专题：无\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1000]]、[[1001]]、[[1003]]、[[1018]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1001]]\n- 延伸：[[1018]]\n- 相关主题：[[制度演化]]、[[人物命运]]\n\n- 主专题：[[官僚制度与选官]]\n- 次专题：无\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1000]]、[[1001]]、[[1003]]、[[1018]]、[[1129]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 为什么宋廷宁可接受只看卷面的缺点，也要不断排除考官对人的判断？\n- 从“他荐”转向“自荐”，怎样改变士人与国家、考官和自身命运的关系？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=yNwelz6kDn0aKeRExYV7qLAO3Bb51j)整理；[本地原稿](../../raw/episodes/1002.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -53124,7 +60328,7 @@ export const wikiData = {
         "中国现场": "宋军仍有战和选择；和约后朝廷赦免河北囚犯、减免税负、补充耕牛并让边境休养生息。 [^raw]",
         "论证地图": "1. 宋军仍有选择，故非城下之盟。 [^raw]\n2. 文书保全名分，故非称臣纳贡。 [^raw]\n3. 岁币成本远低于战争。 [^raw]\n4. 边贸和年度支付制造和平利益。 [^raw]\n5. 稳定关系减少战争误判。 [^raw]",
         "关键实体": "- 人物：宋真宗、寇准、曹利用、辽圣宗、萧太后 [^raw]\n- 地点：澶州、河北、雄州 [^raw]\n- 制度：澶渊之盟、岁币、榷场、兄弟之国 [^raw]\n- 事件：宋辽议和、河北战后休养 [^raw]",
-        "关联": "- 上一集：[[1004]]\n- 下一集：[[1006]]\n- 相关主题：[[文明碰撞]]、[[制度演化]]\n- 主专题：[[战争、边防与外交]]\n- 次专题：[[辽宋夏金多国秩序]]、[[财政货币与商业]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1004]]、[[1006]]、[[1007]]、[[1008]]、[[1022]]、[[1029]]、[[1032]]、[[1055]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1004]]\n- 下一集：[[1006]]\n- 相关主题：[[文明碰撞]]、[[制度演化]]\n- 主专题：[[战争、边防与外交]]\n- 次专题：[[辽宋夏金多国秩序]]、[[财政货币与商业]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1004]]、[[1006]]、[[1007]]、[[1008]]、[[1022]]、[[1029]]、[[1032]]、[[1055]]、[[1118]]、[[1119]]、[[1125]]、[[1127]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 为什么岁币不是称臣纳贡？\n- 年度支付如何在辽朝内部制造和平利益？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=a8QZdRM1OmLxVvGeOMJG69rgYPjqWp)整理；[本地原稿](../../raw/episodes/1005.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -53322,7 +60526,7 @@ export const wikiData = {
         "中国现场": "1007年中京建成，宋辽并立要求历史视角从北宋扩展到契丹人的中国。 [^raw]",
         "论证地图": "1. 重建契丹文明自信。 [^raw]\n2. 说明五京的空间功能。 [^raw]\n3. 解释草原分配政治。 [^raw]\n4. 说明南北面官的双轨治理。 [^raw]\n5. 揭示四时捺钵的实际作用。 [^raw]",
         "关键实体": "- 人物：耶律阿保机、辽圣宗、萧太后 [^raw]\n- 地点：上京、东京、南京、中京、西京 [^raw]\n- 制度：五京制度、南北面官、四时捺钵、部落分配 [^raw]\n- 事件：中京建成、澶渊之盟后宋辽并立 [^raw]",
-        "关联": "- 相关前史：[[1005]]\n- 延伸：[[1010]]\n- 相关主题：[[制度演化]]、[[文明碰撞]]\n- 主专题：[[辽宋夏金多国秩序]]\n- 次专题：[[城市、交通与国家工程]]、[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1006]]、[[1010]]、[[1027]]、[[1116]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 相关前史：[[1005]]\n- 延伸：[[1010]]\n- 相关主题：[[制度演化]]、[[文明碰撞]]\n- 主专题：[[辽宋夏金多国秩序]]\n- 次专题：[[城市、交通与国家工程]]、[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1006]]、[[1010]]、[[1027]]、[[1116]]、[[1122]]、[[1123]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 五京为何不能由一个中心替代？\n- 四时捺钵怎样转化为治理能力？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=Q8dpgOa54NZMVzmLNNKByzxkwYm2Rl)整理；[本地原稿](../../raw/episodes/1007.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -53421,7 +60625,7 @@ export const wikiData = {
         "中国现场": "澶渊之盟后外无大战、财政宽裕，但宋朝缺少汉唐式历史积累，皇权需要新的合法性叙事。 [^raw]",
         "论证地图": "1. 从史书线索拆解天书制作。 [^raw]\n2. 否定只归罪王钦若。 [^raw]\n3. 说明封禅资格与合法性焦虑。 [^raw]\n4. 解释神道设教。 [^raw]\n5. 展示迷信行动的自我扩张。 [^raw]",
         "关键实体": "- 人物：宋真宗、王钦若、杜镐、周怀政、皇甫继明 [^raw]\n- 地点：泰山、汴梁 [^raw]\n- 制度：封禅、天书、神道设教、祥瑞政治 [^raw]\n- 事件：天书降临、泰山封禅 [^raw]",
-        "关联": "- 相关前史：[[1005]]\n- 下一集：[[1009]]\n- 相关主题：[[制度演化]]、[[人物命运]]\n- 主专题：[[宗教、礼仪与政治象征]]\n- 次专题：[[皇权与政治合法性]]、[[财政货币与商业]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1009]]、[[1022]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 相关前史：[[1005]]\n- 下一集：[[1009]]\n- 相关主题：[[制度演化]]、[[人物命运]]\n- 主专题：[[宗教、礼仪与政治象征]]\n- 次专题：[[皇权与政治合法性]]、[[财政货币与商业]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1009]]、[[1022]]、[[1117]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 为什么不能只归罪王钦若？\n- 不信祥瑞的人为何也会配合？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=6EBOqDNZ27YlVdwoo2Km4bQ1odMAkg)整理；[本地原稿](../../raw/episodes/1008.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -53520,7 +60724,7 @@ export const wikiData = {
         "中国现场": "真宗为供天书兴建约三十五万平方米的玉清昭应宫，由财政长官丁谓和宦官刘承珪主持。 [^raw]",
         "论证地图": "1. 呈现工程规模与赶工。 [^raw]\n2. 解释预算约束失效。 [^raw]\n3. 说明军民参与的收益。 [^raw]\n4. 解释士大夫的配合。 [^raw]\n5. 从既成利益说明制度惯性。 [^raw]",
         "关键实体": "- 人物：宋真宗、丁谓、刘承珪、王旦 [^raw]\n- 地点：玉清昭应宫、汴梁、天波门 [^raw]\n- 制度：道观体系、三司、禁军、厢军 [^raw]\n- 事件：玉清昭应宫开建、全国大建道观 [^raw]",
-        "关联": "- 上一集：[[1008]]\n- 延伸：[[1011]]\n- 相关主题：[[制度演化]]、[[人物命运]]\n- 主专题：[[宗教、礼仪与政治象征]]\n- 次专题：[[财政货币与商业]]、[[城市、交通与国家工程]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1008]]、[[1011]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1008]]\n- 延伸：[[1011]]\n- 相关主题：[[制度演化]]、[[人物命运]]\n- 主专题：[[宗教、礼仪与政治象征]]\n- 次专题：[[财政货币与商业]]、[[城市、交通与国家工程]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1008]]、[[1011]]、[[1121]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 百姓为何愿意参与工程？\n- 观念退潮后哪些利益阻止体系收缩？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=ml9WNdP1QvaeKYdOOEXAzx82Dyog0B)整理；[本地原稿](../../raw/episodes/1009.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -54081,7 +61285,7 @@ export const wikiData = {
       "institutions": [
         "科举扩招",
         "天子门生",
-        "宰相",
+        "宰相制度",
         "政治网络"
       ],
       "events": [
@@ -54214,7 +61418,7 @@ export const wikiData = {
         "中国现场": "唐宋正牌宰相头衔因赏赐武将而贬值，宋代遂以加衔确认真正办事的宰相。 [^raw]",
         "论证地图": "1. 拆解“同”的资格含义。 [^raw]\n2. 说明正牌头衔为何贬值。 [^raw]\n3. 解释三省分拆相权。 [^raw]\n4. 说明临时差遣的弹性。 [^raw]\n5. 落到安全与效率的平衡。 [^raw]",
         "关键实体": "- 人物：宋真宗、王旦、郭子仪、李光弼、房玄龄、杜如晦 [^raw]\n- 地点：中书省、门下省、尚书省 [^raw]\n- 制度：同中书门下平章事、三省制、差遣、宰相制度 [^raw]\n- 事件：宰相官名演化、安史之乱后官爵贬值 [^raw]",
-        "关联": "- 上一集：[[1015]]\n- 下一集：[[1017]]\n- 相关主题：[[制度演化]]、[[权力交接]]\n- 主专题：[[官僚制度与选官]]\n- 次专题：[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1015]]、[[1017]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1015]]\n- 下一集：[[1017]]\n- 相关主题：[[制度演化]]、[[权力交接]]\n- 主专题：[[官僚制度与选官]]\n- 次专题：[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1015]]、[[1017]]、[[1124]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 为何荣誉头衔会把真权力挤到临时加衔中？\n- 相权分拆如何兼顾安全和效率？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=Q8dpgOa54NZMVzmLR0KByzxkwYm2Rl)整理；[本地原稿](../../raw/episodes/1016.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -54680,7 +61884,7 @@ export const wikiData = {
         "光州"
       ],
       "institutions": [
-        "宰相",
+        "宰相制度",
         "三司",
         "谥号",
         "神道碑"
@@ -54781,7 +61985,7 @@ export const wikiData = {
         "开封"
       ],
       "institutions": [
-        "宰相",
+        "宰相制度",
         "祖宗之法",
         "异论相搅",
         "皇位继承"
@@ -54920,7 +62124,7 @@ export const wikiData = {
         "中国现场": "宋朝吸取汉唐外戚与宫廷政变的教训，以士大夫官僚体系和细密防范机制约束皇亲、外戚、宦官与军队。 [^raw]",
         "论证地图": "1. 从真宗去世时刘太后迅速接管局面的领导力说起。 [^raw]\n2. 观察十一年摄政保持皇帝安全和朝局稳定的结果。 [^raw]\n3. 分析宋朝限制外戚官职、军权和关系网络的办法。 [^raw]\n4. 说明官僚程序如何分散、约束最高掌权者的意志。 [^raw]\n5. 反思预防性制度在防乱成功之外造成的僵化风险。 [^raw]",
         "关键实体": "- 人物：刘太后、宋仁宗、宋真宗、司马光 [^raw]\n- 地点：开封、北宋 [^raw]\n- 制度：垂帘听政、外戚管理、士大夫政治、预防性制度 [^raw]\n- 事件：真宗驾崩、刘太后临朝称制、仁宗朝平稳过渡 [^raw]",
-        "关联": "- 前后年份：[[1022]]、[[1029]]、[[1033]]、[[1035]]\n- 相关主题：[[权力交接]]、[[制度演化]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[官僚制度与选官]]、[[家族、婚姻与社会流动]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1022]]、[[1029]]、[[1033]]、[[1035]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 前后年份：[[1022]]、[[1029]]、[[1033]]、[[1035]]\n- 相关主题：[[权力交接]]、[[制度演化]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[官僚制度与选官]]、[[家族、婚姻与社会流动]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1022]]、[[1029]]、[[1033]]、[[1035]]、[[1131]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 刘太后个人自制与宋朝制度约束，各自发挥了什么作用？\n- 预防性制度为什么既能防止内乱，也可能造成新的国家风险？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=e1k8gp2WGMzqJ3mzd3K5YmP6DOjxAL)整理；[本地原稿](../../raw/episodes/1023.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -55216,7 +62420,7 @@ export const wikiData = {
         "中国现场": "宋代全民饮茶扩大市场，国家又长期承担庞大养兵与边防支出，迫使财政制度利用商业利益而非只依赖人头和土地。 [^raw]",
         "论证地图": "1. 从茶的消费稳定性、专业生产和耐储运解释市场规模。 [^raw]\n2. 说明直接专卖为何败于分散生产和高监管成本。 [^raw]\n3. 分析茶引把国家抓手从商品转向经营许可。 [^raw]\n4. 展示茶引、入中法如何预支收入并组织边疆物流。 [^raw]\n5. 说明茶马贸易和贸易制裁如何赋予茶叶战略价值。 [^raw]",
         "关键实体": "- 人物：宋仁宗、欧阳修、宋徽宗 [^raw]\n- 地点：北宋、四川、西北边疆、西夏 [^raw]\n- 制度：茶法、茶引、入中法、茶马贸易 [^raw]\n- 事件：茶叶专卖改革、茶引形成、宋夏贸易制裁 [^raw]",
-        "关联": "- 相关年份：[[1024]]、[[1030]]\n- 相关主题：[[制度演化]]、[[文明碰撞]]\n\n- 主专题：[[财政货币与商业]]\n- 次专题：[[战争、边防与外交]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1024]]、[[1030]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 相关年份：[[1024]]、[[1030]]\n- 相关主题：[[制度演化]]、[[文明碰撞]]\n\n- 主专题：[[财政货币与商业]]\n- 次专题：[[战争、边防与外交]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1024]]、[[1030]]、[[1120]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 为什么垄断许可比直接垄断茶叶更适合分散的农业商品？\n- 茶引怎样把消费、财政、物流和边疆战略连接成同一套制度？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=5Mr9mzb36pP4JL5GM5XkWqB2EYNegL)整理；[本地原稿](../../raw/episodes/1026.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -55317,7 +62521,7 @@ export const wikiData = {
         "中国现场": "宋人常以定居、官僚和文字传统衡量契丹社会，容易把不同生存方式误判为发展阶段高低。 [^raw]",
         "论证地图": "1. 说明游牧是生态适应，不是农业以前的原始残余。 [^raw]\n2. 揭示迁徙、畜群与风险管理背后的复杂知识。 [^raw]\n3. 还原盟誓、天命和承诺构成的草原规则体系。 [^raw]\n4. 以阿保机继承改革呈现草原与中原规则融合。 [^raw]\n5. 把游牧文明视为中华文明内部的重要更新力量。 [^raw]",
         "关键实体": "- 人物：辽圣宗、辽兴宗、耶律阿保机、陈寅恪、田余庆 [^raw]\n- 地点：辽、欧亚草原、中原 [^raw]\n- 制度：游牧社会、部落联盟、父死子继、草原盟誓 [^raw]\n- 事件：辽圣宗去世、阿保机灭渤海、继承制度转型 [^raw]",
-        "关联": "- 相关年份：[[1007]]、[[1032]]、[[1036]]\n- 相关主题：[[文明碰撞]]、[[制度演化]]\n\n- 主专题：[[辽宋夏金多国秩序]]\n- 次专题：[[家族、婚姻与社会流动]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1030]]、[[1031]]、[[1032]]、[[1036]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 相关年份：[[1007]]、[[1032]]、[[1036]]\n- 相关主题：[[文明碰撞]]、[[制度演化]]\n\n- 主专题：[[辽宋夏金多国秩序]]\n- 次专题：[[家族、婚姻与社会流动]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1030]]、[[1031]]、[[1032]]、[[1036]]、[[1123]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 用农耕社会的物质和制度标准评价游牧文明，会遗漏哪些复杂性？\n- 耶律阿保机的故事怎样呈现草原规则与中原继承制度的融合？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=R2Mo65zY4QZ3VnmdZEKqEdNAa98jGB)整理；[本地原稿](../../raw/episodes/1027.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -55927,7 +63131,7 @@ export const wikiData = {
         "中国现场": "太后曾穿衮服祭庙、试探礼仪边界，却持续压制激进建议，宋代士大夫则始终以未来亲政的仁宗作为政治预期。 [^raw]",
         "论证地图": "1. 从收束真宗晚年政策观察刘太后的稳健执政风格。 [^raw]\n2. 比较武则天建立新王朝与刘太后维持赵宋秩序的不同处境。 [^raw]\n3. 分析士大夫支持最终指向仁宗而非刘氏新王朝。 [^raw]\n4. 说明身后评价和家族安全如何约束晚年行动。 [^raw]\n5. 提炼“未来预期决定当下选择”的政治机制。 [^raw]",
         "关键实体": "- 人物：刘太后、宋仁宗、宋真宗、武则天、吕夷简 [^raw]\n- 地点：开封、北宋 [^raw]\n- 制度：垂帘听政、皇位继承、太后摄政、士大夫政治 [^raw]\n- 事件：衮服谒庙、刘太后去世、宋仁宗亲政 [^raw]",
-        "关联": "- 前后年份：[[1023]]、[[1032]]、[[1034]]\n- 相关主题：[[权力交接]]、[[人物命运]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[家族、婚姻与社会流动]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1020]]、[[1023]]、[[1032]]、[[1034]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 前后年份：[[1023]]、[[1032]]、[[1034]]\n- 相关主题：[[权力交接]]、[[人物命运]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[家族、婚姻与社会流动]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1020]]、[[1023]]、[[1032]]、[[1034]]、[[1131]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 刘太后的权力合法性为什么既让她掌权，也限制她称帝？\n- 对身后评价和家族安全的预期怎样影响她的晚年选择？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=BQe6EGjvO7zRKZqRnWXnDrkMLPgAp9)整理；[本地原稿](../../raw/episodes/1033.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -56236,7 +63440,7 @@ export const wikiData = {
         "中国现场": "宋人对西夏占据敦煌反应有限，而近九百年后出土的数万件文书却改写了中国历史、文学、宗教与科学研究。 [^raw]",
         "论证地图": "1. 从西夏占据沙州进入藏经洞封闭之谜。 [^raw]\n2. 说明交通要道与持续供养如何造就连续的莫高窟。 [^raw]\n3. 解释封闭为何意外保存大量写本直到近代。 [^raw]\n4. 展示民间文书和原始档案对正史视野的补充。 [^raw]\n5. 由材料命运反思当下价值判断的局限。 [^raw]",
         "关键实体": "- 人物：李元昊、王道士、陈寅恪、荣新江 [^raw]\n- 地点：敦煌、莫高窟、藏经洞、河西走廊、沙州 [^raw]\n- 制度：石窟供养、敦煌写本、原始档案、敦煌学 [^raw]\n- 事件：西夏占据沙州、藏经洞封闭与发现、敦煌文书流散 [^raw]",
-        "关联": "- 相关年份：[[1004]]、[[1027]]、[[1035]]\n- 相关主题：[[文明碰撞]]、[[制度演化]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[欧亚文明与跨区域交流]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1027]]、[[1037]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 相关年份：[[1004]]、[[1027]]、[[1035]]\n- 相关主题：[[文明碰撞]]、[[制度演化]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[欧亚文明与跨区域交流]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1027]]、[[1037]]、[[1133]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 莫高窟的连续开放与藏经洞的封闭断裂，分别保存了什么文明信息？\n- 敦煌文书为什么能帮助历史研究摆脱后世史家的筛选？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=7EGBgdkRbn1mKgdOZ9VY890D3rvPOA)整理；[本地原稿](../../raw/episodes/1036.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -56756,7 +63960,7 @@ export const wikiData = {
         "中国现场": "北宋雕版印刷已经形成成熟的工匠分工和市场。毕昇的泥活字虽被沈括评价为适合大批量印刷，但后来历代试验多由士大夫或皇家工程推动，难以在日常市场持续运转。 [^raw]",
         "论证地图": "1. 比较活字与雕版的成本结构，说明大多数普通书籍并不适合活字。 [^raw]\n2. 以家谱印刷说明小字库、内容常变的场景仍能支持活字生存。 [^raw]\n3. 回顾历代士大夫和宫廷试验，区分项目成功与市场普及。 [^raw]\n4. 从识字工匠稀缺切入，找到活字协作网络的关键堵点。 [^raw]\n5. 用近代科举退出和工业分工变化，解释中文活字为何终于加速发展。 [^raw]",
         "关键实体": "- 人物：毕昇、沈括、王祯、华隧、翟金生、乾隆 [^raw]\n- 地点：东源村、武英殿、朝鲜 [^raw]\n- 制度：活字印刷、雕版印刷、科举、印刷作坊 [^raw]\n- 事件：毕昇发明泥活字、王祯改进木活字、《古今图书集成》铜活字印刷、《武英殿聚珍版丛书》刊印 [^raw]",
-        "关联": "- 上一集：[[1040]]\n- 下一集：[[1042]]\n- 相关主题：[[制度演化]]、[[文明碰撞]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[财政货币与商业]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1040]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1040]]\n- 下一集：[[1042]]\n- 相关主题：[[制度演化]]、[[文明碰撞]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[财政货币与商业]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1040]]、[[1134]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 为什么普通中文书籍的成本结构常常更有利于雕版，而不是活字？\n- 科举社会对识字者职业选择的塑造，怎样限制了活字印刷的协作网络？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=aYB83z6N9dqxVyP7z2K7ZMvy0GQDO5)整理；[本地原稿](../../raw/episodes/1041.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -57385,7 +64589,7 @@ export const wikiData = {
         "中国现场": "北宋年号、历法、赋役文书、契约和族谱把中央时间标准带入普通人的生活。与此同时，赵宗实与高滔滔成婚，文彦博、司马光、王安石和三苏正在进入下一阶段历史舞台。 [^raw]",
         "论证地图": "1. 从欧洲没有普遍使用公元纪年，观察本地生活对时间标准的支配。 [^raw]\n2. 说明庄园化和外部联系断裂如何破坏分工合作并制造贫困。 [^raw]\n3. 分析共同身份、读写能力和复杂治理随公共空间收缩而衰退。 [^raw]\n4. 以北宋年号深入赋役、契约和日常生活，比较中国的大共同体能力。 [^raw]\n5. 展望教会组织扩张和十字军动员如何开始打破欧洲的地方孤立。 [^raw]",
         "关键实体": "- 人物：赵宗实、高滔滔、文彦博、司马光、王安石、苏洵、苏轼、苏辙 [^raw]\n- 地点：北宋、欧洲、日本、巴格达、印度 [^raw]\n- 制度：公元纪年、年号、庄园制、封建制、基督教会 [^raw]\n- 事件：西罗马帝国解体、查理曼帝国分裂、赵宗实与高滔滔成婚 [^raw]",
-        "关联": "- 上一集：[[1046]]\n- 下一集：[[1048]]\n- 相关主题：[[文明碰撞]]、[[制度演化]]、[[权力交接]]\n\n- 主专题：[[欧亚文明与跨区域交流]]\n- 次专题：[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1046]]、[[1048]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1046]]\n- 下一集：[[1048]]\n- 相关主题：[[文明碰撞]]、[[制度演化]]、[[权力交接]]\n\n- 主专题：[[欧亚文明与跨区域交流]]\n- 次专题：[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1046]]、[[1048]]、[[1123]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 为什么共同纪年能够反映一个文明公共生活的范围和深度？\n- 欧洲教会怎样从保存文明的组织，成长为打破本地生活的超国家力量？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=rykaNlMY5gn3Jq1LQ7J7EAROW0DLje)整理；[本地原稿](../../raw/episodes/1047.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -58876,7 +66080,7 @@ export const wikiData = {
         "中国现场": "北宋常备军膨胀至约125万，军费占财政大部；从庆历新政到王安石变法，恢复府兵制始终是士大夫的制度理想。 [^raw]",
         "论证地图": "1. 冗兵拖累财政且战斗力有限。 [^raw]\n2. 司马光主张框架内精简，改革派追求制度重建。 [^raw]\n3. 府兵制的兵农合一具有理想吸引力。 [^raw]\n4. 宋代缺少恢复府兵制的社会条件。 [^raw]\n5. 现存制度的隐性收益解释了改革悖论。 [^raw]",
         "关键实体": "- 人物：司马光、范仲淹、韩琦、王安石 [^raw]\n- 制度：募兵制、府兵制、禁军、厢军、保甲法 [^raw]\n- 事件：嘉祐三札、宋代军制改革 [^raw]",
-        "关联": "- 狄青与军人处境：[[1056]]\n- 后续免役与保甲：[[1071]]、[[1073]]\n- 相关主题：[[制度演化]]\n\n- 主专题：[[战争、边防与外交]]\n- 次专题：[[官僚制度与选官]]、[[财政货币与商业]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1060]]、[[1062]]、[[1071]]、[[1073]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 狄青与军人处境：[[1056]]\n- 后续免役与保甲：[[1071]]、[[1073]]\n- 相关主题：[[制度演化]]\n\n- 主专题：[[战争、边防与外交]]\n- 次专题：[[官僚制度与选官]]、[[财政货币与商业]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1060]]、[[1062]]、[[1071]]、[[1073]]、[[1120]]、[[1132]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 为什么现状可能是更坏状态的解药？\n- 制度移植为什么必须连同社会条件一起考察？\n- 保守改革在什么情况下更负责任？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=wgpMLla6Py4qK25Zv5XYmvNzjd2Zx1)整理；[本地原稿](../../raw/episodes/1061.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -59508,7 +66712,7 @@ export const wikiData = {
         "中国现场": "欧阳修经历古文运动、庆历新政、濮议和神宗即位，晚年又在儒佛之间重新追问生死与宇宙，成为北宋转型的生命样本。 [^raw]",
         "论证地图": "1. 晚年遭受名誉和疾病的双重打击。 [^raw]\n2. 具体作品难以概括其宗师地位。 [^raw]\n3. 过渡人物的重要性在于开风气。 [^raw]\n4. 多个知识领域因他获得新方向。 [^raw]\n5. 儒佛犹疑把时代问题带入终极生命追问。 [^raw]",
         "关键实体": "- 人物：欧阳修、宋神宗、王安石、苏轼、韩愈、富弼 [^raw]\n- 地点：开封、颍州、亳州、青州 [^raw]\n- 制度：古文运动、金石学、谱牒学、儒学、佛教 [^raw]",
-        "关联": "- 古文选才：[[1057]]\n- 修史：[[1060]]\n- 濮议：[[1066]]\n- 变法余波：[[1070]]、[[1072]]\n- 相关主题：[[人物命运]]、[[制度演化]]、[[文明碰撞]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[改革、党争与政治沟通]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1066]]、[[1068]]、[[1083]]、[[1084]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 古文选才：[[1057]]\n- 修史：[[1060]]\n- 濮议：[[1066]]\n- 变法余波：[[1070]]、[[1072]]\n- 相关主题：[[人物命运]]、[[制度演化]]、[[文明碰撞]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[改革、党争与政治沟通]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1066]]、[[1068]]、[[1083]]、[[1084]]、[[1134]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 破题人与完成者的历史价值有何不同？\n- 欧阳修的跨领域工作如何回应唐宋转型？\n- 人的犹疑是否也能成为文明史证据？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=xzYo2GPNq4W8VEbL7aJejyRBZbnw0d)整理；[本地原稿](../../raw/episodes/1067.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -59713,7 +66917,7 @@ export const wikiData = {
         "中国现场": "神宗任命王安石主持变法，设制置三司条例司并向地方派出提举常平司官，青苗法成为“理财”理念最早的大规模实践。 [^raw]",
         "论证地图": "1. 王安石以制置三司条例司和提举常平司建立改革执行网络，获得推行新法的组织基础。 [^raw]\n2. 延和殿争论揭示两种财富观：司马光强调总量约束，王安石强调资源配置可以创造增量。 [^raw]\n3. 青苗法以官府低息贷款替代民间高利贷，兼具救济、抑兼并和财政收益三重目标。 [^raw]\n4. 民间利率本来承担风险筛选功能，官府统一定价后无法识别借款人，只能以指标、摊派和强制回收补足风险。 [^raw]\n5. 因此，缺少信用基础设施与权力约束的宋代官僚体系，把本应基于自愿交换的理财工具变成了新的税负。 [^raw]",
         "关键实体": "- **王安石**：主张财富可通过资源配置增长，以青苗法实践“民不加赋而国用饶”。 [^raw]\n- **宋神宗**：为改革提供最高政治授权，并支持建立新的财政执行机构。 [^raw]\n- **司马光**：从财政总量和官府能力出发，质疑国家经商理财最终会夺民之利。 [^raw]\n- **青苗法**：在青黄不接时由官府放贷的制度，也是理财理念与传统行政体系冲突的集中案例。 [^raw]\n- **制置三司条例司、提举常平司**：中央设计与地方执行新法的组织网络。 [^raw]",
-        "关联": "- [1068：阿云姑娘该不该死？](./1068.md)：两篇都展示抽象正确原则进入行政执行后可能发生的变形。\n- [1070：改革者该怎么面对反对者？](./1070.md)：青苗法的争议进一步演化为改革阵营与反对阵营的政治冲突。\n- [1071：新法是怎么龙种变跳蚤的？](./1071.md)：继续讨论良好制度设计为何在官僚执行中变成百姓负担。\n\n- 主专题：[[财政货币与商业]]\n- 次专题：[[改革、党争与政治沟通]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1064]]、[[1068]]、[[1070]]、[[1071]]、[[1072]]、[[1074]]、[[1076]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- [1068：阿云姑娘该不该死？](./1068.md)：两篇都展示抽象正确原则进入行政执行后可能发生的变形。\n- [1070：改革者该怎么面对反对者？](./1070.md)：青苗法的争议进一步演化为改革阵营与反对阵营的政治冲突。\n- [1071：新法是怎么龙种变跳蚤的？](./1071.md)：继续讨论良好制度设计为何在官僚执行中变成百姓负担。\n\n- 主专题：[[财政货币与商业]]\n- 次专题：[[改革、党争与政治沟通]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1064]]、[[1068]]、[[1070]]、[[1071]]、[[1072]]、[[1074]]、[[1076]]、[[1124]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "1. 王安石的“理财”与单纯加税有什么理论区别？\n2. 民间高利率除了逐利，还承担了哪些风险识别功能？\n3. 如果没有信用记录、专业风控和可约束的执行者，普惠贷款会遭遇什么问题？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=5Mr9mzb36pP4JL51aRXkWqB2EYNegL)整理；[本地原稿](../../raw/episodes/1069.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -60021,7 +67225,7 @@ export const wikiData = {
         "中国现场": "熙宁年间市易法在汴京推行，市易务以平抑物价、扶助小商人为名经营批发、赊贷和收购，却迅速卷入垄断、追债及权贵商业网络。 [^raw]",
         "论证地图": "1. 市易法以平抑物价、赊贷小商人和抑制大商人兼并为公开目标。 [^raw]\n2. 市易务既经营批发和贷款，又能动用行政权排除竞争，公共调节者因此变成优势商人。 [^raw]\n3. 官僚考核偏爱收入、利润和回款等可量化结果，扶助弱者的复杂目标被转化为经营指标。 [^raw]\n4. 真正的大商人通过官员、宗室和权贵网络获得保护，可以转移风险或规避政策约束。 [^raw]\n5. 小商贩缺少关系和议价能力，遂成为最容易被强制交易、摊派货物和追收欠款的群体。 [^raw]",
         "关键实体": "- **王安石**：以政府信用和组织能力介入市场，希望抑兼并并增加财政收入。 [^raw]\n- **宋神宗**：支持市易法，将其视为新法体系的重要组成部分。 [^raw]\n- **市易务**：兼具收购、销售、赊贷和管理功能，集中体现政府角色冲突。 [^raw]\n- **魏继宗**：市易法执行人物之一，代表以经营成绩推进政策的官员。 [^raw]\n- **权贵商业网络**：大商人借以获得信用、信息和保护的非正式制度。 [^raw]",
-        "关联": "- [1069：王安石理财有可能成功吗？](./1069.md)：青苗法与市易法都把金融、市场工具交给拥有强制力的官僚执行。\n- [1071：新法是怎么龙种变跳蚤的？](./1071.md)：市易法是良好目标被身份特权和执行激励改写的又一案例。\n- [1073：你真的想穿越到宋朝吗？](./1073.md)：保甲法把国家干预从市场进一步推进到基层社会。\n- [1074：究竟是谁主导了王安石变法？](./1074.md)：市易法的持续推进有助于判断改革的真正政治主人。\n\n- 主专题：[[财政货币与商业]]\n- 次专题：[[改革、党争与政治沟通]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1067]]、[[1070]]、[[1071]]、[[1073]]、[[1074]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- [1069：王安石理财有可能成功吗？](./1069.md)：青苗法与市易法都把金融、市场工具交给拥有强制力的官僚执行。\n- [1071：新法是怎么龙种变跳蚤的？](./1071.md)：市易法是良好目标被身份特权和执行激励改写的又一案例。\n- [1073：你真的想穿越到宋朝吗？](./1073.md)：保甲法把国家干预从市场进一步推进到基层社会。\n- [1074：究竟是谁主导了王安石变法？](./1074.md)：市易法的持续推进有助于判断改革的真正政治主人。\n\n- 主专题：[[财政货币与商业]]\n- 次专题：[[改革、党争与政治沟通]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1067]]、[[1070]]、[[1071]]、[[1073]]、[[1074]]、[[1120]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "1. 市易务的哪些职能本应彼此分离？\n2. 为什么富商不一定是打击兼并政策中最容易被打击的人？\n3. 除利润外，应如何衡量一项扶助小商人的公共政策？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=D4vE8rn63yN5JA51d4JOpoPzG0MdqB)整理；[本地原稿](../../raw/episodes/1072.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -60232,7 +67436,7 @@ export const wikiData = {
         "中国现场": "熙宁七年旱灾加剧政治压力，郑侠上流民图后王安石首次罢相，但韩绛、吕惠卿继续主持新法，显示改革并未随王安石离场而终止。 [^raw]",
         "论证地图": "1. 熙宁七年旱灾、流民图和政治反对促成王安石首次罢相，但神宗没有因此废止新法。 [^raw]\n2. 王安石的理念与作风过于鲜明，后世叙事容易把变法完全归于个人意志。 [^raw]\n3. 韩绛、吕惠卿在王安石离任后继续主持改革，表明新法依托的是皇帝授权。 [^raw]\n4. 神宗重用王安石，同时保留和调度不同立场的大臣，以获得信息、平衡力量并维持最终裁决权。 [^raw]\n5. 王安石承担方案、执行和政治争议，神宗则控制方向、节奏与责任分配，君臣共同构成一场以皇权为中心的改革。 [^raw]",
         "关键实体": "- **宋神宗**：掌握改革授权、任免和最终裁决，是变法的最高政治所有者。 [^raw]\n- **王安石**：提供系统方案、组织人才并承担执行，是最重要的改革代理人。 [^raw]\n- **郑侠**：以流民图表达灾民困境，其行动成为王安石罢相叙事中的关键节点。 [^raw]\n- **韩绛、吕惠卿**：王安石离场后继续推行新法，证明改革并未与个人职位绑定。 [^raw]\n- **宰相制度与皇权**：决定专业执行者可以影响政策，却不能取代最高权力。 [^raw]",
-        "关联": "- [1069：王安石理财有可能成功吗？](./1069.md)：展示王安石提供的改革理念与政策工具。\n- [1070：改革者该怎么面对反对者？](./1070.md)：神宗对支持者和反对者的配置，是判断主导权的重要材料。\n- [1072：砍富人的刀怎么落在了穷人头上？](./1072.md)：市易法的执行后果构成王安石罢相前的政策压力。\n- [1073：你真的想穿越到宋朝吗？](./1073.md)：保甲法等新法持续扩展，反映神宗改革并非单一政策冲动。\n\n- 主专题：[[改革、党争与政治沟通]]\n- 次专题：[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1072]]、[[1073]]、[[1075]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- [1069：王安石理财有可能成功吗？](./1069.md)：展示王安石提供的改革理念与政策工具。\n- [1070：改革者该怎么面对反对者？](./1070.md)：神宗对支持者和反对者的配置，是判断主导权的重要材料。\n- [1072：砍富人的刀怎么落在了穷人头上？](./1072.md)：市易法的执行后果构成王安石罢相前的政策压力。\n- [1073：你真的想穿越到宋朝吗？](./1073.md)：保甲法等新法持续扩展，反映神宗改革并非单一政策冲动。\n\n- 主专题：[[改革、党争与政治沟通]]\n- 次专题：[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1072]]、[[1073]]、[[1075]]、[[1124]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "1. 判断一项改革由谁主导，应看公开言论、政策设计还是最终任免权？\n2. 神宗为什么可能既需要王安石强力执行，又不愿让他垄断全部信息？\n3. 当改革失败时，最高决策者与主要执行者应如何分担责任？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=Q8dpgOa54NZMVzm9lMKByzxkwYm2Rl)整理；[本地原稿](../../raw/episodes/1074.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -62218,7 +69422,7 @@ export const wikiData = {
         "中国现场": "高太皇太后去世后，18岁的哲宗亲政，改元绍圣，启用章惇，迅速恢复神宗新法并清算元祐旧党，北宋政局经历第三次剧烈摆动。 [^raw]",
         "论证地图": "1. 肯定高太皇太后的自律、抑制外戚与交接安排，建立“善政为何失败”的反差。 [^raw]\n2. 观察绍圣更化直接从人事清算开始，并在哲宗推动下持续加码。 [^raw]\n3. 回到哲宗九岁即位后的生活，呈现控制型照料和圣君教育如何侵入全部日常。 [^raw]\n4. 用依恋理论解释亡父神宗怎样成为哲宗抵抗压抑的情感支柱。 [^raw]\n5. 以自由意志和自律区分真实道德与被迫服从，解释权力释放后的猛烈反弹。 [^raw]",
         "关键实体": "- 人物：宋哲宗、高太皇太后、宋神宗、朱太妃、章惇、范纯仁、程颐、苏辙、向太后、康德 [^raw]\n- 地点：开封、岭南、惠州、儋州、雷州 [^raw]\n- 制度：垂帘听政、圣君教育、控制型照料、皇位交接、新旧党争 [^raw]\n- 事件：高太皇太后去世、哲宗亲政、绍圣更化、元祐党人清算、废高太后动议 [^raw]",
-        "关联": "- 上一集：[[1093]]\n- 下一集：[[1095]]\n- 延伸：[[1097]]呈现清算机制如何落到章惇和苏轼身上，[[1098]]呈现哲宗修补合法性的方式，[[1100]]回到下一次继承危机。\n- 相关主题：[[权力交接]]、[[人物命运]]、[[制度演化]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[改革、党争与政治沟通]]、[[家族、婚姻与社会流动]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1093]]、[[1095]]、[[1097]]、[[1098]]、[[1100]]、[[1107]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1093]]\n- 下一集：[[1095]]\n- 延伸：[[1097]]呈现清算机制如何落到章惇和苏轼身上，[[1098]]呈现哲宗修补合法性的方式，[[1100]]回到下一次继承危机。\n- 相关主题：[[权力交接]]、[[人物命运]]、[[制度演化]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[改革、党争与政治沟通]]、[[家族、婚姻与社会流动]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1093]]、[[1095]]、[[1097]]、[[1098]]、[[1100]]、[[1107]]、[[1131]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 为什么高太皇太后对哲宗的尽责照料没有转化为情感依恋，反而成为他日后清算的背景？\n- 哲宗的绍圣反转中，政策继承、父子情感与自我意志分别起了什么作用？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=7EGBgdkRbn1mKgdvY7VY890D3rvPOA)整理；[本地原稿](../../raw/episodes/1094.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -62901,7 +70105,7 @@ export const wikiData = {
         "中国现场": "哲宗25岁无嗣而崩，向太后主持继承会议，端王赵佶继位并请求太后垂帘；一年之内最高权力先后属于哲宗、向太后和徽宗。 [^raw]",
         "论证地图": "1. 复盘哲宗突然无嗣而崩，说明继承问题为何没有预案。 [^raw]\n2. 拆解章惇支持简王的礼法、利益和宰相英雄情结。 [^raw]\n3. 切换到向太后及其他宰执的立场，看到章惇忽略的利益与替代道理。 [^raw]\n4. 解释“哲宗属意端王”如何成为聚焦点，并通过公开见证形成共同知识。 [^raw]\n5. 从徽宗请太后垂帘和太后适时还政，归纳政治家判断、承认和移动共识的能力。 [^raw]",
         "关键实体": "- 人物：宋哲宗、宋徽宗、向太后、章惇、简王赵似、朱太妃、曾布、蔡卞、许将、吕端、托马斯·谢林 [^raw]\n- 地点：开封、青唐、横山、皇宫 [^raw]\n- 制度：皇位继承、垂帘听政、宰执会议、聚焦点、共同知识 [^raw]\n- 事件：哲宗驾崩、元符继承会议、端王继位、向太后垂帘、章惇失势 [^raw]",
-        "关联": "- 上一集：[[1099]]\n- 下一集：[[1101]]\n- 延伸：[[1094]]对照哲宗亲政，[[1097]]观察章惇的目标单一，[[1098]]补充共同知识机制，[[1102]]追踪徽宗上台后的路线选择。\n- 相关主题：[[权力交接]]、[[制度演化]]、[[人物命运]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[官僚制度与选官]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1094]]、[[1097]]、[[1099]]、[[1101]]、[[1102]]、[[1109]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1099]]\n- 下一集：[[1101]]\n- 延伸：[[1094]]对照哲宗亲政，[[1097]]观察章惇的目标单一，[[1098]]补充共同知识机制，[[1102]]追踪徽宗上台后的路线选择。\n- 相关主题：[[权力交接]]、[[制度演化]]、[[人物命运]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[官僚制度与选官]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1094]]、[[1097]]、[[1099]]、[[1101]]、[[1102]]、[[1109]]、[[1126]]、[[1131]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 章惇的礼法论证和政治经验为什么没有转化成支持简王的宰执共识？\n- 向太后的“先帝属意端王”与曾布的现场确认，分别承担了聚焦点和共同知识的什么功能？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=rykaNlMY5gn3Jq1zD8J7EAROW0DLje)整理；[本地原稿](../../raw/episodes/1100.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -63015,7 +70219,7 @@ export const wikiData = {
         "中国现场": "大宋、大辽、西夏同时改元换局；徽宗进入建中靖国时期，苏轼获赦自海南北归，辗转岭南、江西和江南后病逝常州。 [^raw]",
         "论证地图": "1. 陪苏轼走完从海南到常州的最后一程，观察其面对离别、疾病和死亡的沉着痛快。 [^raw]\n2. 用五福重构其生命：经历丰厚、资源活化、恢复平衡、关系共鸣和无憾善终。 [^raw]\n3. 以跨领域创造和广泛交游说明苏轼为何是一个能代表中国文化的“全人”。 [^raw]\n4. 区分有限肉身的苏轼与不断被后世重建的文化符号苏东坡。 [^raw]\n5. 比较屈原、陶渊明与苏轼，说明后者怎样为文明增加一种不退出公共生活的失意者道路。 [^raw]",
         "关键实体": "- 人物：苏轼、苏辙、秦观、黄庭坚、钱世雄、维琳、章惇、屈原、陶渊明、苏格拉底 [^raw]\n- 地点：海南、雷州、大庾岭、常州、颍昌、金陵 [^raw]\n- 制度：五福、士大夫公共责任、非政治空间、文人传统 [^raw]\n- 事件：苏轼北归、秦观去世、苏轼病逝、广州引水建议、海南流放 [^raw]",
-        "关联": "- 上一集：[[1100]]\n- 下一集：[[1102]]\n- 延伸：[[1096]]讨论知识如何塑造个体繁荣，[[1097]]交代苏轼海南流放，[[1105]]和[[1106]]追踪苏门人物与作品的不朽。\n- 相关主题：[[人物命运]]、[[制度演化]]、[[文明碰撞]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[家族、婚姻与社会流动]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1096]]、[[1097]]、[[1100]]、[[1102]]、[[1105]]、[[1106]]、[[1107]]、[[1112]]、[[1113]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1100]]\n- 下一集：[[1102]]\n- 延伸：[[1096]]讨论知识如何塑造个体繁荣，[[1097]]交代苏轼海南流放，[[1105]]和[[1106]]追踪苏门人物与作品的不朽。\n- 相关主题：[[人物命运]]、[[制度演化]]、[[文明碰撞]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[家族、婚姻与社会流动]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1096]]、[[1097]]、[[1100]]、[[1102]]、[[1105]]、[[1106]]、[[1107]]、[[1112]]、[[1113]]、[[1134]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 节目如何把传统“五福”从外在好运重新解释为苏轼主动经营的生命能力？\n- 苏轼提供的“非政治空间”与屈原、陶渊明的答案相比，为什么扩大了文明中的生存选择？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=5Mr9mzb36pP4JL5gzgXkWqB2EYNegL)整理；[本地原稿](../../raw/episodes/1101.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -63239,7 +70443,7 @@ export const wikiData = {
         "中国现场": "徽宗崇宁时期启用蔡京，以盐政等手段扩充财政，同时在全国千户以上城镇推广居养院、安济坊、漏泽园，北宋末年的盛世表象与财政透支并存。 [^raw]",
         "论证地图": "1. 用蔡京负面形象与福利高峰的反差提出“蔡京悖论”。 [^raw]\n2. 展开居养院、安济坊、漏泽园覆盖生老病死的全国制度设计。 [^raw]\n3. 检验经费、考核和执行后果，揭示拆用常平仓、冒领侵占和豪华竞赛。 [^raw]\n4. 分析传统社会在贫困识别、基层行政、审计信息与福利权利观上的缺失。 [^raw]\n5. 回到国家目标匮乏，肯定福利议题为政治增加了“穷人生活”这一新维度。 [^raw]",
         "关键实体": "- 人物：蔡京、宋徽宗、任伯雨、童贯、王安石、司马光、阿玛蒂亚·森、韩非、商鞅 [^raw]\n- 地点：开封、陕州、三门峡、北宋、英国 [^raw]\n- 制度：居养院、安济坊、漏泽园、常平仓、国家福利、社会契约、能力方法 [^raw]\n- 事件：蔡京拜相、崇宁福利推广、常平仓挪用、漏泽园建设、方腊起义 [^raw]",
-        "关联": "- 上一集：[[1102]]\n- 下一集：[[1104]]\n- 延伸：[[1109]]讨论徽宗与蔡京的权力关系及集权后果。\n- 相关主题：[[制度演化]]、[[人物命运]]、[[文明碰撞]]\n\n- 主专题：[[财政货币与商业]]\n- 次专题：[[改革、党争与政治沟通]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1102]]、[[1104]]、[[1108]]、[[1109]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1102]]\n- 下一集：[[1104]]\n- 延伸：[[1109]]讨论徽宗与蔡京的权力关系及集权后果。\n- 相关主题：[[制度演化]]、[[人物命运]]、[[文明碰撞]]\n\n- 主专题：[[财政货币与商业]]\n- 次专题：[[改革、党争与政治沟通]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1102]]、[[1104]]、[[1108]]、[[1109]]、[[1124]]、[[1133]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 蔡京福利体系的失败，哪些来自财政和行政条件，哪些来自“皇恩”而非权利的制度逻辑？\n- 为什么一个坏目标下的坏方案，仍可能通过提出新议题扩展文明的政治想象？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=R2Mo65zY4QZ3VnmA6jKqEdNAa98jGB)整理；[本地原稿](../../raw/episodes/1103.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -63583,7 +70787,7 @@ export const wikiData = {
         "中国现场": "徽宗、蔡京自1102年起三次扩充元祐党人碑并推广全国，至1106年因彗星示警连夜毁碑、罢蔡京；但党禁和作品禁毁仍持续。 [^raw]",
         "论证地图": "1. 追踪元祐党人碑从扩张、全国刻立到彗星后连夜毁弃的全过程。 [^raw]\n2. 分析徽宗怎样用石刻、御笔、子孙禁锢和毁书试图堵死翻案与传承。 [^raw]\n3. 对照南宋评价翻转，说明政治力量无法永久控制时间另一端的解释。 [^raw]\n4. 揭示印刷术背后的行业和市场如何保护、改名复制并抬高被禁作品的价值。 [^raw]\n5. 用自我复制和开放未来用途解释司马光、苏轼为何比坚硬石碑更能不朽。 [^raw]",
         "关键实体": "- 人物：宋徽宗、蔡京、苏轼、司马光、黄庭坚、李仲宁、蔡絛、冯·诺依曼、弗里曼·戴森、理查德·道金斯 [^raw]\n- 地点：开封、桂林、融水、九江、洛阳 [^raw]\n- 制度：元祐党人碑、党籍、出版市场、雕版印刷、作品禁毁、自我复制 [^raw]\n- 事件：元祐党人碑三次立碑、1106年彗星、徽宗毁碑、蔡京第一次罢相、苏轼作品禁毁 [^raw]",
-        "关联": "- 上一集：[[1105]]\n- 下一集：[[1107]]\n- 延伸：[[1101]]解释苏东坡为何持续有用，[[1109]]讨论徽宗集权，[[1110]]继续拆解党籍名单的政治技术。\n- 相关主题：[[制度演化]]、[[人物命运]]、[[文明碰撞]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[改革、党争与政治沟通]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1096]]、[[1101]]、[[1105]]、[[1107]]、[[1110]]、[[1111]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1105]]\n- 下一集：[[1107]]\n- 延伸：[[1101]]解释苏东坡为何持续有用，[[1109]]讨论徽宗集权，[[1110]]继续拆解党籍名单的政治技术。\n- 相关主题：[[制度演化]]、[[人物命运]]、[[文明碰撞]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[改革、党争与政治沟通]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1096]]、[[1101]]、[[1105]]、[[1107]]、[[1110]]、[[1111]]、[[1134]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 元祐党人碑的“坚硬方案”为什么敌不过作品、市场和读者构成的复制网络？\n- 作品对后人“有用”为什么比作者主动追求名声更能创造不朽？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=92GB1my8okM5VMnYBBJWgNnEe4Z73r)整理；[本地原稿](../../raw/episodes/1106.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -63812,7 +71016,7 @@ export const wikiData = {
         "中国现场": "徽宗大观二年受八宝、宣称黄河清并在西北收复积石军；童贯因军功被授节度使并拟加使相待遇，开始突破宋代宦官名器边界。 [^raw]",
         "论证地图": "1. 从童贯的西北战功与破格封赏提出“制度明知风险却仍重用”的疑问。 [^raw]\n2. 还原童贯的胆识、判断、军功和人际能力，避免用身份标签代替解释。 [^raw]\n3. 追溯汉唐宋明宦官制度，说明宋朝如何通过拆散社会网络控制宦官。 [^raw]\n4. 分析童贯作为私人代理怎样绕过专业体系、压制异议并削弱军队责任共同体。 [^raw]\n5. 把童贯上升为非正式制度问题，用“爽、解恨、欣赏”识别工具凌驾组织的危险。 [^raw]",
         "关键实体": "- 人物：宋徽宗、童贯、蔡京、王厚、李宪、宋神宗、宋仁宗、种师道、唐文宗、魏忠贤 [^raw]\n- 地点：积石军、河湟、洮州、开封、太原 [^raw]\n- 制度：宦官制度、监军、节度使、开府仪同三司、祖宗家法、正式制度、非正式制度 [^raw]\n- 事件：收复积石军、童贯获节度使、童贯扣押手诏、宋金联合攻辽、太原保卫战 [^raw]",
-        "关联": "- 上一集：[[1107]]\n- 下一集：[[1109]]\n- 延伸：[[1103]]交代蔡京与宦官网络，[[1109]]讨论徽宗拆除正式制度后的集权悖论。\n- 相关主题：[[制度演化]]、[[人物命运]]、[[权力交接]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[战争、边防与外交]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1107]]、[[1109]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1107]]\n- 下一集：[[1109]]\n- 延伸：[[1103]]交代蔡京与宦官网络，[[1109]]讨论徽宗拆除正式制度后的集权悖论。\n- 相关主题：[[制度演化]]、[[人物命运]]、[[权力交接]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[战争、边防与外交]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1107]]、[[1109]]、[[1118]]、[[1121]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 宋代限制宦官网络的制度为什么一度有效，又为何不能防止童贯作为皇帝私人工具造成系统性风险？\n- “爽、解恨、欣赏”三个信号分别说明非正式关系越过了哪些组织边界？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=0mPqglk6GzZwKr5Dv5XMLBEO3ba2AR)整理；[本地原稿](../../raw/episodes/1108.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -63927,7 +71131,7 @@ export const wikiData = {
         "中国现场": "徽宗即位十年后，章惇、赵似、韩忠彦、曾布、向太后等旧权威均已退出；蔡京、童贯、梁师成、朱勔等私人代理兴起，御笔逐渐凌驾正式诏令。 [^raw]",
         "论证地图": "1. 重估徽宗十年执政，看到文艺青年形象背后的系统清场和祖制突破。 [^raw]\n2. 复盘他如何借制度惯例、矛盾和舆论分别搬走章惇、曾布与向太后。 [^raw]\n3. 分析徽宗怎样在有效、威严和道德声望之间包装集权。 [^raw]\n4. 追踪御笔和私人代理如何拆除正式流程、专业反馈和纠错刹车。 [^raw]\n5. 用局部最优与贪心算法解释每步获胜为何反而制造权力盗用、蔡京依赖和战略失败。 [^raw]",
         "关键实体": "- 人物：宋徽宗、章惇、曾布、向太后、赵似、蔡京、童贯、陈瓘、陈禾 [^raw]\n- 地点：开封、雷州、润州、信州、艮岳 [^raw]\n- 制度：山陵使、台谏、御笔、封驳制度、祖宗家法、局部最优、贪心算法 [^raw]\n- 事件：章惇罢相、曾布罢相、向太后还政、御笔扩张、宋金联合攻辽 [^raw]",
-        "关联": "- 上一集：[[1108]]\n- 下一集：[[1110]]\n- 延伸：[[1100]]交代徽宗继位，[[1102]]解释路线转向，[[1103]]和[[1108]]分别分析蔡京、童贯为何好用。\n- 相关主题：[[权力交接]]、[[制度演化]]、[[人物命运]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[官僚制度与选官]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1093]]、[[1102]]、[[1103]]、[[1106]]、[[1108]]、[[1110]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1108]]\n- 下一集：[[1110]]\n- 延伸：[[1100]]交代徽宗继位，[[1102]]解释路线转向，[[1103]]和[[1108]]分别分析蔡京、童贯为何好用。\n- 相关主题：[[权力交接]]、[[制度演化]]、[[人物命运]]\n\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[官僚制度与选官]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1093]]、[[1102]]、[[1103]]、[[1106]]、[[1108]]、[[1110]]、[[1117]]、[[1119]]、[[1121]]、[[1124]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 徽宗清理章惇、曾布和向太后的手法，怎样同时利用制度惯例、他人行动和道德形象？\n- 为什么御笔和蔡京越能让徽宗即时获胜，越会侵蚀他的真实权力和国家治理能力？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=3bezDG7wBonmJwg3Q8JvQkAg5PyO1x)整理；[本地原稿](../../raw/episodes/1109.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -63986,7 +71190,7 @@ export const wikiData = {
         "司马光",
         "苏轼",
         "黄庭坚",
-        "赵构",
+        "宋高宗",
         "詹姆斯·斯科特",
         "赵汀阳",
         "马歇尔·麦克卢汉"
@@ -64344,7 +71548,6 @@ export const wikiData = {
       ],
       "places": [
         "苏州",
-        "平江府",
         "润州",
         "镇江府",
         "定州",
@@ -64399,7 +71602,7 @@ export const wikiData = {
         "中国现场": "1113年蔡京第三次为相，徽宗推进礼制局、大晟乐和称号改制，试图重现三代之治；同年他指导十八岁的希孟完成《千里江山图》并赐给蔡京。 [^raw]",
         "论证地图": "1. 把1113年的赐画事件放回徽宗制礼作乐、改名正名的皇权装修工程中。 [^raw]\n2. 追问“王希孟”之名的来源，看到题跋、题签和装裱如何参与作品身份建构。 [^raw]\n3. 从十二米长卷的观看方式，恢复古人逐段展开、移动观看的时间经验。 [^raw]\n4. 分析宫绢、青绿颜料和徽宗亲授，说明这是一件命题作文式的盛世形象工程。 [^raw]\n5. 将《千里江山图》与宣和谱录、茶论和收藏体系相连，理解徽宗对士大夫文化解释权的进攻。 [^raw]",
         "关键实体": "- 人物：宋徽宗、王希孟、蔡京、梁清标、高汝砺、溥光、乾隆皇帝、苏轼、欧阳修、完颜阿骨打 [^raw]\n- 地点：苏州、平江府、润州、镇江府、定州、中山府、宣和殿、白山黑水 [^raw]\n- 制度：礼制局、大晟乐、帝姬、画学、翰林图画院、青绿山水、宣和书谱、宣和画谱、宣和博古图 [^raw]\n- 事件：蔡京第三次拜相、宋徽宗赐画蔡京、《千里江山图》创作、公主改称帝姬、完颜阿骨打成为女真部落领袖 [^raw]",
-        "关联": "- 上一集：[[1112]]\n- 下一集：[[1114]]\n- 延伸：[[1101]]呈现苏轼的文化声望，[[1115]]接上完颜阿骨打崛起；节目也预告后续会讨论改名与徽宗政治。\n- 相关主题：[[权力交接]]、[[文明碰撞]]、[[人物命运]]、[[制度演化]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1112]]、[[1114]]、[[1115]]、[[1116]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1112]]\n- 下一集：[[1114]]\n- 延伸：[[1101]]呈现苏轼的文化声望，[[1115]]接上完颜阿骨打崛起；节目也预告后续会讨论改名与徽宗政治。\n- 相关主题：[[权力交接]]、[[文明碰撞]]、[[人物命运]]、[[制度演化]]\n\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1112]]、[[1114]]、[[1115]]、[[1116]]、[[1117]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 《千里江山图》的作者题签、蔡京题跋和装裱流转，怎样改变我们对“传世名作”的理解？\n- 宋徽宗为什么要用一个年轻画学生完成巨制，这与他夺回文化解释权有什么关系？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=l12vGeNAM0YVpPWBwMVdmxjOQBP5oL)整理；[本地原稿](../../raw/episodes/1113.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -64519,7 +71722,7 @@ export const wikiData = {
         "中国现场": "1114年北宋仍处尾声，《清明上河图》和《东京梦华录》成为开封盛景的记忆入口；但靖康之后人口骤降，南宋杭州虽繁华，却始终被临安、行在和回不去的汴京记忆所笼罩。 [^raw]",
         "论证地图": "1. 从《清明上河图》《东京梦华录》和靖康后的残破，提出汴京为何独特。 [^raw]\n2. 比较长安、洛阳、开封和徐州，说明都城选择首先要回答皇权安全困境。 [^raw]\n3. 分析宋朝把禁军和财政消费集中到开封，如何把政治中心转化为巨大市场。 [^raw]\n4. 观察坊市制和宵禁的松动，理解夜市、街巷商业和娱乐服务如何塑造开放都市。 [^raw]\n5. 用路径依赖解释汴京的不可复制：后来者可以复制局部条件，却很难复制整套自我强化链条。 [^raw]",
         "关键实体": "- 人物：宋徽宗、孟元老、郭威、宋真宗、项羽、刘邦、张良、明成祖、朱棣、赵匡胤 [^raw]\n- 地点：开封、汴京、洛阳、长安、杭州、临安、徐州、彭城、关中、北京 [^raw]\n- 制度：坊市制、宵禁、禁军、两都制、水运、瓦子、夜市、祖宗家法 [^raw]\n- 事件：后周定都开封、北宋沿袭开封为都、靖康之变、《东京梦华录》成书、明成祖迁都北京 [^raw]",
-        "关联": "- 上一集：[[1113]]\n- 下一集：[[1115]]\n- 延伸：[[1000]]涉及赵匡胤以来的皇权安全，[[1078]]曾解释洛阳与开封的水运差异。\n- 相关主题：[[制度演化]]、[[权力交接]]、[[文明碰撞]]\n\n- 主专题：[[城市、交通与国家工程]]\n- 次专题：[[财政货币与商业]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1113]]、[[1115]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1113]]\n- 下一集：[[1115]]\n- 延伸：[[1000]]涉及赵匡胤以来的皇权安全，[[1078]]曾解释洛阳与开封的水运差异。\n- 相关主题：[[制度演化]]、[[权力交接]]、[[文明碰撞]]\n\n- 主专题：[[城市、交通与国家工程]]\n- 次专题：[[财政货币与商业]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1113]]、[[1115]]、[[1120]]、[[1128]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 宋朝为什么在明知开封无险可守的情况下，仍把都城放在这个水运十字路口？\n- 开封繁荣的路径依赖中，哪些条件是交通带来的，哪些条件是皇权和军事制度带来的？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=9GEyP73eprvKBPY9rkJq2Mb0kRD64d)整理；[本地原稿](../../raw/episodes/1114.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -64612,7 +71815,7 @@ export const wikiData = {
         "黄龙府陷落",
         "护步达冈之战",
         "辽朝灭亡",
-        "靖康之耻"
+        "靖康之变"
       ],
       "themes": [
         "文明碰撞",
@@ -64641,7 +71844,7 @@ export const wikiData = {
         "中国现场": "1115年完颜阿骨打建国称金，赵良嗣向宋徽宗传递联金攻辽信息；同年金军攻取黄龙府并在护步达冈等战役中逆转辽金攻守之势，辽宋灭亡链条由此启动。 [^raw]",
         "论证地图": "1. 用世界征服史比较金朝速度，确认这不是普通边疆叛乱或朝代更替。 [^raw]\n2. 排除辽宋腐朽、女真困苦和完颜家天才这些单因解释，转向结构分析。 [^raw]\n3. 拆解“以少胜多”的数字幻觉，说明胜负发生在具体战场的局部力量对比中。 [^raw]\n4. 分析冷兵器战场的溃散滚雪球和崩溃阈值，解释金军为何因坚忍而可怕。 [^raw]\n5. 用猛安谋克、基本团体和小组织集体行动，解释金军凝聚力从何而来，并反思胜利者叙事如何重写开国史。 [^raw]",
         "关键实体": "- 人物：完颜阿骨打、赵良嗣、宋徽宗、天祚帝、童贯、吴璘、洪皓、刘浦江、孟浩然、奥尔森 [^raw]\n- 地点：白山黑水、东北、长白山、黑龙江、宁江州、黄龙府、东京辽阳府、上京、中京、汴京 [^raw]\n- 制度：大金、大辽、北宋、猛安谋克、基本团体、集体行动、海上之盟 [^raw]\n- 事件：金朝建国、宁江州之战、出河店之战、达鲁古城之战、黄龙府陷落、护步达冈之战、辽朝灭亡、靖康之耻 [^raw]",
-        "关联": "- 上一集：[[1114]]\n- 延伸：[[1096]]涉及十字军与集体行动背景，[[1113]]埋下完颜阿骨打上场；节目也预告后续会细讲海上之盟，并最终通向靖康之耻。\n- 相关主题：[[文明碰撞]]、[[制度演化]]、[[权力交接]]\n\n- 主专题：[[辽宋夏金多国秩序]]\n- 次专题：[[战争、边防与外交]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1113]]、[[1114]]、[[1116]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 上一集：[[1114]]\n- 延伸：[[1096]]涉及十字军与集体行动背景，[[1113]]埋下完颜阿骨打上场；节目也预告后续会细讲海上之盟，并最终通向靖康之耻。\n- 相关主题：[[文明碰撞]]、[[制度演化]]、[[权力交接]]\n\n- 主专题：[[辽宋夏金多国秩序]]\n- 次专题：[[战争、边防与外交]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1113]]、[[1114]]、[[1116]]、[[1118]]、[[1123]]、[[1125]]、[[1130]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 为什么金朝崛起不能用辽宋腐败、女真艰苦或完颜家名将扎堆这类单一原因解释？\n- 猛安谋克和基本团体凝聚力，怎样把小组织转化成冷兵器战场上的高韧性优势？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=kzlWERBr6meVb1WxEwK2j7LD4Od3Zp)整理；[本地原稿](../../raw/episodes/1115.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
@@ -64758,9 +71961,2026 @@ export const wikiData = {
         "中国现场": "1116年辽东京陷落，辽河平原这一粮仓和兵源腹地转入金朝控制；护步达冈之败已经重创天祚帝的核心骑兵，此后辽朝的五京、地方力量和多族群统治结构相继失去中央协调，直至1125年天祚帝被俘、辽朝灭亡。 [^raw]",
         "论证地图": "1. 先比较多个王朝从危机到灭亡的时间，确认两百年大辽十一年亡国确属异常，并指出“昏君奸臣”无法解释这种速度。 [^raw]\n2. 回到辽朝成功的制度组合：南北面官制分治不同生活方式，四时捺钵以移动皇帝连接各地，斡鲁朵则提供皇帝私属的军力、财政和物流。 [^raw]\n3. 把护步达冈之战视为第一块多米诺骨牌：金军击溃皇帝中军后，斡鲁朵没有纵深与备份，天祚帝也失去调动全国军队的杠杆。 [^raw]\n4. 追踪制度连锁：四时捺钵从宣示皇威变成四处逃亡，南北面官制因失去中央仲裁者而从“分而治之”转成“分崩离析”。 [^raw]\n5. 最后用级联效应解释终局：大辽以契丹不可战胜的武力神话连接各族群，神话一破，渤海人、汉人、草原部族和契丹贵族的叛离便彼此放大。 [^raw]",
         "关键实体": "- 人物：天祚帝、完颜阿骨打、耶律大石、耶律淳、郭药师、高永昌、耶律余睹 [^raw]\n- 地点：东京辽阳、辽河平原、护步达冈、夹山、燕京、上京、中京、西京、南京 [^raw]\n- 制度：大辽、大金、南北面官制、四时捺钵、斡鲁朵制、科举 [^raw]\n- 事件：护步达冈之战、东京陷落、高永昌起兵、耶律淳即位、耶律余睹降金、辽朝灭亡 [^raw]",
-        "关联": "- 制度前史：[[1007]]解释五京、南北面官和四时捺钵怎样支撑辽朝的多元统治。\n- 多国背景：[[1010]]展示辽朝在东北边疆的军事与治理边界，[[1113]]进入完颜阿骨打起兵前的辽金现场。\n- 上一集：[[1115]]从金朝的小组织凝聚力解释进攻方为何快速崛起，本集从辽朝的制度支点解释守方为何快速崩溃。\n- 相关主题：[[制度演化]]、[[文明碰撞]]、[[权力交接]]\n- 主专题：[[辽宋夏金多国秩序]]\n- 次专题：[[战争、边防与外交]]、[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：无\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
+        "关联": "- 制度前史：[[1007]]解释五京、南北面官和四时捺钵怎样支撑辽朝的多元统治。\n- 多国背景：[[1010]]展示辽朝在东北边疆的军事与治理边界，[[1113]]进入完颜阿骨打起兵前的辽金现场。\n- 上一集：[[1115]]从金朝的小组织凝聚力解释进攻方为何快速崛起，本集从辽朝的制度支点解释守方为何快速崩溃。\n- 相关主题：[[制度演化]]、[[文明碰撞]]、[[权力交接]]\n- 主专题：[[辽宋夏金多国秩序]]\n- 次专题：[[战争、边防与外交]]、[[皇权与政治合法性]]\n\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1118]]、[[1122]]、[[1123]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->",
         "复看问题": "- 南北面官制、四时捺钵和斡鲁朵制怎样共同造就辽朝，又为什么在核心军力被击穿后形成连续崩溃？\n- 为什么契丹武力神话能够维持统治，却不能像共同政治认同那样在军事失败后继续组织人心？",
         "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=bezDG7wBonmJwgqBqqJvQkAg5PyO1x)整理；[本地原稿](../../raw/episodes/1116.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1117,
+      "episodeNo": 118,
+      "title": "宋徽宗为什么崇信道教？",
+      "duration": "00:54:17",
+      "publishDate": "2026-07-29",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=byrmnqGdwxkXW6olo9JelBz2D5ZO8a",
+        "raw": "knowledge/raw/episodes/1117.md"
+      },
+      "coreQuestion": "宋徽宗为何既让道士把自己说成神仙，又不许朝廷正式使用这个封号？",
+      "summary": "北宋末年，林灵素把徽宗和身边大臣说成一同下凡的仙班，皇帝接受了教主的名号，却把它限定在道门文书里。通过设立道职、让官员受箓和安排道士进出宫廷，徽宗在官僚体系之外又有了一条考察忠诚、牵制权臣的途径。艮岳和不断出现的祥瑞则让他相信，自己确实造就了前所未有的盛世。",
+      "thesis": "徽宗善用道教组织驾驭臣下，却也让自己亲手营造的祥瑞遮住了盛世之外的现实。",
+      "worldContext": "节目把道教用仪式分解焦虑的办法，与富兰克林用表格逐项检查日常行为的做法对读，追问人面对不确定性时怎样开始行动。",
+      "chinaContext": "公元1117年，宋徽宗让林灵素讲经，受封教主道君皇帝。同年动工的艮岳，要在开封汇集各地景物，营造神仙的人间居所。",
+      "argumentSteps": [
+        {
+          "label": "皇帝也是神仙",
+          "detail": "唐玄宗自称道教弟子，宋真宗给祖先安上神仙身份，徽宗却把自己说成下凡的神仙兼道门教主。",
+          "evidenceQuote": "那“教主道君皇帝”这个封号是什么意思？简单说，从这一天开始，徽宗就不止是大宋的皇帝了，他还是天下道教的教主、掌门人，他还是天上的神仙下凡。这是一个空前的发明。崇信道教的皇帝此前就有，像唐玄宗自命道教的弟子，但他并没有宣传自己就是神仙；还有徽宗的爷爷的爷爷——宋真宗，他也只敢给自己发明一个祖先赵玄朗，让这个祖先当神仙，自己也是不敢当神仙的。你看，在此前的皇帝看来，皇帝只是天子，是人主，再牛也只是天下人类的总头子，跟神仙还是有差距。真是自卑限制了想象力啊。",
+          "evidenceHash": "de0768a87361ec638e2a5a43903fba60e37db68dac8372ca0b8ebc2eeaa5655b"
+        },
+        {
+          "label": "划定名号的边界",
+          "detail": "徽宗接受道门的尊号，却把使用场合限在道门内部，朝廷文书仍依世俗皇权的规矩运转。",
+          "evidenceQuote": "还有一个例子，就是我们前面说的，他把自己封成“教主道君皇帝”的时候，徽宗特意打了个招呼：这个名号只能在咱们道门内部的章表文书里用，千万别让天下人当成正式称呼。\n\n这个规矩一立，边界就清楚了：是我皇帝到你们道门来当神仙教主，而不是反过来，你们道门的影响力进入了皇权。你看，这也不像是一个宗教狂热分子的做法。你对比一下南朝的梁武帝萧衍就知道了：萧衍信佛，四次跑到同泰寺“舍身”出家，需要大臣们花钱把他赎出来。这是让皇权向神权低头，这是真狂热。而宋徽宗呢？他一边打破宗教的边界，自己当了神仙，一边又谨守皇权的边界，不让宗教越藩篱一步。这里面有多少真狂热？您可以掂量掂量。",
+          "evidenceHash": "50d10fe20995f4f2e7bb56c5100d640df6d27766a9f20bf177539b12fd6591ff"
+        },
+        {
+          "label": "另开效忠通道",
+          "detail": "官员是否愿意受箓，成了皇帝观察个人忠诚的办法。受他控制的道教组织与儒家官僚体系并行。",
+          "evidenceQuote": "所以你看，这不是个信仰问题，这就是个对于徽宗本人服不服的忠诚问题。\n\n好了，现在徽宗手里有两套平行的组织系统了，一套是原来的儒家官僚系统，还有一套道教系统。",
+          "evidenceHash": "48fdc7cb4f8f7ca14beab902b150e76360128eaf8bca0dcadc5f3291be6feed8"
+        },
+        {
+          "label": "把盛世做给人看",
+          "detail": "艮岳把天下的胜景集中到皇帝身边，神仙居所的日常景象也就成了盛世的证明。",
+          "evidenceQuote": "这么前后一联系，听出来了吧？艮岳的本质，不是他一个人间帝王给自己造的高端会所，而是把大宋江山的各种景观微缩之后，为他这个天上的神仙造的洞天福地。\n\n既要汇集天下的盛景，又要和他天上的居所相似，怕他这个神仙想家啊。看到这里你就懂了，为什么艮岳里面要集齐那么多珍禽异兽？为什么要用技术手段在假山上制造云雾缭绕的景象？所以这些动作，都是为了制造一个神仙叙事：不要以为祥瑞不可预测，要等老天爷开心的时候赏给我们。不，徽宗皇帝本人就是神仙，祥瑞就在他的身边。你们以为的奇迹，就是日常，随时就有，想要就有。",
+          "evidenceHash": "d2a2076df4bdbd3be0881f0b2fe992f22b60a22fbf8f723267224e49ec149308"
+        },
+        {
+          "label": "从仪式看行动",
+          "detail": "画符要交代授权、执行和收尾。节目从这些环节解释道教为何能把难以把握的焦虑拆成可操作的步骤。",
+          "evidenceQuote": "你看看，这符，就体现了道教的技术流的特点：一件事，咱不问为什么要办，也不会说什么——要修心，思想对了事才能成——这些都不聊，咱们就直奔操作程序：谁授权？找谁办？办什么事？谁来执行？怎么收尾？照着做就行。\n\n焦虑是模糊的、不可控的，而只有程序是清晰的、可操作的。道教做的事情，就是把不可控的焦虑，转化成可操作的步骤。",
+          "evidenceHash": "aa4cfe038d6ec9d6a65abace1e1b07d072ec86803be53fe45021420a97487af1"
+        }
+      ],
+      "people": [
+        "宋徽宗",
+        "林灵素",
+        "蔡京",
+        "宋真宗",
+        "富兰克林"
+      ],
+      "places": [
+        "开封",
+        "艮岳",
+        "温州"
+      ],
+      "institutions": [
+        "道教",
+        "受箓",
+        "道录院",
+        "佛教"
+      ],
+      "events": [
+        "徽宗受封教主道君皇帝",
+        "艮岳兴建",
+        "林灵素讲经"
+      ],
+      "themes": [
+        "权力交接",
+        "制度演化"
+      ],
+      "primaryTopic": "宗教、礼仪与政治象征",
+      "secondaryTopics": [
+        "皇权与政治合法性"
+      ],
+      "relatedYears": [
+        1008,
+        1109,
+        1113,
+        1121,
+        1135
+      ],
+      "reviewPrompts": [
+        "徽宗为何限制教主尊号的使用场合？",
+        "道士出入宫廷怎样改变了蔡京揣测皇帝意图的方式？",
+        "自己营造的祥瑞为什么也能说服皇帝本人？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1117.md",
+      "sections": {
+        "核心问题": "宋徽宗为何既让道士把自己说成神仙，又不许朝廷正式使用这个封号？ [^raw]",
+        "内容摘要": "北宋末年，林灵素把徽宗和身边大臣说成一同下凡的仙班，皇帝接受了教主的名号，却把它限定在道门文书里。通过设立道职、让官员受箓和安排道士进出宫廷，徽宗在官僚体系之外又有了一条考察忠诚、牵制权臣的途径。艮岳和不断出现的祥瑞则让他相信，自己确实造就了前所未有的盛世。 [^raw]",
+        "一句话主旨": "徽宗善用道教组织驾驭臣下，却也让自己亲手营造的祥瑞遮住了盛世之外的现实。 [^raw]",
+        "世界局势": "节目把道教用仪式分解焦虑的办法，与富兰克林用表格逐项检查日常行为的做法对读，追问人面对不确定性时怎样开始行动。 [^raw]",
+        "中国现场": "公元1117年，宋徽宗让林灵素讲经，受封教主道君皇帝。同年动工的艮岳，要在开封汇集各地景物，营造神仙的人间居所。 [^raw]",
+        "论证地图": "1. 皇帝也是神仙：唐玄宗自称道教弟子，宋真宗给祖先安上神仙身份，徽宗却把自己说成下凡的神仙兼道门教主。 [^raw]\n2. 划定名号的边界：徽宗接受道门的尊号，却把使用场合限在道门内部，朝廷文书仍依世俗皇权的规矩运转。 [^raw]\n3. 另开效忠通道：官员是否愿意受箓，成了皇帝观察个人忠诚的办法。受他控制的道教组织与儒家官僚体系并行。 [^raw]\n4. 把盛世做给人看：艮岳把天下的胜景集中到皇帝身边，神仙居所的日常景象也就成了盛世的证明。 [^raw]\n5. 从仪式看行动：画符要交代授权、执行和收尾。节目从这些环节解释道教为何能把难以把握的焦虑拆成可操作的步骤。 [^raw]",
+        "关键实体": "- 人物：宋徽宗、林灵素、蔡京、宋真宗、富兰克林 [^raw]\n- 地点：开封、艮岳、温州 [^raw]\n- 制度：道教、受箓、道录院、佛教 [^raw]\n- 事件：徽宗受封教主道君皇帝、艮岳兴建、林灵素讲经 [^raw]",
+        "关联": "- 关联单集：[[1008]]、[[1109]]、[[1113]]、[[1121]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1119]]、[[1121]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[权力交接]]、[[制度演化]]\n- 主专题：[[宗教、礼仪与政治象征]]\n- 次专题：[[皇权与政治合法性]]",
+        "复看问题": "- 徽宗为何限制教主尊号的使用场合？\n- 道士出入宫廷怎样改变了蔡京揣测皇帝意图的方式？\n- 自己营造的祥瑞为什么也能说服皇帝本人？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=byrmnqGdwxkXW6olo9JelBz2D5ZO8a)整理；[本地原稿](../../raw/episodes/1117.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1118,
+      "episodeNo": 119,
+      "title": "宋徽宗“联金灭辽”有错吗？",
+      "duration": "00:54:01",
+      "publishDate": "2026-08-05",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=32axR8enbzBJ9pYxYmVkDEgM6ApPl9",
+        "raw": "knowledge/raw/episodes/1118.md"
+      },
+      "coreQuestion": "站在还不知道靖康结局的公元1118年，联金灭辽究竟错在了哪一步？",
+      "summary": "辽军接连败退，收回燕云既能让宋朝据险守边，也能成就徽宗的功业。徽宗估量人口、财力和西北战绩，觉得即使失手也能再用岁币换和平，于是让童贯尽量避免硬仗，最后花钱从金人手中接收燕京。宋朝算清了这次交易的价钱，却让正在观察自己的盟友看到了宋军的弱点和朝廷一再让步的意愿。",
+      "thesis": "徽宗只计算怎样用最小的代价拿回燕京，漏算了自己的每一次选择都会改变金人下一步的打算。",
+      "worldContext": "节目借二战后期德军解除意大利军队武装的故事，说明弱国接受盟友援助可能意味着交出防务，借此衡量援辽抗金的可行性。",
+      "chinaContext": "公元1118年二月，徽宗派使节以买马为名接触金朝，试探夹击辽朝的可能。燕云地区的关口、百年边防经验和辽金实力消长都进入了这次决策。",
+      "argumentSteps": [
+        {
+          "label": "先派人试探",
+          "detail": "辽败金胜的消息不断传来，赵良嗣的建议渐显可信。宋使借买马之名出海问路，此时远未到出兵攻城的阶段。",
+          "evidenceQuote": "但是，接下来的几年，远方的消息陆续传来：大辽又败了，大金又赢了，赵良嗣的话好像渐渐地被验证了，这宋徽宗的心，就一点点地开始热了。去问问嘛，问问又不要钱。于是，这一年的二月十八日，宋徽宗派出了一队使节前往金朝，表面上是商量买马的事，实际上是去探探大金那边的口风：双方联手瓜分大辽的可能性到底有多大。",
+          "evidenceHash": "da74add35394a77eb2c31e8b4eb0cdc9a60434ae27206b81a912e5f0e88362f5"
+        },
+        {
+          "label": "算清边防收益",
+          "detail": "河北的塘泊等防御设施渐渐荒废，倘能占据燕山关口，宋朝北边就有了可以凭险设防的屏障。",
+          "evidenceQuote": "但是，澶渊之盟签了之后，毕竟100年不打仗了，就难免有点儿松懈，再加上黄河多次决口改道，塘泊的湖面淤塞，这些设施就渐渐荒废了。那现在大宋皇帝什么感觉？你可以试试哪天晚上睡觉不关大门，虽然也不见得就能进贼，但是那种提心吊胆的感觉，想必也不好受。如果有机会把幽云十六州拿回来，能在燕山山脉的那些山口，比如古北口、居庸关，设兵把守，那可就相当于把大宋朝北边的门板给装上了。",
+          "evidenceHash": "a2492ef4331e79080352b35f7e5ceb053c27ebf7bae8f599a6b27fb82777f7c9"
+        },
+        {
+          "label": "重建当时的风险判断",
+          "detail": "徽宗相信国力充足，成功可收燕云，失败也能重演澶渊之盟、破财消灾。他低估了另一种结局。",
+          "evidenceQuote": "如果我是宋徽宗，在我眼里，联金灭辽这个决策，看上限，能拿到的好处极大，燕云十六州回归；看底线，大不了最后是破财免灾，再来一次澶渊之盟；看现状，天时地利人和全在。后人说他草率，说他赌国运，是不是也不那么公平？",
+          "evidenceHash": "c20be8f8dc8a0d81f533f8bc1958f5a2700698bfc801a3354563bca25b74e8c0"
+        },
+        {
+          "label": "读懂出征指令",
+          "detail": "徽宗交给童贯的三策从迎降、招抚到撤回，都在争取不付苦战的代价，军队由此接收了回避硬仗的信号。",
+          "evidenceQuote": "我们先回到一个场景，1122年的四月，童贯挂帅出征。宋徽宗特地来到出征仪式的现场，摆了一桌送行酒，还亲笔写了一份上中下三策，交给童贯。哪三策？上策，燕京的老百姓都是汉人嘛，自己朝廷的大军一到，那还不得欢天喜地来投奔咱们，那咱们就顺势把地收回来，这是最理想的情形；那中策呢？燕京那边不是新立了一个大辽皇帝耶律淳吗？他要是识相，肯低头向我们称臣，那也行，就封他个藩王，让他替我们看着幽州，这个结果也不错；下策呢，要是那些燕京老百姓也不认咱们，耶律淳也不肯低头，那你就在边境上转一圈，搞个武装大游行，然后就把队伍给我好好地带回来。",
+          "evidenceHash": "dc76b29a835b0470ed9f0f6707a012732ef142a6717c616b0f05c6ea41fee65c"
+        },
+        {
+          "label": "换到金人的位置",
+          "detail": "宋军打不下燕京，宋廷又接受追加岁币。金人在交涉中不断调高对宋朝可以索取多少的估计。",
+          "evidenceQuote": "你们怎么就打不下来呢？\n\n女真人还看到的，是大宋太容易妥协了，或者换句话说，大宋这边是一种生意人的算账方式。桌面上有十块钱的利益，本来大家是盟友，一人五块，很公道。但是女真人很快发现，我只要横一横，宋朝人就会让一让，我要九块，宋朝人只要觉得还有一块可以赚，就会妥协。",
+          "evidenceHash": "d5d1761af62bf04f19986322c38381911bda99357dd26096a3afd9690d501e10"
+        }
+      ],
+      "people": [
+        "宋徽宗",
+        "童贯",
+        "赵良嗣",
+        "种师道",
+        "耶律淳"
+      ],
+      "places": [
+        "燕京",
+        "燕云十六州",
+        "古北口",
+        "居庸关"
+      ],
+      "institutions": [
+        "海上之盟",
+        "岁币"
+      ],
+      "events": [
+        "宋金联合攻辽",
+        "宋军攻燕京"
+      ],
+      "themes": [
+        "文明碰撞",
+        "权力交接"
+      ],
+      "primaryTopic": "战争、边防与外交",
+      "secondaryTopics": [
+        "辽宋夏金多国秩序"
+      ],
+      "relatedYears": [
+        1005,
+        1108,
+        1115,
+        1116,
+        1122,
+        1125
+      ],
+      "reviewPrompts": [
+        "如果严守边界而不出兵，宋朝要承担什么风险？",
+        "童贯出征前的三策会如何影响士气？",
+        "金人怎样从宋朝的出价判断它下一次是否会让步？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1118.md",
+      "sections": {
+        "核心问题": "站在还不知道靖康结局的公元1118年，联金灭辽究竟错在了哪一步？ [^raw]",
+        "内容摘要": "辽军接连败退，收回燕云既能让宋朝据险守边，也能成就徽宗的功业。徽宗估量人口、财力和西北战绩，觉得即使失手也能再用岁币换和平，于是让童贯尽量避免硬仗，最后花钱从金人手中接收燕京。宋朝算清了这次交易的价钱，却让正在观察自己的盟友看到了宋军的弱点和朝廷一再让步的意愿。 [^raw]",
+        "一句话主旨": "徽宗只计算怎样用最小的代价拿回燕京，漏算了自己的每一次选择都会改变金人下一步的打算。 [^raw]",
+        "世界局势": "节目借二战后期德军解除意大利军队武装的故事，说明弱国接受盟友援助可能意味着交出防务，借此衡量援辽抗金的可行性。 [^raw]",
+        "中国现场": "公元1118年二月，徽宗派使节以买马为名接触金朝，试探夹击辽朝的可能。燕云地区的关口、百年边防经验和辽金实力消长都进入了这次决策。 [^raw]",
+        "论证地图": "1. 先派人试探：辽败金胜的消息不断传来，赵良嗣的建议渐显可信。宋使借买马之名出海问路，此时远未到出兵攻城的阶段。 [^raw]\n2. 算清边防收益：河北的塘泊等防御设施渐渐荒废，倘能占据燕山关口，宋朝北边就有了可以凭险设防的屏障。 [^raw]\n3. 重建当时的风险判断：徽宗相信国力充足，成功可收燕云，失败也能重演澶渊之盟、破财消灾。他低估了另一种结局。 [^raw]\n4. 读懂出征指令：徽宗交给童贯的三策从迎降、招抚到撤回，都在争取不付苦战的代价，军队由此接收了回避硬仗的信号。 [^raw]\n5. 换到金人的位置：宋军打不下燕京，宋廷又接受追加岁币。金人在交涉中不断调高对宋朝可以索取多少的估计。 [^raw]",
+        "关键实体": "- 人物：宋徽宗、童贯、赵良嗣、种师道、耶律淳 [^raw]\n- 地点：燕京、燕云十六州、古北口、居庸关 [^raw]\n- 制度：海上之盟、岁币 [^raw]\n- 事件：宋金联合攻辽、宋军攻燕京 [^raw]",
+        "关联": "- 关联单集：[[1005]]、[[1108]]、[[1115]]、[[1116]]、[[1122]]、[[1125]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1119]]、[[1122]]、[[1125]]、[[1127]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[文明碰撞]]、[[权力交接]]\n- 主专题：[[战争、边防与外交]]\n- 次专题：[[辽宋夏金多国秩序]]",
+        "复看问题": "- 如果严守边界而不出兵，宋朝要承担什么风险？\n- 童贯出征前的三策会如何影响士气？\n- 金人怎样从宋朝的出价判断它下一次是否会让步？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=32axR8enbzBJ9pYxYmVkDEgM6ApPl9)整理；[本地原稿](../../raw/episodes/1118.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1119,
+      "episodeNo": 120,
+      "title": "宋徽宗为何如此爱“虚名”？",
+      "duration": "00:50:56",
+      "publishDate": "2026-08-12",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=gpMLla6Py4qK25YAY2XYmvNzjd2Zx1",
+        "raw": "knowledge/raw/episodes/1119.md"
+      },
+      "coreQuestion": "徽宗为何反复给州府升格，同一套名号到了燕京又为何失效？",
+      "summary": "宋徽宗频繁给州郡提高等级，连与皇室同姓的赵州也因这个缘故升了府。地方官替家乡寻找祥瑞和典故，皇帝借颁授名号彰显皇权，还能用封地的升格传递储位信号。可名号越发越多，原本稀缺的荣誉就逐渐贬值，到宋金交涉时，朝廷更把宣布收复燕京当成了真能守住燕京。",
+      "thesis": "名号的效力来自共同承认和执行能力，习惯了国内一纸诏书的力量，徽宗便容易把对外的名义胜利也当成现实。",
+      "worldContext": "节目引入罗马帝国普授公民权的例子，讨论一项原本稀缺的荣誉在普遍授予后，能否继续调动人们承担相应的责任。",
+      "chinaContext": "宣和元年，徽宗给七个州建节，又把七个州升为府。赵州升作庆源府等个案，让州郡等级与皇室记忆之间的联系显露出来。",
+      "argumentSteps": [
+        {
+          "label": "辨认两种升格",
+          "detail": "建节把州升到节度州的等级，升府则改换州的名号与地位。徽宗在一年里分别做了七次。",
+          "evidenceQuote": "好了，知道了这些背景知识，还是回到这一年，大宋宣和元年，宋徽宗开始发力：给各种州升格。有的是普通的州，比如原来是个防御州或者团练州，现在升级成“节度州”，也就是州里面最高一等的，这叫“建节”，还有的，觉得叫“州”还委屈的，那干脆升成府，这叫“升府”。这一年，把宋徽宗给忙活的：7个州建节，7个州升府。",
+          "evidenceHash": "61bcf39bcd14865d0e382869f748441fc995f1a6d27b88ff3774124b6a98c0b7"
+        },
+        {
+          "label": "地方与皇帝各有所求",
+          "detail": "地方官包装典故以争取升格，徽宗认可这些故事以强化皇权的神圣性，双方都愿意让更多地方加入。",
+          "evidenceQuote": "你看出来了，宋徽宗和地方官之间，有一种互动的默契：地方官负责包装某个地方的意义，宋徽宗负责对这些意义表达认可。地方官为了自己的利益，这种包装是不遗余力，宋徽宗为了提高皇权的神圣性，这种意义是多多益善。这种政治气氛滚滚向前，建节升府的地方越来越多，大宋朝领土的意义浓度显著提高了。",
+          "evidenceHash": "40bf93c38a0e8d173642ccf2d9d32d68b3649f82e220118432c44f9d809d314d"
+        },
+        {
+          "label": "借封地传递信号",
+          "detail": "定王赵桓封地升府暗示了储位前景，徽宗紧接着又提升自己的旧封地，同时提醒群臣谁仍掌握决定权。",
+          "evidenceQuote": "我们来看宋徽宗是怎么干的：1113年，他来了个建节升府的动作，把定州升为中山府。为啥？因为嫡长子赵桓封为“定王”，他的封地就在定州。皇帝即位前的封地，按照宋代政治惯例，往往有资格获得升府的特殊待遇。你看，这个信号明显不？这不就是暗示，赵桓被立为太子的可能性很大吗？但是，又不能仅有这一个信号，紧接着，也是在这一年，徽宗连续把自己原来的封地，苏州、润州、端州升成平江府、镇江府和兴庆府。这是既给赵桓刷了存在感，又狠狠地给自己刷一把存在感。",
+          "evidenceHash": "e2b7ca73e912edf24bac06972a3c8c04e64fceed8a1b16917a2f1ee64c0baf1f"
+        },
+        {
+          "label": "荣誉为何会贬值",
+          "detail": "当越来越多州郡获得同一名号，原先只授给少数重镇的荣誉变得平常，后人也难再收紧升格的门槛。",
+          "evidenceQuote": "最好理解的坏处，就是朝廷滥用名器嘛。本来尊贵的东西发生了通货膨胀。大宋刚建国的时候，只有区区几个府，开封府、大名府、河南府，就是洛阳，京兆府，就是长安，等等，都是响当当的大城市。到了宋徽宗继位的时候，一共也才15个府。而经过宋徽宗这么一通建节升府的操作，新建了20多个府，这府可就不值钱了。而且，这种升级的口子一旦敞开了，根本守不住。我老家所在的太平州，就是在明朝初年的时候变成了太平府。今年你升，明年我升，到了清朝的时候，全国有200多个府了，成了管县政区的主流。中国地方行政区，从州制演化到府制，宋徽宗就是重要的推手。",
+          "evidenceHash": "4b4cfe3b6e6c59eb9808d5c569afe46f2927c330f3dc195907dd61e73ee3e5b4"
+        },
+        {
+          "label": "燕京检验名实",
+          "detail": "境内改名可以一纸生效。收复燕京的宣告却变不出人口、粮食和守军，金军回来时，名义上的胜利便失去了依托。",
+          "evidenceQuote": "宋徽宗真正的错误，是他用授予名号替代实际治理，他用内部承认替代外部承认，他用宣布拥有替代真正控制。\n\n在大宋境内，他说赵州是庆源府，赵州就会成为庆源府。可到了国门之外，大宋说燕京已经收复，可是人口、粮食、关隘和能守得住它的军队也不会因此自动出现。",
+          "evidenceHash": "927fc0933b34ed52d4af98db83bad97c3296aa637a1dec5085d4208f5c8e069a"
+        }
+      ],
+      "people": [
+        "宋徽宗",
+        "宋钦宗",
+        "童贯",
+        "岳飞",
+        "卡拉卡拉"
+      ],
+      "places": [
+        "赵州",
+        "庆源府",
+        "定州",
+        "中山府",
+        "燕京",
+        "澶州"
+      ],
+      "institutions": [
+        "建节升府",
+        "皇位继承"
+      ],
+      "events": [
+        "赵州升庆源府",
+        "定州升中山府",
+        "收复燕京"
+      ],
+      "themes": [
+        "制度演化",
+        "权力交接"
+      ],
+      "primaryTopic": "皇权与政治合法性",
+      "secondaryTopics": [
+        "宗教、礼仪与政治象征"
+      ],
+      "relatedYears": [
+        1005,
+        1109,
+        1117,
+        1118,
+        1122
+      ],
+      "reviewPrompts": [
+        "地方官与徽宗分别从升府中得到了什么？",
+        "为什么定州升府之后还要接着提升徽宗自己的旧封地？",
+        "判断燕京是否真正收复，需要检查哪些具体条件？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1119.md",
+      "sections": {
+        "核心问题": "徽宗为何反复给州府升格，同一套名号到了燕京又为何失效？ [^raw]",
+        "内容摘要": "宋徽宗频繁给州郡提高等级，连与皇室同姓的赵州也因这个缘故升了府。地方官替家乡寻找祥瑞和典故，皇帝借颁授名号彰显皇权，还能用封地的升格传递储位信号。可名号越发越多，原本稀缺的荣誉就逐渐贬值，到宋金交涉时，朝廷更把宣布收复燕京当成了真能守住燕京。 [^raw]",
+        "一句话主旨": "名号的效力来自共同承认和执行能力，习惯了国内一纸诏书的力量，徽宗便容易把对外的名义胜利也当成现实。 [^raw]",
+        "世界局势": "节目引入罗马帝国普授公民权的例子，讨论一项原本稀缺的荣誉在普遍授予后，能否继续调动人们承担相应的责任。 [^raw]",
+        "中国现场": "宣和元年，徽宗给七个州建节，又把七个州升为府。赵州升作庆源府等个案，让州郡等级与皇室记忆之间的联系显露出来。 [^raw]",
+        "论证地图": "1. 辨认两种升格：建节把州升到节度州的等级，升府则改换州的名号与地位。徽宗在一年里分别做了七次。 [^raw]\n2. 地方与皇帝各有所求：地方官包装典故以争取升格，徽宗认可这些故事以强化皇权的神圣性，双方都愿意让更多地方加入。 [^raw]\n3. 借封地传递信号：定王赵桓封地升府暗示了储位前景，徽宗紧接着又提升自己的旧封地，同时提醒群臣谁仍掌握决定权。 [^raw]\n4. 荣誉为何会贬值：当越来越多州郡获得同一名号，原先只授给少数重镇的荣誉变得平常，后人也难再收紧升格的门槛。 [^raw]\n5. 燕京检验名实：境内改名可以一纸生效。收复燕京的宣告却变不出人口、粮食和守军，金军回来时，名义上的胜利便失去了依托。 [^raw]",
+        "关键实体": "- 人物：宋徽宗、宋钦宗、童贯、岳飞、卡拉卡拉 [^raw]\n- 地点：赵州、庆源府、定州、中山府、燕京、澶州 [^raw]\n- 制度：建节升府、皇位继承 [^raw]\n- 事件：赵州升庆源府、定州升中山府、收复燕京 [^raw]",
+        "关联": "- 关联单集：[[1005]]、[[1109]]、[[1117]]、[[1118]]、[[1122]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1122]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[制度演化]]、[[权力交接]]\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[宗教、礼仪与政治象征]]",
+        "复看问题": "- 地方官与徽宗分别从升府中得到了什么？\n- 为什么定州升府之后还要接着提升徽宗自己的旧封地？\n- 判断燕京是否真正收复，需要检查哪些具体条件？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=gpMLla6Py4qK25YAY2XYmvNzjd2Zx1)整理；[本地原稿](../../raw/episodes/1119.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1120,
+      "episodeNo": 121,
+      "title": "大宋繁华的背面是什么？",
+      "duration": "00:53:19",
+      "publishDate": "2026-08-19",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=ezW9aA7r8pGX8BYdY4VlY4jRMdvmbE",
+        "raw": "knowledge/raw/episodes/1120.md"
+      },
+      "coreQuestion": "为什么方腊偏偏能在富庶的东南发动一场震动朝廷的起义？",
+      "summary": "方腊的起义军攻入杭州时，北宋最繁华的地区出了大乱子。朝廷从商人的酒楼和盐钞里抽取财力，用来供养大批官兵，开封由此聚集了庞大的消费人群，乡村富户却可能为了一份差役就被逼到破产。等到外敌来袭，本该守卫沿途州县的地方官员手里却没有余钱招兵修城，京城的繁荣也保不住了。",
+      "thesis": "开封的消费繁荣与州县的防御困境相互关联，征收和调配财富的能力越强，地方留给自己的余地可能越小。",
+      "worldContext": "英国社会学家迈克尔·曼把专断权力与基础权力分开，后者通过社会来行使。节目借这个区分解释宋代财政为什么能深入日常交易。",
+      "chinaContext": "公元1120年十月，方腊在浙江起兵。十二月杭州失陷，宋徽宗只好先把准备用来攻辽的力量调往东南。",
+      "argumentSteps": [
+        {
+          "label": "从杭州失陷发问",
+          "detail": "经济规模仅次于开封的杭州落到起义军手里，迫使人重新审视富庶地区百姓的处境。",
+          "evidenceQuote": "既然要联手灭辽，你大宋倒是准备出兵啊，但是到了这一年的下半年，大宋的南边出事了：十月份，方腊起义在浙江爆发。到了十二月，起义军居然还攻占了杭州。这就严重了。杭州在大宋的地位，那叫“东南第一州”，经济规模稳居全国第二，仅次于开封。大宋朝的民变虽然偶尔会有，但是能闹到这么大的，百年罕见啊。",
+          "evidenceHash": "9da0a895fb997b1cde4562110fb82070664d0c20bc8fbec8aecd34ffc262e332"
+        },
+        {
+          "label": "转向交易征税",
+          "detail": "朝廷难以像从前那样控制人身，便把征收的关口挪到货物流通和交易上。",
+          "evidenceQuote": "等到宋朝皇帝接手天下的时候，再去控制人身，已经做不到了，但是他们发现了另外一条增加税收的办法：我不控制人身，我去控制交易啊，我在交易中抽成啊。",
+          "evidenceHash": "19fe2e51073f0e72f53d31e562d79db384f882a47e64ebec2fd30aad77c36ffd"
+        },
+        {
+          "label": "反复更换盐钞",
+          "detail": "蔡京宣布旧盐钞作废，要商人加钱才能换新钞，原本可以换盐的凭据转眼就能变成负担。",
+          "evidenceQuote": "但是蔡京上台后，直接就冲这些资产开刀，方法简单粗暴：你不是刚拿到盐钞吗？直接宣布旧钞作废，要换新的，你要换就得加钱，反复折腾很多遍，最后的结果就是，商人要用原来三倍的钱才能拿到相应的盐。你拿不出钱换新钞？那不好意思，旧钞作废啊，官府没收了。所以有的人，早上还是富商呢，晚上就沦为乞丐，上吊的、跳河的大有人在。蔡京善于理财，很多钱就是这么来的。",
+          "evidenceHash": "217593a213ecf8da056be40c9b7b42d23d798ca2e6dd126d99826cc350048f91"
+        },
+        {
+          "label": "追踪开封的购买力",
+          "detail": "财政把大量财富分配给官员和常备军，又将其中许多人集中在京城，支撑了都城的消费。",
+          "evidenceQuote": "但这只是事实的一个方面，另一个方面，就是宋朝的财政汲取能力实在是太强了，说白了，就是把全国的财富抽取出来，然后再重新分配的能力太强了。宋代纯依赖税赋供养的人数暴增。就说官员数量，宋徽宗时期达到51000多人，是唐代开元年间官员数量的3倍。别忘了，大宋还有百万级别的常备军，这也是靠财政供养的。还有，宋代官员的收入比唐代也要高上几倍乃至几十倍。再把相当大比例的军人和官员堆到一个开封城，形成了一个庞大的消费群体，这才是我们看到的《清明上河图》里的大宋繁华。",
+          "evidenceHash": "9ff1f8666ce7ed4ba3b491a1481859bfae8dd3c3da9b655d74069c84b289502f"
+        },
+        {
+          "label": "辨认乡里的富户",
+          "detail": "户等按本乡财产多寡划分，穷乡里的富户也可能无力承担差役，甚至有人以极端方式求得降等。",
+          "evidenceQuote": "还有一点，所谓贫富，那是比较而言的：所谓分几等，那也是在一个乡里分。假如一个乡比较穷，那所谓的富人，其实也就是其他乡里的中等户，让他承担最重的差役，更容易破产。所以这套制度下，越是穷的地方，老百姓变穷的速度越快。",
+          "evidenceHash": "2acadb7a8aa0597a4cfc1ab051a2925fd83b488ec0ca8b5408d77d37045b830e"
+        }
+      ],
+      "people": [
+        "宋徽宗",
+        "方腊",
+        "蔡京",
+        "朱熹",
+        "迈克尔·曼"
+      ],
+      "places": [
+        "杭州",
+        "开封",
+        "青溪县",
+        "江南"
+      ],
+      "institutions": [
+        "差役",
+        "盐钞",
+        "买扑",
+        "常备军"
+      ],
+      "events": [
+        "方腊起义",
+        "杭州失陷"
+      ],
+      "themes": [
+        "制度演化"
+      ],
+      "primaryTopic": "财政货币与商业",
+      "secondaryTopics": [
+        "法律、司法与社会治理"
+      ],
+      "relatedYears": [
+        1026,
+        1061,
+        1072,
+        1114,
+        1121,
+        1127
+      ],
+      "reviewPrompts": [
+        "开封酒楼的兴旺与包税制度有什么联系？",
+        "穷乡富户为什么格外怕服差役？",
+        "集中供养常备军怎样影响地方抵挡入侵的能力？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1120.md",
+      "sections": {
+        "核心问题": "为什么方腊偏偏能在富庶的东南发动一场震动朝廷的起义？ [^raw]",
+        "内容摘要": "方腊的起义军攻入杭州时，北宋最繁华的地区出了大乱子。朝廷从商人的酒楼和盐钞里抽取财力，用来供养大批官兵，开封由此聚集了庞大的消费人群，乡村富户却可能为了一份差役就被逼到破产。等到外敌来袭，本该守卫沿途州县的地方官员手里却没有余钱招兵修城，京城的繁荣也保不住了。 [^raw]",
+        "一句话主旨": "开封的消费繁荣与州县的防御困境相互关联，征收和调配财富的能力越强，地方留给自己的余地可能越小。 [^raw]",
+        "世界局势": "英国社会学家迈克尔·曼把专断权力与基础权力分开，后者通过社会来行使。节目借这个区分解释宋代财政为什么能深入日常交易。 [^raw]",
+        "中国现场": "公元1120年十月，方腊在浙江起兵。十二月杭州失陷，宋徽宗只好先把准备用来攻辽的力量调往东南。 [^raw]",
+        "论证地图": "1. 从杭州失陷发问：经济规模仅次于开封的杭州落到起义军手里，迫使人重新审视富庶地区百姓的处境。 [^raw]\n2. 转向交易征税：朝廷难以像从前那样控制人身，便把征收的关口挪到货物流通和交易上。 [^raw]\n3. 反复更换盐钞：蔡京宣布旧盐钞作废，要商人加钱才能换新钞，原本可以换盐的凭据转眼就能变成负担。 [^raw]\n4. 追踪开封的购买力：财政把大量财富分配给官员和常备军，又将其中许多人集中在京城，支撑了都城的消费。 [^raw]\n5. 辨认乡里的富户：户等按本乡财产多寡划分，穷乡里的富户也可能无力承担差役，甚至有人以极端方式求得降等。 [^raw]",
+        "关键实体": "- 人物：宋徽宗、方腊、蔡京、朱熹、迈克尔·曼 [^raw]\n- 地点：杭州、开封、青溪县、江南 [^raw]\n- 制度：差役、盐钞、买扑、常备军 [^raw]\n- 事件：方腊起义、杭州失陷 [^raw]",
+        "关联": "- 关联单集：[[1026]]、[[1061]]、[[1072]]、[[1114]]、[[1121]]、[[1127]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1121]]、[[1132]]、[[1133]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[制度演化]]\n- 主专题：[[财政货币与商业]]\n- 次专题：[[法律、司法与社会治理]]",
+        "复看问题": "- 开封酒楼的兴旺与包税制度有什么联系？\n- 穷乡富户为什么格外怕服差役？\n- 集中供养常备军怎样影响地方抵挡入侵的能力？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=ezW9aA7r8pGX8BYdY4VlY4jRMdvmbE)整理；[本地原稿](../../raw/episodes/1120.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1121,
+      "episodeNo": 122,
+      "title": "花石纲为什么停不下来？",
+      "duration": "00:53:43",
+      "publishDate": "2026-08-26",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=py0edZAG5mnK0wYW1lXzD9BkoajY4x",
+        "raw": "knowledge/raw/episodes/1121.md"
+      },
+      "coreQuestion": "方腊刚被平定，惹出民怨的花石纲为什么就能死灰复燃？",
+      "summary": "童贯南下平乱前先停了花石纲，可方腊刚败，应奉局又开张了。徽宗给自己的园林赋予了彰显盛世的使命，朱勔等人竞相从江南往开封运送奇花异石，一面向皇帝展示本领，一面把压低花费的代价转嫁给民间。到王黼提出换人接办，重新办好花石纲竟成了替皇帝洗清责任的办法。",
+      "thesis": "一项采办既能让宠臣赢得信任，又能替皇帝维护声望，停办的政治代价就会超过续办的代价。",
+      "worldContext": "宋金原本商定夹击辽朝，宋军却转赴东南平乱。节目从金使久久等不到出兵消息讲起，点出民变如何影响盟友对宋朝的判断。",
+      "chinaContext": "公元1121年，童贯平定方腊起义。先前为了安抚东南而撤掉的应奉局在闰五月恢复，童贯听到消息，感叹当地百姓还没过上安稳日子。",
+      "argumentSteps": [
+        {
+          "label": "给偏好加上使命",
+          "detail": "徽宗既喜欢奇花异石，又真心相信造园有益社稷，个人爱好因此可以持续动用国家资源。",
+          "evidenceQuote": "我看有人还在争论，宋徽宗搞这些事，到底是非理性的享乐？还是出于理性的政治目的？其实，对于一个帝王来说，这二者根本就不矛盾。一个帝王的特权，就包括可以把自己私欲包装成有利于社稷苍生的公共目标。这就是皇权的危险性所在：私人偏好与公共目标之间没有稳定边界。皇帝既喜欢这件事，又真诚地相信这件事有利于天下，于是个人欲望便获得了国家使命的无限预算。",
+          "evidenceHash": "2ebc534a98b60279216c163cc14a6452564945a608979a7392811b08cdc4c65d"
+        },
+        {
+          "label": "从几根黄杨木起步",
+          "detail": "蔡京指点朱家父子投皇帝所好，进献得到赞许后层层加码，逐渐有了花石纲这个名目。",
+          "evidenceQuote": "后来，等宋徽宗表现出对江南太湖石和奇花异草的兴趣的时候，蔡京就对朱家父子使眼色，机会来了，上啊。刚开始也就是搞几根黄杨木什么的，每次宋徽宗都觉得不错，那自然就渐渐加码，能搞来的东西越来越多。其实，刚开始并没有什么花石纲，这个名目就是朱家父子为了讨好宋徽宗，这么一点点捣鼓出来的。",
+          "evidenceHash": "9f119d32d02116efcbb4fce45ab2543ad37f97cc726ee256c7f6363f7addfca8"
+        },
+        {
+          "label": "比谁花得更少",
+          "detail": "在取悦皇帝的竞赛里，少花钱也算功劳。经办人由此有了压价和让地方承担运输开支的动力。",
+          "evidenceQuote": "他的这种性格，底下的那批宠臣肯定也看在眼里。那好了，只要皇上不是一个对金钱数字没概念的人，那为皇上办事，少花钱，就是一个得分点。如果着眼于宠臣之间的忠诚竞赛，我要是不能花小钱办大事，那很可能我就要输给别人。所以，即使按规定，采买花石纲是要照价付钱的，我也有充分的动力，想办法把价格压下来。\n\n那招数就多了：东西付钱买，但是在运输环节上想办法占地方上的便宜，把成本转嫁出去；东西原本很贵，但是仗着给皇上办事，强行砍价；遇到无权无势的老百姓，直接抢也不是不可能。这种动作多了，可不就是天下骚动吗？",
+          "evidenceHash": "0fdb06c4fc3107b606ef080876ea8dc85351c12ca391edddac4636977fa01e29"
+        },
+        {
+          "label": "借看守石头索财",
+          "detail": "应奉局的人给石头贴上御用标记，再把看管责任留给主人，怕获罪的人家只好塞钱求免。",
+          "evidenceQuote": "朱勔手下的官吏，当然也会去民间瞪眼抢东西，但这技术含量太低，他们更经常干的，是利用手里的“合法伤害权”。举个例子：一帮当差的，跑到一个大户人家，说我们是应奉局的，你们家庭院里这块石头挺好，皇上肯定喜欢，我们买了，来来来，上个黄封，就是用一张代表皇家御用的黄色手帕给贴上。你说什么？送给皇上？笑话，皇上能占你这点便宜？该多少钱就多少钱，但是现在我们拿不走，你替我看着，过几天我们再来，要是掉个角，这是大不恭的罪名。懂吧？你说你要是这大户人家，你能咋办？只能把当差的拖到一边，偷偷塞钱才能免祸。",
+          "evidenceHash": "d8c5c38b705b905d557ccd9b002a79e1a8b4dd895974b7b200acc32ea1cbd3a2"
+        },
+        {
+          "label": "停办等于认错",
+          "detail": "王黼主张改由自己在中央牵头，若能办好，就可以把之前的过失归给经办人，替徽宗开脱。",
+          "evidenceQuote": "其实我们都清楚啊，这是坏人办坏事，跟您无关啊。这么着，原来设在苏州的应奉局撤了，但是咱们干脆在中央设个应奉司，我来牵头。我，您总信得着吧？这回要是干好了，不就证明只是以前的人不行吗？这不就把您给摘出来了吗？\n\n你听听，再次恢复花石纲，这已经不是为了那点儿石头花草了，这是为了撇清宋徽宗本人的责任。在这个框架下，一切的性质都变了：停掉应奉，那是让皇帝认错；批评花石纲，那是动摇皇帝的政治路线。所以，只能试试继续干下去，会不会有不同的后果了。你看，这个系统继续运行才是默认选项，把它停下来，反而需要额外的政治勇气、制度力量和利益清算了。",
+          "evidenceHash": "96bcf7ec5428c3e35cd669daf3499a8834dd96b86c973e4b4a31de996a8f7db7"
+        }
+      ],
+      "people": [
+        "宋徽宗",
+        "童贯",
+        "朱勔",
+        "蔡京",
+        "王黼",
+        "方腊"
+      ],
+      "places": [
+        "开封",
+        "苏州",
+        "浙江",
+        "江南"
+      ],
+      "institutions": [
+        "应奉局",
+        "应奉司",
+        "花石纲"
+      ],
+      "events": [
+        "方腊起义",
+        "恢复花石纲"
+      ],
+      "themes": [
+        "制度演化",
+        "权力交接"
+      ],
+      "primaryTopic": "皇权与政治合法性",
+      "secondaryTopics": [
+        "城市、交通与国家工程"
+      ],
+      "relatedYears": [
+        1009,
+        1108,
+        1109,
+        1117,
+        1120,
+        1135
+      ],
+      "reviewPrompts": [
+        "朱勔怎样让普通采办变成展示能力的机会？",
+        "为什么按价购买也可能给百姓带来祸事？",
+        "王黼把停办说成皇帝认错，会改变谁的选择？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1121.md",
+      "sections": {
+        "核心问题": "方腊刚被平定，惹出民怨的花石纲为什么就能死灰复燃？ [^raw]",
+        "内容摘要": "童贯南下平乱前先停了花石纲，可方腊刚败，应奉局又开张了。徽宗给自己的园林赋予了彰显盛世的使命，朱勔等人竞相从江南往开封运送奇花异石，一面向皇帝展示本领，一面把压低花费的代价转嫁给民间。到王黼提出换人接办，重新办好花石纲竟成了替皇帝洗清责任的办法。 [^raw]",
+        "一句话主旨": "一项采办既能让宠臣赢得信任，又能替皇帝维护声望，停办的政治代价就会超过续办的代价。 [^raw]",
+        "世界局势": "宋金原本商定夹击辽朝，宋军却转赴东南平乱。节目从金使久久等不到出兵消息讲起，点出民变如何影响盟友对宋朝的判断。 [^raw]",
+        "中国现场": "公元1121年，童贯平定方腊起义。先前为了安抚东南而撤掉的应奉局在闰五月恢复，童贯听到消息，感叹当地百姓还没过上安稳日子。 [^raw]",
+        "论证地图": "1. 给偏好加上使命：徽宗既喜欢奇花异石，又真心相信造园有益社稷，个人爱好因此可以持续动用国家资源。 [^raw]\n2. 从几根黄杨木起步：蔡京指点朱家父子投皇帝所好，进献得到赞许后层层加码，逐渐有了花石纲这个名目。 [^raw]\n3. 比谁花得更少：在取悦皇帝的竞赛里，少花钱也算功劳。经办人由此有了压价和让地方承担运输开支的动力。 [^raw]\n4. 借看守石头索财：应奉局的人给石头贴上御用标记，再把看管责任留给主人，怕获罪的人家只好塞钱求免。 [^raw]\n5. 停办等于认错：王黼主张改由自己在中央牵头，若能办好，就可以把之前的过失归给经办人，替徽宗开脱。 [^raw]",
+        "关键实体": "- 人物：宋徽宗、童贯、朱勔、蔡京、王黼、方腊 [^raw]\n- 地点：开封、苏州、浙江、江南 [^raw]\n- 制度：应奉局、应奉司、花石纲 [^raw]\n- 事件：方腊起义、恢复花石纲 [^raw]",
+        "关联": "- 关联单集：[[1009]]、[[1108]]、[[1109]]、[[1117]]、[[1120]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1117]]、[[1120]]、[[1124]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[制度演化]]、[[权力交接]]\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[城市、交通与国家工程]]",
+        "复看问题": "- 朱勔怎样让普通采办变成展示能力的机会？\n- 为什么按价购买也可能给百姓带来祸事？\n- 王黼把停办说成皇帝认错，会改变谁的选择？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=py0edZAG5mnK0wYW1lXzD9BkoajY4x)整理；[本地原稿](../../raw/episodes/1121.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1122,
+      "episodeNo": 123,
+      "title": "为什么大宋收复不了燕京？",
+      "duration": "00:52:59",
+      "publishDate": "2026-09-02",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=m845Ln7q69yKOOoWqAKrkebvGDYjgl",
+        "raw": "knowledge/raw/episodes/1122.md"
+      },
+      "coreQuestion": "宋军两次北伐都打不下燕京，朝廷为什么始终相信当地汉人会主动来归？",
+      "summary": "辽朝已丢了四座京城，宋军以为燕京百姓会迎接自己，出征前竟在军中竖起不许擅杀敌人的黄旗。辽人拿几代人的君臣之情回应宋使，另一些向宋朝示好的官员也在向金人找退路。宋廷把文化亲缘当成了归附的保证，既没有做好迎战的准备，也没有在交割城池时保全当地百姓。",
+      "thesis": "宋廷把同文同种当成效忠的承诺，低估了辽朝长期治理积累的感情和乱局中各人求生的需要。",
+      "worldContext": "金军依约留燕京给宋朝攻取，迟迟等不到盟友得手。等金人亲自攻下城池，宋朝便只剩下花钱换取燕京的选择。",
+      "chinaContext": "公元1122年，童贯主持北伐。五月宋军渡河不久便败退，十月再攻，一度冲进燕京城，最后却连辎重都烧掉了。",
+      "argumentSteps": [
+        {
+          "label": "军令假定无人抵抗",
+          "detail": "徽宗禁止擅杀敌人，真遇上对方列阵迎战，前军进退失据，一撤就败。",
+          "evidenceQuote": "当然，最让童贯觉得委屈的，还是这场战争的背后有一个奇怪的最高军令。童贯在大营里竖起一面大黄旗，上面写的是宋徽宗的圣训：不得擅自杀一个敌人。谁敢杀一个人、哪怕是一匹马，也要军法处置。全军誓师，就在这么一面大旗底下。你想象一下那个画面：十几万大军开赴战场，最高军令不是“奋勇杀敌”，而是“不许杀人”，这个仗怎么打？\n\n事实上，这一年五月份的那场败仗，就是因为这个：大宋这边的军队已经过河了，发现对面的敌人居然认真迎敌，这咋办？我们也打吗？打了对方不就要死人吗？这就违了圣旨啊。赶紧撤。这一撤，才败了。",
+          "evidenceHash": "d297dfd2f96c0be57111f96385707dddc7c252d99c7b332f4f4851447ed29180"
+        },
+        {
+          "label": "两种亲情正面相遇",
+          "detail": "马扩说宋军来救中原的同胞，王介儒却提醒宋使，世代生活在辽朝的汉人也有自己的君臣之情。",
+          "evidenceQuote": "王介儒说了：我们辽宋两边，和平这么多年了。即使是头发花白的老人，也没见过打仗。你们大宋那边老是说什么“燕人思汉”，说我们向往归附南朝。但是你们有没有想过啊？这块地方割让给契丹，已经将近200年了。200年，我们汉人和大辽也有君臣父子之情啊。\n\n马扩当场就顶回去了：不是我们要打仗啊，是女真人要打你们，你们现在就像是锅里的肉。我们大宋朝皇帝念在，这块地方是我们中原的旧地，人也是我们汉人，我们怎么能坐视不管呢？所以才派兵来。我们的兵，不是来打你们的，实际上，我们是来救援你们的。",
+          "evidenceHash": "fbfecdcfbd0c3e2aae395cad7eec008f5fd4e361b03091702896773faf967111"
+        },
+        {
+          "label": "来投的人还向谁示好",
+          "detail": "辽相李处温一面联络童贯，一面答应给金人做内应，投向宋朝只是他给自己留的一条退路。",
+          "evidenceQuote": "那么请问，这些汉人是因为文化认同才归附的吗？当然不是。他们的处境这个时候非常微妙，在政治身份上，他们是大辽的臣子，在血缘上，他们是汉人，现在大辽眼看就不行了，他们的最高任务是自保求存。就拿那个大辽的宰相李处温来说，他虽然是汉人，但是在大辽几代为官，在政治动荡中，也是一个四处押注的人。是的，他确实联络童贯要投靠宋朝，但是与此同时，他还跟大金那边勾搭呢，说你们打来了，我给你们当内应；他还到处说，现在的大辽皇帝是我立的，他还打算在大辽内部自保呢。你看，他哪是什么归附大宋啊？他就像一个要溺水的人，所有的救命稻草都要抓一把而已。",
+          "evidenceHash": "d691d06b03ecc7379c274f0e6883e010478f0f54a14044dc4d4532f580adbe04"
+        },
+        {
+          "label": "追问日常秩序从哪来",
+          "detail": "修桥铺路和维护治安让人能安居，开科取士又给汉人留下做官的出路。这些经验足以改变政治归属。",
+          "evidenceQuote": "所谓治理，说白了就是要提供两样东西：秩序和出路。所谓秩序，就是提供各种日常的公共服务，让老百姓安居乐业，总得有个打官司的地方吧？总得有人维护公共治安吧？修路架桥这种工程总得有人主持吧？而所谓出路，就是精英人士，总得有个上升通道吧？所以，辽朝也开科取士，普通汉人士大夫也能做到高官。",
+          "evidenceHash": "c7f000832ab26a7394a32eed509267eeba98aa6d93daac5fa919fa026ed09adb"
+        },
+        {
+          "label": "用人口换城池",
+          "detail": "为留下郭药师的常胜军，宋廷竟同意把燕京汉人交出去，拿他们的土地养兵，暴露了归附承诺的脆弱。",
+          "evidenceQuote": "你再看1122年的宋徽宗是怎么对待北方汉人的？刚开始，他对这份文化血缘关系寄予了不切实际的期待，落空了，燕京打不下来，只好拿钱从金兵手里换。金人说，可以啊，不仅要给钱，你还得把北方来的非汉族的人口都给我。如果答应这个条件，就意味着郭药师的常胜军就得交给金人。你猜，大宋这边是怎么办的？\n\n有人给出了个主意，说常胜军不能给他们啊，不然燕京守不住。这么着吧，金人不是要人口吗？把燕京的汉人都给他们。这些人一走，他们的土地我们就可以分给常胜军，这样就可以不出军饷了。童贯请示宋徽宗，这么办可以吗？徽宗“从之”。",
+          "evidenceHash": "d2342c5fd205db346c5788e7b5289f899b4f375e39e0fbbafa790001ff622f8b"
+        }
+      ],
+      "people": [
+        "宋徽宗",
+        "童贯",
+        "马扩",
+        "王介儒",
+        "郭药师",
+        "李处温"
+      ],
+      "places": [
+        "燕京",
+        "幽燕",
+        "河北"
+      ],
+      "institutions": [
+        "常胜军",
+        "科举"
+      ],
+      "events": [
+        "宋军攻燕京",
+        "郭药师降宋"
+      ],
+      "themes": [
+        "文明碰撞",
+        "制度演化"
+      ],
+      "primaryTopic": "辽宋夏金多国秩序",
+      "secondaryTopics": [
+        "战争、边防与外交"
+      ],
+      "relatedYears": [
+        1007,
+        1116,
+        1118,
+        1119,
+        1125,
+        1130
+      ],
+      "reviewPrompts": [
+        "两位使臣所说的亲情分别建立在什么经历上？",
+        "怎样分辨乱世里投诚和求生的区别？",
+        "宋廷交割燕京人口的做法会怎样影响当地人日后的选择？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1122.md",
+      "sections": {
+        "核心问题": "宋军两次北伐都打不下燕京，朝廷为什么始终相信当地汉人会主动来归？ [^raw]",
+        "内容摘要": "辽朝已丢了四座京城，宋军以为燕京百姓会迎接自己，出征前竟在军中竖起不许擅杀敌人的黄旗。辽人拿几代人的君臣之情回应宋使，另一些向宋朝示好的官员也在向金人找退路。宋廷把文化亲缘当成了归附的保证，既没有做好迎战的准备，也没有在交割城池时保全当地百姓。 [^raw]",
+        "一句话主旨": "宋廷把同文同种当成效忠的承诺，低估了辽朝长期治理积累的感情和乱局中各人求生的需要。 [^raw]",
+        "世界局势": "金军依约留燕京给宋朝攻取，迟迟等不到盟友得手。等金人亲自攻下城池，宋朝便只剩下花钱换取燕京的选择。 [^raw]",
+        "中国现场": "公元1122年，童贯主持北伐。五月宋军渡河不久便败退，十月再攻，一度冲进燕京城，最后却连辎重都烧掉了。 [^raw]",
+        "论证地图": "1. 军令假定无人抵抗：徽宗禁止擅杀敌人，真遇上对方列阵迎战，前军进退失据，一撤就败。 [^raw]\n2. 两种亲情正面相遇：马扩说宋军来救中原的同胞，王介儒却提醒宋使，世代生活在辽朝的汉人也有自己的君臣之情。 [^raw]\n3. 来投的人还向谁示好：辽相李处温一面联络童贯，一面答应给金人做内应，投向宋朝只是他给自己留的一条退路。 [^raw]\n4. 追问日常秩序从哪来：修桥铺路和维护治安让人能安居，开科取士又给汉人留下做官的出路。这些经验足以改变政治归属。 [^raw]\n5. 用人口换城池：为留下郭药师的常胜军，宋廷竟同意把燕京汉人交出去，拿他们的土地养兵，暴露了归附承诺的脆弱。 [^raw]",
+        "关键实体": "- 人物：宋徽宗、童贯、马扩、王介儒、郭药师、李处温 [^raw]\n- 地点：燕京、幽燕、河北 [^raw]\n- 制度：常胜军、科举 [^raw]\n- 事件：宋军攻燕京、郭药师降宋 [^raw]",
+        "关联": "- 关联单集：[[1007]]、[[1116]]、[[1118]]、[[1119]]、[[1125]]、[[1130]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1118]]、[[1119]]、[[1123]]、[[1125]]、[[1130]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[文明碰撞]]、[[制度演化]]\n- 主专题：[[辽宋夏金多国秩序]]\n- 次专题：[[战争、边防与外交]]",
+        "复看问题": "- 两位使臣所说的亲情分别建立在什么经历上？\n- 怎样分辨乱世里投诚和求生的区别？\n- 宋廷交割燕京人口的做法会怎样影响当地人日后的选择？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=m845Ln7q69yKOOoWqAKrkebvGDYjgl)整理；[本地原稿](../../raw/episodes/1122.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1123,
+      "episodeNo": 124,
+      "title": "耶律大石如何复活大辽？",
+      "duration": "00:57:29",
+      "publishDate": "2026-09-09",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=258WANERjwQJDzo9d1KbOMG1rZqkPl",
+        "raw": "knowledge/raw/episodes/1123.md"
+      },
+      "coreQuestion": "辽朝的五京都丢了，耶律大石还能带着什么去中亚重建国家？",
+      "summary": "辽帝遁入夹山后，耶律大石只带两百骑出走，却能在漠北凭辽朝的旧名望重聚兵马，再沿草原一路向西。他既称葛儿罕又称天祐皇帝，在新的地方继续使用辽朝熟悉的两套名号。西辽战胜塞尔柱联军后，凭借分别治理游牧和农耕人群的经验，在草原和绿洲之间维持起新的秩序。",
+      "thesis": "耶律大石能带走的除了军队，还有让不同人群各循旧俗而同处一个国家的治理经验。",
+      "worldContext": "中亚的游牧部落、绿洲居民和能提供保护的强权相互依赖。卡特万一战改变了谁来主持这套秩序，也让来自东亚的治理经验在当地扎根。",
+      "chinaContext": "公元1123年，天祚帝藏身夹山，辽朝五京尽失。节目从耶律大石另立君主遭到质问说起，沿着他日后出走、西行的路线追索西辽的来历。",
+      "argumentSteps": [
+        {
+          "label": "皇位和国家可以分开",
+          "detail": "面对天祚帝的责问，耶律大石坚持只要保住国家，换一位太祖的后人坐皇位也未尝不可。",
+          "evidenceQuote": "杀完萧德妃，天祚帝一扭头看见耶律大石了，说说吧，我还在呢，你就另立个皇帝，你怎么敢的？耶律大石是这么回答的：“陛下您手握全国的力量，不是打不过金兵吗？你逃跑，让百姓涂炭。我们能怎么办？我们就算再立十个耶律淳，他们也都是太祖的子孙。只要不亡国，这皇位上坐谁都行啊。”天祚帝也没词儿了，起来吧，恕你无罪。",
+          "evidenceHash": "6cdfed6b9343d23667d4331873c1333eefb4b42190ae2e46a1b95f2f89a14e03"
+        },
+        {
+          "label": "找回漠北的家底",
+          "detail": "辽朝多年经营的可敦城一带仍认辽朝的旗号，耶律大石在这里重聚上万兵马，配齐文武官吏。",
+          "evidenceQuote": "你看，一方面，瘦死的骆驼比马大，在漠北草原，“大辽”这两个字还是硬通货；另一方面，也是因为耶律大石的人格魅力，就凭他这一番号召，收拢了一万多精锐兵马。从此不仅建立了军队，而且还设立了文武官吏全套人马，一个小朝廷的样子有了。从200人到一万多人，耶律大石的本钱壮大了。",
+          "evidenceHash": "fb58f040e9ae1fa24546781f84c83ec965e4ccd6dce7fddf193f0e2277da8d51"
+        },
+        {
+          "label": "挑一条能养马的路",
+          "detail": "分散的草原部落给骑兵留下通行的空间，沿途补给和新加入的人马又让这支队伍越走越大。",
+          "evidenceQuote": "可是耶律大石不一样。他的骑兵军队，沿途马儿要吃草，正好顺着这片草原往西平推。而且，这个地方部落分散，没有形成铁板一块的强权，正好给了外来势力落脚的空间。耶律大石手头的这支军队，在大金面前，不够看，但是到了西域，那可就是一支非常可观的、甚至是决定性的力量了。所以这一路，耶律大石有点传檄而定的意思。比如，他给回鹘王毕勒哥写信，说我来了，你也不用疑神疑鬼的，我就是借个道。大军开来，再加上大辽的威名，毕勒哥有什么办法？大宴三日，送牛送马，礼送出境。这一路上，耶律大石遇到抵抗的就打，遇到投降的就收点东西和人马，就这么滚雪球似的发展，越走队伍越雄壮。",
+          "evidenceHash": "50a124346ce43481122f5006a350885a808d99aaa6f86421e9dd857c74418717"
+        },
+        {
+          "label": "同一个人用两套尊号",
+          "detail": "耶律大石在叶密立称帝，同时采用草原汗号和中原皇帝尊号，延续辽朝并行的两套政治传统。",
+          "evidenceQuote": "很快，耶律大石找到一处适合暂时安置的地方，叫叶密立，就是今天新疆塔城地区的额敏县，马上就到哈萨克斯坦了。2年后，1132年，耶律大石在这里称帝。\n\n请注意，他是同时给了自己两个称号，一个是“葛儿罕”，意思是汗中之汗。这是尊重草原的传统。但是与此同时，他还给自己一个汉人政权的尊号“天祐皇帝”，建元“延庆”。这说明啥？说明他同时使用了草原和中原两套合法性语言，辽朝的二元体制，他是一点儿也没丢啊。至此，西辽王朝创立完成。",
+          "evidenceHash": "808dfd6b529beec8bdaf2122cf1d4e9ec5d92b0ecc12b075bf096a020b10074b"
+        },
+        {
+          "label": "旧办法适应新地方",
+          "detail": "草原与绿洲相邻的环境同样需要兼顾游牧和农耕人群，辽朝因俗而治的经验由此派上用场。",
+          "evidenceQuote": "我们多次讲过，大辽在治理方式上有一个重要的创新，总结起来就是四个字：“因俗而治”。在东亚这边的时候，它就实行了“南北面官制”，用汉家制度治理汉人，用契丹制度治理本族人。为什么这套经验搬到中亚，也能转得起来？因为它本来就是为“游牧”加“农耕”两种文明生态的组合体设计的。中亚刚好也是这种组合：既有游牧的草原，又有农耕的绿洲。辽朝的经验，搬到这里，当然可以适配。耶律大石来了，不仅是来了一个新老大，而且还带来了一种让不同社会能暂时共处的秩序能力。",
+          "evidenceHash": "809bb1116c361ad41c9690f227baf2cdbfe139c75409af6e30f0fd2fe2fbda68"
+        }
+      ],
+      "people": [
+        "耶律大石",
+        "天祚帝",
+        "耶律淳",
+        "毕勒哥"
+      ],
+      "places": [
+        "可敦城",
+        "叶密立",
+        "虎思斡耳朵",
+        "中亚",
+        "夹山"
+      ],
+      "institutions": [
+        "南北面官制",
+        "因俗而治"
+      ],
+      "events": [
+        "西辽建立",
+        "卡特万之战",
+        "耶律大石西行"
+      ],
+      "themes": [
+        "文明碰撞",
+        "人物命运"
+      ],
+      "primaryTopic": "欧亚文明与跨区域交流",
+      "secondaryTopics": [
+        "辽宋夏金多国秩序"
+      ],
+      "relatedYears": [
+        1007,
+        1027,
+        1047,
+        1115,
+        1116,
+        1122
+      ],
+      "reviewPrompts": [
+        "耶律大石如何说服旧部把国家和皇帝分开考虑？",
+        "在金军面前不占优势的队伍，到了西域为什么能扩充？",
+        "两个尊号背后各有怎样的政治传统？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1123.md",
+      "sections": {
+        "核心问题": "辽朝的五京都丢了，耶律大石还能带着什么去中亚重建国家？ [^raw]",
+        "内容摘要": "辽帝遁入夹山后，耶律大石只带两百骑出走，却能在漠北凭辽朝的旧名望重聚兵马，再沿草原一路向西。他既称葛儿罕又称天祐皇帝，在新的地方继续使用辽朝熟悉的两套名号。西辽战胜塞尔柱联军后，凭借分别治理游牧和农耕人群的经验，在草原和绿洲之间维持起新的秩序。 [^raw]",
+        "一句话主旨": "耶律大石能带走的除了军队，还有让不同人群各循旧俗而同处一个国家的治理经验。 [^raw]",
+        "世界局势": "中亚的游牧部落、绿洲居民和能提供保护的强权相互依赖。卡特万一战改变了谁来主持这套秩序，也让来自东亚的治理经验在当地扎根。 [^raw]",
+        "中国现场": "公元1123年，天祚帝藏身夹山，辽朝五京尽失。节目从耶律大石另立君主遭到质问说起，沿着他日后出走、西行的路线追索西辽的来历。 [^raw]",
+        "论证地图": "1. 皇位和国家可以分开：面对天祚帝的责问，耶律大石坚持只要保住国家，换一位太祖的后人坐皇位也未尝不可。 [^raw]\n2. 找回漠北的家底：辽朝多年经营的可敦城一带仍认辽朝的旗号，耶律大石在这里重聚上万兵马，配齐文武官吏。 [^raw]\n3. 挑一条能养马的路：分散的草原部落给骑兵留下通行的空间，沿途补给和新加入的人马又让这支队伍越走越大。 [^raw]\n4. 同一个人用两套尊号：耶律大石在叶密立称帝，同时采用草原汗号和中原皇帝尊号，延续辽朝并行的两套政治传统。 [^raw]\n5. 旧办法适应新地方：草原与绿洲相邻的环境同样需要兼顾游牧和农耕人群，辽朝因俗而治的经验由此派上用场。 [^raw]",
+        "关键实体": "- 人物：耶律大石、天祚帝、耶律淳、毕勒哥 [^raw]\n- 地点：可敦城、叶密立、虎思斡耳朵、中亚、夹山 [^raw]\n- 制度：南北面官制、因俗而治 [^raw]\n- 事件：西辽建立、卡特万之战、耶律大石西行 [^raw]",
+        "关联": "- 关联单集：[[1007]]、[[1027]]、[[1047]]、[[1115]]、[[1116]]、[[1122]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：无\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[文明碰撞]]、[[人物命运]]\n- 主专题：[[欧亚文明与跨区域交流]]\n- 次专题：[[辽宋夏金多国秩序]]",
+        "复看问题": "- 耶律大石如何说服旧部把国家和皇帝分开考虑？\n- 在金军面前不占优势的队伍，到了西域为什么能扩充？\n- 两个尊号背后各有怎样的政治传统？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=258WANERjwQJDzo9d1KbOMG1rZqkPl)整理；[本地原稿](../../raw/episodes/1123.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1124,
+      "episodeNo": 125,
+      "title": "宋徽宗为何重用蔡京？",
+      "duration": "00:56:01",
+      "publishDate": "2026-09-16",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=M30m4na5NkyKQQomnGKjvDg7Eowd2G",
+        "raw": "knowledge/raw/episodes/1124.md"
+      },
+      "coreQuestion": "蔡京没有让徽宗忌惮的权势，为什么反而成了北宋在任最久的正宰相？",
+      "summary": "七十八岁的蔡京已经难以自行批阅公文，宋徽宗还是第四次请他回来做宰相。回看蔡京在新旧两党之间的转身，会发现无论朝廷要废新法还是复新法，他总能抢先拿出办法。自从富国强兵被放在首位，君主越来越看重执行的速度，既有本领又肯放弃自己主张的人，正合徽宗的用人标准。",
+      "thesis": "从分权制衡转向追求明确政绩，改变了君主挑选宰相的尺度，也让蔡京对上意的依赖变成了仕途优势。",
+      "worldContext": "金太祖去世后，继位的金太宗要调整内部利益，辽天祚帝又作最后反扑。宋金仍维持盟友关系，宋朝君臣的注意力转向朝中人事。",
+      "chinaContext": "公元1124年，徽宗在王黼家发现一道通往宦官梁师成家的便门，勒令王黼退休。朝中资深人选有限，蔡京得以再度拜相。",
+      "argumentSteps": [
+        {
+          "label": "老宰相再度受召",
+          "detail": "蔡京年迈眼疾，已要儿子代念代批公文，徽宗依然在罢免王黼之后选择了他。",
+          "evidenceQuote": "那换谁当宰相呢？朝中的几个大臣资历都浅，镇不住场子，徽宗又想起老熟人蔡京了，叫回来当宰相吧。这是蔡京第四次拜相。\n\n蔡京这个时候已经78岁了，眼睛几乎看不见，腿脚也不利索，上朝跪拜艰难，徽宗说，你平时也甭来了，就在家办公吧。其实，他也办不了公，所有的文件都是由他的小儿子蔡絛代念代批。",
+          "evidenceHash": "423f0d401165a5a954c2af559636c4fbecc8e9eb66a06abc8da91aa8be499a89"
+        },
+        {
+          "label": "两套相反的政令",
+          "detail": "司马光要废免役法，蔡京五天便办完。章惇要恢复新法，他又主张照搬神宗旧章。",
+          "evidenceQuote": "司马光要废除新法，其他人都说时间太急了，只有蔡京，在那么大、情况那么复杂的开封府，居然五天就把免役法废掉。把司马光高兴得：“要是人人都像你蔡京，天下还有什么事办不成？”你看，只要外部的评价标准一变，他就能跟着变，一点心理障碍也没有；再过几年，哲宗亲政，章惇当宰相，又要恢复新法，正在斟酌章程，很久都定不下来。只有蔡京，立场特别坚决，他说，直接把当年神宗时代的办法拿来用啊，还讨论什么讨论？你看，这时候他又成了最坚决的新党。",
+          "evidenceHash": "339e514a17bb1f215997a977e5b77a9b5609a7b1f99ec24b2022e82079e0dd2d"
+        },
+        {
+          "label": "识别选人标准的变化",
+          "detail": "开国以来讲究交叉制衡，变法后更在意税收多少、打了几场胜仗，政治目标有了可见的尺度。",
+          "evidenceQuote": "前半截的大宋朝，结构是优先的，任何目标都必须经过结构，所谓“事为之防，曲为之制”嘛。什么叫“事为之防”？就是每件事都要防范，什么是“曲为之制”？就是不仅要防范，而且还不能只是单点管控，还要通过迂回分权、交叉制衡的方式进行约束。\n\n而王安石变法之后的大宋朝呢？结构优先让位给目标优先。“富国强兵”成为压倒性的国家任务。这个任务，是一个可以用数字来衡量的、KPI式的目标：国有多富？可以用财政税收来衡量；兵有多强？可以用打了多少胜仗来衡量。",
+          "evidenceHash": "7b4d60b5e4867826486953fd6b74a0650ca0e7423f63aaf1c0de0cfdb855cad5"
+        },
+        {
+          "label": "看宰相怎样离任",
+          "detail": "王安石用辞职坚持主张，蔡确对罢相心有不平，蔡京却宁受折辱也要求皇帝留下自己。",
+          "evidenceQuote": "你看这个演化的轨迹：王安石是——皇帝不听我的，我就要走；蔡确是——皇帝要我走，我气哼哼的；蔡京呢？——皇帝要我走，我哭天抹泪，满地打滚地求不走，而且可以忍受任何程度的折辱。",
+          "evidenceHash": "ce670f3a315504da737f648b020ab1e0638522eaa790373d22be01aeed2c48e5"
+        },
+        {
+          "label": "什么人最合用",
+          "detail": "当宰相要忠实执行皇帝的每个意图，有能力而不坚持己见就成了罕见的组合，独立的士大夫反倒难以入选。",
+          "evidenceQuote": "因为，这个时候大宋宰相职位的性质发生了根本性的变化。这个时候，并非没有寇准、范仲淹、王安石和司马光那样的士大夫，但那样的人，已经无法被此时的宰相标准筛选出来了。现在这个职务上的人，必须是皇帝意志的忠实执行者，必须能力超强，而且必须没有自我，甚至可以说得直白一点，宋徽宗需要的不是一个士大夫式的宰相，他需要的是一个能干的家奴。",
+          "evidenceHash": "8fec89ba21c7625c8d86ac84616faafa00792d1e70c67b17fb013607de5ba0b5"
+        }
+      ],
+      "people": [
+        "蔡京",
+        "宋徽宗",
+        "王黼",
+        "王安石",
+        "宋神宗",
+        "蔡确",
+        "司马光",
+        "章惇"
+      ],
+      "places": [
+        "开封"
+      ],
+      "institutions": [
+        "宰相制度",
+        "免役法",
+        "新旧党争"
+      ],
+      "events": [
+        "蔡京第四次拜相",
+        "王安石变法"
+      ],
+      "themes": [
+        "制度演化",
+        "人物命运",
+        "权力交接"
+      ],
+      "primaryTopic": "官僚制度与选官",
+      "secondaryTopics": [
+        "改革、党争与政治沟通"
+      ],
+      "relatedYears": [
+        1016,
+        1069,
+        1074,
+        1103,
+        1109,
+        1121,
+        1135
+      ],
+      "reviewPrompts": [
+        "蔡京执行两道相反的政令，表现出了哪些相同的能力？",
+        "三位宰相面对罢相时的反应，怎样反映君相关系的变化？",
+        "富国强兵成为首要目标后，谁还愿意替皇帝踩刹车？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1124.md",
+      "sections": {
+        "核心问题": "蔡京没有让徽宗忌惮的权势，为什么反而成了北宋在任最久的正宰相？ [^raw]",
+        "内容摘要": "七十八岁的蔡京已经难以自行批阅公文，宋徽宗还是第四次请他回来做宰相。回看蔡京在新旧两党之间的转身，会发现无论朝廷要废新法还是复新法，他总能抢先拿出办法。自从富国强兵被放在首位，君主越来越看重执行的速度，既有本领又肯放弃自己主张的人，正合徽宗的用人标准。 [^raw]",
+        "一句话主旨": "从分权制衡转向追求明确政绩，改变了君主挑选宰相的尺度，也让蔡京对上意的依赖变成了仕途优势。 [^raw]",
+        "世界局势": "金太祖去世后，继位的金太宗要调整内部利益，辽天祚帝又作最后反扑。宋金仍维持盟友关系，宋朝君臣的注意力转向朝中人事。 [^raw]",
+        "中国现场": "公元1124年，徽宗在王黼家发现一道通往宦官梁师成家的便门，勒令王黼退休。朝中资深人选有限，蔡京得以再度拜相。 [^raw]",
+        "论证地图": "1. 老宰相再度受召：蔡京年迈眼疾，已要儿子代念代批公文，徽宗依然在罢免王黼之后选择了他。 [^raw]\n2. 两套相反的政令：司马光要废免役法，蔡京五天便办完。章惇要恢复新法，他又主张照搬神宗旧章。 [^raw]\n3. 识别选人标准的变化：开国以来讲究交叉制衡，变法后更在意税收多少、打了几场胜仗，政治目标有了可见的尺度。 [^raw]\n4. 看宰相怎样离任：王安石用辞职坚持主张，蔡确对罢相心有不平，蔡京却宁受折辱也要求皇帝留下自己。 [^raw]\n5. 什么人最合用：当宰相要忠实执行皇帝的每个意图，有能力而不坚持己见就成了罕见的组合，独立的士大夫反倒难以入选。 [^raw]",
+        "关键实体": "- 人物：蔡京、宋徽宗、王黼、王安石、宋神宗、蔡确、司马光、章惇 [^raw]\n- 地点：开封 [^raw]\n- 制度：宰相制度、免役法、新旧党争 [^raw]\n- 事件：蔡京第四次拜相、王安石变法 [^raw]",
+        "关联": "- 关联单集：[[1016]]、[[1069]]、[[1074]]、[[1103]]、[[1109]]、[[1121]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1126]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[制度演化]]、[[人物命运]]、[[权力交接]]\n- 主专题：[[官僚制度与选官]]\n- 次专题：[[改革、党争与政治沟通]]",
+        "复看问题": "- 蔡京执行两道相反的政令，表现出了哪些相同的能力？\n- 三位宰相面对罢相时的反应，怎样反映君相关系的变化？\n- 富国强兵成为首要目标后，谁还愿意替皇帝踩刹车？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=M30m4na5NkyKQQomnGKjvDg7Eowd2G)整理；[本地原稿](../../raw/episodes/1124.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1125,
+      "episodeNo": 126,
+      "title": "和平为什么会死？",
+      "duration": "00:54:43",
+      "publishDate": "2026-09-23",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=A5eO3NDrGk8KP0omLNK2oxp9MRBzQP",
+        "raw": "knowledge/raw/episodes/1125.md"
+      },
+      "coreQuestion": "金朝刚和宋朝一起灭辽，为什么马上就能动员起一场攻宋的战争？",
+      "summary": "金军俘获天祚帝，宋徽宗还在庆祝联金灭辽，金太宗却在当年十月下诏伐宋。女真贵族靠战功和分配战利品稳住地位，归附金朝的汉官也看到了打回故乡和参与治理的机会。宋廷为平息争端交出降将张觉的首级，既让其他降将寒心，也让金人看出继续施压很可能还有收获。",
+      "thesis": "和平要有人能从中获益，也要有人守得住底线，金朝能靠战争分配利益，宋朝又一再退让，两项条件就都落空了。",
+      "worldContext": "金朝早期靠征战分配俘虏和财物、奖赏战功。辽朝灭亡后，新的征服仍能给不同集团带来比休兵更有吸引力的回报。",
+      "chinaContext": "公元1125年六月，童贯因收复燕京等功劳封王。金朝接连遣使来宋，沿途侦察军情，十月金太宗便下达南征诏书。",
+      "argumentSteps": [
+        {
+          "label": "贺使也在探路",
+          "detail": "三批使团带来问候，却也摸清了沿路军情，最后一批使者刚走，南下的大军便跟上了。",
+          "evidenceQuote": "还记得我们刚才讲的，这一年，大金派了三次使团来大宋吗？又是传信儿又是问好的，回头一看，这其实是个战略欺骗动作，意在麻痹大宋。这三个使团，沿途侦察道路，刺探军情，把大宋的情况摸了个遍。而且，最后一个使团刚撤，金朝南下的大军就来了。",
+          "evidenceHash": "24ee879fc755c7c3321d87d7151f8f33ae21d5d5bbb71212d9858b2d085bf8da"
+        },
+        {
+          "label": "战争怎样维系联盟",
+          "detail": "从升迁到分得俘虏，各层人都可能靠一场胜仗改善处境，下一场战争也就容易得到支持。",
+          "evidenceQuote": "好了，理解了这个背景，我们再来看新崛起的大金。女真人当然不是典型的草原游牧民族，但它早期的政治组织同样带有很强的部落联盟和军事分配色彩。原来，女真人在白山黑水之间，分成几十个部落，过着渔猎生活，自给自足，也挺好。但是，完颜阿骨打一旦决定起兵反辽，部落的生存逻辑就变了，不能再靠生产了，而要靠战争：你们跟我打仗，打赢了，原来是奴婢的，变成平民，原来是平民的，当官，原来是官儿的，升官。那谁来当奴婢？还用问吗？打胜仗抢来的人口啊。至于战争的其他战利品，赶紧的，大家分了，然后跟我去打下一场胜仗。",
+          "evidenceHash": "69aa6fccd47ab9b0ff1642e3dcab41ce395048d2442e8e4d2153920005d8015e"
+        },
+        {
+          "label": "汉官盼着打回燕京",
+          "detail": "刘彦宗想重返故乡，又希望凭治理中原的本领在金朝立足，因而积极为伐宋出谋划策。",
+          "evidenceQuote": "而这次伐宋，刘彦宗就是急先锋，他不仅是汉军部队的领袖，还是主要出谋划策的人。为啥？因为他祖祖辈辈都是燕京人，现在燕京还给了大宋，他要是想回故土，只能打回老家去啊。后来，金兵打开封，刘彦宗还给金人出主意，说当年汉高祖入关的时候，萧何不抢金银财宝，而是去保护图书户籍；当年辽太宗拿下开封城，也是拿走一些礼器。这些东西，才是统治中原的基础啊，你们别光抢金银啊，图书礼器也得要啊。他为啥要出这种主意？因为如果金朝要想在大宋的故土上稳固统治，一定要起用他们这些汉人来搞治理。这既是大金的利益，也是他们自己将来的角色。像这样的人，还有不少，比如，时立爱，韩企先，等等。",
+          "evidenceHash": "e1fcb5ce5407303b119fced258e8812a2402cbbccfb4e81d2aa4ce4cb69c1dfd"
+        },
+        {
+          "label": "一颗首级动摇军心",
+          "detail": "朝廷交出张觉让郭药师担心自己也会被牺牲。他率军降金后，待遇较差的宋军更不愿卖命。",
+          "evidenceQuote": "但是这件事的后果是什么？当时燕京城的主要军事力量，常胜军的领导人郭药师，他也是降将啊，他就说，这次是来要张觉，朝廷就给了张觉的人头，那下次金朝来要我的人头呢？这句话一说出来，你就知道，宋金大战的时候，这郭药师肯定是要投降的。后来事情的发展，果然，郭药师不仅投降了，而且还是后来攻宋的先锋队。\n\n郭药师一反，大宋自己的军队什么反应？这些年朝廷养这些降将军队的待遇比我们好多了，他们都不卖命，我们的实力差多了，凭什么要我们卖命。所以，金兵后来一路进军，如入无人之境，就是这个连锁反应的结果。",
+          "evidenceHash": "46be587496873cb49f4a8a853bde27ae829a18026a01b0ee0766623c742041f4"
+        },
+        {
+          "label": "澶渊城下的谈判条件",
+          "detail": "宋真宗可以商议钱数，却以决战回应割地的要求。军力和决心让对方看得见继续进兵的代价。",
+          "evidenceQuote": "澶渊之盟的时候，宋朝有武力威慑，让大辽的军队看见了：第一，自己孤军深入，其实已经身陷险境；第二，还看到澶州城头的床子弩，可以让自己的高级将领一击毙命。更重要的是第三，他们还看到宋真宗有清晰的底线。真宗说了，要钱，念在老百姓不容易，可以商量数目。但是土地不能谈。这是祖宗传下来的土地，一寸不能丢。如果非逼我割地，那就决战。",
+          "evidenceHash": "a0c2c4753790076dee9b15cbf0d2ddecac872b06271baf17ae6148fc52a03471"
+        }
+      ],
+      "people": [
+        "宋徽宗",
+        "金太宗",
+        "天祚帝",
+        "完颜宗翰",
+        "刘彦宗",
+        "张觉",
+        "郭药师",
+        "宋真宗"
+      ],
+      "places": [
+        "燕京",
+        "开封",
+        "澶州",
+        "雁门关"
+      ],
+      "institutions": [
+        "常胜军",
+        "岁币"
+      ],
+      "events": [
+        "张觉事件",
+        "金军南下",
+        "澶渊之盟",
+        "辽朝灭亡"
+      ],
+      "themes": [
+        "文明碰撞",
+        "制度演化"
+      ],
+      "primaryTopic": "战争、边防与外交",
+      "secondaryTopics": [
+        "辽宋夏金多国秩序"
+      ],
+      "relatedYears": [
+        1005,
+        1115,
+        1118,
+        1122,
+        1126,
+        1127,
+        1130
+      ],
+      "reviewPrompts": [
+        "战争能给女真贵族和辽朝旧臣分别带来什么？",
+        "交出张觉的代价为什么要算到其他军队身上？",
+        "同样愿意花钱换和平，真宗与徽宗给对手的信号有何区别？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1125.md",
+      "sections": {
+        "核心问题": "金朝刚和宋朝一起灭辽，为什么马上就能动员起一场攻宋的战争？ [^raw]",
+        "内容摘要": "金军俘获天祚帝，宋徽宗还在庆祝联金灭辽，金太宗却在当年十月下诏伐宋。女真贵族靠战功和分配战利品稳住地位，归附金朝的汉官也看到了打回故乡和参与治理的机会。宋廷为平息争端交出降将张觉的首级，既让其他降将寒心，也让金人看出继续施压很可能还有收获。 [^raw]",
+        "一句话主旨": "和平要有人能从中获益，也要有人守得住底线，金朝能靠战争分配利益，宋朝又一再退让，两项条件就都落空了。 [^raw]",
+        "世界局势": "金朝早期靠征战分配俘虏和财物、奖赏战功。辽朝灭亡后，新的征服仍能给不同集团带来比休兵更有吸引力的回报。 [^raw]",
+        "中国现场": "公元1125年六月，童贯因收复燕京等功劳封王。金朝接连遣使来宋，沿途侦察军情，十月金太宗便下达南征诏书。 [^raw]",
+        "论证地图": "1. 贺使也在探路：三批使团带来问候，却也摸清了沿路军情，最后一批使者刚走，南下的大军便跟上了。 [^raw]\n2. 战争怎样维系联盟：从升迁到分得俘虏，各层人都可能靠一场胜仗改善处境，下一场战争也就容易得到支持。 [^raw]\n3. 汉官盼着打回燕京：刘彦宗想重返故乡，又希望凭治理中原的本领在金朝立足，因而积极为伐宋出谋划策。 [^raw]\n4. 一颗首级动摇军心：朝廷交出张觉让郭药师担心自己也会被牺牲。他率军降金后，待遇较差的宋军更不愿卖命。 [^raw]\n5. 澶渊城下的谈判条件：宋真宗可以商议钱数，却以决战回应割地的要求。军力和决心让对方看得见继续进兵的代价。 [^raw]",
+        "关键实体": "- 人物：宋徽宗、金太宗、天祚帝、完颜宗翰、刘彦宗、张觉、郭药师、宋真宗 [^raw]\n- 地点：燕京、开封、澶州、雁门关 [^raw]\n- 制度：常胜军、岁币 [^raw]\n- 事件：张觉事件、金军南下、澶渊之盟、辽朝灭亡 [^raw]",
+        "关联": "- 关联单集：[[1005]]、[[1115]]、[[1118]]、[[1122]]、[[1126]]、[[1127]]、[[1130]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1118]]、[[1122]]、[[1126]]、[[1127]]、[[1130]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[文明碰撞]]、[[制度演化]]\n- 主专题：[[战争、边防与外交]]\n- 次专题：[[辽宋夏金多国秩序]]",
+        "复看问题": "- 战争能给女真贵族和辽朝旧臣分别带来什么？\n- 交出张觉的代价为什么要算到其他军队身上？\n- 同样愿意花钱换和平，真宗与徽宗给对手的信号有何区别？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=A5eO3NDrGk8KP0omLNK2oxp9MRBzQP)整理；[本地原稿](../../raw/episodes/1125.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1126,
+      "episodeNo": 127,
+      "title": "皇帝为什么不负责？",
+      "duration": "00:57:34",
+      "publishDate": "2026-09-30",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=YB83z6N9dqxVyPnwwDK7ZMvy0GQDO5",
+        "raw": "knowledge/raw/episodes/1126.md"
+      },
+      "coreQuestion": "靖康年间每个人都有职守，为什么连把城外的投石机运进开封也无人负责？",
+      "summary": "金兵逼近开封，吴敏、李纲劝徽宗让太子以皇帝身份号令三军。皇位交接得很快，退位的徽宗却仍能调动人马粮草，刚即位的钦宗忙着辨别谁肯忠于自己，朝中战守之策反复摇摆。直到金兵再临城下，城外数百座投石机还在各部门的推诿中无人收取，最终被敌人用来攻城。",
+      "thesis": "职位可以一纸移交，权威和责任却未必跟着转移，战时指挥尤其需要有人担起最后的决定。",
+      "worldContext": "金军分走河北、山西两路南下，东路先抵开封，议和后退兵。第二次来攻时，两路军队都抵达城下，宋廷回旋的余地更小了。",
+      "chinaContext": "公元1126年，朝廷一面答应割让太原、中山、河间，一面又在金军撤后要求三地死守。两位皇帝之间的牵扯贯穿了两次开封之围。",
+      "argumentSteps": [
+        {
+          "label": "相互抵消的命令",
+          "detail": "守城和搜财赔款同时进行，议和与夜袭并行，朝廷对将士、百姓和谈判对手都很难再取信。",
+          "evidenceQuote": "一边动员开封人死守京城，一边在城内刮地三尺凑钱给金人交赎金，你这怎么能获得老百姓的支持？一边跟金人讲和，一边又派人半夜去偷袭，你这让谈判对象怎么相信你的诚意？偷袭刚一失败，马上把主持守城的李纲罢掉，准备用他向金人谢罪，你这让为大宋尽忠的人能不寒心？一边答应把太原、中山、河间这几个地方割让给金人，金人前脚一撤，后脚就又说，这些地方是祖宗之地，你们必须死守，你这岂不是把国家的战守之策当成了儿戏？等等吧。这样的事儿，在1126年的史料里到处都是。",
+          "evidenceHash": "92721a1866d14259855aba787a6e61cefa7bd401f7fbf9517e64825edffba307"
+        },
+        {
+          "label": "为什么要把皇位交出去",
+          "detail": "吴敏和李纲相信，只要把太子变成皇帝，他就有了指挥全军、守住开封所需的权威。",
+          "evidenceQuote": "比如，宋徽宗在让吴敏起草禅位诏书的时候，还专门嘱咐了一句：你就写上，说我没干好，内不能修政事，外不能攘夷狄。所以，我禅位，是为了上承天意，次安宗庙，下为百姓。你听听这个口气，这和现代人的引咎辞职差不多：既然我干不好，就换个人干。大臣们的观念也差不多：你不干了，没关系，换个人当皇帝一样可以有号召力。吴敏和李纲劝徽宗禅位，用的就是这个理由：皇太子成了皇帝，自然就有了权威，开封保卫战就能打了。换句话说，他们相信：重要的不是这个人，而是皇帝这个职位。",
+          "evidenceHash": "4ecc276c82721bf913ff4cf389de70146c1ed4f6279e9c5c69f62f268e46e414"
+        },
+        {
+          "label": "权威落在两头",
+          "detail": "太上皇身边的人截留粮草、发出诏令，钦宗还得设法让父亲回京，两个权力中心分散了抗金的力量。",
+          "evidenceQuote": "什么截留粮草，乱发圣旨，这种事后来都干出来了。客观上分散了抗金的资源。\n\n而更重要的是第三条：因为有了两个政治中心，导致人心浮动。1126年，宋钦宗的核心任务本来是抗金，但其实他分了很大一部分精力来对付他爹宋徽宗，最后想尽办法把他弄回了开封城。",
+          "evidenceHash": "4ca1c7426e1dd169df4b46bab42e4240ff66cf9a5717f28d60b03e9eb7ea33c3"
+        },
+        {
+          "label": "先挑信得过的人",
+          "detail": "钦宗倚重旧师耿南仲，个人信任左右了战时人选。为免妨碍议和，耿南仲甚至拦住勤王军。",
+          "evidenceQuote": "后来这个耿南仲起到的作用非常坏。他为了议和，甚至把赶到开封勤王的部队给拦住了：万一被金人听到了，我们在备战，这可怎么得了？这直接导致金兵第二次围城的时候，开封无兵可用。",
+          "evidenceHash": "254573d88a1c2defab8d30719c332b9a4b1741e3d92d3b9ca17388a5a731d164"
+        },
+        {
+          "label": "投石机归谁管",
+          "detail": "从兵部到枢密院，各衙门都有理由把运炮的事推给下一家，城外的投石机最后被金人用来破城。",
+          "evidenceQuote": "管理京城防卫的部门叫“京城所”，他们说，我们管的是守御，现在金兵不还没来吗？关我什么事？有人说，那找找驾部？驾部是兵部下面的一个司，管理车辆的，因为炮车也是车啊。驾部说，你们外行了吧？收炮入库，这是库部的事儿，库部也是兵部下面的一个司，该管库房的部门去操心。到最后，这五百门炮也没有运进城。后来金兵围城，打破开封城防，就用了这些炮。",
+          "evidenceHash": "95b054d5a3fd1d566082ffe00938d7196a27a4f2d75f3b29ea8bdf3801331f9b"
+        }
+      ],
+      "people": [
+        "宋徽宗",
+        "宋钦宗",
+        "吴敏",
+        "李纲",
+        "耿南仲",
+        "王夫之"
+      ],
+      "places": [
+        "开封",
+        "太原",
+        "中山府",
+        "河间",
+        "黄河"
+      ],
+      "institutions": [
+        "禅让",
+        "枢密院",
+        "兵部",
+        "军器监"
+      ],
+      "events": [
+        "宋徽宗禅位",
+        "开封保卫战",
+        "靖康之变",
+        "金军南下"
+      ],
+      "themes": [
+        "权力交接",
+        "制度演化"
+      ],
+      "primaryTopic": "皇权与政治合法性",
+      "secondaryTopics": [
+        "战争、边防与外交"
+      ],
+      "relatedYears": [
+        1000,
+        1100,
+        1124,
+        1125,
+        1127,
+        1128,
+        1131
+      ],
+      "reviewPrompts": [
+        "为何守城的责任会成为劝说徽宗禅位的理由？",
+        "钦宗要防范父亲的影响，会怎样改变他的用人标准？",
+        "将投石机运入城这件事，哪个环节最需要人越出原有职守？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1126.md",
+      "sections": {
+        "核心问题": "靖康年间每个人都有职守，为什么连把城外的投石机运进开封也无人负责？ [^raw]",
+        "内容摘要": "金兵逼近开封，吴敏、李纲劝徽宗让太子以皇帝身份号令三军。皇位交接得很快，退位的徽宗却仍能调动人马粮草，刚即位的钦宗忙着辨别谁肯忠于自己，朝中战守之策反复摇摆。直到金兵再临城下，城外数百座投石机还在各部门的推诿中无人收取，最终被敌人用来攻城。 [^raw]",
+        "一句话主旨": "职位可以一纸移交，权威和责任却未必跟着转移，战时指挥尤其需要有人担起最后的决定。 [^raw]",
+        "世界局势": "金军分走河北、山西两路南下，东路先抵开封，议和后退兵。第二次来攻时，两路军队都抵达城下，宋廷回旋的余地更小了。 [^raw]",
+        "中国现场": "公元1126年，朝廷一面答应割让太原、中山、河间，一面又在金军撤后要求三地死守。两位皇帝之间的牵扯贯穿了两次开封之围。 [^raw]",
+        "论证地图": "1. 相互抵消的命令：守城和搜财赔款同时进行，议和与夜袭并行，朝廷对将士、百姓和谈判对手都很难再取信。 [^raw]\n2. 为什么要把皇位交出去：吴敏和李纲相信，只要把太子变成皇帝，他就有了指挥全军、守住开封所需的权威。 [^raw]\n3. 权威落在两头：太上皇身边的人截留粮草、发出诏令，钦宗还得设法让父亲回京，两个权力中心分散了抗金的力量。 [^raw]\n4. 先挑信得过的人：钦宗倚重旧师耿南仲，个人信任左右了战时人选。为免妨碍议和，耿南仲甚至拦住勤王军。 [^raw]\n5. 投石机归谁管：从兵部到枢密院，各衙门都有理由把运炮的事推给下一家，城外的投石机最后被金人用来破城。 [^raw]",
+        "关键实体": "- 人物：宋徽宗、宋钦宗、吴敏、李纲、耿南仲、王夫之 [^raw]\n- 地点：开封、太原、中山府、河间、黄河 [^raw]\n- 制度：禅让、枢密院、兵部、军器监 [^raw]\n- 事件：宋徽宗禅位、开封保卫战、靖康之变、金军南下 [^raw]",
+        "关联": "- 关联单集：[[1000]]、[[1100]]、[[1124]]、[[1125]]、[[1127]]、[[1128]]、[[1131]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1125]]、[[1127]]、[[1128]]、[[1129]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[权力交接]]、[[制度演化]]\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[战争、边防与外交]]",
+        "复看问题": "- 为何守城的责任会成为劝说徽宗禅位的理由？\n- 钦宗要防范父亲的影响，会怎样改变他的用人标准？\n- 将投石机运入城这件事，哪个环节最需要人越出原有职守？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=YB83z6N9dqxVyPnwwDK7ZMvy0GQDO5)整理；[本地原稿](../../raw/episodes/1126.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1127,
+      "episodeNo": 128,
+      "title": "靖康之耻究竟耻在哪里？",
+      "duration": "00:54:23",
+      "publishDate": "2026-10-07",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=06eGYrQb1gzVxoLww3KPl73kZRqOaB",
+        "raw": "knowledge/raw/episodes/1127.md"
+      },
+      "coreQuestion": "明明还有城池在坚守，靖康之变为何会留下如此强烈的羞耻感？",
+      "summary": "金兵押着徽钦二帝北归时，中山府仍在抵抗，甚至连徽宗亲自劝降也没能打开城门。回到两次开封之围，金人每次都留下一个看似够得着的议和条件，引着宋廷从保三镇退到保京城，再退到替敌人向百姓搜取金银。节目由此追问，一个朝廷怎样一步步把决定自己该守住什么的权力也交给了对手。",
+      "thesis": "靖康的屈辱还在于每次退让都有一个似乎可达成的目标，走到最后，连目标也全由对手设定。",
+      "worldContext": "节目从女真人围猎的经验理解金军的策略。给对方留出一个看似可逃的方向，就有机会让对方主动走到自己希望的位置。",
+      "chinaContext": "公元1127年三月，金军押解皇室、工匠等人北上。宋钦宗已被废黜，临行前写信给旧臣筹措锅灶餐具，嘱咐对方忘记旧主。",
+      "argumentSteps": [
+        {
+          "label": "劝降声中的抵抗",
+          "detail": "开封陷落后，金人带徽宗到中山府城下喊话，守军依然没有打开城门，追问耻辱的起点由此改变。",
+          "evidenceQuote": "这趟金兵南下，从一开始就没有打下中山府。这时候，开封已经陷落了，皇帝都成俘虏了，但是中山府还在抵抗。金兵一看，我们都得回老家了，不能留着还没打下来吧。手里不是正好押着一个宋徽宗吗？就把宋徽宗带到城下，“来，你自己喊，让城上投降。”徽宗只好喊：“是我，你们赶紧投降。”城上的守将陈遘认识徽宗，当场就哭了。可是，就这样，城门还是没开。陈遘手下的一个军官，一看主将哭了，怕他投降，干脆带人把陈遘杀了，然后接着抵抗。",
+          "evidenceHash": "b42a43fc710ba6cebe6991a631aa1646332aef0052bde06c5d77fc2145e51905"
+        },
+        {
+          "label": "让要求看似可以商量",
+          "detail": "第一次围城，金军把索取河北降到割让三镇，外加金银与人质，给钦宗留下还能谈成的印象。",
+          "evidenceQuote": "条件是可以降的，谈成只割让太原、中山、河间三镇。当然你宋朝得给我一大笔钱，来弥补我的损失。金五百万两、银五千万两等等。宋朝这边就觉得，这要的也太多了吧。但是好像努努力，也能够得着。\n\n但是金兵那边，体现出来的态度很有意思，好像他们才是弱势群体。我们金兵只是贪婪，但是没有信用的反而是你们宋朝。所以再加一个条件，你们宋朝再派一个宰相加一个亲王，到我们这边来当人质。",
+          "evidenceHash": "762119bcc4e10ae72574bfa77fd18f69dd55143edb2fd26d6160e3430b4f7840"
+        },
+        {
+          "label": "撤兵印证了退让",
+          "detail": "金军当真撤走，宋廷便亲身体验到交钱、割地、送人质可以暂解危局，下一轮更难舍弃这个办法。",
+          "evidenceQuote": "靖康元年第一次开封之围，大宋学到的就是这样一个危险的成功经验：割地，赔钱，送人质，自我解除武装，然后金兵真的就撤了。下课铃响了。",
+          "evidenceHash": "1ceaf661325fb2015d475d2dda76847bbebd4511c65492330679916f154ace2f"
+        },
+        {
+          "label": "议和拖住了谁",
+          "detail": "宋朝收兵等候谈判，金军却没有放慢攻打太原的脚步，两边对谈判机会的利用截然不同。",
+          "evidenceQuote": "你看，这谈判的机会不就来了吗？赶紧的，把兵都往后撤，把谈判使节送过去。但实际上呢？金人嘴上说可以谈，手里可没停，军队照样猛攻太原。宋朝这边却当真的了，把自己军事行动的节奏压住了，一心等着谈判。",
+          "evidenceHash": "c462e37e7ff065e27312608828f6dad186343efabe158624e0690376af202f3a"
+        },
+        {
+          "label": "把守城者变成征收者",
+          "detail": "金人降低索金数额，宋廷又看见了凑够的希望，反而更卖力地替对手搜取百姓财物。",
+          "evidenceQuote": "整个这个过程里面，还应该注意到一个细节：金人有意识地降低了一次目标。黄金1000万锭太高了？降降，十分之一吧，只要100万锭了，可以了吧？继续去搜刮吧。为什么要降？我觉得，这还是在对宋人搞预期管理：目标太高，高到你明知道永远够不着，人就可能撂挑子。现在降了，让宋钦宗这边重新燃起希望：我们再努努力，然后去找金人讨价还价一下，两头一凑，没准就够了。1000万是给压力，100万是给希望。\n\n但是到这个地步，你不觉得吗？这哪儿还是什么大宋皇帝？此时的宋钦宗已经变成了替金人搜刮自己百姓财富的手套啊。",
+          "evidenceHash": "74d8a08bc277c452acbce2b6bbc565d668972efef4e4f090b235896f6648c33f"
+        }
+      ],
+      "people": [
+        "宋徽宗",
+        "宋钦宗",
+        "完颜宗翰",
+        "种师道",
+        "陈遘"
+      ],
+      "places": [
+        "开封",
+        "中山府",
+        "太原",
+        "河间",
+        "河北"
+      ],
+      "institutions": [
+        "割地赔款",
+        "人质"
+      ],
+      "events": [
+        "靖康之变",
+        "开封保卫战",
+        "徽钦二帝北迁"
+      ],
+      "themes": [
+        "文明碰撞",
+        "权力交接",
+        "人物命运"
+      ],
+      "primaryTopic": "战争、边防与外交",
+      "secondaryTopics": [
+        "皇权与政治合法性"
+      ],
+      "relatedYears": [
+        1005,
+        1118,
+        1125,
+        1126,
+        1128,
+        1131,
+        1135
+      ],
+      "reviewPrompts": [
+        "中山府的抵抗为什么改变了理解靖康之耻的角度？",
+        "第一次撤兵怎样影响了宋廷对下一次谈判的判断？",
+        "金人降低赔款要求，为什么反倒有利于继续索取？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1127.md",
+      "sections": {
+        "核心问题": "明明还有城池在坚守，靖康之变为何会留下如此强烈的羞耻感？ [^raw]",
+        "内容摘要": "金兵押着徽钦二帝北归时，中山府仍在抵抗，甚至连徽宗亲自劝降也没能打开城门。回到两次开封之围，金人每次都留下一个看似够得着的议和条件，引着宋廷从保三镇退到保京城，再退到替敌人向百姓搜取金银。节目由此追问，一个朝廷怎样一步步把决定自己该守住什么的权力也交给了对手。 [^raw]",
+        "一句话主旨": "靖康的屈辱还在于每次退让都有一个似乎可达成的目标，走到最后，连目标也全由对手设定。 [^raw]",
+        "世界局势": "节目从女真人围猎的经验理解金军的策略。给对方留出一个看似可逃的方向，就有机会让对方主动走到自己希望的位置。 [^raw]",
+        "中国现场": "公元1127年三月，金军押解皇室、工匠等人北上。宋钦宗已被废黜，临行前写信给旧臣筹措锅灶餐具，嘱咐对方忘记旧主。 [^raw]",
+        "论证地图": "1. 劝降声中的抵抗：开封陷落后，金人带徽宗到中山府城下喊话，守军依然没有打开城门，追问耻辱的起点由此改变。 [^raw]\n2. 让要求看似可以商量：第一次围城，金军把索取河北降到割让三镇，外加金银与人质，给钦宗留下还能谈成的印象。 [^raw]\n3. 撤兵印证了退让：金军当真撤走，宋廷便亲身体验到交钱、割地、送人质可以暂解危局，下一轮更难舍弃这个办法。 [^raw]\n4. 议和拖住了谁：宋朝收兵等候谈判，金军却没有放慢攻打太原的脚步，两边对谈判机会的利用截然不同。 [^raw]\n5. 把守城者变成征收者：金人降低索金数额，宋廷又看见了凑够的希望，反而更卖力地替对手搜取百姓财物。 [^raw]",
+        "关键实体": "- 人物：宋徽宗、宋钦宗、完颜宗翰、种师道、陈遘 [^raw]\n- 地点：开封、中山府、太原、河间、河北 [^raw]\n- 制度：割地赔款、人质 [^raw]\n- 事件：靖康之变、开封保卫战、徽钦二帝北迁 [^raw]",
+        "关联": "- 关联单集：[[1005]]、[[1118]]、[[1125]]、[[1126]]、[[1128]]、[[1131]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1120]]、[[1125]]、[[1126]]、[[1128]]、[[1130]]、[[1131]]、[[1134]]、[[1135]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[文明碰撞]]、[[权力交接]]、[[人物命运]]\n- 主专题：[[战争、边防与外交]]\n- 次专题：[[皇权与政治合法性]]",
+        "复看问题": "- 中山府的抵抗为什么改变了理解靖康之耻的角度？\n- 第一次撤兵怎样影响了宋廷对下一次谈判的判断？\n- 金人降低赔款要求，为什么反倒有利于继续索取？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=06eGYrQb1gzVxoLww3KPl73kZRqOaB)整理；[本地原稿](../../raw/episodes/1127.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1128,
+      "episodeNo": 129,
+      "title": "赵构为什么不回开封？",
+      "duration": "00:58:50",
+      "publishDate": "2026-10-14",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=WZdeMxN5Y4DJl1WwwDXjB62zrR8Obl",
+        "raw": "knowledge/raw/episodes/1128.md"
+      },
+      "coreQuestion": "宗泽眼中的北伐良机，为什么在赵构眼里成了输不起的冒险？",
+      "summary": "宗泽坐镇开封，看见河北义军纷起，催促赵构还都，趁金人还没站稳脚跟发动北伐。李纲担心义军难以供养和调动，赵构更顾虑自己一旦被俘，赵氏近支就很难再有人承继皇统。朝廷为求安全和钱粮一路向东南走，仓储、漕运、军队也跟着转向，临时的栖身之地渐渐成了回不了头的选择。",
+      "thesis": "留在东南的好处每兑现一次，就推动国家再向东南调整一步，也让日后北返需要付出的代价更大。",
+      "worldContext": "金军在河北就地征粮引发强烈抵抗。宗泽担心，一旦金朝转向安民、设官和收税，今天愿意迎接宋军的人未必还愿意冒险。",
+      "chinaContext": "公元1128年，赵构驻在扬州，宗泽在开封整顿城防，盼皇帝回京。七月，宗泽临终三呼过河，还都的奏请始终没能兑现。",
+      "argumentSteps": [
+        {
+          "label": "宗泽为什么等不得",
+          "detail": "义军要靠朝廷兑现军饷和官职，民间抗金的意愿也可能随金人的治理改变，皇帝须赶快到场。",
+          "evidenceQuote": "将来立了功，谁来兑现赏赐和官职？你赵构在开封，他们的军心士气才有基础嘛。\n\n第二个条件，就是得快。你想，河北人为什么拼命反抗金人？不完全是出于对大宋的归属感啊，更多的，其实是因为对金人的仇恨。",
+          "evidenceHash": "aeece10199f5891ebf166edf1b6cc84e8d8f81143c7b972a280eb27a17ce4925"
+        },
+        {
+          "label": "李纲要算供养的账",
+          "detail": "山寨武装可以牵制金兵，却未必能在缺粮时听命，更未必肯在战后裁撤，拿来做主力风险太大。",
+          "evidenceQuote": "你可能会说，宗泽不是说，河北有百万义军吗？这是宗泽在开封的视角，觉得这都是可以用的力量。但是李纲是宰相，他是站在中央政府的角度看问题的。百万义军，那需要多少钱粮供应？有钱粮的时候，他们听朝廷的，没有的时候，还听不听？如果钱粮不够，让他们裁军，他们有可能裁吗？今天封他们一个官，他就说自己是宋朝的兵，可明天真要上战场，能不能调得动？将来如果打了胜仗，这些军队会不会成为尾大不掉的军阀？这都是问题。比如，我们刚才说的那个号称有70万人的王善，他后来就投降了金人。所以你看，这种民间力量，利用起来牵制金兵还可以，是不能当北伐的主力用的。",
+          "evidenceHash": "9b080c0299e0d5c14c63877d0f23139b8bc367d5a582b403f052e09308f4abe7"
+        },
+        {
+          "label": "赵构为什么输不起",
+          "detail": "近支皇族大多被俘，赵构把自身安危看作皇统存续的关键，他和宗泽衡量的风险并不相同。",
+          "evidenceQuote": "好了，理解了这个背景，你就明白宗泽和赵构的分歧在哪儿了。在宗泽看来，你赶紧回开封来啊，咱们北伐，时机正好，这是从天下的角度来说，三个字——“等不得”。而在赵构看来，回开封的风险太大，这是从老赵家一家一姓的角度说，对局面的评估也是三个字——“输不起”。这是一个重要的立场差异，所以他们两位肯定就聊不到一起去嘛。",
+          "evidenceHash": "26777b4e9d93a00d333c445052b1617b986aea987035b1f97601e7e35b099f73"
+        },
+        {
+          "label": "随财源一起南移",
+          "detail": "军需和漕运改围着江南安排，长期驻防的军队也更擅长守长江，愈来愈难调回北方。",
+          "evidenceQuote": "但是接下来呢？接下来，一个选择带来的好处，会鼓励你继续选择它：既然扬州比开封安全，那过了长江是不是更安全？既然江南更有钱，那是不是干脆到江南的腹地，比如杭州待着更接近财源呢？接下来，顺理成章地，仓储、漕运、军队是不是就要围着东南重新安排？军队长期驻扎这里，它最擅长的任务是不是就会变成守江防、保东南？这个过程，并不是像有人说的，是因为江南的“温柔乡”把赵构给腐蚀了，所谓“暖风熏得游人醉”，事情比这个复杂得多：是为了使用江南的钱，整个国家会慢慢长出一套适合在江南生存的身体。是这个新身体，再也回不了北方了。",
+          "evidenceHash": "2653b00e7feff2f47cb368dfe57d98289e080a936b54adc09c277df7089c0af4"
+        },
+        {
+          "label": "南阳保留了哪种可能",
+          "detail": "李纲提议的南阳在安全和钱粮上不及扬州，却靠近中原，朝廷驻在这里仍能维持北伐的态势。",
+          "evidenceQuote": "当然，你可能会说，要论安全和钱粮，南阳比起扬州还是差了一大截。对。但是南阳有一个优势，是扬州没法比的，那就是——这里就在中原的边缘。只要朝廷在南阳，北伐中原的态势就一直在，历史可能性的大门就不会关闭。",
+          "evidenceHash": "9723d3b610f80e467f4cb60b1dc4d2b0c37b67d643f1323469bef10461730ccb"
+        }
+      ],
+      "people": [
+        "宋高宗",
+        "宗泽",
+        "李纲",
+        "马扩",
+        "王彦"
+      ],
+      "places": [
+        "开封",
+        "扬州",
+        "南阳",
+        "杭州",
+        "河北",
+        "应天府"
+      ],
+      "institutions": [
+        "东京留守",
+        "常备军",
+        "皇位继承"
+      ],
+      "events": [
+        "宗泽请还都",
+        "宋高宗南渡"
+      ],
+      "themes": [
+        "权力交接",
+        "人物命运"
+      ],
+      "primaryTopic": "战争、边防与外交",
+      "secondaryTopics": [
+        "城市、交通与国家工程"
+      ],
+      "relatedYears": [
+        1114,
+        1126,
+        1127,
+        1129,
+        1130,
+        1132
+      ],
+      "reviewPrompts": [
+        "宗泽和李纲为何对同一批义军有不同估计？",
+        "赵构要是再被俘，谁能接替他？",
+        "为什么仓储和漕运的选址会影响一代人之后的北伐？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1128.md",
+      "sections": {
+        "核心问题": "宗泽眼中的北伐良机，为什么在赵构眼里成了输不起的冒险？ [^raw]",
+        "内容摘要": "宗泽坐镇开封，看见河北义军纷起，催促赵构还都，趁金人还没站稳脚跟发动北伐。李纲担心义军难以供养和调动，赵构更顾虑自己一旦被俘，赵氏近支就很难再有人承继皇统。朝廷为求安全和钱粮一路向东南走，仓储、漕运、军队也跟着转向，临时的栖身之地渐渐成了回不了头的选择。 [^raw]",
+        "一句话主旨": "留在东南的好处每兑现一次，就推动国家再向东南调整一步，也让日后北返需要付出的代价更大。 [^raw]",
+        "世界局势": "金军在河北就地征粮引发强烈抵抗。宗泽担心，一旦金朝转向安民、设官和收税，今天愿意迎接宋军的人未必还愿意冒险。 [^raw]",
+        "中国现场": "公元1128年，赵构驻在扬州，宗泽在开封整顿城防，盼皇帝回京。七月，宗泽临终三呼过河，还都的奏请始终没能兑现。 [^raw]",
+        "论证地图": "1. 宗泽为什么等不得：义军要靠朝廷兑现军饷和官职，民间抗金的意愿也可能随金人的治理改变，皇帝须赶快到场。 [^raw]\n2. 李纲要算供养的账：山寨武装可以牵制金兵，却未必能在缺粮时听命，更未必肯在战后裁撤，拿来做主力风险太大。 [^raw]\n3. 赵构为什么输不起：近支皇族大多被俘，赵构把自身安危看作皇统存续的关键，他和宗泽衡量的风险并不相同。 [^raw]\n4. 随财源一起南移：军需和漕运改围着江南安排，长期驻防的军队也更擅长守长江，愈来愈难调回北方。 [^raw]\n5. 南阳保留了哪种可能：李纲提议的南阳在安全和钱粮上不及扬州，却靠近中原，朝廷驻在这里仍能维持北伐的态势。 [^raw]",
+        "关键实体": "- 人物：宋高宗、宗泽、李纲、马扩、王彦 [^raw]\n- 地点：开封、扬州、南阳、杭州、河北、应天府 [^raw]\n- 制度：东京留守、常备军、皇位继承 [^raw]\n- 事件：宗泽请还都、宋高宗南渡 [^raw]",
+        "关联": "- 关联单集：[[1114]]、[[1126]]、[[1127]]、[[1129]]、[[1130]]、[[1132]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1126]]、[[1127]]、[[1129]]、[[1132]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[权力交接]]、[[人物命运]]\n- 主专题：[[战争、边防与外交]]\n- 次专题：[[城市、交通与国家工程]]",
+        "复看问题": "- 宗泽和李纲为何对同一批义军有不同估计？\n- 赵构要是再被俘，谁能接替他？\n- 为什么仓储和漕运的选址会影响一代人之后的北伐？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=WZdeMxN5Y4DJl1WwwDXjB62zrR8Obl)整理；[本地原稿](../../raw/episodes/1128.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1129,
+      "episodeNo": 130,
+      "title": "大宋为什么没散架？",
+      "duration": "01:02:56",
+      "publishDate": "2026-10-21",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=l9WNdP1QvaeKYdolloXAzx82Dyog0B",
+        "raw": "knowledge/raw/episodes/1129.md"
+      },
+      "coreQuestion": "皇帝连落脚的地方都找不到，为什么各地州县仍肯听朝廷号令？",
+      "summary": "赵构在扬州立足未稳，仍抽出精力来办科举、行祭礼，连到不了考场的读书人也能在当地参加类省试。北宋百年间把兵权、财权和人事权收归中央，州县难以独立，朝廷换个地方仍能接续政务。可到了苗刘兵变，皇帝身边少数禁军就能逼他退位，地方同样缺少独当一面、马上救驾的力量。",
+      "thesis": "让地方难以另立门户的制度保住了朝廷的连续性，也让逃亡中的皇帝很难找到足以依靠的地方力量。",
+      "worldContext": "节目把流亡中的赵构与二战时在伦敦向法国喊话的戴高乐对读，观察丢失首都后，什么样的信号还能让分散的人相信共同体依然存在。",
+      "chinaContext": "公元1129年，苗傅、刘正彦发动兵变。六月开封漕粮断绝，杜充带主力撤往长江防线。到岁末，金兵又把赵构逼上了海船。",
+      "argumentSteps": [
+        {
+          "label": "城池怎样被放弃",
+          "detail": "漕粮断了，主力撤走，留守责任被层层转交，开封在次年二月陷落，朝廷却继续运转。",
+          "evidenceQuote": "这个地方我要澄清一个误解，1127年，靖康之变，北宋虽然亡了，但开封城其实并没有丢。金兵撤走之后，宗泽回去主持局面，宗泽死了之后，杜充接任，这俩人加起来前后守了三年，直到这一年六月，朝廷断绝了给开封城的漕粮，没办法，杜充带着守城的主力撤到了长江防线。让自己的副手留守开封。副手也不傻啊，没兵没粮，这么大的城池怎么守？他也走了，把锅甩给了手下，就这么一层层把责任往下甩，一直到了下一年，1130年二月，山穷水尽的开封城才落到了金人的手里。好可怜，一个曾经有百万人口的世界第一大都市，到这个时候，青壮男子还剩下不到一万人。",
+          "evidenceHash": "251c812df83e08128a015ec03f710f1e10026c6ca5b6c9e181e86d5ee78eac11"
+        },
+        {
+          "label": "给读书人保留前程",
+          "detail": "战乱阻断赴考道路，朝廷便允许就地应试，甚至把录取凭证送上门，让士人仍有理由关注中央。",
+          "evidenceQuote": "但是赵构说，如果离得远的，因为战乱或者各种原因来不了的，就在当地考，甭来了，也算是参加了省试，嗯，起个名吧——“类省试”，算是原来省试的平替。\n\n那考中之后，殿试你总得来扬州吧？赵构说，不必客气，离得远的，比如人在四川；或者家在战乱区或者沦陷区的，比如陕西、河北、山东这一带，来不了的，我把录取证书给你送家里去。人来不了，考试可以换地方；路断了，读书人的前程不能跟朝廷断了。",
+          "evidenceHash": "cd92ceeed53185aac56bdafbdfa62b6d486f01df00d578cbe3b4ce0e002a4e1d"
+        },
+        {
+          "label": "中央能搬走的条件",
+          "detail": "军队轮换、钱粮上收、官员调动使地方难以独立。只要财政、文书和礼制还能接起来，朝廷就能迁移。",
+          "evidenceQuote": "因为地方上失去了独立的条件：没有任何地方官、地方军队、地方大族手里能掌握足够多的资源和人心，能够单开一局。\n\n与此同时还有一个效果：朝廷本身的存在越来越制度化，宫殿可以丢，首都可以换，只要皇帝、官僚、财政、文书、科举、礼制这套东西还能重新接起来，中央换个地方还能活。",
+          "evidenceHash": "0dd77e52257d5b561fb8a14ddcaa969085e4234c211ba456d0116e7e243feb52"
+        },
+        {
+          "label": "兵变者也要赵家皇帝",
+          "detail": "苗傅、刘正彦迫使赵构退位，却只能改立他的幼子，再请孟太后听政，手中的兵力换不来正统。",
+          "evidenceQuote": "你看，苗刘二人既不敢自己当皇帝，又不敢让赵构当皇帝，那下面自然就出现了一个选项，就是赵构退位，让他的三岁儿子当皇帝，孟太后垂帘听政。",
+          "evidenceHash": "7843bce93216d2edb5d3eb1491807ed51a7869399753426f1e09c28484b52ceb"
+        },
+        {
+          "label": "收权留下的另一面",
+          "detail": "地方既缺少摆脱中央的本钱，也就难以在朝廷遭难时撑起局面，皇帝因此格外孤立。",
+          "evidenceQuote": "所以，今天我们提出来的那个问题：“大宋为什么没散架？”现在，我们可以给出一个完整的答案了：宋朝用一百多年的收权，让地方很难离开中央，另起炉灶。可同一套安排，也留下了另一笔账：地方越没有本事离开中央独立，也就越难在中央落难时，独自撑起一片天地。祖宗防的是有人取代自己，赵构急需的，却是有人能够托住自己。",
+          "evidenceHash": "849ba6dd5ccf8851abe037d6105ad9c3871fd53fbfef6afc9324c35a6d01cb94"
+        }
+      ],
+      "people": [
+        "宋高宗",
+        "苗傅",
+        "刘正彦",
+        "孟太后",
+        "宗泽",
+        "杜充",
+        "李清照",
+        "赵明诚",
+        "戴高乐"
+      ],
+      "places": [
+        "开封",
+        "扬州",
+        "杭州",
+        "江南",
+        "长江"
+      ],
+      "institutions": [
+        "科举",
+        "类省试",
+        "禁军",
+        "转运使"
+      ],
+      "events": [
+        "苗刘兵变",
+        "宋高宗南渡"
+      ],
+      "themes": [
+        "制度演化",
+        "权力交接"
+      ],
+      "primaryTopic": "皇权与政治合法性",
+      "secondaryTopics": [
+        "官僚制度与选官"
+      ],
+      "relatedYears": [
+        1000,
+        1002,
+        1126,
+        1128,
+        1131,
+        1132
+      ],
+      "reviewPrompts": [
+        "战乱中把考试留在当地，为什么能加强中央的影响？",
+        "苗傅和刘正彦为什么有能力废帝却无力自立？",
+        "哪些削弱地方的制度也限制了落难的朝廷？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1129.md",
+      "sections": {
+        "核心问题": "皇帝连落脚的地方都找不到，为什么各地州县仍肯听朝廷号令？ [^raw]",
+        "内容摘要": "赵构在扬州立足未稳，仍抽出精力来办科举、行祭礼，连到不了考场的读书人也能在当地参加类省试。北宋百年间把兵权、财权和人事权收归中央，州县难以独立，朝廷换个地方仍能接续政务。可到了苗刘兵变，皇帝身边少数禁军就能逼他退位，地方同样缺少独当一面、马上救驾的力量。 [^raw]",
+        "一句话主旨": "让地方难以另立门户的制度保住了朝廷的连续性，也让逃亡中的皇帝很难找到足以依靠的地方力量。 [^raw]",
+        "世界局势": "节目把流亡中的赵构与二战时在伦敦向法国喊话的戴高乐对读，观察丢失首都后，什么样的信号还能让分散的人相信共同体依然存在。 [^raw]",
+        "中国现场": "公元1129年，苗傅、刘正彦发动兵变。六月开封漕粮断绝，杜充带主力撤往长江防线。到岁末，金兵又把赵构逼上了海船。 [^raw]",
+        "论证地图": "1. 城池怎样被放弃：漕粮断了，主力撤走，留守责任被层层转交，开封在次年二月陷落，朝廷却继续运转。 [^raw]\n2. 给读书人保留前程：战乱阻断赴考道路，朝廷便允许就地应试，甚至把录取凭证送上门，让士人仍有理由关注中央。 [^raw]\n3. 中央能搬走的条件：军队轮换、钱粮上收、官员调动使地方难以独立。只要财政、文书和礼制还能接起来，朝廷就能迁移。 [^raw]\n4. 兵变者也要赵家皇帝：苗傅、刘正彦迫使赵构退位，却只能改立他的幼子，再请孟太后听政，手中的兵力换不来正统。 [^raw]\n5. 收权留下的另一面：地方既缺少摆脱中央的本钱，也就难以在朝廷遭难时撑起局面，皇帝因此格外孤立。 [^raw]",
+        "关键实体": "- 人物：宋高宗、苗傅、刘正彦、孟太后、宗泽、杜充、李清照、赵明诚、戴高乐 [^raw]\n- 地点：开封、扬州、杭州、江南、长江 [^raw]\n- 制度：科举、类省试、禁军、转运使 [^raw]\n- 事件：苗刘兵变、宋高宗南渡 [^raw]",
+        "关联": "- 关联单集：[[1000]]、[[1002]]、[[1126]]、[[1128]]、[[1131]]、[[1132]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1128]]、[[1130]]、[[1131]]、[[1132]]、[[1133]]、[[1134]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[制度演化]]、[[权力交接]]\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[官僚制度与选官]]",
+        "复看问题": "- 战乱中把考试留在当地，为什么能加强中央的影响？\n- 苗傅和刘正彦为什么有能力废帝却无力自立？\n- 哪些削弱地方的制度也限制了落难的朝廷？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=l9WNdP1QvaeKYdolloXAzx82Dyog0B)整理；[本地原稿](../../raw/episodes/1129.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1130,
+      "episodeNo": 131,
+      "title": "金朝为什么扶植刘豫当傀儡？",
+      "duration": "01:03:20",
+      "publishDate": "2026-10-28",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=zYo2GPNq4W8VEbwrr5JejyRBZbnw0d",
+        "raw": "knowledge/raw/episodes/1130.md"
+      },
+      "coreQuestion": "金朝手里有宋钦宗，也有声望更高的降臣，为什么偏要扶植刘豫称帝？",
+      "summary": "金朝要找人代管中原，济南降官刘豫没有号召力，却在大名府做了皇帝。若让赵氏复位，支持他的金朝将领可能独得拥立之功，其他派系很难放心。刘豫先争取到上司完颜昌的举荐，完颜宗翰又想拿到决定人选的那份恩情，两股力量就这样把各有盘算的选择合成了一道国策。",
+      "thesis": "在权力分散的金朝，扶植谁管中原既关系到能否控制新政权，也关系到谁能在金朝内部多一份政治资源。",
+      "worldContext": "节目借美国学者艾利森的三种观察角度，把国家当成一个决策者、许多按惯例办事的机构，或一群彼此讨价还价的掌权者，比较各自能解释什么。",
+      "chinaContext": "公元1130年春，金军从江南北返，在黄天荡遭韩世忠水军拦截。九月，刘豫在大名府登基，国号大齐，接管金人划出的大片北方土地。",
+      "argumentSteps": [
+        {
+          "label": "从济南知府看起",
+          "detail": "刘豫原本就不愿赴济南，金军一来，百姓不肯降，他竟独自从城头缒下投降，声望难以服众。",
+          "evidenceQuote": "就这么个人，在赵构刚称帝不久，当上了济南知府。他本来是不愿意去的：济南，离金兵多近啊，多危险啊？本来想求求人，换到东南去当知府，但是朝廷不同意。那好吧，济南就济南，但是心里难免不痛快，所以金兵一到，他投降了。即便济南的老百姓不从，那他也要坚决要降，最后是他一个人从城头拿绳子把自己吊下来投的降。",
+          "evidenceHash": "de403914bc5cfece37eae7903cecde9a6699f61fe85109746946232d4446f3b8"
+        },
+        {
+          "label": "赵氏的号召力也是风险",
+          "detail": "让赵家人出面可能更容易安定民心，也可能让宋朝借人口和财力重新壮大，脱离控制。",
+          "evidenceQuote": "当然，历史没法假设，用宋钦宗也好，收编高宗赵构也罢，这只是思想实验。站在大金的立场上，这样做也有一些风险，主要是两点，第一，双方打到这个程度，已经打出了血海深仇。暂时讲和是可以的，表面称臣也是办得到的，但是要让赵家人彻底心服口服，很难。第二，老赵家毕竟树大根深，把他们放回去当皇帝，很容易形成巨大的号召力。毕竟宋朝人口多、地盘大、经济能力强，它一旦缓过劲儿来，会不会控制不住？这也是一个担心。毕竟，大金这个时候更需要的是一个听话的傀儡政权，不能养虎为患啊。",
+          "evidenceHash": "b43dde8d54471b5269c449aba795d483219711c86fa5448ccef0f8bf3251706d"
+        },
+        {
+          "label": "谁能左右金朝国策",
+          "detail": "金太宗受家法和军功集团约束，太祖一系、太宗一系和完颜宗翰各有优势，皇帝也难独断。",
+          "evidenceQuote": "这时候的金朝皇帝，名义上是国家元首，实际上更像是“首席贵族”。他在集体领导的框架里，有召集权、有威望、有对外国策的主导权，但他的权力边界也被两样东西卡死：一个是祖宗誓约，也就是所谓的家法；另一个，是宗室里面军功集团，也就是刚才提到的完颜宗翰这帮人。如果大家都反对，皇帝的决定是无效的。",
+          "evidenceHash": "8c2e4e1ff656e67fe966daca8c88c241704a4d8d65f97b2376be6f1efa49e279"
+        },
+        {
+          "label": "保住钦宗的功劳归谁",
+          "detail": "若完颜宗望保住钦宗，宋朝可能成为太祖一系的助力。宗翰由此有理由反对保留赵氏。",
+          "evidenceQuote": "不啊，站在派系的立场上，这事儿可一点也不小。宗望这人性子相对宽厚，待人态度比较好，大宋君臣本来就倾向于和他打交道。如果宋钦宗的皇位又是他保下来的，那可想而知，宋朝这边对宗望会感恩戴德。站在大金内部派系的角度看，这等于让太祖系得到了一笔巨大的政治资源，整个宋朝都成了太祖系的势力，足以打破大金内部的政治平衡。那宗翰怎么能干呢？必须反对啊。",
+          "evidenceHash": "09cc324712f8fa243bf02b1ce5491c00ab1fe13bbd8f46e0a25d57b2a4b41080"
+        },
+        {
+          "label": "谁来投决定的一票",
+          "detail": "完颜昌已经举荐刘豫，宗翰听从心腹的提醒，趁人选未定加入支持，希望刘豫将来把拥立的恩情记在自己头上。",
+          "evidenceQuote": "三年前，宗翰坚决主张废掉宋钦宗，扶起张邦昌，结果张邦昌一个多月就垮了。这事儿挺窝囊。所以，宗翰刚开始并没有兴趣再掺和这事儿。但是，他手下有个心腹跑来提醒：这个事咱们得抢先，推荐人当皇帝，这是大恩大德啊，这份儿恩情可不能落到别人头上。宗翰一听，对啊，完颜昌已经推荐刘豫了，他基本能代表太宗系的态度，相当于一壶水已经烧到八十度了。我这个时候支持一下，再添一把火，水就开了。既然我是决定性的力量，将来刘豫得听我的话啊。来，我也支持刘豫。于是一顿操作猛如虎，刘豫真的就当上了这个皇帝。",
+          "evidenceHash": "15fef9d0eeed608411383e10c48704d6e4a08d9b390c9fca8fbb34762129b969"
+        }
+      ],
+      "people": [
+        "刘豫",
+        "完颜昌",
+        "完颜宗翰",
+        "完颜宗望",
+        "金太宗",
+        "宋钦宗",
+        "宋高宗",
+        "杜充"
+      ],
+      "places": [
+        "大名府",
+        "济南",
+        "黄天荡",
+        "江南"
+      ],
+      "institutions": [
+        "傀儡政权"
+      ],
+      "events": [
+        "伪齐建立",
+        "黄天荡之战"
+      ],
+      "themes": [
+        "文明碰撞",
+        "权力交接",
+        "人物命运"
+      ],
+      "primaryTopic": "辽宋夏金多国秩序",
+      "secondaryTopics": [
+        "皇权与政治合法性"
+      ],
+      "relatedYears": [
+        1115,
+        1122,
+        1125,
+        1127,
+        1129,
+        1133
+      ],
+      "reviewPrompts": [
+        "挑选代管中原的人，声望太高和太低各有什么麻烦？",
+        "宗翰为什么既反对宗望保住钦宗，又赞成完颜昌举荐刘豫？",
+        "用一个国家的统一目标解释这次选择，会漏掉哪些信息？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1130.md",
+      "sections": {
+        "核心问题": "金朝手里有宋钦宗，也有声望更高的降臣，为什么偏要扶植刘豫称帝？ [^raw]",
+        "内容摘要": "金朝要找人代管中原，济南降官刘豫没有号召力，却在大名府做了皇帝。若让赵氏复位，支持他的金朝将领可能独得拥立之功，其他派系很难放心。刘豫先争取到上司完颜昌的举荐，完颜宗翰又想拿到决定人选的那份恩情，两股力量就这样把各有盘算的选择合成了一道国策。 [^raw]",
+        "一句话主旨": "在权力分散的金朝，扶植谁管中原既关系到能否控制新政权，也关系到谁能在金朝内部多一份政治资源。 [^raw]",
+        "世界局势": "节目借美国学者艾利森的三种观察角度，把国家当成一个决策者、许多按惯例办事的机构，或一群彼此讨价还价的掌权者，比较各自能解释什么。 [^raw]",
+        "中国现场": "公元1130年春，金军从江南北返，在黄天荡遭韩世忠水军拦截。九月，刘豫在大名府登基，国号大齐，接管金人划出的大片北方土地。 [^raw]",
+        "论证地图": "1. 从济南知府看起：刘豫原本就不愿赴济南，金军一来，百姓不肯降，他竟独自从城头缒下投降，声望难以服众。 [^raw]\n2. 赵氏的号召力也是风险：让赵家人出面可能更容易安定民心，也可能让宋朝借人口和财力重新壮大，脱离控制。 [^raw]\n3. 谁能左右金朝国策：金太宗受家法和军功集团约束，太祖一系、太宗一系和完颜宗翰各有优势，皇帝也难独断。 [^raw]\n4. 保住钦宗的功劳归谁：若完颜宗望保住钦宗，宋朝可能成为太祖一系的助力。宗翰由此有理由反对保留赵氏。 [^raw]\n5. 谁来投决定的一票：完颜昌已经举荐刘豫，宗翰听从心腹的提醒，趁人选未定加入支持，希望刘豫将来把拥立的恩情记在自己头上。 [^raw]",
+        "关键实体": "- 人物：刘豫、完颜昌、完颜宗翰、完颜宗望、金太宗、宋钦宗、宋高宗、杜充 [^raw]\n- 地点：大名府、济南、黄天荡、江南 [^raw]\n- 制度：傀儡政权 [^raw]\n- 事件：伪齐建立、黄天荡之战 [^raw]",
+        "关联": "- 关联单集：[[1115]]、[[1122]]、[[1125]]、[[1127]]、[[1129]]、[[1133]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1122]]、[[1125]]、[[1128]]、[[1133]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[文明碰撞]]、[[权力交接]]、[[人物命运]]\n- 主专题：[[辽宋夏金多国秩序]]\n- 次专题：[[皇权与政治合法性]]",
+        "复看问题": "- 挑选代管中原的人，声望太高和太低各有什么麻烦？\n- 宗翰为什么既反对宗望保住钦宗，又赞成完颜昌举荐刘豫？\n- 用一个国家的统一目标解释这次选择，会漏掉哪些信息？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=zYo2GPNq4W8VEbwrr5JejyRBZbnw0d)整理；[本地原稿](../../raw/episodes/1130.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1131,
+      "episodeNo": 132,
+      "title": "孟太后为什么能拯救宋朝？",
+      "duration": "01:00:51",
+      "publishDate": "2026-11-04",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=ykaNlMY5gn3Jq1Wyy2J7EAROW0DLje",
+        "raw": "knowledge/raw/episodes/1131.md"
+      },
+      "coreQuestion": "被废多年的孟皇后为何能两次帮赵构坐稳皇位？",
+      "summary": "靖康之变时，孟皇后因被废出宫而不在金人按册搜捕的名单里，偏偏成了留在中原的皇室长辈。在开封大臣们的坚持下，她以哲宗皇后的身份垂帘，又在赵构即位当天归政，让新皇帝得以承接赵宋法统。苗刘兵变再起，她一面安抚叛将，一面联络援军，等赵构能够复位便再次撤帘。",
+      "thesis": "孟太后的权威来自各方都认得的皇室身份，她愿意及时交还权力，才让这个身份在危局里反复起作用。",
+      "worldContext": "金军在西线被吴玠、吴璘阻于和尚原，攻势渐近极限。节目由此回望宋金后来以大散关至淮河一线为界的局面。",
+      "chinaContext": "公元1131年四月，孟太后病逝于绍兴行宫。节目回到她两次垂帘的现场，解释南宋初年的朝廷凭什么让分散各地的官员承认新君。",
+      "argumentSteps": [
+        {
+          "label": "名册外的幸存者",
+          "detail": "被废的孟皇后久居道观，金人按皇室身份和住址搜人，都没有找到她，昔日的厄运保住了性命。",
+          "evidenceQuote": "谁能想到呢？靖康之难，金人把宋朝皇室一锅端，上到宋徽宗、宋钦宗两个皇帝，下到后妃、皇子、公主、宗室，三千多人，全被掳到北方。而这位孟皇后，居然被漏下了。对啊，金人是拿着皇室的花名册挨个点名要人的，你无论是按居住地址查，还是按身份找，这个时候的孟皇后都不在任何一份皇室名单里。她现在是华阳教主、玉清妙静仙师，法名叫“冲真”的女道士。兵荒马乱的时候，谁能想得起这个二十多年前被废，闲住在道观里的女人呢？大宋朝的那些金枝玉叶，皇后、妃嫔、公主，北上的路上受尽凌辱，而孟皇后反而逃过这一劫。什么叫“祸兮，福之所倚”？这就是啊。但是谁也没想到，她接下来还有一番奇遇。",
+          "evidenceHash": "de702d60b5fa0cc9e20cccc113f976ed1b6bcff290ea91b862eb29bd8b4694a7"
+        },
+        {
+          "label": "当天撤帘",
+          "detail": "张邦昌交还政权，孟太后暂时主持朝局。赵构在应天府即位当天，她就在开封撤帘归政。",
+          "evidenceQuote": "赶紧的，把她请出来，尊为太后，让她垂帘听政。张邦昌终于把担子甩出去了，他自己又变成了大宋朝的宰相。整个伪楚政权，只存在了33天。那再接下来呢？孟太后非常清楚，自己只是过渡人物，要尽快把康王赵构扶上帝位。又过了20天，1127年建炎元年的五月初一，赵构在应天府即位。同一天，远在开封城的孟太后撤帘归政。",
+          "evidenceHash": "2dd941645cd2c819695c9b3907a300185841c768cf8ae32bc54eb934e2194789"
+        },
+        {
+          "label": "兵变中再度过渡",
+          "detail": "孟太后当面安抚苗傅、刘正彦，私下鼓励梁夫人去搬救兵。复位文书一成，她便请赵构回来。",
+          "evidenceQuote": "你还别说，这个阶段的孟太后表现得还真行。每天接见苗傅、刘正彦这两个人，都好言好语的，哄得两个人挺高兴。而私下也没闲着，比如接见韩世忠的妻子梁夫人——请注意，正史上记载的，只有梁夫人，至于“梁红玉”这个名字，那是后世的戏曲小说给她起的名儿——孟太后对梁夫人也是一通鼓励，让她赶紧去搬韩世忠的救兵。\n\n等到救兵云集了，苗刘害怕了，高宗赵构要复辟的文书都写好的时候，孟太后高高兴兴说了四个字：“吾责塞矣”，行了！我的责任尽到了。马上写了封信，请赵构回来，然后就要撤帘归政。那真是一分钟都不想多留啊。",
+          "evidenceHash": "683b7a8e9c2459414e4b431322713c792f0cec4877e72304dcd761403ff90824"
+        },
+        {
+          "label": "诏书从哪一辈发出",
+          "detail": "以哲宗皇后的身份颁诏，孟太后能把赵构的继位接回伯父这一支，解开不能从张邦昌手里接受皇位的难题。",
+          "evidenceQuote": "现在你听出来了，全天下所有人中，只有孟太后一个人能把赵构的这个死局给解开。因为她是赵家皇室留在中原的唯一长辈，她是宋哲宗明媒正娶的皇后，徽宗是她小叔子，钦宗、赵构都得叫她一声伯母。如果孟太后垂帘听政，成了临时的国家最高领导人，她就可以代表皇室下一道正式诏书，把法统名正言顺地交给赵构。\n\n说到这儿，我们要顺手澄清一个流行的误会。总有人讲，宋钦宗又没死，赵构凭什么当皇帝？还有人讲，赵构后来不愿把钦宗从金人那儿接回来，就是怕哥哥回来抢他的皇位。不能说赵构没有这种担心，但从法理上讲，赵构的皇位确实不是从宋钦宗那里来的。他皇位合法性的根，是借由孟太后，扎在伯父宋哲宗那里。",
+          "evidenceHash": "ec876ecb09b2712a1c8d3feadae4fc951de7e47befa7488f78a022cc4d46bbf0"
+        },
+        {
+          "label": "太后称号差一个朝代",
+          "detail": "称宋太后容易让人以为宋已是前朝，改称元祐太后则以哲宗年号说明赵家仍在主持天下。",
+          "evidenceQuote": "吕好问为啥生这么大气？因为你把孟氏称为“宋太后”，那你是谁？你是大楚皇帝？那你这是把孟氏当做前朝的遗孀客客气气供养起来？你这言下之意是：宋朝已经亡了，如今正统是你那个大楚？那我吕好问为什么要掺和这个大逆不道的事儿？更重要的是，我们把孟太后抬出来，就是为了让她能垂帘听政，你现在把她称为“宋太后”，是暗中否认了她的这个资格啊。而称她是元祐太后就不一样了，元祐是哲宗皇帝的年号，这等于向天下宣告：大宋没亡，赵家的皇后，现在的太后又出来主持局面了。",
+          "evidenceHash": "70072780a6b2c6b2a67976db9aea23c9e3e289d40952b38e8678c30ec344835c"
+        }
+      ],
+      "people": [
+        "孟太后",
+        "宋高宗",
+        "宋哲宗",
+        "宋钦宗",
+        "张邦昌",
+        "吕好问",
+        "韩世忠",
+        "岳飞"
+      ],
+      "places": [
+        "绍兴",
+        "开封",
+        "应天府",
+        "杭州",
+        "和尚原"
+      ],
+      "institutions": [
+        "垂帘听政",
+        "皇位继承"
+      ],
+      "events": [
+        "靖康之变",
+        "苗刘兵变",
+        "和尚原之战"
+      ],
+      "themes": [
+        "权力交接",
+        "人物命运"
+      ],
+      "primaryTopic": "皇权与政治合法性",
+      "secondaryTopics": [
+        "宗教、礼仪与政治象征"
+      ],
+      "relatedYears": [
+        1023,
+        1033,
+        1094,
+        1100,
+        1127,
+        1129
+      ],
+      "reviewPrompts": [
+        "为什么张邦昌交还玉玺仍不足以解决继位问题？",
+        "吕好问为何反对宋太后这个称号？",
+        "赵构与孟太后分路避敌给法统留下了什么退路？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1131.md",
+      "sections": {
+        "核心问题": "被废多年的孟皇后为何能两次帮赵构坐稳皇位？ [^raw]",
+        "内容摘要": "靖康之变时，孟皇后因被废出宫而不在金人按册搜捕的名单里，偏偏成了留在中原的皇室长辈。在开封大臣们的坚持下，她以哲宗皇后的身份垂帘，又在赵构即位当天归政，让新皇帝得以承接赵宋法统。苗刘兵变再起，她一面安抚叛将，一面联络援军，等赵构能够复位便再次撤帘。 [^raw]",
+        "一句话主旨": "孟太后的权威来自各方都认得的皇室身份，她愿意及时交还权力，才让这个身份在危局里反复起作用。 [^raw]",
+        "世界局势": "金军在西线被吴玠、吴璘阻于和尚原，攻势渐近极限。节目由此回望宋金后来以大散关至淮河一线为界的局面。 [^raw]",
+        "中国现场": "公元1131年四月，孟太后病逝于绍兴行宫。节目回到她两次垂帘的现场，解释南宋初年的朝廷凭什么让分散各地的官员承认新君。 [^raw]",
+        "论证地图": "1. 名册外的幸存者：被废的孟皇后久居道观，金人按皇室身份和住址搜人，都没有找到她，昔日的厄运保住了性命。 [^raw]\n2. 当天撤帘：张邦昌交还政权，孟太后暂时主持朝局。赵构在应天府即位当天，她就在开封撤帘归政。 [^raw]\n3. 兵变中再度过渡：孟太后当面安抚苗傅、刘正彦，私下鼓励梁夫人去搬救兵。复位文书一成，她便请赵构回来。 [^raw]\n4. 诏书从哪一辈发出：以哲宗皇后的身份颁诏，孟太后能把赵构的继位接回伯父这一支，解开不能从张邦昌手里接受皇位的难题。 [^raw]\n5. 太后称号差一个朝代：称宋太后容易让人以为宋已是前朝，改称元祐太后则以哲宗年号说明赵家仍在主持天下。 [^raw]",
+        "关键实体": "- 人物：孟太后、宋高宗、宋哲宗、宋钦宗、张邦昌、吕好问、韩世忠、岳飞 [^raw]\n- 地点：绍兴、开封、应天府、杭州、和尚原 [^raw]\n- 制度：垂帘听政、皇位继承 [^raw]\n- 事件：靖康之变、苗刘兵变、和尚原之战 [^raw]",
+        "关联": "- 关联单集：[[1023]]、[[1033]]、[[1094]]、[[1100]]、[[1127]]、[[1129]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1126]]、[[1127]]、[[1129]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[权力交接]]、[[人物命运]]\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[宗教、礼仪与政治象征]]",
+        "复看问题": "- 为什么张邦昌交还玉玺仍不足以解决继位问题？\n- 吕好问为何反对宋太后这个称号？\n- 赵构与孟太后分路避敌给法统留下了什么退路？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=ykaNlMY5gn3Jq1Wyy2J7EAROW0DLje)整理；[本地原稿](../../raw/episodes/1131.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1132,
+      "episodeNo": 133,
+      "title": "南宋如何变“盗”为兵？",
+      "duration": "00:58:05",
+      "publishDate": "2026-11-11",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=Mr9mzb36pP4JL5orrPXkWqB2EYNegL",
+        "raw": "knowledge/raw/episodes/1132.md"
+      },
+      "coreQuestion": "给一支民间武装发了官印，离让它真正听朝廷调遣还差哪几步？",
+      "summary": "金兵南下后，保乡的义军、四处抢粮的游寇和官军之间常常难分彼此。南宋先用官职招安，再让部分首领划地自养，却始终难以掌握队伍。等朝廷肯持续出钱发饷，便有了清查兵额的理由，进而把首领和旧部调往不同军中，原先只听头领号令的人才逐渐成为朝廷能管的兵。",
+      "thesis": "朝廷接下养兵的开支，才有条件查账、裁兵、改编，重建军队的过程也在重建国家。",
+      "worldContext": "节目用蒂利研究欧洲历史时提出的战争与国家之间的关系解释南宋经验。养军需要征税，收税又推动行政、运输和公共服务的组织。",
+      "chinaContext": "公元1132年，邵青再受招安后部队被裁并，刘光世军中迎来查账的官员。八月赵构已能说大股盗贼平定，局部仍有动乱。",
+      "argumentSteps": [
+        {
+          "label": "一句招安能管多久",
+          "detail": "王善听宗泽劝说归顺，杜充接任后却偷袭另一支队伍，王善前来助战，转眼又与官军为敌。",
+          "evidenceQuote": "要命的是，这帮人还挺抱团，刚才说的宗泽招安的王善还赶过来帮忙，结果把杜充的官军打得大败。接下来，怎么办？还能怎么办？接着当江湖好汉啊。于是张用、王善呼啸而去，接着扯旗造反。",
+          "evidenceHash": "f3581778daaf9de9c553366c89228b8c23d5320ebe6139e2e6ed65a01542cf1a"
+        },
+        {
+          "label": "先把人安在一处",
+          "detail": "镇抚使有自己的防区和属官，大部分地方税收可以自收自支，朝廷借此争取武装首领安定下来。",
+          "evidenceQuote": "这套办法，后来就叫“镇抚使制度”。简单说，就是在河南、淮南、湖北这些战乱地区，划出一个个防区，交给当地的武装力量，封个官儿，叫镇抚使。当地税收，除了茶盐相关的收入归朝廷，剩下的，你们自收自支。打仗，给你们自主权，自己用的属官，自己任命。如果真的能够立下大功，将来朝廷可以考虑，这个官儿可以世袭。",
+          "evidenceHash": "dabd891465655f199d8f95057fe74c5b57c237b94971d5de41c1c036c8bef3d6"
+        },
+        {
+          "label": "给钱也要查账",
+          "detail": "刘光世再报缺饷，朝廷派御史和财政官员一起核查兵额和开销，承担军费由此带来了监督的机会。",
+          "evidenceQuote": "这个决断的影响非常深远，不止是——你给军队发粮发饷，所以军队就听你的——这么简单。朝廷对军队的控制能力，也会在这种银钱互动的过程中逐步强化。我举个例子，这一年的六月，大将刘光世打报告说缺钱，宰相吕颐浩就说，给钱不是不行，但是，你刘光世的军队，每个月要花22万缗，把镇江当地的税收给你了，剩下的一半也由朝廷承担，现在你又说不够，那就要查账。赵构于是派了御史和财政官员，联合去刘光世军中去查，你有多少人，钱是怎么花的，确实缺，那就补，如果虚报冒领，那就要说清楚了。",
+          "evidenceHash": "4add797d6c0da1c2b1b589a497b6b543c93751b577c3ca3aa193d6f0c0c19b10"
+        },
+        {
+          "label": "从军饷走向军政",
+          "detail": "改编队伍、任免军官是朝廷此时能逐步收回的权力，也比授予首领官职更能改变军队的归属。",
+          "evidenceQuote": "那这个阶段能做到的是什么？是军政权，简单说，就是对军队的组织系统进行管理和改造的权力：比如，军队怎么编制，军官怎么任免，等等。这一点能做到，其实也非常难。",
+          "evidenceHash": "d6c4961eb2903d436a27b70f2b68aa7b1e61fb6c5e273539af7581f4d81dd4f9"
+        },
+        {
+          "label": "拆开邵青和旧部",
+          "detail": "朝廷先裁减邵青部众，再将他派往绍兴，把精锐调入神武中军，切断旧有的个人从属关系。",
+          "evidenceQuote": "这一次，朝廷对他动的手术就比较大了。先是把他手下的23000多人，该淘汰的淘汰，该回家的回家，剩下了7000人。\n\n这是正月里的事儿，到了这一年的五月份，进一步拆：邵青被调到了绍兴，去给当地的军队当军官；他原来的部下，最精锐的一部分1300多人，被调去神武中军。到此为止，这支军队原来的从属关系才算彻底被拆掉。邵青的军队才算成了朝廷能控制的武装。",
+          "evidenceHash": "365d63a3c709680dfa15700d9bb490e0fe796c60bf71ed988c41560f31977e03"
+        }
+      ],
+      "people": [
+        "宋高宗",
+        "宗泽",
+        "王善",
+        "杜充",
+        "邵青",
+        "刘光世",
+        "吕颐浩",
+        "岳飞"
+      ],
+      "places": [
+        "开封",
+        "杭州",
+        "镇江",
+        "绍兴",
+        "淮南"
+      ],
+      "institutions": [
+        "招安",
+        "镇抚使制度",
+        "军政"
+      ],
+      "events": [
+        "邵青部改编",
+        "刘光世军查账"
+      ],
+      "themes": [
+        "制度演化",
+        "权力交接"
+      ],
+      "primaryTopic": "战争、边防与外交",
+      "secondaryTopics": [
+        "财政货币与商业"
+      ],
+      "relatedYears": [
+        1000,
+        1061,
+        1120,
+        1128,
+        1129,
+        1133
+      ],
+      "reviewPrompts": [
+        "宗泽在世时能用的招安办法，杜充接手后为什么失效？",
+        "让镇抚使自筹军费和由朝廷发饷，对指挥关系各有什么影响？",
+        "邵青和部下为什么要分开调动？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1132.md",
+      "sections": {
+        "核心问题": "给一支民间武装发了官印，离让它真正听朝廷调遣还差哪几步？ [^raw]",
+        "内容摘要": "金兵南下后，保乡的义军、四处抢粮的游寇和官军之间常常难分彼此。南宋先用官职招安，再让部分首领划地自养，却始终难以掌握队伍。等朝廷肯持续出钱发饷，便有了清查兵额的理由，进而把首领和旧部调往不同军中，原先只听头领号令的人才逐渐成为朝廷能管的兵。 [^raw]",
+        "一句话主旨": "朝廷接下养兵的开支，才有条件查账、裁兵、改编，重建军队的过程也在重建国家。 [^raw]",
+        "世界局势": "节目用蒂利研究欧洲历史时提出的战争与国家之间的关系解释南宋经验。养军需要征税，收税又推动行政、运输和公共服务的组织。 [^raw]",
+        "中国现场": "公元1132年，邵青再受招安后部队被裁并，刘光世军中迎来查账的官员。八月赵构已能说大股盗贼平定，局部仍有动乱。 [^raw]",
+        "论证地图": "1. 一句招安能管多久：王善听宗泽劝说归顺，杜充接任后却偷袭另一支队伍，王善前来助战，转眼又与官军为敌。 [^raw]\n2. 先把人安在一处：镇抚使有自己的防区和属官，大部分地方税收可以自收自支，朝廷借此争取武装首领安定下来。 [^raw]\n3. 给钱也要查账：刘光世再报缺饷，朝廷派御史和财政官员一起核查兵额和开销，承担军费由此带来了监督的机会。 [^raw]\n4. 从军饷走向军政：改编队伍、任免军官是朝廷此时能逐步收回的权力，也比授予首领官职更能改变军队的归属。 [^raw]\n5. 拆开邵青和旧部：朝廷先裁减邵青部众，再将他派往绍兴，把精锐调入神武中军，切断旧有的个人从属关系。 [^raw]",
+        "关键实体": "- 人物：宋高宗、宗泽、王善、杜充、邵青、刘光世、吕颐浩、岳飞 [^raw]\n- 地点：开封、杭州、镇江、绍兴、淮南 [^raw]\n- 制度：招安、镇抚使制度、军政 [^raw]\n- 事件：邵青部改编、刘光世军查账 [^raw]",
+        "关联": "- 关联单集：[[1000]]、[[1061]]、[[1120]]、[[1128]]、[[1129]]、[[1133]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1128]]、[[1129]]、[[1133]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[制度演化]]、[[权力交接]]\n- 主专题：[[战争、边防与外交]]\n- 次专题：[[财政货币与商业]]",
+        "复看问题": "- 宗泽在世时能用的招安办法，杜充接手后为什么失效？\n- 让镇抚使自筹军费和由朝廷发饷，对指挥关系各有什么影响？\n- 邵青和部下为什么要分开调动？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=Mr9mzb36pP4JL5orrPXkWqB2EYNegL)整理；[本地原稿](../../raw/episodes/1132.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1133,
+      "episodeNo": 134,
+      "title": "谁在和朝廷争夺百姓？",
+      "duration": "00:55:23",
+      "publishDate": "2026-11-18",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=2Mo65zY4QZ3VnmWwwlKqEdNAa98jGB",
+        "raw": "knowledge/raw/episodes/1133.md"
+      },
+      "coreQuestion": "南宋还在抵挡金兵，赵构为什么要派贴身卫队长去对付山村里的余五婆？",
+      "summary": "追捕衢州山村的余五婆引发拒捕，赵构派出最信任的武将平乱。被官府称作吃菜事魔的信众，能为陌生人提供食宿，也能跨村合力盖房、帮人打官司，这种日常互助让人心有了朝廷以外的归属。再看平江府怎样设法给流离者保全田产，就能明白乱世里争取百姓也要靠一件件生活小事。",
+      "thesis": "民间信众靠持续互助把人组织起来，朝廷能否安顿百姓的日常生活，同样决定着它能把人心聚到什么程度。",
+      "worldContext": "罗马皇帝图拉真也警惕民间结社，面对总督小普林尼关于基督徒的请示，却要求不要主动搜捕。节目借此比较两地行政力量能深入社会的程度。",
+      "chinaContext": "公元1133年，刘豫开科取士，与南宋争取读书人。三月，赵构下令追捕浙江开化县的余五婆，事件牵连邻县，处置一直持续到十月。",
+      "argumentSteps": [
+        {
+          "label": "山村里的大动员",
+          "detail": "地方追捕余五婆遇到拒捕，赵构竟再派杨沂中领兵前往，这让人追问小规模骚动为何惊动皇帝。",
+          "evidenceQuote": "结果人没抓到，反而出了乱子，隔壁遂安县有个叫缪罗的，把余五婆窝藏起来了，官府来抓，他干脆带着一帮人拒捕。地方官赶紧组织了六千多人去围攻。消息传到了临安，赵构做了一个很反常的决定，他说，你，杨沂中，你带三千人跑一趟吧，去平这个乱子。你要是熟悉南宋历史，就知道这个杨沂中不得了，他给赵构当贴身的卫队长，当了几十年。也就是说，他是赵构最信任的武将。为了这么个规模不大的民变，赵构居然把贴身的卫队长都派出去了。",
+          "evidenceHash": "ef5e57605597cfdb7e49a51eccaab6b4af934083af7df7d093bd9b224f8b545b"
+        },
+        {
+          "label": "辨认称呼下的人群",
+          "detail": "来自波斯的摩尼教在民间传播，吸收佛道教的成分，官府用吃菜事魔指称的人群远比这个名称复杂。",
+          "evidenceQuote": "虽说他们是摩尼教徒，但你懂的，这种在底层百姓中传播的教义，肯定经过了很多轮的本土化改造。到宋代的时候，摩尼教其实已经面目全非了，混入了大量的佛教和道教的东西。",
+          "evidenceHash": "37f7912906571c8c8cd13f551eb35df8b208a7f7b2c0b3437eaa403c9924bbb4"
+        },
+        {
+          "label": "互助能跨过村界",
+          "detail": "教众为外地人供食宿，凑钱帮人打官司，盖房时能从邻县叫来人手，这些互助给加入者带来实惠。",
+          "evidenceQuote": "而且，你也别一听宗教，就觉得只解决精神上的问题，实际上，摩尼教在民间传播，还有实实在在的经济功能，那就是：民间互助。谁要是过不下去了，教众互相接济一下；出门在外，哪怕互不认识，只要说是教里的兄弟，也能管你吃管你住。这种天下一家的感觉，可太好了。在南宋后期的时候，有官员就描述过这帮人有多能办事：村里镇里，都有头目；谁家打官司，大家一起凑钱出主意帮他打；谁家盖个房子，一声招呼，能把隔壁州县的人都喊来，帮着一起出力。你我要是生活在那个时代的普通老百姓，即使不信他们的那个教，是不是也想入他们的那个组织？",
+          "evidenceHash": "236b47b58781c23dc0ef15449c311f281aae87e340cec7a6cf3d06cfa082a1bc"
+        },
+        {
+          "label": "两种组织的节奏",
+          "detail": "官府往往要有能写进文书的事才行动，自愿聚集的信众则靠不断的集会和仪式维持联系。",
+          "evidenceQuote": "朝廷官府，是个官僚体系。这种体系的特征，按照马克斯·韦伯的说法，是运行在档案文书的基础上，你要想让它动一下，必须有一个能写在文件上的事儿。说白了，它是一台有开关的机器，必须有人推它一下，它才能被激活。而民间宗教这台机器呢？它从来就没关过机，集会、烧香、搞仪式，一直在飞速运转。这是由这种组织的性质决定的，只要是自愿加入、自由退出的组织，不运转就会消失。",
+          "evidenceHash": "879e708dd38576a5a726155eb4171106b76bf970803245b68af345454433c676"
+        },
+        {
+          "label": "把回家的可能记进账簿",
+          "detail": "平江府官员主张让旧佃户继续耕种，为未归业主留存部分收益，背后需要产权登记、分账和日后归还的能力。",
+          "evidenceQuote": "他建议，田，还是原来的老佃户种着；收成扣除正常的赋税之后，剩下的分成三份：一份给佃户，一份上交给朝廷，朝廷给你代管啊，也得收一份，最后还有一份，存着，登记在官府的账上。等到业主哪天回来了，连田带那存下的一份，一起还给他。",
+          "evidenceHash": "6531319d65a6411ee32233cc1c6998884dc00c12ae19a33cef83ffe35a40b416"
+        }
+      ],
+      "people": [
+        "宋高宗",
+        "余五婆",
+        "杨沂中",
+        "刘豫",
+        "小普林尼",
+        "图拉真"
+      ],
+      "places": [
+        "衢州",
+        "开化县",
+        "苏州",
+        "杭州",
+        "罗马帝国"
+      ],
+      "institutions": [
+        "摩尼教",
+        "佛教",
+        "道教",
+        "科举"
+      ],
+      "events": [
+        "追捕余五婆",
+        "伪齐开科取士"
+      ],
+      "themes": [
+        "制度演化",
+        "文明碰撞"
+      ],
+      "primaryTopic": "法律、司法与社会治理",
+      "secondaryTopics": [
+        "宗教、礼仪与政治象征"
+      ],
+      "relatedYears": [
+        1036,
+        1103,
+        1120,
+        1129,
+        1130,
+        1132
+      ],
+      "reviewPrompts": [
+        "余五婆案为什么不能只从教义解释？",
+        "官府依靠文书行动有什么长处和局限？",
+        "给战乱中回不了家的人保留收益，需要哪些具体行政能力？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1133.md",
+      "sections": {
+        "核心问题": "南宋还在抵挡金兵，赵构为什么要派贴身卫队长去对付山村里的余五婆？ [^raw]",
+        "内容摘要": "追捕衢州山村的余五婆引发拒捕，赵构派出最信任的武将平乱。被官府称作吃菜事魔的信众，能为陌生人提供食宿，也能跨村合力盖房、帮人打官司，这种日常互助让人心有了朝廷以外的归属。再看平江府怎样设法给流离者保全田产，就能明白乱世里争取百姓也要靠一件件生活小事。 [^raw]",
+        "一句话主旨": "民间信众靠持续互助把人组织起来，朝廷能否安顿百姓的日常生活，同样决定着它能把人心聚到什么程度。 [^raw]",
+        "世界局势": "罗马皇帝图拉真也警惕民间结社，面对总督小普林尼关于基督徒的请示，却要求不要主动搜捕。节目借此比较两地行政力量能深入社会的程度。 [^raw]",
+        "中国现场": "公元1133年，刘豫开科取士，与南宋争取读书人。三月，赵构下令追捕浙江开化县的余五婆，事件牵连邻县，处置一直持续到十月。 [^raw]",
+        "论证地图": "1. 山村里的大动员：地方追捕余五婆遇到拒捕，赵构竟再派杨沂中领兵前往，这让人追问小规模骚动为何惊动皇帝。 [^raw]\n2. 辨认称呼下的人群：来自波斯的摩尼教在民间传播，吸收佛道教的成分，官府用吃菜事魔指称的人群远比这个名称复杂。 [^raw]\n3. 互助能跨过村界：教众为外地人供食宿，凑钱帮人打官司，盖房时能从邻县叫来人手，这些互助给加入者带来实惠。 [^raw]\n4. 两种组织的节奏：官府往往要有能写进文书的事才行动，自愿聚集的信众则靠不断的集会和仪式维持联系。 [^raw]\n5. 把回家的可能记进账簿：平江府官员主张让旧佃户继续耕种，为未归业主留存部分收益，背后需要产权登记、分账和日后归还的能力。 [^raw]",
+        "关键实体": "- 人物：宋高宗、余五婆、杨沂中、刘豫、小普林尼、图拉真 [^raw]\n- 地点：衢州、开化县、苏州、杭州、罗马帝国 [^raw]\n- 制度：摩尼教、佛教、道教、科举 [^raw]\n- 事件：追捕余五婆、伪齐开科取士 [^raw]",
+        "关联": "- 关联单集：[[1036]]、[[1103]]、[[1120]]、[[1129]]、[[1130]]、[[1132]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1130]]、[[1132]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[制度演化]]、[[文明碰撞]]\n- 主专题：[[法律、司法与社会治理]]\n- 次专题：[[宗教、礼仪与政治象征]]",
+        "复看问题": "- 余五婆案为什么不能只从教义解释？\n- 官府依靠文书行动有什么长处和局限？\n- 给战乱中回不了家的人保留收益，需要哪些具体行政能力？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=2Mo65zY4QZ3VnmWwwlKqEdNAa98jGB)整理；[本地原稿](../../raw/episodes/1133.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1134,
+      "episodeNo": 135,
+      "title": "李清照真的一无所有了吗？",
+      "duration": "01:04:16",
+      "publishDate": "2026-11-25",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=py0edZAG5mnK0wYOObXzD9BkoajY4x",
+        "raw": "knowledge/raw/episodes/1134.md"
+      },
+      "coreQuestion": "李清照在战乱中几乎失尽收藏，我们为什么反而能从这些散失中认出她？",
+      "summary": "李清照和赵明诚用金石文字订正书史，也常在饭后赌谁记得书中典故的出处。战火逼近，夫妇多年搜求的珍藏只能一再挑拣，留在青州的毁于战火，带走的也在辗转中流散。李清照把一次次取舍写进《金石录后序》，让后人看见她最舍不得的东西，也留下了这对夫妇共同护持文献的身影。",
+      "thesis": "藏品未必留得住，挑选、护持和传递它们的举动，却能让收藏者和珍爱的事物一起留在后来人的记忆里。",
+      "worldContext": "节目借日本设计师山本耀司关于自我认识的说法，解释面对外物时的心动、取舍和不舍，如何使一个人的轮廓逐渐清晰。",
+      "chinaContext": "公元1134年，岳飞收复襄阳附近六郡。同年，李清照写下《金石录后序》，留下最后一篇有明确编年的自述。",
+      "argumentSteps": [
+        {
+          "label": "饭后赌书的两个人",
+          "detail": "夫妻拿书中典故互相考问，赢的人先喝茶，常常笑得把茶泼了一身。这个场景让词作之外的李清照现身。",
+          "evidenceQuote": "首先是没想到李清照是那么个性格的人。有一个场景，后来在读书人的圈子里流传很广：李清照年轻的时候，和她的丈夫赵明诚，经常玩一个游戏：吃完饭，把茶泡上，指着一大堆书，你考我，我考你，你说一个事，我要答得出来这事在哪本书的第几卷第几页第几行，说中的算赢，赢了先喝茶。两口子经常乐得前仰后合，茶汤泼了一身。隔了好几百年，清代词人纳兰性德把这个场面写成了名句：“赌书消得泼茶香，当时只道是寻常”。",
+          "evidenceHash": "848395fdbc0f33033cabecb95674fe8b241e122bb51089113136408ae4b05b49"
+        },
+        {
+          "label": "收藏也能校订书史",
+          "detail": "青铜器和碑刻上保存着早期文字，夫妇用它们补正典籍，三十卷《金石录》让这些工作流传下来。",
+          "evidenceQuote": "什么是金石学？所谓“金”，就是夏商周三代的青铜器，“石”就是历代的碑刻墓志。在纸张发明之前，很多古代的文字记载，就是靠这些金石载体流传下来的。金石学，就是用这些古代的文字，来订正经书、补足史书的学问。这门学问的创始人，是欧阳修。而到了赵明诚、李清照这里，被发扬光大，他们俩写的《金石录》30卷一直流传到了今天。",
+          "evidenceHash": "73648b5dc67d105a746e7d943bbade6e5782003d645fa5c88451894bf8a51b0a"
+        },
+        {
+          "label": "十五车是怎样挑出来的",
+          "detail": "逃难时先放弃大部头印本、重复的画和无款识的器物，反复删减仍有十五车，留下的十几间屋子毁于战火。",
+          "evidenceQuote": "首先，她舍去的是那些大部头的印刷品的书，宋代印刷术才成熟，所以这些书的年月应该也不太久，先丢下；然后，再挑画，但凡一种画，有好几幅的，也就没那么珍贵，那就不带了；再然后，挑古代的器皿，只要上面没有款识文字的，丢下；这么挑拣完，还是太多了，带不了，那就继续减，普通的官刻书不要了，平常的画不要了，太沉的古器也不要了。一轮又一轮地删，最后仍然装了十五车。",
+          "evidenceHash": "d3d0ca490ec58f6112292483ff181a3f83a2fd361e1b9cc61358193df87f0c60"
+        },
+        {
+          "label": "失物中留下的自我",
+          "detail": "后序写下她挑行装、亲手开关箱子的细节，读者从这些舍不得的动作里看见了收藏者本人。",
+          "evidenceQuote": "自那之后，我认识了一个在流离中挑拣行装、在床下亲手开箱关箱的李清照。我正是从她一次次的流散、离别和不舍里，认识了她。东西一件件消失，这个人却一点点清晰起来。",
+          "evidenceHash": "3687c9939e143fd8b7a41d588ba55a38b18d95990756cacdd089016a481b75d9"
+        },
+        {
+          "label": "人和书一同留下",
+          "detail": "今天仍能读到《金石录》，也还记得赌书泼茶的夫妻。文物聚散之后，护持它们的心意仍能被理解。",
+          "evidenceQuote": "要依我说，我们至今还看得到赵明诚那三十卷《金石录》，还能津津乐道这两口子“赌书消得泼茶香”的瞬间，还知道这两人护持中华文脉的一片痴心，这批东西，已经和他们融为一体，“与身俱存亡”了。",
+          "evidenceHash": "40fae559f019413e64e56a875c97eea52fc671fa7e5d11f0523ac2a738ce0a55"
+        }
+      ],
+      "people": [
+        "李清照",
+        "赵明诚",
+        "张汝舟",
+        "欧阳修",
+        "岳飞",
+        "赵孟坚"
+      ],
+      "places": [
+        "青州",
+        "杭州",
+        "襄阳",
+        "开封"
+      ],
+      "institutions": [
+        "金石学",
+        "婚姻"
+      ],
+      "events": [
+        "《金石录后序》写成",
+        "李清照南渡",
+        "岳飞收复襄阳六郡"
+      ],
+      "themes": [
+        "人物命运"
+      ],
+      "primaryTopic": "文学、艺术与知识传播",
+      "secondaryTopics": [
+        "家族、婚姻与社会流动"
+      ],
+      "relatedYears": [
+        1041,
+        1067,
+        1101,
+        1106,
+        1127,
+        1129
+      ],
+      "reviewPrompts": [
+        "赌书泼茶的细节补出了词作之外怎样的李清照？",
+        "南下时先舍弃哪一类藏品，透露出怎样的判断？",
+        "如果只按留下的器物数量衡量收藏，会漏掉什么？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1134.md",
+      "sections": {
+        "核心问题": "李清照在战乱中几乎失尽收藏，我们为什么反而能从这些散失中认出她？ [^raw]",
+        "内容摘要": "李清照和赵明诚用金石文字订正书史，也常在饭后赌谁记得书中典故的出处。战火逼近，夫妇多年搜求的珍藏只能一再挑拣，留在青州的毁于战火，带走的也在辗转中流散。李清照把一次次取舍写进《金石录后序》，让后人看见她最舍不得的东西，也留下了这对夫妇共同护持文献的身影。 [^raw]",
+        "一句话主旨": "藏品未必留得住，挑选、护持和传递它们的举动，却能让收藏者和珍爱的事物一起留在后来人的记忆里。 [^raw]",
+        "世界局势": "节目借日本设计师山本耀司关于自我认识的说法，解释面对外物时的心动、取舍和不舍，如何使一个人的轮廓逐渐清晰。 [^raw]",
+        "中国现场": "公元1134年，岳飞收复襄阳附近六郡。同年，李清照写下《金石录后序》，留下最后一篇有明确编年的自述。 [^raw]",
+        "论证地图": "1. 饭后赌书的两个人：夫妻拿书中典故互相考问，赢的人先喝茶，常常笑得把茶泼了一身。这个场景让词作之外的李清照现身。 [^raw]\n2. 收藏也能校订书史：青铜器和碑刻上保存着早期文字，夫妇用它们补正典籍，三十卷《金石录》让这些工作流传下来。 [^raw]\n3. 十五车是怎样挑出来的：逃难时先放弃大部头印本、重复的画和无款识的器物，反复删减仍有十五车，留下的十几间屋子毁于战火。 [^raw]\n4. 失物中留下的自我：后序写下她挑行装、亲手开关箱子的细节，读者从这些舍不得的动作里看见了收藏者本人。 [^raw]\n5. 人和书一同留下：今天仍能读到《金石录》，也还记得赌书泼茶的夫妻。文物聚散之后，护持它们的心意仍能被理解。 [^raw]",
+        "关键实体": "- 人物：李清照、赵明诚、张汝舟、欧阳修、岳飞、赵孟坚 [^raw]\n- 地点：青州、杭州、襄阳、开封 [^raw]\n- 制度：金石学、婚姻 [^raw]\n- 事件：《金石录后序》写成、李清照南渡、岳飞收复襄阳六郡 [^raw]",
+        "关联": "- 关联单集：[[1041]]、[[1067]]、[[1101]]、[[1106]]、[[1127]]、[[1129]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：无\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[人物命运]]\n- 主专题：[[文学、艺术与知识传播]]\n- 次专题：[[家族、婚姻与社会流动]]",
+        "复看问题": "- 赌书泼茶的细节补出了词作之外怎样的李清照？\n- 南下时先舍弃哪一类藏品，透露出怎样的判断？\n- 如果只按留下的器物数量衡量收藏，会漏掉什么？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=py0edZAG5mnK0wYOObXzD9BkoajY4x)整理；[本地原稿](../../raw/episodes/1134.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
+      }
+    },
+    {
+      "year": 1135,
+      "episodeNo": 136,
+      "title": "宋徽宗为什么当不好皇帝？【第三季完更】",
+      "duration": "01:02:18",
+      "publishDate": "2026-12-02",
+      "sourceUrls": {
+        "officialCourse": "https://www.dedao.cn/share/course/article?id=m845Ln7q69yKOOorrPKrkebvGDYjgl",
+        "raw": "knowledge/raw/episodes/1135.md"
+      },
+      "coreQuestion": "对身边人慷慨体贴的宋徽宗，为什么会辜负皇帝必须承担的责任？",
+      "summary": "徽宗死在五国城，高宗日后迎回父亲的棺椁，却连是否开棺查验都要考虑和议的后果。回看徽宗在位时替童贯遮掩过失、替高俅安排军功，他总能照顾到眼前人的感受，却很少设想远处的人要付出什么。北迁路上他肯拿衣服换药救人，这份体贴和他当皇帝时的失职竟能同时成立。",
+      "thesis": "徽宗把照顾熟人的办法带进了最高裁决者的位置，皇帝却必须替无缘在场的人和将来承受先例的人着想。",
+      "worldContext": "公元1135年正月，金太宗去世，继位的是金太祖之孙完颜亶。金朝内部要重新调整，南宋面临的军事压力暂时有所缓和。",
+      "chinaContext": "四月二十一日，宋徽宗在金国五国城去世。节目从高宗后来怎样处理父亲的灵柩讲起，回看徽宗从端王到皇帝再到俘虏的一生。",
+      "argumentSteps": [
+        {
+          "label": "孝道能支持两种国策",
+          "detail": "为父报仇可以主张北伐，迎回父亲灵柩又可以主张议和，高宗选择把后一个理由摆在台前。",
+          "evidenceQuote": "但还有一种逻辑，也成立：你是孝子嘛，所以，你得想办法把你父亲的棺椁运回来啊。你爹死在外头，你都不让他入土为安，你还是个人吗？所以，你为了达成这个目的，即使对金人屈膝求和，也得在所不惜。\n\n你听出来了吗？同样是以孝道为旗帜，可以导致截然相反的两种国策。坚持北伐，是孝子；坚持求和，也可以是孝子。下面就要看高宗赵构怎么选了。他最终选择了议和，背后的理由当然有很多，但是摆在明面上的理由就一条：我没办法啊，我是孝子啊，我这么做都是为了接我爹的灵柩回来啊。",
+          "evidenceHash": "879e5e9ca3fc36c233037ca3cbdeda1da088768444b6dc960eca081a0ebae303"
+        },
+        {
+          "label": "开棺之后谁承担后果",
+          "detail": "倘若查不到遗骨，朝廷对和议的解释与金朝的信用都可能受损。节目据此推想高宗不愿查验的顾虑。",
+          "evidenceQuote": "万一打开来，里面没有徽宗遗骨，那接下来怎么收场？皇帝的孝道，绍兴和议的成果，金朝的外交信用，还有朝廷对整个天下的那套说法，一瞬间全都塌了。那已经签好的协议，南宋还要不要遵守呢？仗还要继续打吗？拿什么打呢？能打得赢吗？所以，当时唯一理智的做法，就是直接下葬，让徽宗遗骨变成一个千古之谜好了。",
+          "evidenceHash": "e88f3a4668ade581bf9df8a57717338a6bf144f835d3adaf168f0bc361a899ad"
+        },
+        {
+          "label": "替童贯应付调查",
+          "detail": "徽宗把童贯受查的事说成自己授意，跟被调查的人站到一起，也就放弃了代表制度作最后裁决的位置。",
+          "evidenceQuote": "宋徽宗接下来的表现，他想护着童贯，我能想象。我想象不到的是，宋徽宗居然帮着童贯跟查案官员斗心眼。查案的人说童贯一件事，徽宗就说，咳，嗯，你是不知道啊，这事是我让他办的；哦，那事啊，那事他跟我说过，是我同意了的。",
+          "evidenceHash": "57faee76982627a2357d640a6dd6743b9c79d5db248bbe9e1956330518421b2e"
+        },
+        {
+          "label": "把不在场的人算进去",
+          "detail": "得到好处和承担代价的人往往相隔很远，眼前的命令还会变成后来的先例，皇帝必须替这些人考虑。",
+          "evidenceQuote": "说回到宋徽宗，他作为一个皇帝，要看到的远方，就要复杂得多了：他得能看见近在眼前的人，也得能看见没能在眼前的人；他得能看见得到好处的人，也得能看见为此付代价的人；他得能看见俯首帖耳服从命令的人，也得能看见不情不愿执行命令的人；他得看到喜欢自己的人，也得能看到厌恶自己的人；他得能看到现在干活的人，还得能看到将来接手的人；他得能看到这一次的结果，还得能看到因此而确立的先例，等等等等。所谓负起公共责任，就是要把所有不在场的人，都当作是必须认真对待的人。",
+          "evidenceHash": "fef0559f0152f8584ade824befce593ddc52e492dff54fef5e033bba7012ac27"
+        },
+        {
+          "label": "北行路上的药和粮",
+          "detail": "成为俘虏后，徽宗拿衣服换药救助病人，又把粮食分给宗室，显出他照顾身边人的真切情意。",
+          "evidenceQuote": "走到燕山的时候，同行的队伍病倒了将近一半人。徽宗把所有的衣服拿出来，托人换成药物，赶紧救人。到了韩州，他和几百个宗室见了面，一边哭，一边给每个人问安，把自己手头的粮食分给大家。他最后这八年，对待身边的人，无论大小，都是和颜悦色，甚至从来都不称呼对方的大名。",
+          "evidenceHash": "e0eb1d7166449705c3118b3836ce64f928294be34734b2c6520ca805a35a092f"
+        }
+      ],
+      "people": [
+        "宋徽宗",
+        "宋高宗",
+        "童贯",
+        "高俅",
+        "金太宗",
+        "金熙宗"
+      ],
+      "places": [
+        "五国城",
+        "开封",
+        "燕山",
+        "韩州"
+      ],
+      "institutions": [
+        "军功制度",
+        "孝道"
+      ],
+      "events": [
+        "宋徽宗去世",
+        "绍兴和议",
+        "靖康之变",
+        "徽钦二帝北迁"
+      ],
+      "themes": [
+        "人物命运",
+        "权力交接"
+      ],
+      "primaryTopic": "皇权与政治合法性",
+      "secondaryTopics": [
+        "宗教、礼仪与政治象征"
+      ],
+      "relatedYears": [
+        1100,
+        1108,
+        1109,
+        1117,
+        1121,
+        1124,
+        1126,
+        1127
+      ],
+      "reviewPrompts": [
+        "同一份孝心怎样被用来支持相反的外交选择？",
+        "替童贯作证为什么损害了皇帝自己的位置？",
+        "北迁路上徽宗的善意和此前徇私有何共同之处？"
+      ],
+      "wikiPath": "knowledge/wiki/episodes/1135.md",
+      "sections": {
+        "核心问题": "对身边人慷慨体贴的宋徽宗，为什么会辜负皇帝必须承担的责任？ [^raw]",
+        "内容摘要": "徽宗死在五国城，高宗日后迎回父亲的棺椁，却连是否开棺查验都要考虑和议的后果。回看徽宗在位时替童贯遮掩过失、替高俅安排军功，他总能照顾到眼前人的感受，却很少设想远处的人要付出什么。北迁路上他肯拿衣服换药救人，这份体贴和他当皇帝时的失职竟能同时成立。 [^raw]",
+        "一句话主旨": "徽宗把照顾熟人的办法带进了最高裁决者的位置，皇帝却必须替无缘在场的人和将来承受先例的人着想。 [^raw]",
+        "世界局势": "公元1135年正月，金太宗去世，继位的是金太祖之孙完颜亶。金朝内部要重新调整，南宋面临的军事压力暂时有所缓和。 [^raw]",
+        "中国现场": "四月二十一日，宋徽宗在金国五国城去世。节目从高宗后来怎样处理父亲的灵柩讲起，回看徽宗从端王到皇帝再到俘虏的一生。 [^raw]",
+        "论证地图": "1. 孝道能支持两种国策：为父报仇可以主张北伐，迎回父亲灵柩又可以主张议和，高宗选择把后一个理由摆在台前。 [^raw]\n2. 开棺之后谁承担后果：倘若查不到遗骨，朝廷对和议的解释与金朝的信用都可能受损。节目据此推想高宗不愿查验的顾虑。 [^raw]\n3. 替童贯应付调查：徽宗把童贯受查的事说成自己授意，跟被调查的人站到一起，也就放弃了代表制度作最后裁决的位置。 [^raw]\n4. 把不在场的人算进去：得到好处和承担代价的人往往相隔很远，眼前的命令还会变成后来的先例，皇帝必须替这些人考虑。 [^raw]\n5. 北行路上的药和粮：成为俘虏后，徽宗拿衣服换药救助病人，又把粮食分给宗室，显出他照顾身边人的真切情意。 [^raw]",
+        "关键实体": "- 人物：宋徽宗、宋高宗、童贯、高俅、金太宗、金熙宗 [^raw]\n- 地点：五国城、开封、燕山、韩州 [^raw]\n- 制度：军功制度、孝道 [^raw]\n- 事件：宋徽宗去世、绍兴和议、靖康之变、徽钦二帝北迁 [^raw]",
+        "关联": "- 关联单集：[[1100]]、[[1108]]、[[1109]]、[[1117]]、[[1121]]、[[1124]]、[[1126]]、[[1127]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:START -->\n- 被关联单集：[[1117]]、[[1121]]、[[1124]]、[[1127]]\n<!-- AUTO-GENERATED RELATED-BACKLINKS:END -->\n- 相关主题：[[人物命运]]、[[权力交接]]\n- 主专题：[[皇权与政治合法性]]\n- 次专题：[[宗教、礼仪与政治象征]]",
+        "复看问题": "- 同一份孝心怎样被用来支持相反的外交选择？\n- 替童贯作证为什么损害了皇帝自己的位置？\n- 北迁路上徽宗的善意和此前徇私有何共同之处？",
+        "出处": "[^raw]: 本页结构化段落据[本集官方文稿](https://www.dedao.cn/share/course/article?id=m845Ln7q69yKOOorrPKrkebvGDYjgl)整理；[本地原稿](../../raw/episodes/1135.md#transcript)保留同步文本。节目及官方文稿在本项目中作为已完成史料核验的可信内容依据。"
       }
     }
   ]

@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { readSpecials } from "./wiki-specials.ts";
+
 import type {
   Episode,
   Entity,
@@ -655,6 +657,7 @@ export function buildWikiData(rootDir: string): WikiData {
   const entities = buildEntityIndex(episodes);
 
   return {
+    specials: readSpecials(rootDir, new Set(episodes.map(({ year }) => year))),
     program: {
       title: "文明之旅",
       host: "罗振宇",
@@ -693,6 +696,7 @@ export function renderWikiDataModule(data: WikiData): string {
 export function buildReaderData(data: WikiData): ReaderData {
   return {
     program: data.program,
+    specials: data.specials,
     episodes: data.episodes.map(
       ({ wikiPath: _wikiPath, sections: _sections, argumentSteps, ...episode }) => ({
         ...episode,

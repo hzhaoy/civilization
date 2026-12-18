@@ -36,6 +36,7 @@ export function renderWikiIndex(
   themeSummaries: ThemeSummaries,
   topics: readonly TopicDefinition[] = [],
   entities: readonly EntityDefinition[] = [],
+  specials: readonly { slug: string; title: string }[] = [],
 ): string {
   const firstEpisode = episodes[0];
   const lastEpisode = episodes.at(-1);
@@ -68,7 +69,7 @@ export function renderWikiIndex(
 - [[syntheses/index]]：由用户问题触发、通过长期复用价值门槛的专题综合。
 - [[compounding-ledger]]：逐集记录主题、专题和核心实体的复利覆盖范围。
 
-## Episodes
+${specials.length ? `## 节目导览（不占纪年集数）\n\n${specials.map(({slug, title}) => `- [[specials/${slug}|${title}]]`).join("\n")}\n\n` : ""}## Episodes
 
 ${episodeLinks}
 
