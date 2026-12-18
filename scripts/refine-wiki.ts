@@ -141,6 +141,7 @@ stagedOutputs.set(
     defaultThemeSummaries,
     topicDefinitions,
     entityDefinitions,
+    wikiData.specials,
   ),
 );
 stagedOutputs.set(

@@ -284,10 +284,9 @@ describe("buildWikiData", () => {
     const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), "civilization-wiki-data-"));
 
     try {
-      fs.mkdirSync(path.join(fixtureRoot, "knowledge"), { recursive: true });
-      fs.cpSync(path.join(rootDir, "knowledge/wiki"), path.join(fixtureRoot, "knowledge/wiki"), {
-        recursive: true,
-      });
+      for (const directory of ["knowledge/wiki", "knowledge/raw/specials"]) {
+        fs.cpSync(path.join(rootDir, directory), path.join(fixtureRoot, directory), { recursive: true });
+      }
 
       const episodePath = path.join(fixtureRoot, "knowledge/wiki/episodes/1000.md");
       const markdown = fs.readFileSync(episodePath, "utf8");
@@ -308,10 +307,9 @@ describe("buildWikiData", () => {
     const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), "civilization-wiki-data-"));
 
     try {
-      fs.mkdirSync(path.join(fixtureRoot, "knowledge"), { recursive: true });
-      fs.cpSync(path.join(rootDir, "knowledge/wiki"), path.join(fixtureRoot, "knowledge/wiki"), {
-        recursive: true,
-      });
+      for (const directory of ["knowledge/wiki", "knowledge/raw/specials"]) {
+        fs.cpSync(path.join(rootDir, directory), path.join(fixtureRoot, directory), { recursive: true });
+      }
 
       const originalPath = path.join(fixtureRoot, "knowledge/wiki/episodes/1000.md");
       const duplicatePath = path.join(fixtureRoot, "knowledge/wiki/episodes/duplicate-1000.md");

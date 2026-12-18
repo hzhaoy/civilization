@@ -392,6 +392,23 @@ function renderHeroBrowser(): void {
   });
 }
 
+function renderSpecials() {
+  const target = document.getElementById("program-specials");
+  if (!target) return;
+  target.innerHTML = readerData.specials.map((entry) => `
+    <details id="special-${entry.slug}">
+      <summary>${escapeHtml(entry.title)} <small>${entry.duration}</small></summary>
+      <h3>${escapeHtml(entry.coreQuestion)}</h3>
+      <p>${escapeHtml(entry.summary)}</p>
+      <ol>${entry.argumentSteps.map(({ label, detail }) =>
+        `<li><strong>${escapeHtml(label)}</strong>　${escapeHtml(detail)}</li>`).join("")}</ol>
+      <div class="special-links">
+        <a href="${escapeHtml(entry.sourceUrl)}" target="_blank" rel="noopener noreferrer">得到原文 ↗</a>
+        ${entry.relatedYears.map((year) => `<a href="?year=${year}#reader" title="${escapeHtml(getEpisode(year).title)}">${year} 年</a>`).join("")}
+      </div>
+    </details>`).join("");
+}
+
 function renderProgramHero() {
   const latest = episodes.at(-1);
   if (!latest) return;
@@ -1254,6 +1271,7 @@ function bindEntityDrawer(): void {
 bindInlineEntitySearch();
 bindEntityDrawer();
 bindEpisodeFilters();
+renderSpecials();
 renderProgramHero();
 initializeLazyRelationGraph();
 renderThemeMap();

@@ -194,7 +194,7 @@ export function parseOfficialRawEpisode(markdown: string): OfficialRawEpisode {
   };
 }
 
-function readStringField(markdown: string, field: string): string {
+export function readStringField(markdown: string, field: string): string {
   const rawValue = markdown.match(new RegExp(`^${field}:\\s*(.+)$`, "m"))?.[1]?.trim();
   if (!rawValue) throw new Error(`raw episode is missing ${field}`);
   try {

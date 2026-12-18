@@ -103,7 +103,20 @@ export interface GraphData {
   readonly adjacency: Readonly<Record<string, readonly string[]>>;
 }
 
+export interface ProgramSpecial {
+  readonly slug: string;
+  readonly title: string;
+  readonly sourceUrl: string;
+  readonly duration: string;
+  readonly publishDate: string;
+  readonly coreQuestion: string;
+  readonly summary: string;
+  readonly argumentSteps: ReaderEpisode["argumentSteps"];
+  readonly relatedYears: readonly number[];
+}
+
 export interface WikiData {
+  readonly specials: readonly ProgramSpecial[];
   readonly program: {
     readonly title: string;
     readonly host: string;
@@ -125,6 +138,7 @@ export interface WikiData {
 }
 
 export interface ReaderData {
+  readonly specials: readonly ProgramSpecial[];
   readonly program: WikiData["program"];
   readonly episodes: readonly ReaderEpisode[];
   readonly themes: readonly Theme[];

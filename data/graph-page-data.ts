@@ -1291,6 +1291,215 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "episode:1117",
+        "type": "episode",
+        "label": "1117",
+        "subtitle": "宋徽宗为什么崇信道教？",
+        "year": 1117,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1117
+        ]
+      },
+      {
+        "id": "episode:1118",
+        "type": "episode",
+        "label": "1118",
+        "subtitle": "宋徽宗“联金灭辽”有错吗？",
+        "year": 1118,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1118
+        ]
+      },
+      {
+        "id": "episode:1119",
+        "type": "episode",
+        "label": "1119",
+        "subtitle": "宋徽宗为何如此爱“虚名”？",
+        "year": 1119,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1119
+        ]
+      },
+      {
+        "id": "episode:1120",
+        "type": "episode",
+        "label": "1120",
+        "subtitle": "大宋繁华的背面是什么？",
+        "year": 1120,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1120
+        ]
+      },
+      {
+        "id": "episode:1121",
+        "type": "episode",
+        "label": "1121",
+        "subtitle": "花石纲为什么停不下来？",
+        "year": 1121,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1121
+        ]
+      },
+      {
+        "id": "episode:1122",
+        "type": "episode",
+        "label": "1122",
+        "subtitle": "为什么大宋收复不了燕京？",
+        "year": 1122,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1122
+        ]
+      },
+      {
+        "id": "episode:1123",
+        "type": "episode",
+        "label": "1123",
+        "subtitle": "耶律大石如何复活大辽？",
+        "year": 1123,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1123
+        ]
+      },
+      {
+        "id": "episode:1124",
+        "type": "episode",
+        "label": "1124",
+        "subtitle": "宋徽宗为何重用蔡京？",
+        "year": 1124,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1124
+        ]
+      },
+      {
+        "id": "episode:1125",
+        "type": "episode",
+        "label": "1125",
+        "subtitle": "和平为什么会死？",
+        "year": 1125,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1125
+        ]
+      },
+      {
+        "id": "episode:1126",
+        "type": "episode",
+        "label": "1126",
+        "subtitle": "皇帝为什么不负责？",
+        "year": 1126,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1126
+        ]
+      },
+      {
+        "id": "episode:1127",
+        "type": "episode",
+        "label": "1127",
+        "subtitle": "靖康之耻究竟耻在哪里？",
+        "year": 1127,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1127
+        ]
+      },
+      {
+        "id": "episode:1128",
+        "type": "episode",
+        "label": "1128",
+        "subtitle": "赵构为什么不回开封？",
+        "year": 1128,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1128
+        ]
+      },
+      {
+        "id": "episode:1129",
+        "type": "episode",
+        "label": "1129",
+        "subtitle": "大宋为什么没散架？",
+        "year": 1129,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1129
+        ]
+      },
+      {
+        "id": "episode:1130",
+        "type": "episode",
+        "label": "1130",
+        "subtitle": "金朝为什么扶植刘豫当傀儡？",
+        "year": 1130,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1130
+        ]
+      },
+      {
+        "id": "episode:1131",
+        "type": "episode",
+        "label": "1131",
+        "subtitle": "孟太后为什么能拯救宋朝？",
+        "year": 1131,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1131
+        ]
+      },
+      {
+        "id": "episode:1132",
+        "type": "episode",
+        "label": "1132",
+        "subtitle": "南宋如何变“盗”为兵？",
+        "year": 1132,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
+        ]
+      },
+      {
+        "id": "episode:1133",
+        "type": "episode",
+        "label": "1133",
+        "subtitle": "谁在和朝廷争夺百姓？",
+        "year": 1133,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1133
+        ]
+      },
+      {
+        "id": "episode:1134",
+        "type": "episode",
+        "label": "1134",
+        "subtitle": "李清照真的一无所有了吗？",
+        "year": 1134,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1134
+        ]
+      },
+      {
+        "id": "episode:1135",
+        "type": "episode",
+        "label": "1135",
+        "subtitle": "宋徽宗为什么当不好皇帝？【第三季完更】",
+        "year": 1135,
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1135
+        ]
+      },
+      {
         "id": "event:1054年东西教会大分裂",
         "type": "event",
         "label": "1054年东西教会大分裂",
@@ -1438,6 +1647,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1084
+        ]
+      },
+      {
+        "id": "event:《金石录后序》写成",
+        "type": "event",
+        "label": "《金石录后序》写成",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1134
         ]
       },
       {
@@ -1641,6 +1860,26 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1098
+        ]
+      },
+      {
+        "id": "event:伪齐建立",
+        "type": "event",
+        "label": "伪齐建立",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1130
+        ]
+      },
+      {
+        "id": "event:伪齐开科取士",
+        "type": "event",
+        "label": "伪齐开科取士",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1133
         ]
       },
       {
@@ -1894,6 +2133,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:刘光世军查账",
+        "type": "event",
+        "label": "刘光世军查账",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
+        ]
+      },
+      {
         "id": "event:刘太后临朝称制",
         "type": "event",
         "label": "刘太后临朝称制",
@@ -2104,6 +2353,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:卡特万之战",
+        "type": "event",
+        "label": "卡特万之战",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1123
+        ]
+      },
+      {
         "id": "event:卡诺莎事件",
         "type": "event",
         "label": "卡诺莎事件",
@@ -2212,6 +2471,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1077
+        ]
+      },
+      {
+        "id": "event:和尚原之战",
+        "type": "event",
+        "label": "和尚原之战",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1131
         ]
       },
       {
@@ -2615,6 +2884,17 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:宋军攻燕京",
+        "type": "event",
+        "label": "宋军攻燕京",
+        "subtitle": "事件",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1118,
+          1122
+        ]
+      },
+      {
         "id": "event:宋初科举改革",
         "type": "event",
         "label": "宋初科举改革",
@@ -2663,6 +2943,26 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1099
+        ]
+      },
+      {
+        "id": "event:宋徽宗去世",
+        "type": "event",
+        "label": "宋徽宗去世",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1135
+        ]
+      },
+      {
+        "id": "event:宋徽宗禅位",
+        "type": "event",
+        "label": "宋徽宗禅位",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1126
         ]
       },
       {
@@ -2800,10 +3100,22 @@ export const graphPageData = {
         "type": "event",
         "label": "宋金联合攻辽",
         "subtitle": "事件",
-        "weight": 2,
+        "weight": 3,
         "linkedEpisodeYears": [
           1108,
-          1109
+          1109,
+          1118
+        ]
+      },
+      {
+        "id": "event:宋高宗南渡",
+        "type": "event",
+        "label": "宋高宗南渡",
+        "subtitle": "事件",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1128,
+          1129
         ]
       },
       {
@@ -2827,6 +3139,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:宗泽请还都",
+        "type": "event",
+        "label": "宗泽请还都",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1128
+        ]
+      },
+      {
         "id": "event:官府经营城市商业",
         "type": "event",
         "label": "官府经营城市商业",
@@ -2845,6 +3167,16 @@ export const graphPageData = {
         "linkedEpisodeYears": [
           1040,
           1042
+        ]
+      },
+      {
+        "id": "event:定州升中山府",
+        "type": "event",
+        "label": "定州升中山府",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1119
         ]
       },
       {
@@ -2915,6 +3247,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1111
+        ]
+      },
+      {
+        "id": "event:岳飞收复襄阳六郡",
+        "type": "event",
+        "label": "岳飞收复襄阳六郡",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1134
         ]
       },
       {
@@ -3098,6 +3440,17 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:开封保卫战",
+        "type": "event",
+        "label": "开封保卫战",
+        "subtitle": "事件",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1126,
+          1127
+        ]
+      },
+      {
         "id": "event:张尧佐授官争议",
         "type": "event",
         "label": "张尧佐授官争议",
@@ -3118,6 +3471,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:张觉事件",
+        "type": "event",
+        "label": "张觉事件",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1125
+        ]
+      },
+      {
         "id": "event:张骞出使西域",
         "type": "event",
         "label": "张骞出使西域",
@@ -3135,6 +3498,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1109
+        ]
+      },
+      {
+        "id": "event:徽宗受封教主道君皇帝",
+        "type": "event",
+        "label": "徽宗受封教主道君皇帝",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1117
         ]
       },
       {
@@ -3165,6 +3538,27 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1106
+        ]
+      },
+      {
+        "id": "event:徽钦二帝北迁",
+        "type": "event",
+        "label": "徽钦二帝北迁",
+        "subtitle": "事件",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1127,
+          1135
+        ]
+      },
+      {
+        "id": "event:恢复花石纲",
+        "type": "event",
+        "label": "恢复花石纲",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1121
         ]
       },
       {
@@ -3206,6 +3600,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1086
+        ]
+      },
+      {
+        "id": "event:收复燕京",
+        "type": "event",
+        "label": "收复燕京",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1119
         ]
       },
       {
@@ -3293,9 +3697,11 @@ export const graphPageData = {
         "type": "event",
         "label": "方腊起义",
         "subtitle": "事件",
-        "weight": 1,
+        "weight": 3,
         "linkedEpisodeYears": [
-          1103
+          1103,
+          1120,
+          1121
         ]
       },
       {
@@ -3490,6 +3896,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:李清照南渡",
+        "type": "event",
+        "label": "李清照南渡",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1134
+        ]
+      },
+      {
         "id": "event:李迪落韵争议",
         "type": "event",
         "label": "李迪落韵争议",
@@ -3530,6 +3946,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:杭州失陷",
+        "type": "event",
+        "label": "杭州失陷",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1120
+        ]
+      },
+      {
         "id": "event:杯酒释兵权",
         "type": "event",
         "label": "杯酒释兵权",
@@ -3537,6 +3963,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1046
+        ]
+      },
+      {
+        "id": "event:林灵素讲经",
+        "type": "event",
+        "label": "林灵素讲经",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1117
         ]
       },
       {
@@ -3793,6 +4229,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:澶渊之盟",
+        "type": "event",
+        "label": "澶渊之盟",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1125
+        ]
+      },
+      {
         "id": "event:澶渊之盟后宋辽并立",
         "type": "event",
         "label": "澶渊之盟后宋辽并立",
@@ -3969,10 +4415,11 @@ export const graphPageData = {
         "type": "event",
         "label": "王安石变法",
         "subtitle": "事件",
-        "weight": 2,
+        "weight": 3,
         "linkedEpisodeYears": [
           1076,
-          1093
+          1093,
+          1124
         ]
       },
       {
@@ -4256,6 +4703,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:绍兴和议",
+        "type": "event",
+        "label": "绍兴和议",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1135
+        ]
+      },
+      {
         "id": "event:绍圣改元元符",
         "type": "event",
         "label": "绍圣改元元符",
@@ -4296,6 +4753,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:耶律大石西行",
+        "type": "event",
+        "label": "耶律大石西行",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1123
+        ]
+      },
+      {
         "id": "event:耶律淳即位",
         "type": "event",
         "label": "耶律淳即位",
@@ -4313,6 +4780,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1027
+        ]
+      },
+      {
+        "id": "event:艮岳兴建",
+        "type": "event",
+        "label": "艮岳兴建",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1117
         ]
       },
       {
@@ -4393,6 +4870,17 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1097
+        ]
+      },
+      {
+        "id": "event:苗刘兵变",
+        "type": "event",
+        "label": "苗刘兵变",
+        "subtitle": "事件",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1129,
+          1131
         ]
       },
       {
@@ -4497,6 +4985,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:蔡京第四次拜相",
+        "type": "event",
+        "label": "蔡京第四次拜相",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1124
+        ]
+      },
+      {
         "id": "event:蔡确贬谪",
         "type": "event",
         "label": "蔡确贬谪",
@@ -4597,6 +5095,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:西辽建立",
+        "type": "event",
+        "label": "西辽建立",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1123
+        ]
+      },
+      {
         "id": "event:赵宗实与高滔滔成婚",
         "type": "event",
         "label": "赵宗实与高滔滔成婚",
@@ -4604,6 +5112,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1047
+        ]
+      },
+      {
+        "id": "event:赵州升庆源府",
+        "type": "event",
+        "label": "赵州升庆源府",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1119
         ]
       },
       {
@@ -4692,10 +5210,11 @@ export const graphPageData = {
         "type": "event",
         "label": "辽朝灭亡",
         "subtitle": "事件",
-        "weight": 2,
+        "weight": 3,
         "linkedEpisodeYears": [
           1115,
-          1116
+          1116,
+          1125
         ]
       },
       {
@@ -4739,6 +5258,26 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:追捕余五婆",
+        "type": "event",
+        "label": "追捕余五婆",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1133
+        ]
+      },
+      {
+        "id": "event:邵青部改编",
+        "type": "event",
+        "label": "邵青部改编",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
+        ]
+      },
+      {
         "id": "event:郑侠进流民图",
         "type": "event",
         "label": "郑侠进流民图",
@@ -4759,6 +5298,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "event:郭药师降宋",
+        "type": "event",
+        "label": "郭药师降宋",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1122
+        ]
+      },
+      {
         "id": "event:重修唐史",
         "type": "event",
         "label": "重修唐史",
@@ -4766,6 +5315,17 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1060
+        ]
+      },
+      {
+        "id": "event:金军南下",
+        "type": "event",
+        "label": "金军南下",
+        "subtitle": "事件",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1125,
+          1126
         ]
       },
       {
@@ -4843,19 +5403,14 @@ export const graphPageData = {
         "type": "event",
         "label": "靖康之变",
         "subtitle": "事件",
-        "weight": 1,
+        "weight": 6,
         "linkedEpisodeYears": [
-          1114
-        ]
-      },
-      {
-        "id": "event:靖康之耻",
-        "type": "event",
-        "label": "靖康之耻",
-        "subtitle": "事件",
-        "weight": 1,
-        "linkedEpisodeYears": [
-          1115
+          1114,
+          1115,
+          1126,
+          1127,
+          1131,
+          1135
         ]
       },
       {
@@ -4917,6 +5472,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1116
+        ]
+      },
+      {
+        "id": "event:黄天荡之战",
+        "type": "event",
+        "label": "黄天荡之战",
+        "subtitle": "事件",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1130
         ]
       },
       {
@@ -5023,6 +5588,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "institution:东京留守",
+        "type": "institution",
+        "label": "东京留守",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1128
+        ]
+      },
+      {
         "id": "institution:东正教会",
         "type": "institution",
         "label": "东正教会",
@@ -5111,6 +5686,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1055
+        ]
+      },
+      {
+        "id": "institution:买扑",
+        "type": "institution",
+        "label": "买扑",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1120
         ]
       },
       {
@@ -5235,6 +5820,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "institution:人质",
+        "type": "institution",
+        "label": "人质",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1127
+        ]
+      },
+      {
         "id": "institution:仁",
         "type": "institution",
         "label": "仁",
@@ -5259,12 +5854,14 @@ export const graphPageData = {
         "type": "institution",
         "label": "佛教",
         "subtitle": "制度",
-        "weight": 4,
+        "weight": 6,
         "linkedEpisodeYears": [
           1044,
           1067,
           1082,
-          1107
+          1107,
+          1117,
+          1133
         ]
       },
       {
@@ -5346,6 +5943,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1054
+        ]
+      },
+      {
+        "id": "institution:傀儡政权",
+        "type": "institution",
+        "label": "傀儡政权",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1130
         ]
       },
       {
@@ -5453,10 +6060,11 @@ export const graphPageData = {
         "type": "institution",
         "label": "免役法",
         "subtitle": "制度",
-        "weight": 2,
+        "weight": 3,
         "linkedEpisodeYears": [
           1071,
-          1111
+          1111,
+          1124
         ]
       },
       {
@@ -5531,6 +6139,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "institution:兵部",
+        "type": "institution",
+        "label": "兵部",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1126
+        ]
+      },
+      {
         "id": "institution:内引奏事",
         "type": "institution",
         "label": "内引奏事",
@@ -5558,6 +6176,36 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1081
+        ]
+      },
+      {
+        "id": "institution:军功制度",
+        "type": "institution",
+        "label": "军功制度",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1135
+        ]
+      },
+      {
+        "id": "institution:军器监",
+        "type": "institution",
+        "label": "军器监",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1126
+        ]
+      },
+      {
+        "id": "institution:军政",
+        "type": "institution",
+        "label": "军政",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
         ]
       },
       {
@@ -5662,6 +6310,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "institution:割地赔款",
+        "type": "institution",
+        "label": "割地赔款",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1127
+        ]
+      },
+      {
         "id": "institution:务全大体诏",
         "type": "institution",
         "label": "务全大体诏",
@@ -5727,9 +6385,10 @@ export const graphPageData = {
         "type": "institution",
         "label": "南北面官制",
         "subtitle": "制度",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1116
+          1116,
+          1123
         ]
       },
       {
@@ -5801,6 +6460,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1098
+        ]
+      },
+      {
+        "id": "institution:受箓",
+        "type": "institution",
+        "label": "受箓",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1117
         ]
       },
       {
@@ -5987,6 +6656,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "institution:因俗而治",
+        "type": "institution",
+        "label": "因俗而治",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1123
+        ]
+      },
+      {
         "id": "institution:团练副使",
         "type": "institution",
         "label": "团练副使",
@@ -6152,14 +6831,15 @@ export const graphPageData = {
         "type": "institution",
         "label": "垂帘听政",
         "subtitle": "制度",
-        "weight": 6,
+        "weight": 7,
         "linkedEpisodeYears": [
           1020,
           1023,
           1033,
           1085,
           1094,
-          1100
+          1100,
+          1131
         ]
       },
       {
@@ -6440,6 +7120,26 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "institution:婚姻",
+        "type": "institution",
+        "label": "婚姻",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1134
+        ]
+      },
+      {
+        "id": "institution:孝道",
+        "type": "institution",
+        "label": "孝道",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1135
+        ]
+      },
+      {
         "id": "institution:学堂诵读",
         "type": "institution",
         "label": "学堂诵读",
@@ -6682,18 +7382,6 @@ export const graphPageData = {
         ]
       },
       {
-        "id": "institution:宰相",
-        "type": "institution",
-        "label": "宰相",
-        "subtitle": "制度",
-        "weight": 3,
-        "linkedEpisodeYears": [
-          1015,
-          1021,
-          1022
-        ]
-      },
-      {
         "id": "institution:宰相任用",
         "type": "institution",
         "label": "宰相任用",
@@ -6708,16 +7396,20 @@ export const graphPageData = {
         "type": "institution",
         "label": "宰相制度",
         "subtitle": "制度",
-        "weight": 8,
+        "weight": 12,
         "linkedEpisodeYears": [
           1003,
+          1015,
           1016,
           1017,
+          1021,
+          1022,
           1056,
           1066,
           1074,
           1076,
-          1097
+          1097,
+          1124
         ]
       },
       {
@@ -6885,10 +7577,12 @@ export const graphPageData = {
         "type": "institution",
         "label": "岁币",
         "subtitle": "制度",
-        "weight": 2,
+        "weight": 4,
         "linkedEpisodeYears": [
           1005,
-          1042
+          1042,
+          1118,
+          1125
         ]
       },
       {
@@ -6940,6 +7634,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1091
+        ]
+      },
+      {
+        "id": "institution:差役",
+        "type": "institution",
+        "label": "差役",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1120
         ]
       },
       {
@@ -7003,6 +7707,17 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "institution:常备军",
+        "type": "institution",
+        "label": "常备军",
+        "subtitle": "制度",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1120,
+          1128
+        ]
+      },
+      {
         "id": "institution:常平仓",
         "type": "institution",
         "label": "常平仓",
@@ -7010,6 +7725,17 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1103
+        ]
+      },
+      {
+        "id": "institution:常胜军",
+        "type": "institution",
+        "label": "常胜军",
+        "subtitle": "制度",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1122,
+          1125
         ]
       },
       {
@@ -7064,6 +7790,26 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "institution:应奉司",
+        "type": "institution",
+        "label": "应奉司",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1121
+        ]
+      },
+      {
+        "id": "institution:应奉局",
+        "type": "institution",
+        "label": "应奉局",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1121
+        ]
+      },
+      {
         "id": "institution:府兵制",
         "type": "institution",
         "label": "府兵制",
@@ -7103,6 +7849,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1102
+        ]
+      },
+      {
+        "id": "institution:建节升府",
+        "type": "institution",
+        "label": "建节升府",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1119
         ]
       },
       {
@@ -7258,6 +8014,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "institution:招安",
+        "type": "institution",
+        "label": "招安",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
+        ]
+      },
+      {
         "id": "institution:按察保举",
         "type": "institution",
         "label": "按察保举",
@@ -7305,6 +8071,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1069
+        ]
+      },
+      {
+        "id": "institution:摩尼教",
+        "type": "institution",
+        "label": "摩尼教",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1133
         ]
       },
       {
@@ -7463,13 +8239,14 @@ export const graphPageData = {
         "type": "institution",
         "label": "新旧党争",
         "subtitle": "制度",
-        "weight": 5,
+        "weight": 6,
         "linkedEpisodeYears": [
           1085,
           1087,
           1094,
           1097,
-          1102
+          1102,
+          1124
         ]
       },
       {
@@ -7569,11 +8346,12 @@ export const graphPageData = {
         "type": "institution",
         "label": "枢密院",
         "subtitle": "制度",
-        "weight": 3,
+        "weight": 4,
         "linkedEpisodeYears": [
           1029,
           1056,
-          1075
+          1075,
+          1126
         ]
       },
       {
@@ -7833,9 +8611,10 @@ export const graphPageData = {
         "type": "institution",
         "label": "海上之盟",
         "subtitle": "制度",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1115
+          1115,
+          1118
         ]
       },
       {
@@ -7995,7 +8774,7 @@ export const graphPageData = {
         "type": "institution",
         "label": "皇位继承",
         "subtitle": "制度",
-        "weight": 9,
+        "weight": 12,
         "linkedEpisodeYears": [
           1000,
           1020,
@@ -8005,7 +8784,10 @@ export const graphPageData = {
           1056,
           1065,
           1085,
-          1100
+          1100,
+          1119,
+          1128,
+          1131
         ]
       },
       {
@@ -8093,9 +8875,10 @@ export const graphPageData = {
         "type": "institution",
         "label": "盐钞",
         "subtitle": "制度",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1111
+          1111,
+          1120
         ]
       },
       {
@@ -8239,14 +9022,25 @@ export const graphPageData = {
         "type": "institution",
         "label": "禁军",
         "subtitle": "制度",
-        "weight": 6,
+        "weight": 7,
         "linkedEpisodeYears": [
           1009,
           1030,
           1040,
           1043,
           1061,
-          1114
+          1114,
+          1129
+        ]
+      },
+      {
+        "id": "institution:禅让",
+        "type": "institution",
+        "label": "禅让",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1126
         ]
       },
       {
@@ -8264,7 +9058,7 @@ export const graphPageData = {
         "type": "institution",
         "label": "科举",
         "subtitle": "制度",
-        "weight": 19,
+        "weight": 22,
         "linkedEpisodeYears": [
           1000,
           1012,
@@ -8284,7 +9078,10 @@ export const graphPageData = {
           1083,
           1105,
           1112,
-          1116
+          1116,
+          1122,
+          1129,
+          1133
         ]
       },
       {
@@ -8365,6 +9162,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1096
+        ]
+      },
+      {
+        "id": "institution:类省试",
+        "type": "institution",
+        "label": "类省试",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1129
         ]
       },
       {
@@ -8550,6 +9357,16 @@ export const graphPageData = {
         "linkedEpisodeYears": [
           1001,
           1108
+        ]
+      },
+      {
+        "id": "institution:花石纲",
+        "type": "institution",
+        "label": "花石纲",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1121
         ]
       },
       {
@@ -8835,6 +9652,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "institution:转运使",
+        "type": "institution",
+        "label": "转运使",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1129
+        ]
+      },
+      {
         "id": "institution:软法律",
         "type": "institution",
         "label": "软法律",
@@ -8935,6 +9762,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "institution:道录院",
+        "type": "institution",
+        "label": "道录院",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1117
+        ]
+      },
+      {
         "id": "institution:道德政治",
         "type": "institution",
         "label": "道德政治",
@@ -8942,6 +9779,17 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1037
+        ]
+      },
+      {
+        "id": "institution:道教",
+        "type": "institution",
+        "label": "道教",
+        "subtitle": "制度",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1117,
+          1133
         ]
       },
       {
@@ -9011,9 +9859,10 @@ export const graphPageData = {
         "type": "institution",
         "label": "金石学",
         "subtitle": "制度",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1067
+          1067,
+          1134
         ]
       },
       {
@@ -9044,6 +9893,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1002
+        ]
+      },
+      {
+        "id": "institution:镇抚使制度",
+        "type": "institution",
+        "label": "镇抚使制度",
+        "subtitle": "制度",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
         ]
       },
       {
@@ -9349,6 +10208,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:余五婆",
+        "type": "person",
+        "label": "余五婆",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1133
+        ]
+      },
+      {
         "id": "person:余靖",
         "type": "person",
         "label": "余靖",
@@ -9442,6 +10311,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:刘光世",
+        "type": "person",
+        "label": "刘光世",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
+        ]
+      },
+      {
         "id": "person:刘备",
         "type": "person",
         "label": "刘备",
@@ -9467,6 +10346,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:刘彦宗",
+        "type": "person",
+        "label": "刘彦宗",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1125
+        ]
+      },
+      {
         "id": "person:刘承珪",
         "type": "person",
         "label": "刘承珪",
@@ -9484,6 +10373,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1031
+        ]
+      },
+      {
+        "id": "person:刘正彦",
+        "type": "person",
+        "label": "刘正彦",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1129
         ]
       },
       {
@@ -9526,6 +10425,17 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1105
+        ]
+      },
+      {
+        "id": "person:刘豫",
+        "type": "person",
+        "label": "刘豫",
+        "subtitle": "人物",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1130,
+          1133
         ]
       },
       {
@@ -9572,6 +10482,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:卡拉卡拉",
+        "type": "person",
+        "label": "卡拉卡拉",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1119
+        ]
+      },
+      {
         "id": "person:参寥",
         "type": "person",
         "label": "参寥",
@@ -9596,7 +10516,7 @@ export const graphPageData = {
         "type": "person",
         "label": "司马光",
         "subtitle": "人物",
-        "weight": 24,
+        "weight": 25,
         "linkedEpisodeYears": [
           1023,
           1025,
@@ -9621,7 +10541,8 @@ export const graphPageData = {
           1099,
           1103,
           1106,
-          1110
+          1110,
+          1124
         ]
       },
       {
@@ -9697,6 +10618,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:吕好问",
+        "type": "person",
+        "label": "吕好问",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1131
+        ]
+      },
+      {
         "id": "person:吕惠卿",
         "type": "person",
         "label": "吕惠卿",
@@ -9737,6 +10668,26 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1066
+        ]
+      },
+      {
+        "id": "person:吕颐浩",
+        "type": "person",
+        "label": "吕颐浩",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
+        ]
+      },
+      {
+        "id": "person:吴敏",
+        "type": "person",
+        "label": "吴敏",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1126
         ]
       },
       {
@@ -9844,6 +10795,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:图拉真",
+        "type": "person",
+        "label": "图拉真",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1133
+        ]
+      },
+      {
         "id": "person:大格列高利",
         "type": "person",
         "label": "大格列高利",
@@ -9858,10 +10819,12 @@ export const graphPageData = {
         "type": "person",
         "label": "天祚帝",
         "subtitle": "人物",
-        "weight": 2,
+        "weight": 4,
         "linkedEpisodeYears": [
           1115,
-          1116
+          1116,
+          1123,
+          1125
         ]
       },
       {
@@ -9917,6 +10880,17 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:孟太后",
+        "type": "person",
+        "label": "孟太后",
+        "subtitle": "人物",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1129,
+          1131
+        ]
+      },
+      {
         "id": "person:孟浩然",
         "type": "person",
         "label": "孟浩然",
@@ -9967,7 +10941,7 @@ export const graphPageData = {
         "type": "person",
         "label": "宋哲宗",
         "subtitle": "人物",
-        "weight": 13,
+        "weight": 14,
         "linkedEpisodeYears": [
           1085,
           1086,
@@ -9981,7 +10955,8 @@ export const graphPageData = {
           1098,
           1099,
           1100,
-          1102
+          1102,
+          1131
         ]
       },
       {
@@ -10001,7 +10976,7 @@ export const graphPageData = {
         "type": "person",
         "label": "宋徽宗",
         "subtitle": "人物",
-        "weight": 14,
+        "weight": 25,
         "linkedEpisodeYears": [
           1026,
           1098,
@@ -10016,7 +10991,18 @@ export const graphPageData = {
           1111,
           1113,
           1114,
-          1115
+          1115,
+          1117,
+          1118,
+          1119,
+          1120,
+          1121,
+          1122,
+          1124,
+          1125,
+          1126,
+          1127,
+          1135
         ]
       },
       {
@@ -10024,7 +11010,7 @@ export const graphPageData = {
         "type": "person",
         "label": "宋真宗",
         "subtitle": "人物",
-        "weight": 25,
+        "weight": 27,
         "linkedEpisodeYears": [
           1000,
           1001,
@@ -10050,7 +11036,9 @@ export const graphPageData = {
           1029,
           1033,
           1098,
-          1114
+          1114,
+          1117,
+          1125
         ]
       },
       {
@@ -10068,7 +11056,7 @@ export const graphPageData = {
         "type": "person",
         "label": "宋神宗",
         "subtitle": "人物",
-        "weight": 24,
+        "weight": 25,
         "linkedEpisodeYears": [
           1067,
           1068,
@@ -10093,7 +11081,8 @@ export const graphPageData = {
           1096,
           1097,
           1102,
-          1108
+          1108,
+          1124
         ]
       },
       {
@@ -10108,6 +11097,69 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:宋钦宗",
+        "type": "person",
+        "label": "宋钦宗",
+        "subtitle": "人物",
+        "weight": 5,
+        "linkedEpisodeYears": [
+          1119,
+          1126,
+          1127,
+          1130,
+          1131
+        ]
+      },
+      {
+        "id": "person:宋高宗",
+        "type": "person",
+        "label": "宋高宗",
+        "subtitle": "人物",
+        "weight": 8,
+        "linkedEpisodeYears": [
+          1110,
+          1128,
+          1129,
+          1130,
+          1131,
+          1132,
+          1133,
+          1135
+        ]
+      },
+      {
+        "id": "person:完颜宗望",
+        "type": "person",
+        "label": "完颜宗望",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1130
+        ]
+      },
+      {
+        "id": "person:完颜宗翰",
+        "type": "person",
+        "label": "完颜宗翰",
+        "subtitle": "人物",
+        "weight": 3,
+        "linkedEpisodeYears": [
+          1125,
+          1127,
+          1130
+        ]
+      },
+      {
+        "id": "person:完颜昌",
+        "type": "person",
+        "label": "完颜昌",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1130
+        ]
+      },
+      {
         "id": "person:完颜阿骨打",
         "type": "person",
         "label": "完颜阿骨打",
@@ -10118,6 +11170,18 @@ export const graphPageData = {
           1113,
           1115,
           1116
+        ]
+      },
+      {
+        "id": "person:宗泽",
+        "type": "person",
+        "label": "宗泽",
+        "subtitle": "人物",
+        "weight": 3,
+        "linkedEpisodeYears": [
+          1128,
+          1129,
+          1132
         ]
       },
       {
@@ -10144,9 +11208,10 @@ export const graphPageData = {
         "type": "person",
         "label": "富兰克林",
         "subtitle": "人物",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1090
+          1090,
+          1117
         ]
       },
       {
@@ -10164,6 +11229,16 @@ export const graphPageData = {
           1067,
           1070,
           1071
+        ]
+      },
+      {
+        "id": "person:小普林尼",
+        "type": "person",
+        "label": "小普林尼",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1133
         ]
       },
       {
@@ -10204,6 +11279,19 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1101
+        ]
+      },
+      {
+        "id": "person:岳飞",
+        "type": "person",
+        "label": "岳飞",
+        "subtitle": "人物",
+        "weight": 4,
+        "linkedEpisodeYears": [
+          1119,
+          1131,
+          1132,
+          1134
         ]
       },
       {
@@ -10300,6 +11388,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:张汝舟",
+        "type": "person",
+        "label": "张汝舟",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1134
+        ]
+      },
+      {
         "id": "person:张继先",
         "type": "person",
         "label": "张继先",
@@ -10320,6 +11418,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:张觉",
+        "type": "person",
+        "label": "张觉",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1125
+        ]
+      },
+      {
         "id": "person:张载",
         "type": "person",
         "label": "张载",
@@ -10328,6 +11436,16 @@ export const graphPageData = {
         "linkedEpisodeYears": [
           1057,
           1107
+        ]
+      },
+      {
+        "id": "person:张邦昌",
+        "type": "person",
+        "label": "张邦昌",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1131
         ]
       },
       {
@@ -10381,6 +11499,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:戴高乐",
+        "type": "person",
+        "label": "戴高乐",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1129
+        ]
+      },
+      {
         "id": "person:房玄龄",
         "type": "person",
         "label": "房玄龄",
@@ -10422,6 +11550,17 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1031
+        ]
+      },
+      {
+        "id": "person:方腊",
+        "type": "person",
+        "label": "方腊",
+        "subtitle": "人物",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1120,
+          1121
         ]
       },
       {
@@ -10575,6 +11714,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:朱勔",
+        "type": "person",
+        "label": "朱勔",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1121
+        ]
+      },
+      {
         "id": "person:朱太妃",
         "type": "person",
         "label": "朱太妃",
@@ -10600,12 +11749,13 @@ export const graphPageData = {
         "type": "person",
         "label": "朱熹",
         "subtitle": "人物",
-        "weight": 4,
+        "weight": 5,
         "linkedEpisodeYears": [
           1044,
           1104,
           1107,
-          1112
+          1112,
+          1120
         ]
       },
       {
@@ -10652,6 +11802,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1016
+        ]
+      },
+      {
+        "id": "person:李处温",
+        "type": "person",
+        "label": "李处温",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1122
         ]
       },
       {
@@ -10758,6 +11918,17 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:李清照",
+        "type": "person",
+        "label": "李清照",
+        "subtitle": "人物",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1129,
+          1134
+        ]
+      },
+      {
         "id": "person:李渊",
         "type": "person",
         "label": "李渊",
@@ -10818,6 +11989,17 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:李纲",
+        "type": "person",
+        "label": "李纲",
+        "subtitle": "人物",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1126,
+          1128
+        ]
+      },
+      {
         "id": "person:李继迁",
         "type": "person",
         "label": "李继迁",
@@ -10855,6 +12037,18 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1001
+        ]
+      },
+      {
+        "id": "person:杜充",
+        "type": "person",
+        "label": "杜充",
+        "subtitle": "人物",
+        "weight": 3,
+        "linkedEpisodeYears": [
+          1129,
+          1130,
+          1132
         ]
       },
       {
@@ -10949,6 +12143,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:杨沂中",
+        "type": "person",
+        "label": "杨沂中",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1133
+        ]
+      },
+      {
         "id": "person:杨炎",
         "type": "person",
         "label": "杨炎",
@@ -10966,6 +12170,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1051
+        ]
+      },
+      {
+        "id": "person:林灵素",
+        "type": "person",
+        "label": "林灵素",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1117
         ]
       },
       {
@@ -11063,7 +12277,7 @@ export const graphPageData = {
         "type": "person",
         "label": "欧阳修",
         "subtitle": "人物",
-        "weight": 20,
+        "weight": 21,
         "linkedEpisodeYears": [
           1019,
           1026,
@@ -11084,7 +12298,8 @@ export const graphPageData = {
           1067,
           1093,
           1112,
-          1113
+          1113,
+          1134
         ]
       },
       {
@@ -11107,6 +12322,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1006
+        ]
+      },
+      {
+        "id": "person:毕勒哥",
+        "type": "person",
+        "label": "毕勒哥",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1123
         ]
       },
       {
@@ -11229,6 +12454,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:王介儒",
+        "type": "person",
+        "label": "王介儒",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1122
+        ]
+      },
+      {
         "id": "person:王厚",
         "type": "person",
         "label": "王厚",
@@ -11236,6 +12471,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1108
+        ]
+      },
+      {
+        "id": "person:王善",
+        "type": "person",
+        "label": "王善",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
         ]
       },
       {
@@ -11263,9 +12508,10 @@ export const graphPageData = {
         "type": "person",
         "label": "王夫之",
         "subtitle": "人物",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1003
+          1003,
+          1126
         ]
       },
       {
@@ -11273,7 +12519,7 @@ export const graphPageData = {
         "type": "person",
         "label": "王安石",
         "subtitle": "人物",
-        "weight": 25,
+        "weight": 26,
         "linkedEpisodeYears": [
           1021,
           1047,
@@ -11299,7 +12545,8 @@ export const graphPageData = {
           1103,
           1107,
           1111,
-          1112
+          1112,
+          1124
         ]
       },
       {
@@ -11340,6 +12587,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1010
+        ]
+      },
+      {
+        "id": "person:王彦",
+        "type": "person",
+        "label": "王彦",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1128
         ]
       },
       {
@@ -11521,6 +12778,17 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:王黼",
+        "type": "person",
+        "label": "王黼",
+        "subtitle": "人物",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1121,
+          1124
+        ]
+      },
+      {
         "id": "person:理查德·道金斯",
         "type": "person",
         "label": "理查德·道金斯",
@@ -11587,9 +12855,11 @@ export const graphPageData = {
         "type": "person",
         "label": "种师道",
         "subtitle": "人物",
-        "weight": 1,
+        "weight": 3,
         "linkedEpisodeYears": [
-          1108
+          1108,
+          1118,
+          1127
         ]
       },
       {
@@ -11694,7 +12964,7 @@ export const graphPageData = {
         "type": "person",
         "label": "章惇",
         "subtitle": "人物",
-        "weight": 12,
+        "weight": 13,
         "linkedEpisodeYears": [
           1055,
           1057,
@@ -11707,7 +12977,8 @@ export const graphPageData = {
           1101,
           1102,
           1109,
-          1110
+          1110,
+          1124
         ]
       },
       {
@@ -11725,12 +12996,17 @@ export const graphPageData = {
         "type": "person",
         "label": "童贯",
         "subtitle": "人物",
-        "weight": 4,
+        "weight": 9,
         "linkedEpisodeYears": [
           1103,
           1108,
           1109,
-          1115
+          1115,
+          1118,
+          1119,
+          1121,
+          1122,
+          1135
         ]
       },
       {
@@ -11808,9 +13084,10 @@ export const graphPageData = {
         "type": "person",
         "label": "耶律大石",
         "subtitle": "人物",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1116
+          1116,
+          1123
         ]
       },
       {
@@ -11818,9 +13095,11 @@ export const graphPageData = {
         "type": "person",
         "label": "耶律淳",
         "subtitle": "人物",
-        "weight": 1,
+        "weight": 3,
         "linkedEpisodeYears": [
-          1116
+          1116,
+          1118,
+          1123
         ]
       },
       {
@@ -11832,6 +13111,16 @@ export const graphPageData = {
         "linkedEpisodeYears": [
           1007,
           1027
+        ]
+      },
+      {
+        "id": "person:耿南仲",
+        "type": "person",
+        "label": "耿南仲",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1126
         ]
       },
       {
@@ -11945,6 +13234,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1045
+        ]
+      },
+      {
+        "id": "person:苗傅",
+        "type": "person",
+        "label": "苗傅",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1129
         ]
       },
       {
@@ -12100,7 +13399,7 @@ export const graphPageData = {
         "type": "person",
         "label": "蔡京",
         "subtitle": "人物",
-        "weight": 10,
+        "weight": 14,
         "linkedEpisodeYears": [
           1087,
           1098,
@@ -12111,7 +13410,11 @@ export const graphPageData = {
           1109,
           1110,
           1111,
-          1113
+          1113,
+          1117,
+          1120,
+          1121,
+          1124
         ]
       },
       {
@@ -12129,12 +13432,13 @@ export const graphPageData = {
         "type": "person",
         "label": "蔡确",
         "subtitle": "人物",
-        "weight": 4,
+        "weight": 5,
         "linkedEpisodeYears": [
           1085,
           1087,
           1093,
-          1097
+          1097,
+          1124
         ]
       },
       {
@@ -12253,6 +13557,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:赵孟坚",
+        "type": "person",
+        "label": "赵孟坚",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1134
+        ]
+      },
+      {
         "id": "person:赵宗实",
         "type": "person",
         "label": "赵宗实",
@@ -12274,6 +13588,17 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:赵明诚",
+        "type": "person",
+        "label": "赵明诚",
+        "subtitle": "人物",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1129,
+          1134
+        ]
+      },
+      {
         "id": "person:赵普",
         "type": "person",
         "label": "赵普",
@@ -12281,16 +13606,6 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1056
-        ]
-      },
-      {
-        "id": "person:赵构",
-        "type": "person",
-        "label": "赵构",
-        "subtitle": "人物",
-        "weight": 1,
-        "linkedEpisodeYears": [
-          1110
         ]
       },
       {
@@ -12318,9 +13633,10 @@ export const graphPageData = {
         "type": "person",
         "label": "赵良嗣",
         "subtitle": "人物",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1115
+          1115,
+          1118
         ]
       },
       {
@@ -12373,6 +13689,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:迈克尔·曼",
+        "type": "person",
+        "label": "迈克尔·曼",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1120
+        ]
+      },
+      {
         "id": "person:述律平",
         "type": "person",
         "label": "述律平",
@@ -12390,6 +13716,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1107
+        ]
+      },
+      {
+        "id": "person:邵青",
+        "type": "person",
+        "label": "邵青",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
         ]
       },
       {
@@ -12437,9 +13773,33 @@ export const graphPageData = {
         "type": "person",
         "label": "郭药师",
         "subtitle": "人物",
+        "weight": 3,
+        "linkedEpisodeYears": [
+          1116,
+          1122,
+          1125
+        ]
+      },
+      {
+        "id": "person:金太宗",
+        "type": "person",
+        "label": "金太宗",
+        "subtitle": "人物",
+        "weight": 3,
+        "linkedEpisodeYears": [
+          1125,
+          1130,
+          1135
+        ]
+      },
+      {
+        "id": "person:金熙宗",
+        "type": "person",
+        "label": "金熙宗",
+        "subtitle": "人物",
         "weight": 1,
         "linkedEpisodeYears": [
-          1116
+          1135
         ]
       },
       {
@@ -12618,6 +13978,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:陈遘",
+        "type": "person",
+        "label": "陈遘",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1127
+        ]
+      },
+      {
         "id": "person:陶渊明",
         "type": "person",
         "label": "陶渊明",
@@ -12647,6 +14017,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1068
+        ]
+      },
+      {
+        "id": "person:韩世忠",
+        "type": "person",
+        "label": "韩世忠",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1131
         ]
       },
       {
@@ -12759,6 +14139,17 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "person:马扩",
+        "type": "person",
+        "label": "马扩",
+        "subtitle": "人物",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1122,
+          1128
+        ]
+      },
+      {
         "id": "person:马歇尔·麦克卢汉",
         "type": "person",
         "label": "马歇尔·麦克卢汉",
@@ -12766,6 +14157,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1110
+        ]
+      },
+      {
+        "id": "person:高俅",
+        "type": "person",
+        "label": "高俅",
+        "subtitle": "人物",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1135
         ]
       },
       {
@@ -13037,6 +14438,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:中亚",
+        "type": "place",
+        "label": "中亚",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1123
+        ]
+      },
+      {
         "id": "place:中京",
         "type": "place",
         "label": "中京",
@@ -13083,9 +14494,12 @@ export const graphPageData = {
         "type": "place",
         "label": "中山府",
         "subtitle": "地点",
-        "weight": 1,
+        "weight": 4,
         "linkedEpisodeYears": [
-          1113
+          1113,
+          1119,
+          1126,
+          1127
         ]
       },
       {
@@ -13137,6 +14551,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1053
+        ]
+      },
+      {
+        "id": "place:五国城",
+        "type": "place",
+        "label": "五国城",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1135
         ]
       },
       {
@@ -13379,6 +14803,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:南阳",
+        "type": "place",
+        "label": "南阳",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1128
+        ]
+      },
+      {
         "id": "place:博洛尼亚",
         "type": "place",
         "label": "博洛尼亚",
@@ -13420,6 +14854,36 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:古北口",
+        "type": "place",
+        "label": "古北口",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1118
+        ]
+      },
+      {
+        "id": "place:可敦城",
+        "type": "place",
+        "label": "可敦城",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1123
+        ]
+      },
+      {
+        "id": "place:叶密立",
+        "type": "place",
+        "label": "叶密立",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1123
+        ]
+      },
+      {
         "id": "place:后晋",
         "type": "place",
         "label": "后晋",
@@ -13458,6 +14922,16 @@ export const graphPageData = {
         "linkedEpisodeYears": [
           1054,
           1095
+        ]
+      },
+      {
+        "id": "place:和尚原",
+        "type": "place",
+        "label": "和尚原",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1131
         ]
       },
       {
@@ -13571,10 +15045,11 @@ export const graphPageData = {
         "type": "place",
         "label": "大名府",
         "subtitle": "地点",
-        "weight": 2,
+        "weight": 3,
         "linkedEpisodeYears": [
           1017,
-          1042
+          1042,
+          1130
         ]
       },
       {
@@ -13622,9 +15097,11 @@ export const graphPageData = {
         "type": "place",
         "label": "太原",
         "subtitle": "地点",
-        "weight": 1,
+        "weight": 3,
         "linkedEpisodeYears": [
-          1108
+          1108,
+          1126,
+          1127
         ]
       },
       {
@@ -13632,9 +15109,10 @@ export const graphPageData = {
         "type": "place",
         "label": "夹山",
         "subtitle": "地点",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1116
+          1116,
+          1123
         ]
       },
       {
@@ -13722,9 +15200,10 @@ export const graphPageData = {
         "type": "place",
         "label": "定州",
         "subtitle": "地点",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1113
+          1113,
+          1119
         ]
       },
       {
@@ -13765,6 +15244,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1016
+        ]
+      },
+      {
+        "id": "place:居庸关",
+        "type": "place",
+        "label": "居庸关",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1118
         ]
       },
       {
@@ -13880,16 +15369,6 @@ export const graphPageData = {
         ]
       },
       {
-        "id": "place:平江府",
-        "type": "place",
-        "label": "平江府",
-        "subtitle": "地点",
-        "weight": 1,
-        "linkedEpisodeYears": [
-          1113
-        ]
-      },
-      {
         "id": "place:幽云十六州",
         "type": "place",
         "label": "幽云十六州",
@@ -13897,6 +15376,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1004
+        ]
+      },
+      {
+        "id": "place:幽燕",
+        "type": "place",
+        "label": "幽燕",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1122
         ]
       },
       {
@@ -13940,6 +15429,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:庆源府",
+        "type": "place",
+        "label": "庆源府",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1119
+        ]
+      },
+      {
         "id": "place:庐州",
         "type": "place",
         "label": "庐州",
@@ -13947,6 +15446,17 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1062
+        ]
+      },
+      {
+        "id": "place:应天府",
+        "type": "place",
+        "label": "应天府",
+        "subtitle": "地点",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1128,
+          1131
         ]
       },
       {
@@ -13980,11 +15490,21 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:开化县",
+        "type": "place",
+        "label": "开化县",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1133
+        ]
+      },
+      {
         "id": "place:开封",
         "type": "place",
         "label": "开封",
         "subtitle": "地点",
-        "weight": 70,
+        "weight": 83,
         "linkedEpisodeYears": [
           1000,
           1002,
@@ -14055,7 +15575,20 @@ export const graphPageData = {
           1110,
           1111,
           1114,
-          1115
+          1115,
+          1117,
+          1120,
+          1121,
+          1124,
+          1125,
+          1126,
+          1127,
+          1128,
+          1129,
+          1131,
+          1132,
+          1134,
+          1135
         ]
       },
       {
@@ -14147,10 +15680,12 @@ export const graphPageData = {
         "type": "place",
         "label": "扬州",
         "subtitle": "地点",
-        "weight": 2,
+        "weight": 4,
         "linkedEpisodeYears": [
           1055,
-          1064
+          1064,
+          1128,
+          1129
         ]
       },
       {
@@ -14240,13 +15775,20 @@ export const graphPageData = {
         "type": "place",
         "label": "杭州",
         "subtitle": "地点",
-        "weight": 5,
+        "weight": 12,
         "linkedEpisodeYears": [
           1028,
           1049,
           1079,
           1089,
-          1114
+          1114,
+          1120,
+          1128,
+          1129,
+          1131,
+          1132,
+          1133,
+          1134
         ]
       },
       {
@@ -14397,6 +15939,19 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:江南",
+        "type": "place",
+        "label": "江南",
+        "subtitle": "地点",
+        "weight": 4,
+        "linkedEpisodeYears": [
+          1120,
+          1121,
+          1129,
+          1130
+        ]
+      },
+      {
         "id": "place:江宁",
         "type": "place",
         "label": "江宁",
@@ -14476,13 +16031,16 @@ export const graphPageData = {
         "type": "place",
         "label": "河北",
         "subtitle": "地点",
-        "weight": 5,
+        "weight": 8,
         "linkedEpisodeYears": [
           1004,
           1005,
           1014,
           1043,
-          1061
+          1061,
+          1122,
+          1127,
+          1128
         ]
       },
       {
@@ -14535,6 +16093,17 @@ export const graphPageData = {
           1000,
           1036,
           1038
+        ]
+      },
+      {
+        "id": "place:河间",
+        "type": "place",
+        "label": "河间",
+        "subtitle": "地点",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1126,
+          1127
         ]
       },
       {
@@ -14625,6 +16194,26 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:济南",
+        "type": "place",
+        "label": "济南",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1130
+        ]
+      },
+      {
+        "id": "place:浙江",
+        "type": "place",
+        "label": "浙江",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1121
+        ]
+      },
+      {
         "id": "place:海南",
         "type": "place",
         "label": "海南",
@@ -14660,6 +16249,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:淮南",
+        "type": "place",
+        "label": "淮南",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
+        ]
+      },
+      {
         "id": "place:淮河",
         "type": "place",
         "label": "淮河",
@@ -14677,6 +16276,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1083
+        ]
+      },
+      {
+        "id": "place:温州",
+        "type": "place",
+        "label": "温州",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1117
         ]
       },
       {
@@ -14714,13 +16323,15 @@ export const graphPageData = {
         "type": "place",
         "label": "澶州",
         "subtitle": "地点",
-        "weight": 5,
+        "weight": 7,
         "linkedEpisodeYears": [
           1004,
           1005,
           1015,
           1032,
-          1048
+          1048,
+          1119,
+          1125
         ]
       },
       {
@@ -14754,13 +16365,37 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:燕云十六州",
+        "type": "place",
+        "label": "燕云十六州",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1118
+        ]
+      },
+      {
         "id": "place:燕京",
         "type": "place",
         "label": "燕京",
         "subtitle": "地点",
+        "weight": 5,
+        "linkedEpisodeYears": [
+          1116,
+          1118,
+          1119,
+          1122,
+          1125
+        ]
+      },
+      {
+        "id": "place:燕山",
+        "type": "place",
+        "label": "燕山",
+        "subtitle": "地点",
         "weight": 1,
         "linkedEpisodeYears": [
-          1116
+          1135
         ]
       },
       {
@@ -14910,6 +16545,17 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:绍兴",
+        "type": "place",
+        "label": "绍兴",
+        "subtitle": "地点",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1131,
+          1132
+        ]
+      },
+      {
         "id": "place:绥州",
         "type": "place",
         "label": "绥州",
@@ -14940,6 +16586,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:罗马帝国",
+        "type": "place",
+        "label": "罗马帝国",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1133
+        ]
+      },
+      {
         "id": "place:翰林院",
         "type": "place",
         "label": "翰林院",
@@ -14964,9 +16620,10 @@ export const graphPageData = {
         "type": "place",
         "label": "艮岳",
         "subtitle": "地点",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1109
+          1109,
+          1117
         ]
       },
       {
@@ -14984,11 +16641,13 @@ export const graphPageData = {
         "type": "place",
         "label": "苏州",
         "subtitle": "地点",
-        "weight": 3,
+        "weight": 5,
         "linkedEpisodeYears": [
           1049,
           1059,
-          1113
+          1113,
+          1121,
+          1133
         ]
       },
       {
@@ -15082,6 +16741,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:虎思斡耳朵",
+        "type": "place",
+        "label": "虎思斡耳朵",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1123
+        ]
+      },
+      {
         "id": "place:蜀地",
         "type": "place",
         "label": "蜀地",
@@ -15103,13 +16772,24 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:衢州",
+        "type": "place",
+        "label": "衢州",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1133
+        ]
+      },
+      {
         "id": "place:襄阳",
         "type": "place",
         "label": "襄阳",
         "subtitle": "地点",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1029
+          1029,
+          1134
         ]
       },
       {
@@ -15231,6 +16911,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:赵州",
+        "type": "place",
+        "label": "赵州",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1119
+        ]
+      },
+      {
         "id": "place:辽",
         "type": "place",
         "label": "辽",
@@ -15307,6 +16997,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:镇江",
+        "type": "place",
+        "label": "镇江",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1132
+        ]
+      },
+      {
         "id": "place:镇江府",
         "type": "place",
         "label": "镇江府",
@@ -15325,6 +17025,16 @@ export const graphPageData = {
         "linkedEpisodeYears": [
           1046,
           1114
+        ]
+      },
+      {
+        "id": "place:长江",
+        "type": "place",
+        "label": "长江",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1129
         ]
       },
       {
@@ -15382,10 +17092,11 @@ export const graphPageData = {
         "type": "place",
         "label": "雁门关",
         "subtitle": "地点",
-        "weight": 2,
+        "weight": 3,
         "linkedEpisodeYears": [
           1014,
-          1053
+          1053,
+          1125
         ]
       },
       {
@@ -15438,9 +17149,20 @@ export const graphPageData = {
         "type": "place",
         "label": "青州",
         "subtitle": "地点",
+        "weight": 2,
+        "linkedEpisodeYears": [
+          1067,
+          1134
+        ]
+      },
+      {
+        "id": "place:青溪县",
+        "type": "place",
+        "label": "青溪县",
+        "subtitle": "地点",
         "weight": 1,
         "linkedEpisodeYears": [
-          1067
+          1120
         ]
       },
       {
@@ -15451,6 +17173,16 @@ export const graphPageData = {
         "weight": 1,
         "linkedEpisodeYears": [
           1099
+        ]
+      },
+      {
+        "id": "place:韩州",
+        "type": "place",
+        "label": "韩州",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1135
         ]
       },
       {
@@ -15545,6 +17277,16 @@ export const graphPageData = {
         ]
       },
       {
+        "id": "place:黄天荡",
+        "type": "place",
+        "label": "黄天荡",
+        "subtitle": "地点",
+        "weight": 1,
+        "linkedEpisodeYears": [
+          1130
+        ]
+      },
+      {
         "id": "place:黄州",
         "type": "place",
         "label": "黄州",
@@ -15561,9 +17303,10 @@ export const graphPageData = {
         "type": "place",
         "label": "黄河",
         "subtitle": "地点",
-        "weight": 1,
+        "weight": 2,
         "linkedEpisodeYears": [
-          1078
+          1078,
+          1126
         ]
       },
       {
@@ -15621,7 +17364,7 @@ export const graphPageData = {
         "type": "theme",
         "label": "人物命运",
         "subtitle": "从个人处境进入时代，理解选择、性格、制度和偶然性怎样共同作用。",
-        "weight": 65,
+        "weight": 73,
         "linkedEpisodeYears": [
           1000,
           1002,
@@ -15687,7 +17430,15 @@ export const graphPageData = {
           1110,
           1111,
           1112,
-          1113
+          1113,
+          1123,
+          1124,
+          1127,
+          1128,
+          1130,
+          1131,
+          1134,
+          1135
         ]
       },
       {
@@ -15695,7 +17446,7 @@ export const graphPageData = {
         "type": "theme",
         "label": "制度演化",
         "subtitle": "追踪国家能力、法律、选官、财政、地方治理和知识制度如何在具体难题中变化。",
-        "weight": 106,
+        "weight": 117,
         "linkedEpisodeYears": [
           1000,
           1001,
@@ -15802,7 +17553,18 @@ export const graphPageData = {
           1113,
           1114,
           1115,
-          1116
+          1116,
+          1117,
+          1119,
+          1120,
+          1121,
+          1122,
+          1124,
+          1125,
+          1126,
+          1129,
+          1132,
+          1133
         ]
       },
       {
@@ -15810,7 +17572,7 @@ export const graphPageData = {
         "type": "theme",
         "label": "文明碰撞",
         "subtitle": "连接辽宋关系、欧亚世界、宗教贸易、战争交流与多元治理。",
-        "weight": 58,
+        "weight": 65,
         "linkedEpisodeYears": [
           1004,
           1005,
@@ -15869,7 +17631,14 @@ export const graphPageData = {
           1113,
           1114,
           1115,
-          1116
+          1116,
+          1118,
+          1122,
+          1123,
+          1125,
+          1127,
+          1130,
+          1133
         ]
       },
       {
@@ -15877,7 +17646,7 @@ export const graphPageData = {
         "type": "theme",
         "label": "权力交接",
         "subtitle": "观察皇权、君臣关系、合法性、党争与责任结构如何塑造政治选择。",
-        "weight": 43,
+        "weight": 56,
         "linkedEpisodeYears": [
           1000,
           1001,
@@ -15921,7 +17690,20 @@ export const graphPageData = {
           1113,
           1114,
           1115,
-          1116
+          1116,
+          1117,
+          1118,
+          1119,
+          1121,
+          1124,
+          1126,
+          1127,
+          1128,
+          1129,
+          1130,
+          1131,
+          1132,
+          1135
         ]
       }
     ],
@@ -17685,9 +19467,9 @@ export const graphPageData = {
         "type": "mentions_institution"
       },
       {
-        "id": "episode:1015|mentions_institution|institution:宰相",
+        "id": "episode:1015|mentions_institution|institution:宰相制度",
         "source": "episode:1015",
-        "target": "institution:宰相",
+        "target": "institution:宰相制度",
         "type": "mentions_institution"
       },
       {
@@ -18369,9 +20151,9 @@ export const graphPageData = {
         "type": "mentions_institution"
       },
       {
-        "id": "episode:1021|mentions_institution|institution:宰相",
+        "id": "episode:1021|mentions_institution|institution:宰相制度",
         "source": "episode:1021",
-        "target": "institution:宰相",
+        "target": "institution:宰相制度",
         "type": "mentions_institution"
       },
       {
@@ -18501,9 +20283,9 @@ export const graphPageData = {
         "type": "mentions_event"
       },
       {
-        "id": "episode:1022|mentions_institution|institution:宰相",
+        "id": "episode:1022|mentions_institution|institution:宰相制度",
         "source": "episode:1022",
-        "target": "institution:宰相",
+        "target": "institution:宰相制度",
         "type": "mentions_institution"
       },
       {
@@ -30939,6 +32721,12 @@ export const graphPageData = {
         "type": "mentions_person"
       },
       {
+        "id": "episode:1110|mentions_person|person:宋高宗",
+        "source": "episode:1110",
+        "target": "person:宋高宗",
+        "type": "mentions_person"
+      },
+      {
         "id": "episode:1110|mentions_person|person:章惇",
         "source": "episode:1110",
         "target": "person:章惇",
@@ -30960,12 +32748,6 @@ export const graphPageData = {
         "id": "episode:1110|mentions_person|person:詹姆斯·斯科特",
         "source": "episode:1110",
         "target": "person:詹姆斯·斯科特",
-        "type": "mentions_person"
-      },
-      {
-        "id": "episode:1110|mentions_person|person:赵构",
-        "source": "episode:1110",
-        "target": "person:赵构",
         "type": "mentions_person"
       },
       {
@@ -31665,12 +33447,6 @@ export const graphPageData = {
         "type": "mentions_place"
       },
       {
-        "id": "episode:1113|mentions_place|place:平江府",
-        "source": "episode:1113",
-        "target": "place:平江府",
-        "type": "mentions_place"
-      },
-      {
         "id": "episode:1113|mentions_place|place:润州",
         "source": "episode:1113",
         "target": "place:润州",
@@ -32007,9 +33783,9 @@ export const graphPageData = {
         "type": "mentions_event"
       },
       {
-        "id": "episode:1115|mentions_event|event:靖康之耻",
+        "id": "episode:1115|mentions_event|event:靖康之变",
         "source": "episode:1115",
-        "target": "event:靖康之耻",
+        "target": "event:靖康之变",
         "type": "mentions_event"
       },
       {
@@ -32407,6 +34183,2760 @@ export const graphPageData = {
         "source": "episode:1116",
         "target": "episode:1115",
         "type": "related_episode"
+      },
+      {
+        "id": "episode:1117|has_theme|theme:制度演化",
+        "source": "episode:1117",
+        "target": "theme:制度演化",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1117|has_theme|theme:权力交接",
+        "source": "episode:1117",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1117|mentions_event|event:徽宗受封教主道君皇帝",
+        "source": "episode:1117",
+        "target": "event:徽宗受封教主道君皇帝",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1117|mentions_event|event:林灵素讲经",
+        "source": "episode:1117",
+        "target": "event:林灵素讲经",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1117|mentions_event|event:艮岳兴建",
+        "source": "episode:1117",
+        "target": "event:艮岳兴建",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1117|mentions_institution|institution:佛教",
+        "source": "episode:1117",
+        "target": "institution:佛教",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1117|mentions_institution|institution:受箓",
+        "source": "episode:1117",
+        "target": "institution:受箓",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1117|mentions_institution|institution:道录院",
+        "source": "episode:1117",
+        "target": "institution:道录院",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1117|mentions_institution|institution:道教",
+        "source": "episode:1117",
+        "target": "institution:道教",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1117|mentions_person|person:宋徽宗",
+        "source": "episode:1117",
+        "target": "person:宋徽宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1117|mentions_person|person:宋真宗",
+        "source": "episode:1117",
+        "target": "person:宋真宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1117|mentions_person|person:富兰克林",
+        "source": "episode:1117",
+        "target": "person:富兰克林",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1117|mentions_person|person:林灵素",
+        "source": "episode:1117",
+        "target": "person:林灵素",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1117|mentions_person|person:蔡京",
+        "source": "episode:1117",
+        "target": "person:蔡京",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1117|mentions_place|place:开封",
+        "source": "episode:1117",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1117|mentions_place|place:温州",
+        "source": "episode:1117",
+        "target": "place:温州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1117|mentions_place|place:艮岳",
+        "source": "episode:1117",
+        "target": "place:艮岳",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1117|related_episode|episode:1008",
+        "source": "episode:1117",
+        "target": "episode:1008",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1117|related_episode|episode:1109",
+        "source": "episode:1117",
+        "target": "episode:1109",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1117|related_episode|episode:1113",
+        "source": "episode:1117",
+        "target": "episode:1113",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1117|related_episode|episode:1121",
+        "source": "episode:1117",
+        "target": "episode:1121",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1117|related_episode|episode:1135",
+        "source": "episode:1117",
+        "target": "episode:1135",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1118|has_theme|theme:文明碰撞",
+        "source": "episode:1118",
+        "target": "theme:文明碰撞",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1118|has_theme|theme:权力交接",
+        "source": "episode:1118",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1118|mentions_event|event:宋军攻燕京",
+        "source": "episode:1118",
+        "target": "event:宋军攻燕京",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1118|mentions_event|event:宋金联合攻辽",
+        "source": "episode:1118",
+        "target": "event:宋金联合攻辽",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1118|mentions_institution|institution:岁币",
+        "source": "episode:1118",
+        "target": "institution:岁币",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1118|mentions_institution|institution:海上之盟",
+        "source": "episode:1118",
+        "target": "institution:海上之盟",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1118|mentions_person|person:宋徽宗",
+        "source": "episode:1118",
+        "target": "person:宋徽宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1118|mentions_person|person:种师道",
+        "source": "episode:1118",
+        "target": "person:种师道",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1118|mentions_person|person:童贯",
+        "source": "episode:1118",
+        "target": "person:童贯",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1118|mentions_person|person:耶律淳",
+        "source": "episode:1118",
+        "target": "person:耶律淳",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1118|mentions_person|person:赵良嗣",
+        "source": "episode:1118",
+        "target": "person:赵良嗣",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1118|mentions_place|place:古北口",
+        "source": "episode:1118",
+        "target": "place:古北口",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1118|mentions_place|place:居庸关",
+        "source": "episode:1118",
+        "target": "place:居庸关",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1118|mentions_place|place:燕云十六州",
+        "source": "episode:1118",
+        "target": "place:燕云十六州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1118|mentions_place|place:燕京",
+        "source": "episode:1118",
+        "target": "place:燕京",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1118|related_episode|episode:1005",
+        "source": "episode:1118",
+        "target": "episode:1005",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1118|related_episode|episode:1108",
+        "source": "episode:1118",
+        "target": "episode:1108",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1118|related_episode|episode:1115",
+        "source": "episode:1118",
+        "target": "episode:1115",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1118|related_episode|episode:1116",
+        "source": "episode:1118",
+        "target": "episode:1116",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1118|related_episode|episode:1122",
+        "source": "episode:1118",
+        "target": "episode:1122",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1118|related_episode|episode:1125",
+        "source": "episode:1118",
+        "target": "episode:1125",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1119|has_theme|theme:制度演化",
+        "source": "episode:1119",
+        "target": "theme:制度演化",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1119|has_theme|theme:权力交接",
+        "source": "episode:1119",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1119|mentions_event|event:定州升中山府",
+        "source": "episode:1119",
+        "target": "event:定州升中山府",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1119|mentions_event|event:收复燕京",
+        "source": "episode:1119",
+        "target": "event:收复燕京",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1119|mentions_event|event:赵州升庆源府",
+        "source": "episode:1119",
+        "target": "event:赵州升庆源府",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1119|mentions_institution|institution:建节升府",
+        "source": "episode:1119",
+        "target": "institution:建节升府",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1119|mentions_institution|institution:皇位继承",
+        "source": "episode:1119",
+        "target": "institution:皇位继承",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1119|mentions_person|person:卡拉卡拉",
+        "source": "episode:1119",
+        "target": "person:卡拉卡拉",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1119|mentions_person|person:宋徽宗",
+        "source": "episode:1119",
+        "target": "person:宋徽宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1119|mentions_person|person:宋钦宗",
+        "source": "episode:1119",
+        "target": "person:宋钦宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1119|mentions_person|person:岳飞",
+        "source": "episode:1119",
+        "target": "person:岳飞",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1119|mentions_person|person:童贯",
+        "source": "episode:1119",
+        "target": "person:童贯",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1119|mentions_place|place:中山府",
+        "source": "episode:1119",
+        "target": "place:中山府",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1119|mentions_place|place:定州",
+        "source": "episode:1119",
+        "target": "place:定州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1119|mentions_place|place:庆源府",
+        "source": "episode:1119",
+        "target": "place:庆源府",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1119|mentions_place|place:澶州",
+        "source": "episode:1119",
+        "target": "place:澶州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1119|mentions_place|place:燕京",
+        "source": "episode:1119",
+        "target": "place:燕京",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1119|mentions_place|place:赵州",
+        "source": "episode:1119",
+        "target": "place:赵州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1119|related_episode|episode:1005",
+        "source": "episode:1119",
+        "target": "episode:1005",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1119|related_episode|episode:1109",
+        "source": "episode:1119",
+        "target": "episode:1109",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1119|related_episode|episode:1117",
+        "source": "episode:1119",
+        "target": "episode:1117",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1119|related_episode|episode:1118",
+        "source": "episode:1119",
+        "target": "episode:1118",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1119|related_episode|episode:1122",
+        "source": "episode:1119",
+        "target": "episode:1122",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1120|has_theme|theme:制度演化",
+        "source": "episode:1120",
+        "target": "theme:制度演化",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1120|mentions_event|event:方腊起义",
+        "source": "episode:1120",
+        "target": "event:方腊起义",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1120|mentions_event|event:杭州失陷",
+        "source": "episode:1120",
+        "target": "event:杭州失陷",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1120|mentions_institution|institution:买扑",
+        "source": "episode:1120",
+        "target": "institution:买扑",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1120|mentions_institution|institution:差役",
+        "source": "episode:1120",
+        "target": "institution:差役",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1120|mentions_institution|institution:常备军",
+        "source": "episode:1120",
+        "target": "institution:常备军",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1120|mentions_institution|institution:盐钞",
+        "source": "episode:1120",
+        "target": "institution:盐钞",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1120|mentions_person|person:宋徽宗",
+        "source": "episode:1120",
+        "target": "person:宋徽宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1120|mentions_person|person:方腊",
+        "source": "episode:1120",
+        "target": "person:方腊",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1120|mentions_person|person:朱熹",
+        "source": "episode:1120",
+        "target": "person:朱熹",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1120|mentions_person|person:蔡京",
+        "source": "episode:1120",
+        "target": "person:蔡京",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1120|mentions_person|person:迈克尔·曼",
+        "source": "episode:1120",
+        "target": "person:迈克尔·曼",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1120|mentions_place|place:开封",
+        "source": "episode:1120",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1120|mentions_place|place:杭州",
+        "source": "episode:1120",
+        "target": "place:杭州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1120|mentions_place|place:江南",
+        "source": "episode:1120",
+        "target": "place:江南",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1120|mentions_place|place:青溪县",
+        "source": "episode:1120",
+        "target": "place:青溪县",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1120|related_episode|episode:1026",
+        "source": "episode:1120",
+        "target": "episode:1026",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1120|related_episode|episode:1061",
+        "source": "episode:1120",
+        "target": "episode:1061",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1120|related_episode|episode:1072",
+        "source": "episode:1120",
+        "target": "episode:1072",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1120|related_episode|episode:1114",
+        "source": "episode:1120",
+        "target": "episode:1114",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1120|related_episode|episode:1121",
+        "source": "episode:1120",
+        "target": "episode:1121",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1120|related_episode|episode:1127",
+        "source": "episode:1120",
+        "target": "episode:1127",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1121|has_theme|theme:制度演化",
+        "source": "episode:1121",
+        "target": "theme:制度演化",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1121|has_theme|theme:权力交接",
+        "source": "episode:1121",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1121|mentions_event|event:恢复花石纲",
+        "source": "episode:1121",
+        "target": "event:恢复花石纲",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1121|mentions_event|event:方腊起义",
+        "source": "episode:1121",
+        "target": "event:方腊起义",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1121|mentions_institution|institution:应奉司",
+        "source": "episode:1121",
+        "target": "institution:应奉司",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1121|mentions_institution|institution:应奉局",
+        "source": "episode:1121",
+        "target": "institution:应奉局",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1121|mentions_institution|institution:花石纲",
+        "source": "episode:1121",
+        "target": "institution:花石纲",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1121|mentions_person|person:宋徽宗",
+        "source": "episode:1121",
+        "target": "person:宋徽宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1121|mentions_person|person:方腊",
+        "source": "episode:1121",
+        "target": "person:方腊",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1121|mentions_person|person:朱勔",
+        "source": "episode:1121",
+        "target": "person:朱勔",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1121|mentions_person|person:王黼",
+        "source": "episode:1121",
+        "target": "person:王黼",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1121|mentions_person|person:童贯",
+        "source": "episode:1121",
+        "target": "person:童贯",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1121|mentions_person|person:蔡京",
+        "source": "episode:1121",
+        "target": "person:蔡京",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1121|mentions_place|place:开封",
+        "source": "episode:1121",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1121|mentions_place|place:江南",
+        "source": "episode:1121",
+        "target": "place:江南",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1121|mentions_place|place:浙江",
+        "source": "episode:1121",
+        "target": "place:浙江",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1121|mentions_place|place:苏州",
+        "source": "episode:1121",
+        "target": "place:苏州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1121|related_episode|episode:1009",
+        "source": "episode:1121",
+        "target": "episode:1009",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1121|related_episode|episode:1108",
+        "source": "episode:1121",
+        "target": "episode:1108",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1121|related_episode|episode:1109",
+        "source": "episode:1121",
+        "target": "episode:1109",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1121|related_episode|episode:1117",
+        "source": "episode:1121",
+        "target": "episode:1117",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1121|related_episode|episode:1120",
+        "source": "episode:1121",
+        "target": "episode:1120",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1121|related_episode|episode:1135",
+        "source": "episode:1121",
+        "target": "episode:1135",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1122|has_theme|theme:制度演化",
+        "source": "episode:1122",
+        "target": "theme:制度演化",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1122|has_theme|theme:文明碰撞",
+        "source": "episode:1122",
+        "target": "theme:文明碰撞",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1122|mentions_event|event:宋军攻燕京",
+        "source": "episode:1122",
+        "target": "event:宋军攻燕京",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1122|mentions_event|event:郭药师降宋",
+        "source": "episode:1122",
+        "target": "event:郭药师降宋",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1122|mentions_institution|institution:常胜军",
+        "source": "episode:1122",
+        "target": "institution:常胜军",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1122|mentions_institution|institution:科举",
+        "source": "episode:1122",
+        "target": "institution:科举",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1122|mentions_person|person:宋徽宗",
+        "source": "episode:1122",
+        "target": "person:宋徽宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1122|mentions_person|person:李处温",
+        "source": "episode:1122",
+        "target": "person:李处温",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1122|mentions_person|person:王介儒",
+        "source": "episode:1122",
+        "target": "person:王介儒",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1122|mentions_person|person:童贯",
+        "source": "episode:1122",
+        "target": "person:童贯",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1122|mentions_person|person:郭药师",
+        "source": "episode:1122",
+        "target": "person:郭药师",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1122|mentions_person|person:马扩",
+        "source": "episode:1122",
+        "target": "person:马扩",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1122|mentions_place|place:幽燕",
+        "source": "episode:1122",
+        "target": "place:幽燕",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1122|mentions_place|place:河北",
+        "source": "episode:1122",
+        "target": "place:河北",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1122|mentions_place|place:燕京",
+        "source": "episode:1122",
+        "target": "place:燕京",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1122|related_episode|episode:1007",
+        "source": "episode:1122",
+        "target": "episode:1007",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1122|related_episode|episode:1116",
+        "source": "episode:1122",
+        "target": "episode:1116",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1122|related_episode|episode:1118",
+        "source": "episode:1122",
+        "target": "episode:1118",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1122|related_episode|episode:1119",
+        "source": "episode:1122",
+        "target": "episode:1119",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1122|related_episode|episode:1125",
+        "source": "episode:1122",
+        "target": "episode:1125",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1122|related_episode|episode:1130",
+        "source": "episode:1122",
+        "target": "episode:1130",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1123|has_theme|theme:人物命运",
+        "source": "episode:1123",
+        "target": "theme:人物命运",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1123|has_theme|theme:文明碰撞",
+        "source": "episode:1123",
+        "target": "theme:文明碰撞",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1123|mentions_event|event:卡特万之战",
+        "source": "episode:1123",
+        "target": "event:卡特万之战",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1123|mentions_event|event:耶律大石西行",
+        "source": "episode:1123",
+        "target": "event:耶律大石西行",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1123|mentions_event|event:西辽建立",
+        "source": "episode:1123",
+        "target": "event:西辽建立",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1123|mentions_institution|institution:南北面官制",
+        "source": "episode:1123",
+        "target": "institution:南北面官制",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1123|mentions_institution|institution:因俗而治",
+        "source": "episode:1123",
+        "target": "institution:因俗而治",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1123|mentions_person|person:天祚帝",
+        "source": "episode:1123",
+        "target": "person:天祚帝",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1123|mentions_person|person:毕勒哥",
+        "source": "episode:1123",
+        "target": "person:毕勒哥",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1123|mentions_person|person:耶律大石",
+        "source": "episode:1123",
+        "target": "person:耶律大石",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1123|mentions_person|person:耶律淳",
+        "source": "episode:1123",
+        "target": "person:耶律淳",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1123|mentions_place|place:中亚",
+        "source": "episode:1123",
+        "target": "place:中亚",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1123|mentions_place|place:可敦城",
+        "source": "episode:1123",
+        "target": "place:可敦城",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1123|mentions_place|place:叶密立",
+        "source": "episode:1123",
+        "target": "place:叶密立",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1123|mentions_place|place:夹山",
+        "source": "episode:1123",
+        "target": "place:夹山",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1123|mentions_place|place:虎思斡耳朵",
+        "source": "episode:1123",
+        "target": "place:虎思斡耳朵",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1123|related_episode|episode:1007",
+        "source": "episode:1123",
+        "target": "episode:1007",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1123|related_episode|episode:1027",
+        "source": "episode:1123",
+        "target": "episode:1027",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1123|related_episode|episode:1047",
+        "source": "episode:1123",
+        "target": "episode:1047",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1123|related_episode|episode:1115",
+        "source": "episode:1123",
+        "target": "episode:1115",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1123|related_episode|episode:1116",
+        "source": "episode:1123",
+        "target": "episode:1116",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1123|related_episode|episode:1122",
+        "source": "episode:1123",
+        "target": "episode:1122",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1124|has_theme|theme:人物命运",
+        "source": "episode:1124",
+        "target": "theme:人物命运",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1124|has_theme|theme:制度演化",
+        "source": "episode:1124",
+        "target": "theme:制度演化",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1124|has_theme|theme:权力交接",
+        "source": "episode:1124",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1124|mentions_event|event:王安石变法",
+        "source": "episode:1124",
+        "target": "event:王安石变法",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1124|mentions_event|event:蔡京第四次拜相",
+        "source": "episode:1124",
+        "target": "event:蔡京第四次拜相",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1124|mentions_institution|institution:免役法",
+        "source": "episode:1124",
+        "target": "institution:免役法",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1124|mentions_institution|institution:宰相制度",
+        "source": "episode:1124",
+        "target": "institution:宰相制度",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1124|mentions_institution|institution:新旧党争",
+        "source": "episode:1124",
+        "target": "institution:新旧党争",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1124|mentions_person|person:司马光",
+        "source": "episode:1124",
+        "target": "person:司马光",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1124|mentions_person|person:宋徽宗",
+        "source": "episode:1124",
+        "target": "person:宋徽宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1124|mentions_person|person:宋神宗",
+        "source": "episode:1124",
+        "target": "person:宋神宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1124|mentions_person|person:王安石",
+        "source": "episode:1124",
+        "target": "person:王安石",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1124|mentions_person|person:王黼",
+        "source": "episode:1124",
+        "target": "person:王黼",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1124|mentions_person|person:章惇",
+        "source": "episode:1124",
+        "target": "person:章惇",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1124|mentions_person|person:蔡京",
+        "source": "episode:1124",
+        "target": "person:蔡京",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1124|mentions_person|person:蔡确",
+        "source": "episode:1124",
+        "target": "person:蔡确",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1124|mentions_place|place:开封",
+        "source": "episode:1124",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1124|related_episode|episode:1016",
+        "source": "episode:1124",
+        "target": "episode:1016",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1124|related_episode|episode:1069",
+        "source": "episode:1124",
+        "target": "episode:1069",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1124|related_episode|episode:1074",
+        "source": "episode:1124",
+        "target": "episode:1074",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1124|related_episode|episode:1103",
+        "source": "episode:1124",
+        "target": "episode:1103",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1124|related_episode|episode:1109",
+        "source": "episode:1124",
+        "target": "episode:1109",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1124|related_episode|episode:1121",
+        "source": "episode:1124",
+        "target": "episode:1121",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1124|related_episode|episode:1135",
+        "source": "episode:1124",
+        "target": "episode:1135",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1125|has_theme|theme:制度演化",
+        "source": "episode:1125",
+        "target": "theme:制度演化",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1125|has_theme|theme:文明碰撞",
+        "source": "episode:1125",
+        "target": "theme:文明碰撞",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1125|mentions_event|event:张觉事件",
+        "source": "episode:1125",
+        "target": "event:张觉事件",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1125|mentions_event|event:澶渊之盟",
+        "source": "episode:1125",
+        "target": "event:澶渊之盟",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1125|mentions_event|event:辽朝灭亡",
+        "source": "episode:1125",
+        "target": "event:辽朝灭亡",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1125|mentions_event|event:金军南下",
+        "source": "episode:1125",
+        "target": "event:金军南下",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1125|mentions_institution|institution:岁币",
+        "source": "episode:1125",
+        "target": "institution:岁币",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1125|mentions_institution|institution:常胜军",
+        "source": "episode:1125",
+        "target": "institution:常胜军",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1125|mentions_person|person:刘彦宗",
+        "source": "episode:1125",
+        "target": "person:刘彦宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1125|mentions_person|person:天祚帝",
+        "source": "episode:1125",
+        "target": "person:天祚帝",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1125|mentions_person|person:宋徽宗",
+        "source": "episode:1125",
+        "target": "person:宋徽宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1125|mentions_person|person:宋真宗",
+        "source": "episode:1125",
+        "target": "person:宋真宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1125|mentions_person|person:完颜宗翰",
+        "source": "episode:1125",
+        "target": "person:完颜宗翰",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1125|mentions_person|person:张觉",
+        "source": "episode:1125",
+        "target": "person:张觉",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1125|mentions_person|person:郭药师",
+        "source": "episode:1125",
+        "target": "person:郭药师",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1125|mentions_person|person:金太宗",
+        "source": "episode:1125",
+        "target": "person:金太宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1125|mentions_place|place:开封",
+        "source": "episode:1125",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1125|mentions_place|place:澶州",
+        "source": "episode:1125",
+        "target": "place:澶州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1125|mentions_place|place:燕京",
+        "source": "episode:1125",
+        "target": "place:燕京",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1125|mentions_place|place:雁门关",
+        "source": "episode:1125",
+        "target": "place:雁门关",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1125|related_episode|episode:1005",
+        "source": "episode:1125",
+        "target": "episode:1005",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1125|related_episode|episode:1115",
+        "source": "episode:1125",
+        "target": "episode:1115",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1125|related_episode|episode:1118",
+        "source": "episode:1125",
+        "target": "episode:1118",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1125|related_episode|episode:1122",
+        "source": "episode:1125",
+        "target": "episode:1122",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1125|related_episode|episode:1126",
+        "source": "episode:1125",
+        "target": "episode:1126",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1125|related_episode|episode:1127",
+        "source": "episode:1125",
+        "target": "episode:1127",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1125|related_episode|episode:1130",
+        "source": "episode:1125",
+        "target": "episode:1130",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1126|has_theme|theme:制度演化",
+        "source": "episode:1126",
+        "target": "theme:制度演化",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1126|has_theme|theme:权力交接",
+        "source": "episode:1126",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1126|mentions_event|event:宋徽宗禅位",
+        "source": "episode:1126",
+        "target": "event:宋徽宗禅位",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1126|mentions_event|event:开封保卫战",
+        "source": "episode:1126",
+        "target": "event:开封保卫战",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1126|mentions_event|event:金军南下",
+        "source": "episode:1126",
+        "target": "event:金军南下",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1126|mentions_event|event:靖康之变",
+        "source": "episode:1126",
+        "target": "event:靖康之变",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1126|mentions_institution|institution:兵部",
+        "source": "episode:1126",
+        "target": "institution:兵部",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1126|mentions_institution|institution:军器监",
+        "source": "episode:1126",
+        "target": "institution:军器监",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1126|mentions_institution|institution:枢密院",
+        "source": "episode:1126",
+        "target": "institution:枢密院",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1126|mentions_institution|institution:禅让",
+        "source": "episode:1126",
+        "target": "institution:禅让",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1126|mentions_person|person:吴敏",
+        "source": "episode:1126",
+        "target": "person:吴敏",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1126|mentions_person|person:宋徽宗",
+        "source": "episode:1126",
+        "target": "person:宋徽宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1126|mentions_person|person:宋钦宗",
+        "source": "episode:1126",
+        "target": "person:宋钦宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1126|mentions_person|person:李纲",
+        "source": "episode:1126",
+        "target": "person:李纲",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1126|mentions_person|person:王夫之",
+        "source": "episode:1126",
+        "target": "person:王夫之",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1126|mentions_person|person:耿南仲",
+        "source": "episode:1126",
+        "target": "person:耿南仲",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1126|mentions_place|place:中山府",
+        "source": "episode:1126",
+        "target": "place:中山府",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1126|mentions_place|place:太原",
+        "source": "episode:1126",
+        "target": "place:太原",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1126|mentions_place|place:开封",
+        "source": "episode:1126",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1126|mentions_place|place:河间",
+        "source": "episode:1126",
+        "target": "place:河间",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1126|mentions_place|place:黄河",
+        "source": "episode:1126",
+        "target": "place:黄河",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1126|related_episode|episode:1000",
+        "source": "episode:1126",
+        "target": "episode:1000",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1126|related_episode|episode:1100",
+        "source": "episode:1126",
+        "target": "episode:1100",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1126|related_episode|episode:1124",
+        "source": "episode:1126",
+        "target": "episode:1124",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1126|related_episode|episode:1125",
+        "source": "episode:1126",
+        "target": "episode:1125",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1126|related_episode|episode:1127",
+        "source": "episode:1126",
+        "target": "episode:1127",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1126|related_episode|episode:1128",
+        "source": "episode:1126",
+        "target": "episode:1128",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1126|related_episode|episode:1131",
+        "source": "episode:1126",
+        "target": "episode:1131",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1127|has_theme|theme:人物命运",
+        "source": "episode:1127",
+        "target": "theme:人物命运",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1127|has_theme|theme:文明碰撞",
+        "source": "episode:1127",
+        "target": "theme:文明碰撞",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1127|has_theme|theme:权力交接",
+        "source": "episode:1127",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1127|mentions_event|event:开封保卫战",
+        "source": "episode:1127",
+        "target": "event:开封保卫战",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1127|mentions_event|event:徽钦二帝北迁",
+        "source": "episode:1127",
+        "target": "event:徽钦二帝北迁",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1127|mentions_event|event:靖康之变",
+        "source": "episode:1127",
+        "target": "event:靖康之变",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1127|mentions_institution|institution:人质",
+        "source": "episode:1127",
+        "target": "institution:人质",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1127|mentions_institution|institution:割地赔款",
+        "source": "episode:1127",
+        "target": "institution:割地赔款",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1127|mentions_person|person:宋徽宗",
+        "source": "episode:1127",
+        "target": "person:宋徽宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1127|mentions_person|person:宋钦宗",
+        "source": "episode:1127",
+        "target": "person:宋钦宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1127|mentions_person|person:完颜宗翰",
+        "source": "episode:1127",
+        "target": "person:完颜宗翰",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1127|mentions_person|person:种师道",
+        "source": "episode:1127",
+        "target": "person:种师道",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1127|mentions_person|person:陈遘",
+        "source": "episode:1127",
+        "target": "person:陈遘",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1127|mentions_place|place:中山府",
+        "source": "episode:1127",
+        "target": "place:中山府",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1127|mentions_place|place:太原",
+        "source": "episode:1127",
+        "target": "place:太原",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1127|mentions_place|place:开封",
+        "source": "episode:1127",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1127|mentions_place|place:河北",
+        "source": "episode:1127",
+        "target": "place:河北",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1127|mentions_place|place:河间",
+        "source": "episode:1127",
+        "target": "place:河间",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1127|related_episode|episode:1005",
+        "source": "episode:1127",
+        "target": "episode:1005",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1127|related_episode|episode:1118",
+        "source": "episode:1127",
+        "target": "episode:1118",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1127|related_episode|episode:1125",
+        "source": "episode:1127",
+        "target": "episode:1125",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1127|related_episode|episode:1126",
+        "source": "episode:1127",
+        "target": "episode:1126",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1127|related_episode|episode:1128",
+        "source": "episode:1127",
+        "target": "episode:1128",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1127|related_episode|episode:1131",
+        "source": "episode:1127",
+        "target": "episode:1131",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1127|related_episode|episode:1135",
+        "source": "episode:1127",
+        "target": "episode:1135",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1128|has_theme|theme:人物命运",
+        "source": "episode:1128",
+        "target": "theme:人物命运",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1128|has_theme|theme:权力交接",
+        "source": "episode:1128",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1128|mentions_event|event:宋高宗南渡",
+        "source": "episode:1128",
+        "target": "event:宋高宗南渡",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1128|mentions_event|event:宗泽请还都",
+        "source": "episode:1128",
+        "target": "event:宗泽请还都",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1128|mentions_institution|institution:东京留守",
+        "source": "episode:1128",
+        "target": "institution:东京留守",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1128|mentions_institution|institution:常备军",
+        "source": "episode:1128",
+        "target": "institution:常备军",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1128|mentions_institution|institution:皇位继承",
+        "source": "episode:1128",
+        "target": "institution:皇位继承",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1128|mentions_person|person:宋高宗",
+        "source": "episode:1128",
+        "target": "person:宋高宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1128|mentions_person|person:宗泽",
+        "source": "episode:1128",
+        "target": "person:宗泽",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1128|mentions_person|person:李纲",
+        "source": "episode:1128",
+        "target": "person:李纲",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1128|mentions_person|person:王彦",
+        "source": "episode:1128",
+        "target": "person:王彦",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1128|mentions_person|person:马扩",
+        "source": "episode:1128",
+        "target": "person:马扩",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1128|mentions_place|place:南阳",
+        "source": "episode:1128",
+        "target": "place:南阳",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1128|mentions_place|place:应天府",
+        "source": "episode:1128",
+        "target": "place:应天府",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1128|mentions_place|place:开封",
+        "source": "episode:1128",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1128|mentions_place|place:扬州",
+        "source": "episode:1128",
+        "target": "place:扬州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1128|mentions_place|place:杭州",
+        "source": "episode:1128",
+        "target": "place:杭州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1128|mentions_place|place:河北",
+        "source": "episode:1128",
+        "target": "place:河北",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1128|related_episode|episode:1114",
+        "source": "episode:1128",
+        "target": "episode:1114",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1128|related_episode|episode:1126",
+        "source": "episode:1128",
+        "target": "episode:1126",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1128|related_episode|episode:1127",
+        "source": "episode:1128",
+        "target": "episode:1127",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1128|related_episode|episode:1129",
+        "source": "episode:1128",
+        "target": "episode:1129",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1128|related_episode|episode:1130",
+        "source": "episode:1128",
+        "target": "episode:1130",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1128|related_episode|episode:1132",
+        "source": "episode:1128",
+        "target": "episode:1132",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1129|has_theme|theme:制度演化",
+        "source": "episode:1129",
+        "target": "theme:制度演化",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1129|has_theme|theme:权力交接",
+        "source": "episode:1129",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1129|mentions_event|event:宋高宗南渡",
+        "source": "episode:1129",
+        "target": "event:宋高宗南渡",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1129|mentions_event|event:苗刘兵变",
+        "source": "episode:1129",
+        "target": "event:苗刘兵变",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1129|mentions_institution|institution:禁军",
+        "source": "episode:1129",
+        "target": "institution:禁军",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1129|mentions_institution|institution:科举",
+        "source": "episode:1129",
+        "target": "institution:科举",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1129|mentions_institution|institution:类省试",
+        "source": "episode:1129",
+        "target": "institution:类省试",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1129|mentions_institution|institution:转运使",
+        "source": "episode:1129",
+        "target": "institution:转运使",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1129|mentions_person|person:刘正彦",
+        "source": "episode:1129",
+        "target": "person:刘正彦",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1129|mentions_person|person:孟太后",
+        "source": "episode:1129",
+        "target": "person:孟太后",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1129|mentions_person|person:宋高宗",
+        "source": "episode:1129",
+        "target": "person:宋高宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1129|mentions_person|person:宗泽",
+        "source": "episode:1129",
+        "target": "person:宗泽",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1129|mentions_person|person:戴高乐",
+        "source": "episode:1129",
+        "target": "person:戴高乐",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1129|mentions_person|person:李清照",
+        "source": "episode:1129",
+        "target": "person:李清照",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1129|mentions_person|person:杜充",
+        "source": "episode:1129",
+        "target": "person:杜充",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1129|mentions_person|person:苗傅",
+        "source": "episode:1129",
+        "target": "person:苗傅",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1129|mentions_person|person:赵明诚",
+        "source": "episode:1129",
+        "target": "person:赵明诚",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1129|mentions_place|place:开封",
+        "source": "episode:1129",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1129|mentions_place|place:扬州",
+        "source": "episode:1129",
+        "target": "place:扬州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1129|mentions_place|place:杭州",
+        "source": "episode:1129",
+        "target": "place:杭州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1129|mentions_place|place:江南",
+        "source": "episode:1129",
+        "target": "place:江南",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1129|mentions_place|place:长江",
+        "source": "episode:1129",
+        "target": "place:长江",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1129|related_episode|episode:1000",
+        "source": "episode:1129",
+        "target": "episode:1000",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1129|related_episode|episode:1002",
+        "source": "episode:1129",
+        "target": "episode:1002",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1129|related_episode|episode:1126",
+        "source": "episode:1129",
+        "target": "episode:1126",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1129|related_episode|episode:1128",
+        "source": "episode:1129",
+        "target": "episode:1128",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1129|related_episode|episode:1131",
+        "source": "episode:1129",
+        "target": "episode:1131",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1129|related_episode|episode:1132",
+        "source": "episode:1129",
+        "target": "episode:1132",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1130|has_theme|theme:人物命运",
+        "source": "episode:1130",
+        "target": "theme:人物命运",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1130|has_theme|theme:文明碰撞",
+        "source": "episode:1130",
+        "target": "theme:文明碰撞",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1130|has_theme|theme:权力交接",
+        "source": "episode:1130",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1130|mentions_event|event:伪齐建立",
+        "source": "episode:1130",
+        "target": "event:伪齐建立",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1130|mentions_event|event:黄天荡之战",
+        "source": "episode:1130",
+        "target": "event:黄天荡之战",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1130|mentions_institution|institution:傀儡政权",
+        "source": "episode:1130",
+        "target": "institution:傀儡政权",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1130|mentions_person|person:刘豫",
+        "source": "episode:1130",
+        "target": "person:刘豫",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1130|mentions_person|person:宋钦宗",
+        "source": "episode:1130",
+        "target": "person:宋钦宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1130|mentions_person|person:宋高宗",
+        "source": "episode:1130",
+        "target": "person:宋高宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1130|mentions_person|person:完颜宗望",
+        "source": "episode:1130",
+        "target": "person:完颜宗望",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1130|mentions_person|person:完颜宗翰",
+        "source": "episode:1130",
+        "target": "person:完颜宗翰",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1130|mentions_person|person:完颜昌",
+        "source": "episode:1130",
+        "target": "person:完颜昌",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1130|mentions_person|person:杜充",
+        "source": "episode:1130",
+        "target": "person:杜充",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1130|mentions_person|person:金太宗",
+        "source": "episode:1130",
+        "target": "person:金太宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1130|mentions_place|place:大名府",
+        "source": "episode:1130",
+        "target": "place:大名府",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1130|mentions_place|place:江南",
+        "source": "episode:1130",
+        "target": "place:江南",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1130|mentions_place|place:济南",
+        "source": "episode:1130",
+        "target": "place:济南",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1130|mentions_place|place:黄天荡",
+        "source": "episode:1130",
+        "target": "place:黄天荡",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1130|related_episode|episode:1115",
+        "source": "episode:1130",
+        "target": "episode:1115",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1130|related_episode|episode:1122",
+        "source": "episode:1130",
+        "target": "episode:1122",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1130|related_episode|episode:1125",
+        "source": "episode:1130",
+        "target": "episode:1125",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1130|related_episode|episode:1127",
+        "source": "episode:1130",
+        "target": "episode:1127",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1130|related_episode|episode:1129",
+        "source": "episode:1130",
+        "target": "episode:1129",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1130|related_episode|episode:1133",
+        "source": "episode:1130",
+        "target": "episode:1133",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1131|has_theme|theme:人物命运",
+        "source": "episode:1131",
+        "target": "theme:人物命运",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1131|has_theme|theme:权力交接",
+        "source": "episode:1131",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1131|mentions_event|event:和尚原之战",
+        "source": "episode:1131",
+        "target": "event:和尚原之战",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1131|mentions_event|event:苗刘兵变",
+        "source": "episode:1131",
+        "target": "event:苗刘兵变",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1131|mentions_event|event:靖康之变",
+        "source": "episode:1131",
+        "target": "event:靖康之变",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1131|mentions_institution|institution:垂帘听政",
+        "source": "episode:1131",
+        "target": "institution:垂帘听政",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1131|mentions_institution|institution:皇位继承",
+        "source": "episode:1131",
+        "target": "institution:皇位继承",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1131|mentions_person|person:吕好问",
+        "source": "episode:1131",
+        "target": "person:吕好问",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1131|mentions_person|person:孟太后",
+        "source": "episode:1131",
+        "target": "person:孟太后",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1131|mentions_person|person:宋哲宗",
+        "source": "episode:1131",
+        "target": "person:宋哲宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1131|mentions_person|person:宋钦宗",
+        "source": "episode:1131",
+        "target": "person:宋钦宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1131|mentions_person|person:宋高宗",
+        "source": "episode:1131",
+        "target": "person:宋高宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1131|mentions_person|person:岳飞",
+        "source": "episode:1131",
+        "target": "person:岳飞",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1131|mentions_person|person:张邦昌",
+        "source": "episode:1131",
+        "target": "person:张邦昌",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1131|mentions_person|person:韩世忠",
+        "source": "episode:1131",
+        "target": "person:韩世忠",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1131|mentions_place|place:和尚原",
+        "source": "episode:1131",
+        "target": "place:和尚原",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1131|mentions_place|place:应天府",
+        "source": "episode:1131",
+        "target": "place:应天府",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1131|mentions_place|place:开封",
+        "source": "episode:1131",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1131|mentions_place|place:杭州",
+        "source": "episode:1131",
+        "target": "place:杭州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1131|mentions_place|place:绍兴",
+        "source": "episode:1131",
+        "target": "place:绍兴",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1131|related_episode|episode:1023",
+        "source": "episode:1131",
+        "target": "episode:1023",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1131|related_episode|episode:1033",
+        "source": "episode:1131",
+        "target": "episode:1033",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1131|related_episode|episode:1094",
+        "source": "episode:1131",
+        "target": "episode:1094",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1131|related_episode|episode:1100",
+        "source": "episode:1131",
+        "target": "episode:1100",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1131|related_episode|episode:1127",
+        "source": "episode:1131",
+        "target": "episode:1127",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1131|related_episode|episode:1129",
+        "source": "episode:1131",
+        "target": "episode:1129",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1132|has_theme|theme:制度演化",
+        "source": "episode:1132",
+        "target": "theme:制度演化",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1132|has_theme|theme:权力交接",
+        "source": "episode:1132",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1132|mentions_event|event:刘光世军查账",
+        "source": "episode:1132",
+        "target": "event:刘光世军查账",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1132|mentions_event|event:邵青部改编",
+        "source": "episode:1132",
+        "target": "event:邵青部改编",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1132|mentions_institution|institution:军政",
+        "source": "episode:1132",
+        "target": "institution:军政",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1132|mentions_institution|institution:招安",
+        "source": "episode:1132",
+        "target": "institution:招安",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1132|mentions_institution|institution:镇抚使制度",
+        "source": "episode:1132",
+        "target": "institution:镇抚使制度",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1132|mentions_person|person:刘光世",
+        "source": "episode:1132",
+        "target": "person:刘光世",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1132|mentions_person|person:吕颐浩",
+        "source": "episode:1132",
+        "target": "person:吕颐浩",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1132|mentions_person|person:宋高宗",
+        "source": "episode:1132",
+        "target": "person:宋高宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1132|mentions_person|person:宗泽",
+        "source": "episode:1132",
+        "target": "person:宗泽",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1132|mentions_person|person:岳飞",
+        "source": "episode:1132",
+        "target": "person:岳飞",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1132|mentions_person|person:杜充",
+        "source": "episode:1132",
+        "target": "person:杜充",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1132|mentions_person|person:王善",
+        "source": "episode:1132",
+        "target": "person:王善",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1132|mentions_person|person:邵青",
+        "source": "episode:1132",
+        "target": "person:邵青",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1132|mentions_place|place:开封",
+        "source": "episode:1132",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1132|mentions_place|place:杭州",
+        "source": "episode:1132",
+        "target": "place:杭州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1132|mentions_place|place:淮南",
+        "source": "episode:1132",
+        "target": "place:淮南",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1132|mentions_place|place:绍兴",
+        "source": "episode:1132",
+        "target": "place:绍兴",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1132|mentions_place|place:镇江",
+        "source": "episode:1132",
+        "target": "place:镇江",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1132|related_episode|episode:1000",
+        "source": "episode:1132",
+        "target": "episode:1000",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1132|related_episode|episode:1061",
+        "source": "episode:1132",
+        "target": "episode:1061",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1132|related_episode|episode:1120",
+        "source": "episode:1132",
+        "target": "episode:1120",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1132|related_episode|episode:1128",
+        "source": "episode:1132",
+        "target": "episode:1128",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1132|related_episode|episode:1129",
+        "source": "episode:1132",
+        "target": "episode:1129",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1132|related_episode|episode:1133",
+        "source": "episode:1132",
+        "target": "episode:1133",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1133|has_theme|theme:制度演化",
+        "source": "episode:1133",
+        "target": "theme:制度演化",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1133|has_theme|theme:文明碰撞",
+        "source": "episode:1133",
+        "target": "theme:文明碰撞",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1133|mentions_event|event:伪齐开科取士",
+        "source": "episode:1133",
+        "target": "event:伪齐开科取士",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1133|mentions_event|event:追捕余五婆",
+        "source": "episode:1133",
+        "target": "event:追捕余五婆",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1133|mentions_institution|institution:佛教",
+        "source": "episode:1133",
+        "target": "institution:佛教",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1133|mentions_institution|institution:摩尼教",
+        "source": "episode:1133",
+        "target": "institution:摩尼教",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1133|mentions_institution|institution:科举",
+        "source": "episode:1133",
+        "target": "institution:科举",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1133|mentions_institution|institution:道教",
+        "source": "episode:1133",
+        "target": "institution:道教",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1133|mentions_person|person:余五婆",
+        "source": "episode:1133",
+        "target": "person:余五婆",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1133|mentions_person|person:刘豫",
+        "source": "episode:1133",
+        "target": "person:刘豫",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1133|mentions_person|person:图拉真",
+        "source": "episode:1133",
+        "target": "person:图拉真",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1133|mentions_person|person:宋高宗",
+        "source": "episode:1133",
+        "target": "person:宋高宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1133|mentions_person|person:小普林尼",
+        "source": "episode:1133",
+        "target": "person:小普林尼",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1133|mentions_person|person:杨沂中",
+        "source": "episode:1133",
+        "target": "person:杨沂中",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1133|mentions_place|place:开化县",
+        "source": "episode:1133",
+        "target": "place:开化县",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1133|mentions_place|place:杭州",
+        "source": "episode:1133",
+        "target": "place:杭州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1133|mentions_place|place:罗马帝国",
+        "source": "episode:1133",
+        "target": "place:罗马帝国",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1133|mentions_place|place:苏州",
+        "source": "episode:1133",
+        "target": "place:苏州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1133|mentions_place|place:衢州",
+        "source": "episode:1133",
+        "target": "place:衢州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1133|related_episode|episode:1036",
+        "source": "episode:1133",
+        "target": "episode:1036",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1133|related_episode|episode:1103",
+        "source": "episode:1133",
+        "target": "episode:1103",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1133|related_episode|episode:1120",
+        "source": "episode:1133",
+        "target": "episode:1120",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1133|related_episode|episode:1129",
+        "source": "episode:1133",
+        "target": "episode:1129",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1133|related_episode|episode:1130",
+        "source": "episode:1133",
+        "target": "episode:1130",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1133|related_episode|episode:1132",
+        "source": "episode:1133",
+        "target": "episode:1132",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1134|has_theme|theme:人物命运",
+        "source": "episode:1134",
+        "target": "theme:人物命运",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1134|mentions_event|event:《金石录后序》写成",
+        "source": "episode:1134",
+        "target": "event:《金石录后序》写成",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1134|mentions_event|event:岳飞收复襄阳六郡",
+        "source": "episode:1134",
+        "target": "event:岳飞收复襄阳六郡",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1134|mentions_event|event:李清照南渡",
+        "source": "episode:1134",
+        "target": "event:李清照南渡",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1134|mentions_institution|institution:婚姻",
+        "source": "episode:1134",
+        "target": "institution:婚姻",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1134|mentions_institution|institution:金石学",
+        "source": "episode:1134",
+        "target": "institution:金石学",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1134|mentions_person|person:岳飞",
+        "source": "episode:1134",
+        "target": "person:岳飞",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1134|mentions_person|person:张汝舟",
+        "source": "episode:1134",
+        "target": "person:张汝舟",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1134|mentions_person|person:李清照",
+        "source": "episode:1134",
+        "target": "person:李清照",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1134|mentions_person|person:欧阳修",
+        "source": "episode:1134",
+        "target": "person:欧阳修",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1134|mentions_person|person:赵孟坚",
+        "source": "episode:1134",
+        "target": "person:赵孟坚",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1134|mentions_person|person:赵明诚",
+        "source": "episode:1134",
+        "target": "person:赵明诚",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1134|mentions_place|place:开封",
+        "source": "episode:1134",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1134|mentions_place|place:杭州",
+        "source": "episode:1134",
+        "target": "place:杭州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1134|mentions_place|place:襄阳",
+        "source": "episode:1134",
+        "target": "place:襄阳",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1134|mentions_place|place:青州",
+        "source": "episode:1134",
+        "target": "place:青州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1134|related_episode|episode:1041",
+        "source": "episode:1134",
+        "target": "episode:1041",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1134|related_episode|episode:1067",
+        "source": "episode:1134",
+        "target": "episode:1067",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1134|related_episode|episode:1101",
+        "source": "episode:1134",
+        "target": "episode:1101",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1134|related_episode|episode:1106",
+        "source": "episode:1134",
+        "target": "episode:1106",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1134|related_episode|episode:1127",
+        "source": "episode:1134",
+        "target": "episode:1127",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1134|related_episode|episode:1129",
+        "source": "episode:1134",
+        "target": "episode:1129",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1135|has_theme|theme:人物命运",
+        "source": "episode:1135",
+        "target": "theme:人物命运",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1135|has_theme|theme:权力交接",
+        "source": "episode:1135",
+        "target": "theme:权力交接",
+        "type": "has_theme"
+      },
+      {
+        "id": "episode:1135|mentions_event|event:宋徽宗去世",
+        "source": "episode:1135",
+        "target": "event:宋徽宗去世",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1135|mentions_event|event:徽钦二帝北迁",
+        "source": "episode:1135",
+        "target": "event:徽钦二帝北迁",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1135|mentions_event|event:绍兴和议",
+        "source": "episode:1135",
+        "target": "event:绍兴和议",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1135|mentions_event|event:靖康之变",
+        "source": "episode:1135",
+        "target": "event:靖康之变",
+        "type": "mentions_event"
+      },
+      {
+        "id": "episode:1135|mentions_institution|institution:军功制度",
+        "source": "episode:1135",
+        "target": "institution:军功制度",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1135|mentions_institution|institution:孝道",
+        "source": "episode:1135",
+        "target": "institution:孝道",
+        "type": "mentions_institution"
+      },
+      {
+        "id": "episode:1135|mentions_person|person:宋徽宗",
+        "source": "episode:1135",
+        "target": "person:宋徽宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1135|mentions_person|person:宋高宗",
+        "source": "episode:1135",
+        "target": "person:宋高宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1135|mentions_person|person:童贯",
+        "source": "episode:1135",
+        "target": "person:童贯",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1135|mentions_person|person:金太宗",
+        "source": "episode:1135",
+        "target": "person:金太宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1135|mentions_person|person:金熙宗",
+        "source": "episode:1135",
+        "target": "person:金熙宗",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1135|mentions_person|person:高俅",
+        "source": "episode:1135",
+        "target": "person:高俅",
+        "type": "mentions_person"
+      },
+      {
+        "id": "episode:1135|mentions_place|place:五国城",
+        "source": "episode:1135",
+        "target": "place:五国城",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1135|mentions_place|place:开封",
+        "source": "episode:1135",
+        "target": "place:开封",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1135|mentions_place|place:燕山",
+        "source": "episode:1135",
+        "target": "place:燕山",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1135|mentions_place|place:韩州",
+        "source": "episode:1135",
+        "target": "place:韩州",
+        "type": "mentions_place"
+      },
+      {
+        "id": "episode:1135|related_episode|episode:1100",
+        "source": "episode:1135",
+        "target": "episode:1100",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1135|related_episode|episode:1108",
+        "source": "episode:1135",
+        "target": "episode:1108",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1135|related_episode|episode:1109",
+        "source": "episode:1135",
+        "target": "episode:1109",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1135|related_episode|episode:1117",
+        "source": "episode:1135",
+        "target": "episode:1117",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1135|related_episode|episode:1121",
+        "source": "episode:1135",
+        "target": "episode:1121",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1135|related_episode|episode:1124",
+        "source": "episode:1135",
+        "target": "episode:1124",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1135|related_episode|episode:1126",
+        "source": "episode:1135",
+        "target": "episode:1126",
+        "type": "related_episode"
+      },
+      {
+        "id": "episode:1135|related_episode|episode:1127",
+        "source": "episode:1135",
+        "target": "episode:1127",
+        "type": "related_episode"
       }
     ],
     "adjacency": {
@@ -32416,6 +36946,9 @@ export const graphPageData = {
         "episode:1020",
         "episode:1085",
         "episode:1114",
+        "episode:1126",
+        "episode:1129",
+        "episode:1132",
         "event:五代阴影",
         "event:宋真宗继位",
         "event:王均之乱",
@@ -32473,6 +37006,7 @@ export const graphPageData = {
         "episode:1001",
         "episode:1003",
         "episode:1018",
+        "episode:1129",
         "event:宋初科举改革",
         "event:王曾连中三元",
         "institution:殿试",
@@ -32551,6 +37085,10 @@ export const graphPageData = {
         "episode:1029",
         "episode:1032",
         "episode:1055",
+        "episode:1118",
+        "episode:1119",
+        "episode:1125",
+        "episode:1127",
         "event:宋辽议和",
         "event:河北战后休养",
         "institution:兄弟之国",
@@ -32593,6 +37131,8 @@ export const graphPageData = {
         "episode:1010",
         "episode:1027",
         "episode:1116",
+        "episode:1122",
+        "episode:1123",
         "event:中京建成",
         "event:澶渊之盟后宋辽并立",
         "institution:五京制度",
@@ -32614,6 +37154,7 @@ export const graphPageData = {
         "episode:1005",
         "episode:1009",
         "episode:1022",
+        "episode:1117",
         "event:天书降临",
         "event:泰山封禅",
         "institution:天书",
@@ -32633,6 +37174,7 @@ export const graphPageData = {
       "episode:1009": [
         "episode:1008",
         "episode:1011",
+        "episode:1121",
         "event:全国大建道观",
         "event:玉清昭应宫开建",
         "institution:三司",
@@ -32761,7 +37303,7 @@ export const graphPageData = {
         "event:寇准早年升迁",
         "event:澶渊之战",
         "institution:天子门生",
-        "institution:宰相",
+        "institution:宰相制度",
         "institution:政治网络",
         "institution:科举扩招",
         "person:宋太宗",
@@ -32777,6 +37319,7 @@ export const graphPageData = {
       "episode:1016": [
         "episode:1015",
         "episode:1017",
+        "episode:1124",
         "event:安史之乱后官爵贬值",
         "event:宰相官名演化",
         "institution:三省制",
@@ -32893,7 +37436,7 @@ export const graphPageData = {
         "event:丁谓贬崖州",
         "event:王安石出生",
         "institution:三司",
-        "institution:宰相",
+        "institution:宰相制度",
         "institution:神道碑",
         "institution:谥号",
         "person:丁谓",
@@ -32919,7 +37462,7 @@ export const graphPageData = {
         "event:刘皇后成为刘太后",
         "event:宋仁宗即位",
         "event:宋真宗去世",
-        "institution:宰相",
+        "institution:宰相制度",
         "institution:异论相搅",
         "institution:皇位继承",
         "institution:祖宗之法",
@@ -32940,6 +37483,7 @@ export const graphPageData = {
         "episode:1029",
         "episode:1033",
         "episode:1035",
+        "episode:1131",
         "event:仁宗朝平稳过渡",
         "event:刘太后临朝称制",
         "event:宋真宗驾崩",
@@ -32998,6 +37542,7 @@ export const graphPageData = {
       "episode:1026": [
         "episode:1024",
         "episode:1030",
+        "episode:1120",
         "event:宋代茶叶专卖改革",
         "event:宋夏贸易制裁",
         "event:茶引制度形成",
@@ -33021,6 +37566,7 @@ export const graphPageData = {
         "episode:1031",
         "episode:1032",
         "episode:1036",
+        "episode:1123",
         "event:耶律阿保机灭渤海",
         "event:辽圣宗去世",
         "event:辽朝继承制度转型",
@@ -33159,6 +37705,7 @@ export const graphPageData = {
         "episode:1023",
         "episode:1032",
         "episode:1034",
+        "episode:1131",
         "event:刘太后去世",
         "event:刘太后衮服谒庙",
         "event:宋仁宗亲政",
@@ -33231,6 +37778,7 @@ export const graphPageData = {
         "episode:1027",
         "episode:1035",
         "episode:1037",
+        "episode:1133",
         "event:敦煌文书流散",
         "event:藏经洞发现",
         "event:藏经洞封闭",
@@ -33358,6 +37906,7 @@ export const graphPageData = {
         "episode:1039",
         "episode:1040",
         "episode:1042",
+        "episode:1134",
         "event:《古今图书集成》铜活字印刷",
         "event:《武英殿聚珍版丛书》刊印",
         "event:毕昇发明泥活字",
@@ -33517,6 +38066,7 @@ export const graphPageData = {
         "episode:1046",
         "episode:1048",
         "episode:1096",
+        "episode:1123",
         "event:查理曼帝国分裂",
         "event:西罗马帝国解体",
         "event:赵宗实与高滔滔成婚",
@@ -33916,6 +38466,8 @@ export const graphPageData = {
         "episode:1062",
         "episode:1071",
         "episode:1073",
+        "episode:1120",
+        "episode:1132",
         "event:嘉祐三札",
         "event:宋代军制改革",
         "institution:保甲法",
@@ -34071,6 +38623,7 @@ export const graphPageData = {
         "episode:1072",
         "episode:1083",
         "episode:1084",
+        "episode:1134",
         "event:六一居士",
         "event:欧阳修离京",
         "event:濮议余波",
@@ -34124,6 +38677,7 @@ export const graphPageData = {
         "episode:1072",
         "episode:1074",
         "episode:1076",
+        "episode:1124",
         "event:延和殿财政争论",
         "event:王安石拜参知政事",
         "event:青苗法推行",
@@ -34196,6 +38750,7 @@ export const graphPageData = {
         "episode:1071",
         "episode:1073",
         "episode:1074",
+        "episode:1120",
         "event:官府经营城市商业",
         "event:市易务追收欠款",
         "event:市易法推行",
@@ -34244,6 +38799,7 @@ export const graphPageData = {
         "episode:1072",
         "episode:1073",
         "episode:1075",
+        "episode:1124",
         "event:新法继续推行",
         "event:熙宁七年旱灾",
         "event:王安石首次罢相",
@@ -34671,6 +39227,7 @@ export const graphPageData = {
         "episode:1098",
         "episode:1100",
         "episode:1107",
+        "episode:1131",
         "event:元祐党人清算",
         "event:哲宗亲政",
         "event:废高太后动议",
@@ -34889,6 +39446,9 @@ export const graphPageData = {
         "episode:1101",
         "episode:1102",
         "episode:1109",
+        "episode:1126",
+        "episode:1131",
+        "episode:1135",
         "event:元符继承会议",
         "event:向太后垂帘",
         "event:哲宗驾崩",
@@ -34928,6 +39488,7 @@ export const graphPageData = {
         "episode:1107",
         "episode:1112",
         "episode:1113",
+        "episode:1134",
         "event:广州引水建议",
         "event:海南流放",
         "event:秦观去世",
@@ -34994,6 +39555,8 @@ export const graphPageData = {
         "episode:1104",
         "episode:1108",
         "episode:1109",
+        "episode:1124",
+        "episode:1133",
         "event:崇宁福利推广",
         "event:常平仓挪用",
         "event:方腊起义",
@@ -35104,6 +39667,7 @@ export const graphPageData = {
         "episode:1109",
         "episode:1110",
         "episode:1111",
+        "episode:1134",
         "event:1106年彗星",
         "event:元祐党人碑三次立碑",
         "event:徽宗毁碑",
@@ -35175,6 +39739,9 @@ export const graphPageData = {
         "episode:1104",
         "episode:1107",
         "episode:1109",
+        "episode:1118",
+        "episode:1121",
+        "episode:1135",
         "event:太原保卫战",
         "event:宋金联合攻辽",
         "event:收复积石军",
@@ -35214,6 +39781,11 @@ export const graphPageData = {
         "episode:1106",
         "episode:1108",
         "episode:1110",
+        "episode:1117",
+        "episode:1119",
+        "episode:1121",
+        "episode:1124",
+        "episode:1135",
         "event:向太后还政",
         "event:宋金联合攻辽",
         "event:御笔扩张",
@@ -35264,11 +39836,11 @@ export const graphPageData = {
         "institution:诺门克拉图拉",
         "person:司马光",
         "person:宋徽宗",
+        "person:宋高宗",
         "person:章惇",
         "person:苏轼",
         "person:蔡京",
         "person:詹姆斯·斯科特",
-        "person:赵构",
         "person:赵汀阳",
         "person:马歇尔·麦克卢汉",
         "person:黄庭坚",
@@ -35365,6 +39937,7 @@ export const graphPageData = {
         "episode:1114",
         "episode:1115",
         "episode:1116",
+        "episode:1117",
         "event:《千里江山图》创作",
         "event:公主改称帝姬",
         "event:宋徽宗赐画蔡京",
@@ -35392,7 +39965,6 @@ export const graphPageData = {
         "place:中山府",
         "place:定州",
         "place:宣和殿",
-        "place:平江府",
         "place:润州",
         "place:白山黑水",
         "place:苏州",
@@ -35407,6 +39979,8 @@ export const graphPageData = {
         "episode:1078",
         "episode:1113",
         "episode:1115",
+        "episode:1120",
+        "episode:1128",
         "event:《东京梦华录》成书",
         "event:北宋沿袭开封为都",
         "event:后周定都开封",
@@ -35448,13 +40022,17 @@ export const graphPageData = {
         "episode:1113",
         "episode:1114",
         "episode:1116",
+        "episode:1118",
+        "episode:1123",
+        "episode:1125",
+        "episode:1130",
         "event:出河店之战",
         "event:宁江州之战",
         "event:护步达冈之战",
         "event:辽朝灭亡",
         "event:达鲁古城之战",
         "event:金朝建国",
-        "event:靖康之耻",
+        "event:靖康之变",
         "event:黄龙府陷落",
         "institution:北宋",
         "institution:基本团体",
@@ -35492,6 +40070,9 @@ export const graphPageData = {
         "episode:1010",
         "episode:1113",
         "episode:1115",
+        "episode:1118",
+        "episode:1122",
+        "episode:1123",
         "event:东京陷落",
         "event:护步达冈之战",
         "event:耶律余睹降金",
@@ -35522,6 +40103,521 @@ export const graphPageData = {
         "place:辽河平原",
         "theme:制度演化",
         "theme:文明碰撞",
+        "theme:权力交接"
+      ],
+      "episode:1117": [
+        "episode:1008",
+        "episode:1109",
+        "episode:1113",
+        "episode:1119",
+        "episode:1121",
+        "episode:1135",
+        "event:徽宗受封教主道君皇帝",
+        "event:林灵素讲经",
+        "event:艮岳兴建",
+        "institution:佛教",
+        "institution:受箓",
+        "institution:道录院",
+        "institution:道教",
+        "person:宋徽宗",
+        "person:宋真宗",
+        "person:富兰克林",
+        "person:林灵素",
+        "person:蔡京",
+        "place:开封",
+        "place:温州",
+        "place:艮岳",
+        "theme:制度演化",
+        "theme:权力交接"
+      ],
+      "episode:1118": [
+        "episode:1005",
+        "episode:1108",
+        "episode:1115",
+        "episode:1116",
+        "episode:1119",
+        "episode:1122",
+        "episode:1125",
+        "episode:1127",
+        "event:宋军攻燕京",
+        "event:宋金联合攻辽",
+        "institution:岁币",
+        "institution:海上之盟",
+        "person:宋徽宗",
+        "person:种师道",
+        "person:童贯",
+        "person:耶律淳",
+        "person:赵良嗣",
+        "place:古北口",
+        "place:居庸关",
+        "place:燕云十六州",
+        "place:燕京",
+        "theme:文明碰撞",
+        "theme:权力交接"
+      ],
+      "episode:1119": [
+        "episode:1005",
+        "episode:1109",
+        "episode:1117",
+        "episode:1118",
+        "episode:1122",
+        "event:定州升中山府",
+        "event:收复燕京",
+        "event:赵州升庆源府",
+        "institution:建节升府",
+        "institution:皇位继承",
+        "person:卡拉卡拉",
+        "person:宋徽宗",
+        "person:宋钦宗",
+        "person:岳飞",
+        "person:童贯",
+        "place:中山府",
+        "place:定州",
+        "place:庆源府",
+        "place:澶州",
+        "place:燕京",
+        "place:赵州",
+        "theme:制度演化",
+        "theme:权力交接"
+      ],
+      "episode:1120": [
+        "episode:1026",
+        "episode:1061",
+        "episode:1072",
+        "episode:1114",
+        "episode:1121",
+        "episode:1127",
+        "episode:1132",
+        "episode:1133",
+        "event:方腊起义",
+        "event:杭州失陷",
+        "institution:买扑",
+        "institution:差役",
+        "institution:常备军",
+        "institution:盐钞",
+        "person:宋徽宗",
+        "person:方腊",
+        "person:朱熹",
+        "person:蔡京",
+        "person:迈克尔·曼",
+        "place:开封",
+        "place:杭州",
+        "place:江南",
+        "place:青溪县",
+        "theme:制度演化"
+      ],
+      "episode:1121": [
+        "episode:1009",
+        "episode:1108",
+        "episode:1109",
+        "episode:1117",
+        "episode:1120",
+        "episode:1124",
+        "episode:1135",
+        "event:恢复花石纲",
+        "event:方腊起义",
+        "institution:应奉司",
+        "institution:应奉局",
+        "institution:花石纲",
+        "person:宋徽宗",
+        "person:方腊",
+        "person:朱勔",
+        "person:王黼",
+        "person:童贯",
+        "person:蔡京",
+        "place:开封",
+        "place:江南",
+        "place:浙江",
+        "place:苏州",
+        "theme:制度演化",
+        "theme:权力交接"
+      ],
+      "episode:1122": [
+        "episode:1007",
+        "episode:1116",
+        "episode:1118",
+        "episode:1119",
+        "episode:1123",
+        "episode:1125",
+        "episode:1130",
+        "event:宋军攻燕京",
+        "event:郭药师降宋",
+        "institution:常胜军",
+        "institution:科举",
+        "person:宋徽宗",
+        "person:李处温",
+        "person:王介儒",
+        "person:童贯",
+        "person:郭药师",
+        "person:马扩",
+        "place:幽燕",
+        "place:河北",
+        "place:燕京",
+        "theme:制度演化",
+        "theme:文明碰撞"
+      ],
+      "episode:1123": [
+        "episode:1007",
+        "episode:1027",
+        "episode:1047",
+        "episode:1115",
+        "episode:1116",
+        "episode:1122",
+        "event:卡特万之战",
+        "event:耶律大石西行",
+        "event:西辽建立",
+        "institution:南北面官制",
+        "institution:因俗而治",
+        "person:天祚帝",
+        "person:毕勒哥",
+        "person:耶律大石",
+        "person:耶律淳",
+        "place:中亚",
+        "place:可敦城",
+        "place:叶密立",
+        "place:夹山",
+        "place:虎思斡耳朵",
+        "theme:人物命运",
+        "theme:文明碰撞"
+      ],
+      "episode:1124": [
+        "episode:1016",
+        "episode:1069",
+        "episode:1074",
+        "episode:1103",
+        "episode:1109",
+        "episode:1121",
+        "episode:1126",
+        "episode:1135",
+        "event:王安石变法",
+        "event:蔡京第四次拜相",
+        "institution:免役法",
+        "institution:宰相制度",
+        "institution:新旧党争",
+        "person:司马光",
+        "person:宋徽宗",
+        "person:宋神宗",
+        "person:王安石",
+        "person:王黼",
+        "person:章惇",
+        "person:蔡京",
+        "person:蔡确",
+        "place:开封",
+        "theme:人物命运",
+        "theme:制度演化",
+        "theme:权力交接"
+      ],
+      "episode:1125": [
+        "episode:1005",
+        "episode:1115",
+        "episode:1118",
+        "episode:1122",
+        "episode:1126",
+        "episode:1127",
+        "episode:1130",
+        "event:张觉事件",
+        "event:澶渊之盟",
+        "event:辽朝灭亡",
+        "event:金军南下",
+        "institution:岁币",
+        "institution:常胜军",
+        "person:刘彦宗",
+        "person:天祚帝",
+        "person:宋徽宗",
+        "person:宋真宗",
+        "person:完颜宗翰",
+        "person:张觉",
+        "person:郭药师",
+        "person:金太宗",
+        "place:开封",
+        "place:澶州",
+        "place:燕京",
+        "place:雁门关",
+        "theme:制度演化",
+        "theme:文明碰撞"
+      ],
+      "episode:1126": [
+        "episode:1000",
+        "episode:1100",
+        "episode:1124",
+        "episode:1125",
+        "episode:1127",
+        "episode:1128",
+        "episode:1129",
+        "episode:1131",
+        "episode:1135",
+        "event:宋徽宗禅位",
+        "event:开封保卫战",
+        "event:金军南下",
+        "event:靖康之变",
+        "institution:兵部",
+        "institution:军器监",
+        "institution:枢密院",
+        "institution:禅让",
+        "person:吴敏",
+        "person:宋徽宗",
+        "person:宋钦宗",
+        "person:李纲",
+        "person:王夫之",
+        "person:耿南仲",
+        "place:中山府",
+        "place:太原",
+        "place:开封",
+        "place:河间",
+        "place:黄河",
+        "theme:制度演化",
+        "theme:权力交接"
+      ],
+      "episode:1127": [
+        "episode:1005",
+        "episode:1118",
+        "episode:1120",
+        "episode:1125",
+        "episode:1126",
+        "episode:1128",
+        "episode:1130",
+        "episode:1131",
+        "episode:1134",
+        "episode:1135",
+        "event:开封保卫战",
+        "event:徽钦二帝北迁",
+        "event:靖康之变",
+        "institution:人质",
+        "institution:割地赔款",
+        "person:宋徽宗",
+        "person:宋钦宗",
+        "person:完颜宗翰",
+        "person:种师道",
+        "person:陈遘",
+        "place:中山府",
+        "place:太原",
+        "place:开封",
+        "place:河北",
+        "place:河间",
+        "theme:人物命运",
+        "theme:文明碰撞",
+        "theme:权力交接"
+      ],
+      "episode:1128": [
+        "episode:1114",
+        "episode:1126",
+        "episode:1127",
+        "episode:1129",
+        "episode:1130",
+        "episode:1132",
+        "event:宋高宗南渡",
+        "event:宗泽请还都",
+        "institution:东京留守",
+        "institution:常备军",
+        "institution:皇位继承",
+        "person:宋高宗",
+        "person:宗泽",
+        "person:李纲",
+        "person:王彦",
+        "person:马扩",
+        "place:南阳",
+        "place:应天府",
+        "place:开封",
+        "place:扬州",
+        "place:杭州",
+        "place:河北",
+        "theme:人物命运",
+        "theme:权力交接"
+      ],
+      "episode:1129": [
+        "episode:1000",
+        "episode:1002",
+        "episode:1126",
+        "episode:1128",
+        "episode:1130",
+        "episode:1131",
+        "episode:1132",
+        "episode:1133",
+        "episode:1134",
+        "event:宋高宗南渡",
+        "event:苗刘兵变",
+        "institution:禁军",
+        "institution:科举",
+        "institution:类省试",
+        "institution:转运使",
+        "person:刘正彦",
+        "person:孟太后",
+        "person:宋高宗",
+        "person:宗泽",
+        "person:戴高乐",
+        "person:李清照",
+        "person:杜充",
+        "person:苗傅",
+        "person:赵明诚",
+        "place:开封",
+        "place:扬州",
+        "place:杭州",
+        "place:江南",
+        "place:长江",
+        "theme:制度演化",
+        "theme:权力交接"
+      ],
+      "episode:1130": [
+        "episode:1115",
+        "episode:1122",
+        "episode:1125",
+        "episode:1127",
+        "episode:1128",
+        "episode:1129",
+        "episode:1133",
+        "event:伪齐建立",
+        "event:黄天荡之战",
+        "institution:傀儡政权",
+        "person:刘豫",
+        "person:宋钦宗",
+        "person:宋高宗",
+        "person:完颜宗望",
+        "person:完颜宗翰",
+        "person:完颜昌",
+        "person:杜充",
+        "person:金太宗",
+        "place:大名府",
+        "place:江南",
+        "place:济南",
+        "place:黄天荡",
+        "theme:人物命运",
+        "theme:文明碰撞",
+        "theme:权力交接"
+      ],
+      "episode:1131": [
+        "episode:1023",
+        "episode:1033",
+        "episode:1094",
+        "episode:1100",
+        "episode:1126",
+        "episode:1127",
+        "episode:1129",
+        "event:和尚原之战",
+        "event:苗刘兵变",
+        "event:靖康之变",
+        "institution:垂帘听政",
+        "institution:皇位继承",
+        "person:吕好问",
+        "person:孟太后",
+        "person:宋哲宗",
+        "person:宋钦宗",
+        "person:宋高宗",
+        "person:岳飞",
+        "person:张邦昌",
+        "person:韩世忠",
+        "place:和尚原",
+        "place:应天府",
+        "place:开封",
+        "place:杭州",
+        "place:绍兴",
+        "theme:人物命运",
+        "theme:权力交接"
+      ],
+      "episode:1132": [
+        "episode:1000",
+        "episode:1061",
+        "episode:1120",
+        "episode:1128",
+        "episode:1129",
+        "episode:1133",
+        "event:刘光世军查账",
+        "event:邵青部改编",
+        "institution:军政",
+        "institution:招安",
+        "institution:镇抚使制度",
+        "person:刘光世",
+        "person:吕颐浩",
+        "person:宋高宗",
+        "person:宗泽",
+        "person:岳飞",
+        "person:杜充",
+        "person:王善",
+        "person:邵青",
+        "place:开封",
+        "place:杭州",
+        "place:淮南",
+        "place:绍兴",
+        "place:镇江",
+        "theme:制度演化",
+        "theme:权力交接"
+      ],
+      "episode:1133": [
+        "episode:1036",
+        "episode:1103",
+        "episode:1120",
+        "episode:1129",
+        "episode:1130",
+        "episode:1132",
+        "event:伪齐开科取士",
+        "event:追捕余五婆",
+        "institution:佛教",
+        "institution:摩尼教",
+        "institution:科举",
+        "institution:道教",
+        "person:余五婆",
+        "person:刘豫",
+        "person:图拉真",
+        "person:宋高宗",
+        "person:小普林尼",
+        "person:杨沂中",
+        "place:开化县",
+        "place:杭州",
+        "place:罗马帝国",
+        "place:苏州",
+        "place:衢州",
+        "theme:制度演化",
+        "theme:文明碰撞"
+      ],
+      "episode:1134": [
+        "episode:1041",
+        "episode:1067",
+        "episode:1101",
+        "episode:1106",
+        "episode:1127",
+        "episode:1129",
+        "event:《金石录后序》写成",
+        "event:岳飞收复襄阳六郡",
+        "event:李清照南渡",
+        "institution:婚姻",
+        "institution:金石学",
+        "person:岳飞",
+        "person:张汝舟",
+        "person:李清照",
+        "person:欧阳修",
+        "person:赵孟坚",
+        "person:赵明诚",
+        "place:开封",
+        "place:杭州",
+        "place:襄阳",
+        "place:青州",
+        "theme:人物命运"
+      ],
+      "episode:1135": [
+        "episode:1100",
+        "episode:1108",
+        "episode:1109",
+        "episode:1117",
+        "episode:1121",
+        "episode:1124",
+        "episode:1126",
+        "episode:1127",
+        "event:宋徽宗去世",
+        "event:徽钦二帝北迁",
+        "event:绍兴和议",
+        "event:靖康之变",
+        "institution:军功制度",
+        "institution:孝道",
+        "person:宋徽宗",
+        "person:宋高宗",
+        "person:童贯",
+        "person:金太宗",
+        "person:金熙宗",
+        "person:高俅",
+        "place:五国城",
+        "place:开封",
+        "place:燕山",
+        "place:韩州",
+        "theme:人物命运",
         "theme:权力交接"
       ],
       "event:1054年东西教会大分裂": [
@@ -35568,6 +40664,9 @@ export const graphPageData = {
       ],
       "event:《资治通鉴》成书": [
         "episode:1084"
+      ],
+      "event:《金石录后序》写成": [
+        "episode:1134"
       ],
       "event:《集韵》修成": [
         "episode:1039"
@@ -35631,6 +40730,12 @@ export const graphPageData = {
       ],
       "event:传国玉玺失踪": [
         "episode:1098"
+      ],
+      "event:伪齐建立": [
+        "episode:1130"
+      ],
+      "event:伪齐开科取士": [
+        "episode:1133"
       ],
       "event:侬智高之乱": [
         "episode:1052"
@@ -35707,6 +40812,9 @@ export const graphPageData = {
       "event:出河店之战": [
         "episode:1115"
       ],
+      "event:刘光世军查账": [
+        "episode:1132"
+      ],
       "event:刘太后临朝称制": [
         "episode:1023"
       ],
@@ -35770,6 +40878,9 @@ export const graphPageData = {
       "event:博洛尼亚大学八百周年庆典": [
         "episode:1088"
       ],
+      "event:卡特万之战": [
+        "episode:1123"
+      ],
       "event:卡诺莎事件": [
         "episode:1054"
       ],
@@ -35803,6 +40914,9 @@ export const graphPageData = {
       ],
       "event:吕惠卿与王安石决裂": [
         "episode:1077"
+      ],
+      "event:和尚原之战": [
+        "episode:1131"
       ],
       "event:哲宗亲政": [
         "episode:1094"
@@ -35924,6 +41038,10 @@ export const graphPageData = {
       "event:宋军以车制骑": [
         "episode:1030"
       ],
+      "event:宋军攻燕京": [
+        "episode:1118",
+        "episode:1122"
+      ],
       "event:宋初科举改革": [
         "episode:1002"
       ],
@@ -35939,6 +41057,12 @@ export const graphPageData = {
       ],
       "event:宋夏贸易禁运": [
         "episode:1099"
+      ],
+      "event:宋徽宗去世": [
+        "episode:1135"
+      ],
+      "event:宋徽宗禅位": [
+        "episode:1126"
       ],
       "event:宋徽宗赐画蔡京": [
         "episode:1113"
@@ -35981,7 +41105,12 @@ export const graphPageData = {
       ],
       "event:宋金联合攻辽": [
         "episode:1108",
-        "episode:1109"
+        "episode:1109",
+        "episode:1118"
+      ],
+      "event:宋高宗南渡": [
+        "episode:1128",
+        "episode:1129"
       ],
       "event:完颜阿骨打成为女真部落领袖": [
         "episode:1113"
@@ -35989,12 +41118,18 @@ export const graphPageData = {
       "event:宗室加官": [
         "episode:1035"
       ],
+      "event:宗泽请还都": [
+        "episode:1128"
+      ],
       "event:官府经营城市商业": [
         "episode:1072"
       ],
       "event:定川寨之战": [
         "episode:1040",
         "episode:1042"
+      ],
+      "event:定州升中山府": [
+        "episode:1119"
       ],
       "event:宰相官名演化": [
         "episode:1016"
@@ -36016,6 +41151,9 @@ export const graphPageData = {
       ],
       "event:岑水场铜产下降": [
         "episode:1111"
+      ],
+      "event:岳飞收复襄阳六郡": [
+        "episode:1134"
       ],
       "event:崇宁福利推广": [
         "episode:1103"
@@ -36071,17 +41209,27 @@ export const graphPageData = {
       "event:开京焚毁": [
         "episode:1010"
       ],
+      "event:开封保卫战": [
+        "episode:1126",
+        "episode:1127"
+      ],
       "event:张尧佐授官争议": [
         "episode:1051"
       ],
       "event:张方平论冗官": [
         "episode:1046"
       ],
+      "event:张觉事件": [
+        "episode:1125"
+      ],
       "event:张骞出使西域": [
         "episode:1075"
       ],
       "event:御笔扩张": [
         "episode:1109"
+      ],
+      "event:徽宗受封教主道君皇帝": [
+        "episode:1117"
       ],
       "event:徽宗改元大观": [
         "episode:1107"
@@ -36091,6 +41239,13 @@ export const graphPageData = {
       ],
       "event:徽宗毁碑": [
         "episode:1106"
+      ],
+      "event:徽钦二帝北迁": [
+        "episode:1127",
+        "episode:1135"
+      ],
+      "event:恢复花石纲": [
+        "episode:1121"
       ],
       "event:意大利统一": [
         "episode:1088"
@@ -36104,6 +41259,9 @@ export const graphPageData = {
       ],
       "event:撰写《王安石赠太傅制》": [
         "episode:1086"
+      ],
+      "event:收复燕京": [
+        "episode:1119"
       ],
       "event:收复积石军": [
         "episode:1108"
@@ -36130,7 +41288,9 @@ export const graphPageData = {
         "episode:1074"
       ],
       "event:方腊起义": [
-        "episode:1103"
+        "episode:1103",
+        "episode:1120",
+        "episode:1121"
       ],
       "event:旧臣离开中枢": [
         "episode:1070"
@@ -36190,6 +41350,9 @@ export const graphPageData = {
       "event:李沆独相": [
         "episode:1003"
       ],
+      "event:李清照南渡": [
+        "episode:1134"
+      ],
       "event:李迪落韵争议": [
         "episode:1039"
       ],
@@ -36202,8 +41365,14 @@ export const graphPageData = {
       "event:杨延昭去世": [
         "episode:1014"
       ],
+      "event:杭州失陷": [
+        "episode:1120"
+      ],
       "event:杯酒释兵权": [
         "episode:1046"
+      ],
+      "event:林灵素讲经": [
+        "episode:1117"
       ],
       "event:林逋去世": [
         "episode:1028"
@@ -36283,6 +41452,9 @@ export const graphPageData = {
         "episode:1015",
         "episode:1032"
       ],
+      "event:澶渊之盟": [
+        "episode:1125"
+      ],
       "event:澶渊之盟后宋辽并立": [
         "episode:1007"
       ],
@@ -36338,7 +41510,8 @@ export const graphPageData = {
       ],
       "event:王安石变法": [
         "episode:1076",
-        "episode:1093"
+        "episode:1093",
+        "episode:1124"
       ],
       "event:王安石拜参知政事": [
         "episode:1069"
@@ -36424,6 +41597,9 @@ export const graphPageData = {
       "event:第一次宋夏战争": [
         "episode:1040"
       ],
+      "event:绍兴和议": [
+        "episode:1135"
+      ],
       "event:绍圣改元元符": [
         "episode:1098"
       ],
@@ -36436,11 +41612,17 @@ export const graphPageData = {
       "event:耶律余睹降金": [
         "episode:1116"
       ],
+      "event:耶律大石西行": [
+        "episode:1123"
+      ],
       "event:耶律淳即位": [
         "episode:1116"
       ],
       "event:耶律阿保机灭渤海": [
         "episode:1027"
+      ],
+      "event:艮岳兴建": [
+        "episode:1117"
       ],
       "event:苏轼作品禁毁": [
         "episode:1106"
@@ -36465,6 +41647,10 @@ export const graphPageData = {
       ],
       "event:苏辙贬雷州": [
         "episode:1097"
+      ],
+      "event:苗刘兵变": [
+        "episode:1129",
+        "episode:1131"
       ],
       "event:英宗立为皇子": [
         "episode:1065"
@@ -36497,6 +41683,9 @@ export const graphPageData = {
       "event:蔡京第三次拜相": [
         "episode:1113"
       ],
+      "event:蔡京第四次拜相": [
+        "episode:1124"
+      ],
       "event:蔡确贬谪": [
         "episode:1093"
       ],
@@ -36527,8 +41716,14 @@ export const graphPageData = {
       "event:西罗马帝国解体": [
         "episode:1047"
       ],
+      "event:西辽建立": [
+        "episode:1123"
+      ],
       "event:赵宗实与高滔滔成婚": [
         "episode:1047"
+      ],
+      "event:赵州升庆源府": [
+        "episode:1119"
       ],
       "event:踏白城之战": [
         "episode:1075"
@@ -36557,7 +41752,8 @@ export const graphPageData = {
       ],
       "event:辽朝灭亡": [
         "episode:1115",
-        "episode:1116"
+        "episode:1116",
+        "episode:1125"
       ],
       "event:辽朝继承制度转型": [
         "episode:1027"
@@ -36571,14 +41767,27 @@ export const graphPageData = {
       "event:述律平掌权": [
         "episode:1032"
       ],
+      "event:追捕余五婆": [
+        "episode:1133"
+      ],
+      "event:邵青部改编": [
+        "episode:1132"
+      ],
       "event:郑侠进流民图": [
         "episode:1074"
       ],
       "event:郭皇后被废": [
         "episode:1034"
       ],
+      "event:郭药师降宋": [
+        "episode:1122"
+      ],
       "event:重修唐史": [
         "episode:1060"
+      ],
+      "event:金军南下": [
+        "episode:1125",
+        "episode:1126"
       ],
       "event:金朝建国": [
         "episode:1115"
@@ -36602,10 +41811,12 @@ export const graphPageData = {
         "episode:1069"
       ],
       "event:靖康之变": [
-        "episode:1114"
-      ],
-      "event:靖康之耻": [
-        "episode:1115"
+        "episode:1114",
+        "episode:1115",
+        "episode:1126",
+        "episode:1127",
+        "episode:1131",
+        "episode:1135"
       ],
       "event:韩忠彦罢相": [
         "episode:1102"
@@ -36625,6 +41836,9 @@ export const graphPageData = {
       ],
       "event:高永昌起兵": [
         "episode:1116"
+      ],
+      "event:黄天荡之战": [
+        "episode:1130"
       ],
       "event:黄庭坚去世": [
         "episode:1105"
@@ -36659,6 +41873,9 @@ export const graphPageData = {
       "institution:三省制": [
         "episode:1016"
       ],
+      "institution:东京留守": [
+        "episode:1128"
+      ],
       "institution:东正教会": [
         "episode:1054"
       ],
@@ -36686,6 +41903,9 @@ export const graphPageData = {
       ],
       "institution:书籍出境管制": [
         "episode:1055"
+      ],
+      "institution:买扑": [
+        "episode:1120"
       ],
       "institution:二府": [
         "episode:1056"
@@ -36724,6 +41944,9 @@ export const graphPageData = {
       "institution:人祭": [
         "episode:1050"
       ],
+      "institution:人质": [
+        "episode:1127"
+      ],
       "institution:仁": [
         "episode:1107"
       ],
@@ -36734,7 +41957,9 @@ export const graphPageData = {
         "episode:1044",
         "episode:1067",
         "episode:1082",
-        "episode:1107"
+        "episode:1107",
+        "episode:1117",
+        "episode:1133"
       ],
       "institution:作品禁毁": [
         "episode:1106"
@@ -36760,6 +41985,9 @@ export const graphPageData = {
       ],
       "institution:修道院": [
         "episode:1054"
+      ],
+      "institution:傀儡政权": [
+        "episode:1130"
       ],
       "institution:儒学": [
         "episode:1067"
@@ -36793,7 +42021,8 @@ export const graphPageData = {
       ],
       "institution:免役法": [
         "episode:1071",
-        "episode:1111"
+        "episode:1111",
+        "episode:1124"
       ],
       "institution:党籍": [
         "episode:1106"
@@ -36817,6 +42046,9 @@ export const graphPageData = {
       "institution:关羽崇拜": [
         "episode:1104"
       ],
+      "institution:兵部": [
+        "episode:1126"
+      ],
       "institution:内引奏事": [
         "episode:1013"
       ],
@@ -36825,6 +42057,15 @@ export const graphPageData = {
       ],
       "institution:军事后勤": [
         "episode:1081"
+      ],
+      "institution:军功制度": [
+        "episode:1135"
+      ],
+      "institution:军器监": [
+        "episode:1126"
+      ],
+      "institution:军政": [
+        "episode:1132"
       ],
       "institution:军队治理": [
         "episode:1001"
@@ -36857,6 +42098,9 @@ export const graphPageData = {
       "institution:制胜联盟": [
         "episode:1032"
       ],
+      "institution:割地赔款": [
+        "episode:1127"
+      ],
       "institution:务全大体诏": [
         "episode:1087"
       ],
@@ -36877,7 +42121,8 @@ export const graphPageData = {
         "episode:1007"
       ],
       "institution:南北面官制": [
-        "episode:1116"
+        "episode:1116",
+        "episode:1123"
       ],
       "institution:博洛尼亚大学": [
         "episode:1088"
@@ -36900,6 +42145,9 @@ export const graphPageData = {
       ],
       "institution:受宝仪式": [
         "episode:1098"
+      ],
+      "institution:受箓": [
+        "episode:1117"
       ],
       "institution:口语文化": [
         "episode:1014"
@@ -36965,6 +42213,9 @@ export const graphPageData = {
         "episode:1032",
         "episode:1116"
       ],
+      "institution:因俗而治": [
+        "episode:1123"
+      ],
       "institution:团练副使": [
         "episode:1082"
       ],
@@ -37020,7 +42271,8 @@ export const graphPageData = {
         "episode:1033",
         "episode:1085",
         "episode:1094",
-        "episode:1100"
+        "episode:1100",
+        "episode:1131"
       ],
       "institution:城防体系": [
         "episode:1004"
@@ -37110,6 +42362,12 @@ export const graphPageData = {
       "institution:奸臣传": [
         "episode:1093"
       ],
+      "institution:婚姻": [
+        "episode:1134"
+      ],
+      "institution:孝道": [
+        "episode:1135"
+      ],
       "institution:学堂诵读": [
         "episode:1039"
       ],
@@ -37184,23 +42442,22 @@ export const graphPageData = {
       "institution:宰执会议": [
         "episode:1100"
       ],
-      "institution:宰相": [
-        "episode:1015",
-        "episode:1021",
-        "episode:1022"
-      ],
       "institution:宰相任用": [
         "episode:1012"
       ],
       "institution:宰相制度": [
         "episode:1003",
+        "episode:1015",
         "episode:1016",
         "episode:1017",
+        "episode:1021",
+        "episode:1022",
         "episode:1056",
         "episode:1066",
         "episode:1074",
         "episode:1076",
-        "episode:1097"
+        "episode:1097",
+        "episode:1124"
       ],
       "institution:宰辅制度": [
         "episode:1063"
@@ -37252,7 +42509,9 @@ export const graphPageData = {
       ],
       "institution:岁币": [
         "episode:1005",
-        "episode:1042"
+        "episode:1042",
+        "episode:1118",
+        "episode:1125"
       ],
       "institution:崇宁": [
         "episode:1102"
@@ -37269,6 +42528,9 @@ export const graphPageData = {
       ],
       "institution:工程标准化": [
         "episode:1091"
+      ],
+      "institution:差役": [
+        "episode:1120"
       ],
       "institution:差役法": [
         "episode:1071"
@@ -37288,8 +42550,16 @@ export const graphPageData = {
       "institution:帝姬": [
         "episode:1113"
       ],
+      "institution:常备军": [
+        "episode:1120",
+        "episode:1128"
+      ],
       "institution:常平仓": [
         "episode:1103"
+      ],
+      "institution:常胜军": [
+        "episode:1122",
+        "episode:1125"
       ],
       "institution:平章军国重事": [
         "episode:1090"
@@ -37307,6 +42577,12 @@ export const graphPageData = {
       "institution:床子弩": [
         "episode:1004"
       ],
+      "institution:应奉司": [
+        "episode:1121"
+      ],
+      "institution:应奉局": [
+        "episode:1121"
+      ],
       "institution:府兵制": [
         "episode:1061",
         "episode:1073"
@@ -37320,6 +42596,9 @@ export const graphPageData = {
       ],
       "institution:建中靖国": [
         "episode:1102"
+      ],
+      "institution:建节升府": [
+        "episode:1119"
       ],
       "institution:开封府": [
         "episode:1062"
@@ -37368,6 +42647,9 @@ export const graphPageData = {
       "institution:手工业分工": [
         "episode:1006"
       ],
+      "institution:招安": [
+        "episode:1132"
+      ],
       "institution:按察保举": [
         "episode:1043"
       ],
@@ -37382,6 +42664,9 @@ export const graphPageData = {
       ],
       "institution:提举常平司": [
         "episode:1069"
+      ],
+      "institution:摩尼教": [
+        "episode:1133"
       ],
       "institution:政教二元结构": [
         "episode:1054"
@@ -37434,7 +42719,8 @@ export const graphPageData = {
         "episode:1087",
         "episode:1094",
         "episode:1097",
-        "episode:1102"
+        "episode:1102",
+        "episode:1124"
       ],
       "institution:新法": [
         "episode:1070",
@@ -37468,7 +42754,8 @@ export const graphPageData = {
       "institution:枢密院": [
         "episode:1029",
         "episode:1056",
-        "episode:1075"
+        "episode:1075",
+        "episode:1126"
       ],
       "institution:榷场": [
         "episode:1005"
@@ -37548,7 +42835,8 @@ export const graphPageData = {
         "episode:1040"
       ],
       "institution:海上之盟": [
-        "episode:1115"
+        "episode:1115",
+        "episode:1118"
       ],
       "institution:涟漪效应": [
         "episode:1031"
@@ -37606,7 +42894,10 @@ export const graphPageData = {
         "episode:1056",
         "episode:1065",
         "episode:1085",
-        "episode:1100"
+        "episode:1100",
+        "episode:1119",
+        "episode:1128",
+        "episode:1131"
       ],
       "institution:皇后册立": [
         "episode:1034"
@@ -37633,7 +42924,8 @@ export const graphPageData = {
         "episode:1074"
       ],
       "institution:盐钞": [
-        "episode:1111"
+        "episode:1111",
+        "episode:1120"
       ],
       "institution:盐铁专卖": [
         "episode:1099"
@@ -37686,7 +42978,11 @@ export const graphPageData = {
         "episode:1040",
         "episode:1043",
         "episode:1061",
-        "episode:1114"
+        "episode:1114",
+        "episode:1129"
+      ],
+      "institution:禅让": [
+        "episode:1126"
       ],
       "institution:私塾": [
         "episode:1018"
@@ -37710,7 +43006,10 @@ export const graphPageData = {
         "episode:1083",
         "episode:1105",
         "episode:1112",
-        "episode:1116"
+        "episode:1116",
+        "episode:1122",
+        "episode:1129",
+        "episode:1133"
       ],
       "institution:科举仕途": [
         "episode:1064"
@@ -37735,6 +43034,9 @@ export const graphPageData = {
       ],
       "institution:笔记体": [
         "episode:1096"
+      ],
+      "institution:类省试": [
+        "episode:1129"
       ],
       "institution:糊名": [
         "episode:1002",
@@ -37794,6 +43096,9 @@ export const graphPageData = {
       "institution:节度使": [
         "episode:1001",
         "episode:1108"
+      ],
+      "institution:花石纲": [
+        "episode:1121"
       ],
       "institution:范氏义庄": [
         "episode:1049"
@@ -37881,6 +43186,9 @@ export const graphPageData = {
       "institution:身份组织": [
         "episode:1080"
       ],
+      "institution:转运使": [
+        "episode:1129"
+      ],
       "institution:软法律": [
         "episode:1104"
       ],
@@ -37911,8 +43219,15 @@ export const graphPageData = {
       "institution:选择性激励": [
         "episode:1095"
       ],
+      "institution:道录院": [
+        "episode:1117"
+      ],
       "institution:道德政治": [
         "episode:1037"
+      ],
+      "institution:道教": [
+        "episode:1117",
+        "episode:1133"
       ],
       "institution:道观体系": [
         "episode:1009"
@@ -37935,7 +43250,8 @@ export const graphPageData = {
         "episode:1073"
       ],
       "institution:金石学": [
-        "episode:1067"
+        "episode:1067",
+        "episode:1134"
       ],
       "institution:钱荒": [
         "episode:1111"
@@ -37945,6 +43261,9 @@ export const graphPageData = {
       ],
       "institution:锁院": [
         "episode:1002"
+      ],
+      "institution:镇抚使制度": [
+        "episode:1132"
       ],
       "institution:长子继承制": [
         "episode:1095"
@@ -38045,6 +43364,9 @@ export const graphPageData = {
       "person:伦勃朗": [
         "episode:1058"
       ],
+      "person:余五婆": [
+        "episode:1133"
+      ],
       "person:余靖": [
         "episode:1037"
       ],
@@ -38075,6 +43397,9 @@ export const graphPageData = {
       "person:列维-布留尔": [
         "episode:1053"
       ],
+      "person:刘光世": [
+        "episode:1132"
+      ],
       "person:刘备": [
         "episode:1104",
         "episode:1111"
@@ -38086,11 +43411,17 @@ export const graphPageData = {
         "episode:1033",
         "episode:1034"
       ],
+      "person:刘彦宗": [
+        "episode:1125"
+      ],
       "person:刘承珪": [
         "episode:1009"
       ],
       "person:刘敬": [
         "episode:1031"
+      ],
+      "person:刘正彦": [
+        "episode:1129"
       ],
       "person:刘浦江": [
         "episode:1115"
@@ -38106,6 +43437,10 @@ export const graphPageData = {
       "person:刘禹锡": [
         "episode:1105"
       ],
+      "person:刘豫": [
+        "episode:1130",
+        "episode:1133"
+      ],
       "person:刘邦": [
         "episode:1114"
       ],
@@ -38120,6 +43455,9 @@ export const graphPageData = {
       ],
       "person:华隧": [
         "episode:1041"
+      ],
+      "person:卡拉卡拉": [
+        "episode:1119"
       ],
       "person:参寥": [
         "episode:1082"
@@ -38151,7 +43489,8 @@ export const graphPageData = {
         "episode:1099",
         "episode:1103",
         "episode:1106",
-        "episode:1110"
+        "episode:1110",
+        "episode:1124"
       ],
       "person:司马谈": [
         "episode:1084"
@@ -38183,6 +43522,9 @@ export const graphPageData = {
         "episode:1042",
         "episode:1043"
       ],
+      "person:吕好问": [
+        "episode:1131"
+      ],
       "person:吕惠卿": [
         "episode:1069",
         "episode:1074",
@@ -38197,6 +43539,12 @@ export const graphPageData = {
       ],
       "person:吕诲": [
         "episode:1066"
+      ],
+      "person:吕颐浩": [
+        "episode:1132"
+      ],
+      "person:吴敏": [
+        "episode:1126"
       ],
       "person:吴璘": [
         "episode:1115"
@@ -38232,12 +43580,17 @@ export const graphPageData = {
       "person:商鞅": [
         "episode:1103"
       ],
+      "person:图拉真": [
+        "episode:1133"
+      ],
       "person:大格列高利": [
         "episode:1054"
       ],
       "person:天祚帝": [
         "episode:1115",
-        "episode:1116"
+        "episode:1116",
+        "episode:1123",
+        "episode:1125"
       ],
       "person:奥尔森": [
         "episode:1115"
@@ -38255,6 +43608,10 @@ export const graphPageData = {
       ],
       "person:孟元老": [
         "episode:1114"
+      ],
+      "person:孟太后": [
+        "episode:1129",
+        "episode:1131"
       ],
       "person:孟浩然": [
         "episode:1115"
@@ -38301,7 +43658,8 @@ export const graphPageData = {
         "episode:1098",
         "episode:1099",
         "episode:1100",
-        "episode:1102"
+        "episode:1102",
+        "episode:1131"
       ],
       "person:宋太宗": [
         "episode:1000",
@@ -38322,7 +43680,18 @@ export const graphPageData = {
         "episode:1111",
         "episode:1113",
         "episode:1114",
-        "episode:1115"
+        "episode:1115",
+        "episode:1117",
+        "episode:1118",
+        "episode:1119",
+        "episode:1120",
+        "episode:1121",
+        "episode:1122",
+        "episode:1124",
+        "episode:1125",
+        "episode:1126",
+        "episode:1127",
+        "episode:1135"
       ],
       "person:宋真宗": [
         "episode:1000",
@@ -38349,7 +43718,9 @@ export const graphPageData = {
         "episode:1029",
         "episode:1033",
         "episode:1098",
-        "episode:1114"
+        "episode:1114",
+        "episode:1117",
+        "episode:1125"
       ],
       "person:宋祁": [
         "episode:1060"
@@ -38378,17 +43749,51 @@ export const graphPageData = {
         "episode:1096",
         "episode:1097",
         "episode:1102",
-        "episode:1108"
+        "episode:1108",
+        "episode:1124"
       ],
       "person:宋英宗": [
         "episode:1065",
         "episode:1066"
+      ],
+      "person:宋钦宗": [
+        "episode:1119",
+        "episode:1126",
+        "episode:1127",
+        "episode:1130",
+        "episode:1131"
+      ],
+      "person:宋高宗": [
+        "episode:1110",
+        "episode:1128",
+        "episode:1129",
+        "episode:1130",
+        "episode:1131",
+        "episode:1132",
+        "episode:1133",
+        "episode:1135"
+      ],
+      "person:完颜宗望": [
+        "episode:1130"
+      ],
+      "person:完颜宗翰": [
+        "episode:1125",
+        "episode:1127",
+        "episode:1130"
+      ],
+      "person:完颜昌": [
+        "episode:1130"
       ],
       "person:完颜阿骨打": [
         "episode:1095",
         "episode:1113",
         "episode:1115",
         "episode:1116"
+      ],
+      "person:宗泽": [
+        "episode:1128",
+        "episode:1129",
+        "episode:1132"
       ],
       "person:寇准": [
         "episode:1004",
@@ -38403,7 +43808,8 @@ export const graphPageData = {
         "episode:1039"
       ],
       "person:富兰克林": [
-        "episode:1090"
+        "episode:1090",
+        "episode:1117"
       ],
       "person:富弼": [
         "episode:1042",
@@ -38414,6 +43820,9 @@ export const graphPageData = {
         "episode:1067",
         "episode:1070",
         "episode:1071"
+      ],
+      "person:小普林尼": [
+        "episode:1133"
       ],
       "person:小梁太后": [
         "episode:1099"
@@ -38426,6 +43835,12 @@ export const graphPageData = {
       ],
       "person:屈原": [
         "episode:1101"
+      ],
+      "person:岳飞": [
+        "episode:1119",
+        "episode:1131",
+        "episode:1132",
+        "episode:1134"
       ],
       "person:嵇康": [
         "episode:1028"
@@ -38457,15 +43872,24 @@ export const graphPageData = {
         "episode:1079",
         "episode:1111"
       ],
+      "person:张汝舟": [
+        "episode:1134"
+      ],
       "person:张继先": [
         "episode:1104"
       ],
       "person:张良": [
         "episode:1114"
       ],
+      "person:张觉": [
+        "episode:1125"
+      ],
       "person:张载": [
         "episode:1057",
         "episode:1107"
+      ],
+      "person:张邦昌": [
+        "episode:1131"
       ],
       "person:张骞": [
         "episode:1075"
@@ -38482,6 +43906,9 @@ export const graphPageData = {
       "person:徐霞客": [
         "episode:1028"
       ],
+      "person:戴高乐": [
+        "episode:1129"
+      ],
       "person:房玄龄": [
         "episode:1016"
       ],
@@ -38497,6 +43924,10 @@ export const graphPageData = {
       ],
       "person:文成公主": [
         "episode:1031"
+      ],
+      "person:方腊": [
+        "episode:1120",
+        "episode:1121"
       ],
       "person:施爱东": [
         "episode:1062"
@@ -38550,6 +43981,9 @@ export const graphPageData = {
       "person:朱元璋": [
         "episode:1104"
       ],
+      "person:朱勔": [
+        "episode:1121"
+      ],
       "person:朱太妃": [
         "episode:1094",
         "episode:1100"
@@ -38561,7 +43995,8 @@ export const graphPageData = {
         "episode:1044",
         "episode:1104",
         "episode:1107",
-        "episode:1112"
+        "episode:1112",
+        "episode:1120"
       ],
       "person:李乾顺": [
         "episode:1099"
@@ -38580,6 +44015,9 @@ export const graphPageData = {
       ],
       "person:李光弼": [
         "episode:1016"
+      ],
+      "person:李处温": [
+        "episode:1122"
       ],
       "person:李太后": [
         "episode:1000"
@@ -38614,6 +44052,10 @@ export const graphPageData = {
       "person:李淳风": [
         "episode:1045"
       ],
+      "person:李清照": [
+        "episode:1129",
+        "episode:1134"
+      ],
       "person:李渊": [
         "episode:1046"
       ],
@@ -38632,6 +44074,10 @@ export const graphPageData = {
       "person:李约瑟": [
         "episode:1096"
       ],
+      "person:李纲": [
+        "episode:1126",
+        "episode:1128"
+      ],
       "person:李继迁": [
         "episode:1038"
       ],
@@ -38643,6 +44089,11 @@ export const graphPageData = {
       ],
       "person:李顺": [
         "episode:1001"
+      ],
+      "person:杜充": [
+        "episode:1129",
+        "episode:1130",
+        "episode:1132"
       ],
       "person:杜如晦": [
         "episode:1016"
@@ -38672,11 +44123,17 @@ export const graphPageData = {
       "person:杨文广": [
         "episode:1014"
       ],
+      "person:杨沂中": [
+        "episode:1133"
+      ],
       "person:杨炎": [
         "episode:1111"
       ],
       "person:杨辉": [
         "episode:1051"
+      ],
+      "person:林灵素": [
+        "episode:1117"
       ],
       "person:林语堂": [
         "episode:1112"
@@ -38725,7 +44182,8 @@ export const graphPageData = {
         "episode:1067",
         "episode:1093",
         "episode:1112",
-        "episode:1113"
+        "episode:1113",
+        "episode:1134"
       ],
       "person:武则天": [
         "episode:1033",
@@ -38734,6 +44192,9 @@ export const graphPageData = {
       ],
       "person:殷弘绪": [
         "episode:1006"
+      ],
+      "person:毕勒哥": [
+        "episode:1123"
       ],
       "person:毕士安": [
         "episode:1004"
@@ -38777,8 +44238,14 @@ export const graphPageData = {
         "episode:1052",
         "episode:1056"
       ],
+      "person:王介儒": [
+        "episode:1122"
+      ],
       "person:王厚": [
         "episode:1108"
+      ],
+      "person:王善": [
+        "episode:1132"
       ],
       "person:王国维": [
         "episode:1050"
@@ -38787,7 +44254,8 @@ export const graphPageData = {
         "episode:1001"
       ],
       "person:王夫之": [
-        "episode:1003"
+        "episode:1003",
+        "episode:1126"
       ],
       "person:王安石": [
         "episode:1021",
@@ -38814,7 +44282,8 @@ export const graphPageData = {
         "episode:1103",
         "episode:1107",
         "episode:1111",
-        "episode:1112"
+        "episode:1112",
+        "episode:1124"
       ],
       "person:王安礼": [
         "episode:1058"
@@ -38827,6 +44296,9 @@ export const graphPageData = {
       ],
       "person:王建": [
         "episode:1010"
+      ],
+      "person:王彦": [
+        "episode:1128"
       ],
       "person:王政君": [
         "episode:1098"
@@ -38894,6 +44366,10 @@ export const graphPageData = {
         "episode:1075",
         "episode:1077"
       ],
+      "person:王黼": [
+        "episode:1121",
+        "episode:1124"
+      ],
       "person:理查德·道金斯": [
         "episode:1106"
       ],
@@ -38915,7 +44391,9 @@ export const graphPageData = {
         "episode:1083"
       ],
       "person:种师道": [
-        "episode:1108"
+        "episode:1108",
+        "episode:1118",
+        "episode:1127"
       ],
       "person:种放": [
         "episode:1083"
@@ -38963,7 +44441,8 @@ export const graphPageData = {
         "episode:1101",
         "episode:1102",
         "episode:1109",
-        "episode:1110"
+        "episode:1110",
+        "episode:1124"
       ],
       "person:章楶": [
         "episode:1099"
@@ -38972,7 +44451,12 @@ export const graphPageData = {
         "episode:1103",
         "episode:1108",
         "episode:1109",
-        "episode:1115"
+        "episode:1115",
+        "episode:1118",
+        "episode:1119",
+        "episode:1121",
+        "episode:1122",
+        "episode:1135"
       ],
       "person:竺可桢": [
         "episode:1096"
@@ -38996,14 +44480,20 @@ export const graphPageData = {
         "episode:1116"
       ],
       "person:耶律大石": [
-        "episode:1116"
+        "episode:1116",
+        "episode:1123"
       ],
       "person:耶律淳": [
-        "episode:1116"
+        "episode:1116",
+        "episode:1118",
+        "episode:1123"
       ],
       "person:耶律阿保机": [
         "episode:1007",
         "episode:1027"
+      ],
+      "person:耿南仲": [
+        "episode:1126"
       ],
       "person:胡旦": [
         "episode:1000"
@@ -39068,6 +44558,9 @@ export const graphPageData = {
       ],
       "person:苏颂": [
         "episode:1045"
+      ],
+      "person:苗傅": [
+        "episode:1129"
       ],
       "person:英诺森三世": [
         "episode:1054"
@@ -39136,7 +44629,11 @@ export const graphPageData = {
         "episode:1109",
         "episode:1110",
         "episode:1111",
-        "episode:1113"
+        "episode:1113",
+        "episode:1117",
+        "episode:1120",
+        "episode:1121",
+        "episode:1124"
       ],
       "person:蔡卞": [
         "episode:1100"
@@ -39145,7 +44642,8 @@ export const graphPageData = {
         "episode:1085",
         "episode:1087",
         "episode:1093",
-        "episode:1097"
+        "episode:1097",
+        "episode:1124"
       ],
       "person:蔡絛": [
         "episode:1106"
@@ -39185,6 +44683,9 @@ export const graphPageData = {
         "episode:1097",
         "episode:1114"
       ],
+      "person:赵孟坚": [
+        "episode:1134"
+      ],
       "person:赵宗实": [
         "episode:1047"
       ],
@@ -39192,11 +44693,12 @@ export const graphPageData = {
         "episode:1053",
         "episode:1062"
       ],
+      "person:赵明诚": [
+        "episode:1129",
+        "episode:1134"
+      ],
       "person:赵普": [
         "episode:1056"
-      ],
-      "person:赵构": [
-        "episode:1110"
       ],
       "person:赵汀阳": [
         "episode:1110"
@@ -39205,7 +44707,8 @@ export const graphPageData = {
         "episode:1104"
       ],
       "person:赵良嗣": [
-        "episode:1115"
+        "episode:1115",
+        "episode:1118"
       ],
       "person:辽兴宗": [
         "episode:1027",
@@ -39228,11 +44731,17 @@ export const graphPageData = {
       "person:达尔文": [
         "episode:1096"
       ],
+      "person:迈克尔·曼": [
+        "episode:1120"
+      ],
       "person:述律平": [
         "episode:1032"
       ],
       "person:邵雍": [
         "episode:1107"
+      ],
+      "person:邵青": [
+        "episode:1132"
       ],
       "person:郑侠": [
         "episode:1074"
@@ -39247,7 +44756,17 @@ export const graphPageData = {
         "episode:1034"
       ],
       "person:郭药师": [
-        "episode:1116"
+        "episode:1116",
+        "episode:1122",
+        "episode:1125"
+      ],
+      "person:金太宗": [
+        "episode:1125",
+        "episode:1130",
+        "episode:1135"
+      ],
+      "person:金熙宗": [
+        "episode:1135"
       ],
       "person:钦哀太后": [
         "episode:1032"
@@ -39305,6 +44824,9 @@ export const graphPageData = {
       "person:陈禾": [
         "episode:1109"
       ],
+      "person:陈遘": [
+        "episode:1127"
+      ],
       "person:陶渊明": [
         "episode:1028",
         "episode:1082",
@@ -39315,6 +44837,9 @@ export const graphPageData = {
       ],
       "person:韦阿大": [
         "episode:1068"
+      ],
+      "person:韩世忠": [
+        "episode:1131"
       ],
       "person:韩信": [
         "episode:1046"
@@ -39355,8 +44880,15 @@ export const graphPageData = {
       "person:马克斯·韦伯": [
         "episode:1093"
       ],
+      "person:马扩": [
+        "episode:1122",
+        "episode:1128"
+      ],
       "person:马歇尔·麦克卢汉": [
         "episode:1110"
+      ],
+      "person:高俅": [
+        "episode:1135"
       ],
       "person:高固": [
         "episode:1001"
@@ -39444,6 +44976,9 @@ export const graphPageData = {
       "place:中书省": [
         "episode:1016"
       ],
+      "place:中亚": [
+        "episode:1123"
+      ],
       "place:中京": [
         "episode:1007",
         "episode:1115",
@@ -39459,7 +44994,10 @@ export const graphPageData = {
         "episode:1062"
       ],
       "place:中山府": [
-        "episode:1113"
+        "episode:1113",
+        "episode:1119",
+        "episode:1126",
+        "episode:1127"
       ],
       "place:临安": [
         "episode:1114"
@@ -39476,6 +45014,9 @@ export const graphPageData = {
       ],
       "place:五台山": [
         "episode:1053"
+      ],
+      "place:五国城": [
+        "episode:1135"
       ],
       "place:亳州": [
         "episode:1011",
@@ -39569,6 +45110,9 @@ export const graphPageData = {
       "place:南唐": [
         "episode:1012"
       ],
+      "place:南阳": [
+        "episode:1128"
+      ],
       "place:博洛尼亚": [
         "episode:1088"
       ],
@@ -39582,6 +45126,15 @@ export const graphPageData = {
         "episode:1047",
         "episode:1107"
       ],
+      "place:古北口": [
+        "episode:1118"
+      ],
+      "place:可敦城": [
+        "episode:1123"
+      ],
+      "place:叶密立": [
+        "episode:1123"
+      ],
       "place:后晋": [
         "episode:1060"
       ],
@@ -39594,6 +45147,9 @@ export const graphPageData = {
       "place:君士坦丁堡": [
         "episode:1054",
         "episode:1095"
+      ],
+      "place:和尚原": [
+        "episode:1131"
       ],
       "place:咸阳": [
         "episode:1098"
@@ -39633,7 +45189,8 @@ export const graphPageData = {
       ],
       "place:大名府": [
         "episode:1017",
-        "episode:1042"
+        "episode:1042",
+        "episode:1130"
       ],
       "place:大宋": [
         "episode:1099"
@@ -39648,10 +45205,13 @@ export const graphPageData = {
         "episode:1043"
       ],
       "place:太原": [
-        "episode:1108"
+        "episode:1108",
+        "episode:1126",
+        "episode:1127"
       ],
       "place:夹山": [
-        "episode:1116"
+        "episode:1116",
+        "episode:1123"
       ],
       "place:契丹草原": [
         "episode:1032"
@@ -39678,7 +45238,8 @@ export const graphPageData = {
         "episode:1042"
       ],
       "place:定州": [
-        "episode:1113"
+        "episode:1113",
+        "episode:1119"
       ],
       "place:宜州": [
         "episode:1105"
@@ -39691,6 +45252,9 @@ export const graphPageData = {
       ],
       "place:尚书省": [
         "episode:1016"
+      ],
+      "place:居庸关": [
+        "episode:1118"
       ],
       "place:山西": [
         "episode:1104"
@@ -39727,11 +45291,11 @@ export const graphPageData = {
       "place:平夏城": [
         "episode:1099"
       ],
-      "place:平江府": [
-        "episode:1113"
-      ],
       "place:幽云十六州": [
         "episode:1004"
+      ],
+      "place:幽燕": [
+        "episode:1122"
       ],
       "place:广南": [
         "episode:1056"
@@ -39745,8 +45309,15 @@ export const graphPageData = {
       "place:广源州": [
         "episode:1052"
       ],
+      "place:庆源府": [
+        "episode:1119"
+      ],
       "place:庐州": [
         "episode:1062"
+      ],
+      "place:应天府": [
+        "episode:1128",
+        "episode:1131"
       ],
       "place:延和殿": [
         "episode:1069"
@@ -39756,6 +45327,9 @@ export const graphPageData = {
       ],
       "place:开京": [
         "episode:1010"
+      ],
+      "place:开化县": [
+        "episode:1133"
       ],
       "place:开封": [
         "episode:1000",
@@ -39827,7 +45401,20 @@ export const graphPageData = {
         "episode:1110",
         "episode:1111",
         "episode:1114",
-        "episode:1115"
+        "episode:1115",
+        "episode:1117",
+        "episode:1120",
+        "episode:1121",
+        "episode:1124",
+        "episode:1125",
+        "episode:1126",
+        "episode:1127",
+        "episode:1128",
+        "episode:1129",
+        "episode:1131",
+        "episode:1132",
+        "episode:1134",
+        "episode:1135"
       ],
       "place:开封府": [
         "episode:1013"
@@ -39859,7 +45446,9 @@ export const graphPageData = {
       ],
       "place:扬州": [
         "episode:1055",
-        "episode:1064"
+        "episode:1064",
+        "episode:1128",
+        "episode:1129"
       ],
       "place:护步达冈": [
         "episode:1116"
@@ -39892,7 +45481,14 @@ export const graphPageData = {
         "episode:1049",
         "episode:1079",
         "episode:1089",
-        "episode:1114"
+        "episode:1114",
+        "episode:1120",
+        "episode:1128",
+        "episode:1129",
+        "episode:1131",
+        "episode:1132",
+        "episode:1133",
+        "episode:1134"
       ],
       "place:桂林": [
         "episode:1106",
@@ -39943,6 +45539,12 @@ export const graphPageData = {
       "place:汉朝": [
         "episode:1031"
       ],
+      "place:江南": [
+        "episode:1120",
+        "episode:1121",
+        "episode:1129",
+        "episode:1130"
+      ],
       "place:江宁": [
         "episode:1012",
         "episode:1076",
@@ -39974,7 +45576,10 @@ export const graphPageData = {
         "episode:1005",
         "episode:1014",
         "episode:1043",
-        "episode:1061"
+        "episode:1061",
+        "episode:1122",
+        "episode:1127",
+        "episode:1128"
       ],
       "place:河南许昌": [
         "episode:1112"
@@ -39992,6 +45597,10 @@ export const graphPageData = {
         "episode:1000",
         "episode:1036",
         "episode:1038"
+      ],
+      "place:河间": [
+        "episode:1126",
+        "episode:1127"
       ],
       "place:泉州": [
         "episode:1051",
@@ -40031,6 +45640,12 @@ export const graphPageData = {
       "place:洮州": [
         "episode:1108"
       ],
+      "place:济南": [
+        "episode:1130"
+      ],
+      "place:浙江": [
+        "episode:1121"
+      ],
       "place:海南": [
         "episode:1101",
         "episode:1112"
@@ -40045,11 +45660,17 @@ export const graphPageData = {
         "episode:1109",
         "episode:1113"
       ],
+      "place:淮南": [
+        "episode:1132"
+      ],
       "place:淮河": [
         "episode:1078"
       ],
       "place:清涧城": [
         "episode:1083"
+      ],
+      "place:温州": [
+        "episode:1117"
       ],
       "place:渭河": [
         "episode:1048"
@@ -40065,7 +45686,9 @@ export const graphPageData = {
         "episode:1005",
         "episode:1015",
         "episode:1032",
-        "episode:1048"
+        "episode:1048",
+        "episode:1119",
+        "episode:1125"
       ],
       "place:濮王府": [
         "episode:1065"
@@ -40076,8 +45699,18 @@ export const graphPageData = {
       "place:熙河": [
         "episode:1075"
       ],
+      "place:燕云十六州": [
+        "episode:1118"
+      ],
       "place:燕京": [
-        "episode:1116"
+        "episode:1116",
+        "episode:1118",
+        "episode:1119",
+        "episode:1122",
+        "episode:1125"
+      ],
+      "place:燕山": [
+        "episode:1135"
       ],
       "place:玉清昭应宫": [
         "episode:1009",
@@ -40127,6 +45760,10 @@ export const graphPageData = {
       "place:终南山": [
         "episode:1083"
       ],
+      "place:绍兴": [
+        "episode:1131",
+        "episode:1132"
+      ],
       "place:绥州": [
         "episode:1083"
       ],
@@ -40136,6 +45773,9 @@ export const graphPageData = {
       "place:罗马": [
         "episode:1054"
       ],
+      "place:罗马帝国": [
+        "episode:1133"
+      ],
       "place:翰林院": [
         "episode:1019"
       ],
@@ -40143,7 +45783,8 @@ export const graphPageData = {
         "episode:1095"
       ],
       "place:艮岳": [
-        "episode:1109"
+        "episode:1109",
+        "episode:1117"
       ],
       "place:苏堤": [
         "episode:1089"
@@ -40151,7 +45792,9 @@ export const graphPageData = {
       "place:苏州": [
         "episode:1049",
         "episode:1059",
-        "episode:1113"
+        "episode:1113",
+        "episode:1121",
+        "episode:1133"
       ],
       "place:苏格兰": [
         "episode:1088"
@@ -40180,6 +45823,9 @@ export const graphPageData = {
       "place:藏经洞": [
         "episode:1036"
       ],
+      "place:虎思斡耳朵": [
+        "episode:1123"
+      ],
       "place:蜀地": [
         "episode:1001"
       ],
@@ -40187,8 +45833,12 @@ export const graphPageData = {
         "episode:1106",
         "episode:1110"
       ],
+      "place:衢州": [
+        "episode:1133"
+      ],
       "place:襄阳": [
-        "episode:1029"
+        "episode:1029",
+        "episode:1134"
       ],
       "place:西京": [
         "episode:1007",
@@ -40231,6 +45881,9 @@ export const graphPageData = {
       "place:赤壁": [
         "episode:1082"
       ],
+      "place:赵州": [
+        "episode:1119"
+      ],
       "place:辽": [
         "episode:1027",
         "episode:1029",
@@ -40258,12 +45911,18 @@ export const graphPageData = {
       "place:银川平原": [
         "episode:1040"
       ],
+      "place:镇江": [
+        "episode:1132"
+      ],
       "place:镇江府": [
         "episode:1113"
       ],
       "place:长安": [
         "episode:1046",
         "episode:1114"
+      ],
+      "place:长江": [
+        "episode:1129"
       ],
       "place:长白山": [
         "episode:1115"
@@ -40282,7 +45941,8 @@ export const graphPageData = {
       ],
       "place:雁门关": [
         "episode:1014",
-        "episode:1053"
+        "episode:1053",
+        "episode:1125"
       ],
       "place:雄州": [
         "episode:1005"
@@ -40302,10 +45962,17 @@ export const graphPageData = {
         "episode:1104"
       ],
       "place:青州": [
-        "episode:1067"
+        "episode:1067",
+        "episode:1134"
+      ],
+      "place:青溪县": [
+        "episode:1120"
       ],
       "place:青白盐产区": [
         "episode:1099"
+      ],
+      "place:韩州": [
+        "episode:1135"
       ],
       "place:韶州": [
         "episode:1111"
@@ -40335,13 +46002,17 @@ export const graphPageData = {
       "place:黄土高原": [
         "episode:1048"
       ],
+      "place:黄天荡": [
+        "episode:1130"
+      ],
       "place:黄州": [
         "episode:1079",
         "episode:1082",
         "episode:1089"
       ],
       "place:黄河": [
-        "episode:1078"
+        "episode:1078",
+        "episode:1126"
       ],
       "place:黄龙府": [
         "episode:1115"
@@ -40423,7 +46094,15 @@ export const graphPageData = {
         "episode:1110",
         "episode:1111",
         "episode:1112",
-        "episode:1113"
+        "episode:1113",
+        "episode:1123",
+        "episode:1124",
+        "episode:1127",
+        "episode:1128",
+        "episode:1130",
+        "episode:1131",
+        "episode:1134",
+        "episode:1135"
       ],
       "theme:制度演化": [
         "episode:1000",
@@ -40531,7 +46210,18 @@ export const graphPageData = {
         "episode:1113",
         "episode:1114",
         "episode:1115",
-        "episode:1116"
+        "episode:1116",
+        "episode:1117",
+        "episode:1119",
+        "episode:1120",
+        "episode:1121",
+        "episode:1122",
+        "episode:1124",
+        "episode:1125",
+        "episode:1126",
+        "episode:1129",
+        "episode:1132",
+        "episode:1133"
       ],
       "theme:文明碰撞": [
         "episode:1004",
@@ -40591,7 +46281,14 @@ export const graphPageData = {
         "episode:1113",
         "episode:1114",
         "episode:1115",
-        "episode:1116"
+        "episode:1116",
+        "episode:1118",
+        "episode:1122",
+        "episode:1123",
+        "episode:1125",
+        "episode:1127",
+        "episode:1130",
+        "episode:1133"
       ],
       "theme:权力交接": [
         "episode:1000",
@@ -40636,7 +46333,20 @@ export const graphPageData = {
         "episode:1113",
         "episode:1114",
         "episode:1115",
-        "episode:1116"
+        "episode:1116",
+        "episode:1117",
+        "episode:1118",
+        "episode:1119",
+        "episode:1121",
+        "episode:1124",
+        "episode:1126",
+        "episode:1127",
+        "episode:1128",
+        "episode:1129",
+        "episode:1130",
+        "episode:1131",
+        "episode:1132",
+        "episode:1135"
       ]
     }
   },
@@ -40687,7 +46397,20 @@ export const graphPageData = {
         1113,
         1114,
         1115,
-        1116
+        1116,
+        1117,
+        1118,
+        1119,
+        1121,
+        1124,
+        1126,
+        1127,
+        1128,
+        1129,
+        1130,
+        1131,
+        1132,
+        1135
       ],
       "wikiPath": "knowledge/wiki/themes/权力交接.md"
     },
@@ -40759,7 +46482,15 @@ export const graphPageData = {
         1110,
         1111,
         1112,
-        1113
+        1113,
+        1123,
+        1124,
+        1127,
+        1128,
+        1130,
+        1131,
+        1134,
+        1135
       ],
       "wikiPath": "knowledge/wiki/themes/人物命运.md"
     },
@@ -40824,7 +46555,14 @@ export const graphPageData = {
         1113,
         1114,
         1115,
-        1116
+        1116,
+        1118,
+        1122,
+        1123,
+        1125,
+        1127,
+        1130,
+        1133
       ],
       "wikiPath": "knowledge/wiki/themes/文明碰撞.md"
     },
@@ -40937,13 +46675,24 @@ export const graphPageData = {
         1113,
         1114,
         1115,
-        1116
+        1116,
+        1117,
+        1119,
+        1120,
+        1121,
+        1122,
+        1124,
+        1125,
+        1126,
+        1129,
+        1132,
+        1133
       ],
       "wikiPath": "knowledge/wiki/themes/制度演化.md"
     }
   ],
   "yearBounds": {
     "first": 1000,
-    "last": 1116
+    "last": 1135
   }
 } as const satisfies GraphPageData;
