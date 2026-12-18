@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { articleUrl, compareTranscripts, fetchCatalog, fetchTranscript, verifyCatalog } from "./course-catalog.ts";
+import { comparePodcastYears, fetchPodcastYears } from "./podcast.ts";
 import { parseOfficialRawEpisode } from "./episode-sync.ts";
 import { buildWikiData } from "./wiki-data.ts";
 import { compoundSynthesisEnd, compoundSynthesisStart } from "./wiki-compounding.ts";
@@ -40,7 +42,7 @@ checkOrphans();
 checkReciprocalLinks();
 checkEntityNameDrift();
 checkQueryPages();
-if (process.argv.includes("--online")) await checkRssBoundary();
+if (process.argv.includes("--online")) await checkOnlineSources();
 
 if (warnings.length > 0) {
   console.warn(`wiki health warnings (${warnings.length}):\n- ${warnings.join("\n- ")}`);
@@ -224,23 +226,45 @@ function checkQueryPages(): void {
   }
 }
 
-async function checkRssBoundary(): Promise<void> {
-  const response = await fetch("https://feed.xyzfm.space/c46m9vpyxnup");
-  if (!response.ok) throw new Error(`RSS request failed (${response.status})`);
-  const rssYear = latestRssYear(await response.text());
-  const rawYear = Math.max(...rawByYear.keys());
-  const wikiYear = Math.max(...data.episodes.map(({ year }) => year));
-  if (rssYear > rawYear || rssYear > wikiYear) {
-    errors.push(`RSS latest year ${rssYear} is ahead of raw ${rawYear} or wiki ${wikiYear}`);
-  } else if (rssYear < rawYear) {
-    warnings.push(`RSS latest year ${rssYear} is behind official raw ${rawYear}; RSS may publish later`);
-  }
-}
+async function checkOnlineSources(): Promise<void> {
+  const catalog = await fetchCatalog();
+  const published = new Set(data.episodes.map(({ year }) => year));
+  verifyCatalog(catalog, rawByYear, published, data.specials);
+  console.log(`Dedao: ${catalog.episodes.length} episodes and ${catalog.specials.length} non-year entries match local metadata`);
 
-export function latestRssYear(xml: string): number {
-  const years = [...xml.matchAll(/公元(\d{4})年/g)].map((match) => Number(match[1]));
-  if (years.length === 0) throw new Error("RSS contains no recognizable episode years");
-  return Math.max(...years);
+  const { source, years } = await fetchPodcastYears();
+  const { behind, gaps } = comparePodcastYears(years, published);
+  console.log(`${source}: ${years.size} distinct years (${Math.min(...years)}-${Math.max(...years)})`);
+  if (behind) warnings.push(`${source} is behind the course. Podcast publication may lag.`);
+  if (gaps.length) warnings.push(`${source} has internal gaps: ${gaps.join(", ")}`);
+
+  if (!process.argv.includes("--transcripts")) return;
+  // Optional deep audit. Never overwrite the historical transcript on editorial changes.
+  const stack = [
+    ...catalog.episodes.map((entry) => ({ entry, id: String(entry.year), text: rawByYear.get(entry.year)!.transcript })),
+    ...catalog.specials.map((entry) => {
+      const { slug } = data.specials.find(({ sourceUrl }) => sourceUrl === articleUrl(entry.enid))!;
+      const doc = fs.readFileSync(path.join(rootDir, "knowledge/raw/specials", slug + ".md"), "utf8");
+      return { entry, id: slug, text: doc.split("# Transcript\n")[1]! };
+    }),
+  ];
+  let matched = 0;
+  const sponsorship: string[] = [];
+  for (const { entry, id, text } of stack) {
+    try {
+      const current = (await fetchTranscript(entry)).join("\n\n");
+      const difference = compareTranscripts(current, text);
+      if (difference === "sponsorship") sponsorship.push(id);
+      else if (difference === "changed") errors.push(`${id}: official transcript changed`);
+      else matched++;
+    } catch (error) {
+      errors.push(`${id}: ${error instanceof Error ? error.message : "failed to fetch transcript"}`);
+    }
+    const verified = matched + sponsorship.length;
+    if (verified && verified % 20 === 0) console.log(`Verified ${verified} transcripts`);
+  }
+  console.log(`Official normalized transcript hashes matched: ${matched}/${stack.length}`);
+  if (sponsorship.length) console.log(`Only a sponsorship line added (${sponsorship.length}): ${sponsorship.join(", ")}`);
 }
 
 function compoundBlock(markdown: string): string {

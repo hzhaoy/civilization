@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import {
+  citationScopes,
   compoundSynthesisEnd,
   compoundSynthesisStart,
   extractIssueTitles,
@@ -22,6 +23,7 @@ import {
 
 const rootDir = path.resolve(import.meta.dir, "..");
 const data = buildWikiData(rootDir);
+const scopes = citationScopes(data.episodes);
 const supportedThemes = new Set(["制度演化", "权力交接", "文明碰撞", "人物命运"]);
 const supportedTopics: ReadonlySet<string> = new Set(topicDefinitions.map((topic) => topic.name));
 const sourcedSections = ["核心问题", "内容摘要", "一句话主旨", "世界局势", "中国现场", "论证地图", "关键实体"] as const;
@@ -236,17 +238,7 @@ for (const rule of compositeRules) {
       const citedYears = [
         ...markdown.slice(synthesisStart, synthesisEnd).matchAll(/\[\[(\d{4})\]\]/g),
       ].map((match) => Number(match[1]));
-      const pageName = path.basename(fileName, ".md");
-      const applicableYears = new Set(
-        data.episodes
-          .filter((episode) => {
-            if (rule.directory === "themes") return episode.themes.includes(pageName);
-            if (rule.directory === "topics") return episodeTopics(episode).includes(pageName);
-            const entity = entityDefinitions.find((candidate) => candidate.name === pageName);
-            return entity ? episodeMentionsEntity(episode, entity.name) : false;
-          })
-          .map((episode) => episode.year),
-      );
+      const applicableYears = new Set(scopes[`${rule.directory}/${fileName}`] ?? []);
       if (citedYears.length === 0) {
         errors.push(`${relative(filePath)}: compounding synthesis must cite representative episodes`);
       }
@@ -411,16 +403,4 @@ function markdownFiles(directoryPath: string): string[] {
     if (entry.isDirectory()) return markdownFiles(filePath);
     return entry.isFile() && entry.name.endsWith(".md") ? [filePath] : [];
   });
-}
-
-function episodeMentionsEntity(
-  episode: (typeof data.episodes)[number],
-  entityName: string,
-): boolean {
-  return (
-    episode.people.includes(entityName) ||
-    episode.places.includes(entityName) ||
-    episode.institutions.includes(entityName) ||
-    episode.events.includes(entityName)
-  );
 }

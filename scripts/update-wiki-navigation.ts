@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { commitFiles } from "./commit-files.ts";
 import { buildWikiData } from "./wiki-data.ts";
 import {
   defaultThemeSummaries,
@@ -70,16 +71,11 @@ for (const episode of data.episodes) {
   outputs.set(filePath, renderEpisodeRelationBacklinks(episode, data.episodes, fs.readFileSync(filePath, "utf8")));
 }
 
-let updatedCount = 0;
-for (const [filePath, content] of outputs) {
-  if (checkOnly) {
-    if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== content) {
+const updatedCount = checkOnly ? 0 : commitFiles(outputs);
+if (checkOnly) {
+  for (const [filePath, content] of outputs) {
+    if (readIfExists(filePath) !== content) {
       throw new Error(`${path.relative(rootDir, filePath)} is stale; run bun run sync:wiki-nav`);
-    }
-  } else {
-    if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== content) {
-      fs.writeFileSync(filePath, content);
-      updatedCount += 1;
     }
   }
 }

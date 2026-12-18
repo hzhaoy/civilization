@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { commitFiles } from "./commit-files.ts";
 import {
   buildGraphPageData,
   buildReaderData,
@@ -32,10 +33,6 @@ if (process.argv.includes("--check")) {
 
   console.log("wiki data is current");
 } else {
-  for (const [relativeOutPath, output] of outputs) {
-    const outPath = path.join(rootDir, relativeOutPath);
-    fs.mkdirSync(path.dirname(outPath), { recursive: true });
-    fs.writeFileSync(outPath, output);
-    console.log(`wrote ${relativeOutPath}`);
-  }
+  const written = commitFiles([...outputs].map(([name, output]) => [path.join(rootDir, name), output]));
+  console.log(`wiki data: ${written} changed file(s)`);
 }

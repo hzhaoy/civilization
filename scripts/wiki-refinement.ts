@@ -84,6 +84,7 @@ export interface WikiCompoundingRefinement {
 }
 
 export interface WikiCompoundingContextInput {
+  readonly citationScopes?: Readonly<Record<string, readonly number[]>>;
   readonly pages: Readonly<Record<string, string>>;
   readonly availableEntityPages: readonly string[];
   readonly existingContradictionTitles: readonly string[];
@@ -371,6 +372,7 @@ export function buildCompoundingRefinementRequest(
     "entityPatches 必须且只能覆盖本集实体中已经存在独立页面的实体，候选名单由 wiki_context.availableEntityPages 提供。",
     "每个 synthesis patch 都是目标页面“累积综合”保护区块的完整替换内容，不是孤立追加；必须吸收既有综合并明确本集带来的新联系。",
     "每条综合判断（summary 与每个 insight）必须分别列出精确支撑它的 relatedYears，只能选用属于该主题、专题或实体的年份。summary 至少 30 字，insights 1 到 5 条。",
+    "wiki_context.citationScopes 给出了每个目标页面可以引用的既有年份，你还可以引用本集的当前年份。",
     "除逐字引文外，各字符串使用单行纯文本，不生成 Markdown 标记或脚注。人物、地点、制度和事件按类型区分同名实体。",
     "每个受影响页面、overviewPatch 和 synthesisPatch 至少有一条判断的 relatedYears 必须包含当前年份。",
     "contradictions 与 openQuestions 是完整登记表，必须保留 wiki_context 中已有标题；没有新条目时也不能删除旧条目。",
@@ -549,6 +551,19 @@ export function validateCompoundingRefinement(
     episodeYear,
     publishedYears,
   );
+  if (context.citationScopes) {
+    for (const [folder, patches] of [["topics", topicPatches], ["themes", themePatches], ["entities", entityPatches]] as const) {
+      for (const patch of patches) {
+        const target = `${folder}/${patch.target}.md`;
+        const years = context.citationScopes[target] ?? [];
+        for (const claim of [patch.summary, ...patch.insights]) {
+          for (const year of claim.relatedYears) {
+            if (year !== episodeYear && !years.includes(year)) throw new Error(`${target} cites out-of-scope year ${year}`);
+          }
+        }
+      }
+    }
+  }
   const overviewPatch = expectSynthesisPatch(
     object.overviewPatch,
     "overviewPatch",
@@ -600,7 +615,7 @@ function expectString(value: unknown, field: string, minLength: number): string 
   if (typeof value !== "string" || value.trim().length < minLength) {
     throw new Error(`${field} must be a string with at least ${minLength} characters`);
   }
-  if (/<!--|-->/.test(value) || (!field.endsWith(".evidenceQuote") && /[\r\n]/.test(value.trim()))) {
+  if (/<!--|-->/.test(value) || (!field.endsWith(".evidenceQuote") && /[\r\n]|\[\[|\[\^|<\/?[a-zA-Z]/.test(value.trim()))) {
     throw new Error(`${field} must contain plain text without markup or line breaks`);
   }
   return value.trim();

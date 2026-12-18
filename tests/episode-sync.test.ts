@@ -148,3 +148,16 @@ describe("episode sync", () => {
     ).toThrow("missing year 1001");
   });
 });
+
+test("a course link redirect and misleading metadata inside the body cannot replace protected text", () => {
+  const state = { packetInfo: { enid: "other" }, articleInfo: { content: '[{"text":"正文"}]' } };
+  const html = `<script>window.__INITIAL_STATE__=${JSON.stringify(state)};</script>`;
+  expect(() => parseDedaoArticleHtml(html, "desired")).toThrow("article ID");
+  expect(parseDedaoArticleHtml(html, "other")).toEqual(["正文"]);
+  const header = '---\nyear: 1000\nsourceType: "官方文稿"\ntranscriptStatus: "source_synced"\n---\n\n# Transcript\n\n';
+  const markdown = header + 'sourceType: "rss_metadata"\nyear: 1001\n' + "文本".repeat(1000);
+  expect(shouldReplaceRawEpisode(markdown)).toBeFalse();
+  expect(shouldReplaceRawEpisode(markdown.replace('sourceType: "官方文稿"\n', ""))).toBeFalse();
+  expect(() => validateRawEpisodeSet([{ year: 1000, markdown: markdown.replace("year: 1000", "year: 10000") }]))
+    .toThrow("mismatched frontmatter");
+});

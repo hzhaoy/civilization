@@ -73,3 +73,20 @@ describe("query-driven wiki pages", () => {
     ).toContain("[[reform-feedback]]");
   });
 });
+
+test("model query output cannot smuggle citations, new sections or extra properties", () => {
+  const validate = (patch: object) => validateWikiQueryResult(
+    { ...result, ...patch }, "comparison", new Set([1043, 1071, 1072]),
+  );
+  expect(() => validate({ title: "标题\n## 新章节" })).toThrow("plain text");
+  expect(() => validate({ unwanted: true })).toThrow("unexpected");
+  expect(() => validate({ summary: { ...result.summary, text: result.summary.text + "[[9999]]" } })).toThrow("plain text");
+});
+
+test("Gemini also accepts the query schema without compounding-only instructions", async () => {
+  const { toGeminiRequest } = await import("../scripts/wiki-gemini.ts");
+  const request = toGeminiRequest(buildWikiQueryRequest("两次改革的效果如何？", "comparison", [], "gemini-4-hydrogen"));
+  expect(request.generationConfig).toMatchObject({ maxOutputTokens: 8192, responseMimeType: "application/json" });
+  expect(JSON.stringify(request.systemInstruction)).not.toContain("insights");
+  expect(JSON.stringify(request.systemInstruction)).toContain("durableValue");
+});

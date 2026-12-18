@@ -20,16 +20,23 @@ export interface OfficialRawEpisode {
   readonly transcript: string;
 }
 
-export interface DedaoCatalogEpisode {
-  readonly year: number;
+export interface CourseArticle {
   readonly title: string;
   readonly enid: string;
   readonly durationSeconds: number;
   readonly publishTime: number;
 }
 
-export interface DedaoCatalogPage {
+export interface DedaoCatalogEpisode extends CourseArticle {
+  readonly year: number;
+}
+
+export interface CourseCatalog {
   readonly episodes: readonly DedaoCatalogEpisode[];
+  readonly specials: readonly CourseArticle[];
+}
+
+export interface DedaoCatalogPage extends CourseCatalog {
   readonly nextCursor: {
     readonly maxId: number;
     readonly maxOrderNum: number;
@@ -48,6 +55,7 @@ export interface RawEpisodeSetSummary {
 }
 
 interface DedaoInitialState {
+  readonly packetInfo?: { readonly enid?: string };
   readonly articleInfo?: {
     readonly content?: string;
   };
@@ -69,6 +77,9 @@ interface DedaoCatalogItem {
 }
 
 interface DedaoCatalogResponse {
+  readonly pid?: number;
+  readonly class_id?: number;
+  readonly ptype?: number;
   readonly article_list?: readonly DedaoCatalogItem[];
 }
 
@@ -78,28 +89,37 @@ export function extractEpisodeYear(title: string): number | null {
 }
 
 export function parseDedaoCatalogPage(response: DedaoCatalogResponse): DedaoCatalogPage {
-  const items = response.article_list ?? [];
-  const episodes = items.flatMap((item): DedaoCatalogEpisode[] => {
-    const year = extractEpisodeYear(item.title);
-    if (year === null) return [];
-    if (!item.audio?.duration) {
-      throw new Error(`Dedao catalog episode ${year} is missing audio duration`);
+  if (!Array.isArray(response?.article_list)) throw new Error("Dedao returned an invalid course catalog");
+  const items: readonly DedaoCatalogItem[] = response.article_list;
+  const episodes: DedaoCatalogEpisode[] = [];
+  const specials: CourseArticle[] = [];
+  for (const item of items) {
+    if (!item || !Number.isSafeInteger(item.id) || item.id <= 0 ||
+        !Number.isSafeInteger(item.order_num) || item.order_num < 0 ||
+        !Number.isSafeInteger(item.publish_time) || item.publish_time <= 0 ||
+        typeof item.enid !== "string" || !/^[a-zA-Z0-9_-]+$/.test(item.enid) ||
+        typeof item.title !== "string" || !item.title.trim() || /[\r\n]/.test(item.title)) {
+      throw new Error("Dedao catalog contains an invalid article");
     }
-
-    return [
-      {
-        year,
-        title: item.title.replace(/^公元\d{4}年[：:]\s*/, ""),
-        enid: item.enid,
-        durationSeconds: item.audio.duration,
-        publishTime: item.publish_time,
-      },
-    ];
-  });
+    const duration = item.audio?.duration;
+    if (typeof duration !== "number" || !Number.isSafeInteger(duration) || duration <= 0) {
+      throw new Error("Dedao catalog article is missing audio duration");
+    }
+    const article = { enid: item.enid, durationSeconds: duration, publishTime: item.publish_time };
+    const year = extractEpisodeYear(item.title);
+    if (year === null) {
+      specials.push({ ...article, title: item.title });
+    } else {
+      const title = item.title.replace(/^公元\d{4}年[：:]\s*/, "");
+      if (!title.trim()) throw new Error(`Dedao catalog episode ${year} has no title`);
+      episodes.push({ ...article, year, title });
+    }
+  }
   const lastItem = items.at(-1);
 
   return {
     episodes,
+    specials,
     nextCursor: lastItem
       ? {
           maxId: lastItem.id,
@@ -109,32 +129,36 @@ export function parseDedaoCatalogPage(response: DedaoCatalogResponse): DedaoCata
   };
 }
 
-export function parseDedaoArticleHtml(html: string): string[] {
+export function parseDedaoArticleHtml(html: string, expectedId?: string): string[] {
   const scriptMatch = html.match(/window\.__INITIAL_STATE__=\s*([\s\S]*?);\s*<\/script>/);
   if (!scriptMatch?.[1]) {
     throw new Error("Dedao article is missing window.__INITIAL_STATE__");
   }
 
   const initialState = JSON.parse(scriptMatch[1]) as DedaoInitialState;
+  if (expectedId && initialState.packetInfo?.enid !== expectedId) {
+    throw new Error("Dedao article ID does not match the requested transcript");
+  }
   const rawContent = initialState.articleInfo?.content;
   if (!rawContent) {
     throw new Error("Dedao article is missing articleInfo.content");
   }
 
-  const blocks = JSON.parse(rawContent) as DedaoContentBlock[];
-  return blocks
+  const blocks: unknown = JSON.parse(rawContent);
+  if (!Array.isArray(blocks)) throw new Error("Invalid article content");
+  return (blocks as DedaoContentBlock[])
     .map((block) => block.text?.trim() ?? "")
     .filter((text) => text.length > 0);
 }
 
-function formatDuration(totalSeconds: number): string {
+export function formatDuration(totalSeconds: number): string {
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
   return [hours, minutes, seconds].map((value) => String(value).padStart(2, "0")).join(":");
 }
 
-function formatPublishDate(publishTime: number): string {
+export function formatPublishDate(publishTime: number): string {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Shanghai",
     year: "numeric",
@@ -165,9 +189,10 @@ export function renderRawEpisode(episode: RawEpisodeInput): string {
 }
 
 export function parseOfficialRawEpisode(markdown: string): OfficialRawEpisode {
-  const year = readNumberField(markdown, "year");
-  const sourceType = readStringField(markdown, "sourceType");
-  const transcriptStatus = readStringField(markdown, "transcriptStatus");
+  const { header, transcript } = rawParts(markdown);
+  const year = readNumberField(header, "year");
+  const sourceType = readStringField(header, "sourceType");
+  const transcriptStatus = readStringField(header, "transcriptStatus");
   if (sourceType !== "官方文稿") {
     throw new Error(`raw episode ${year} is not an official transcript`);
   }
@@ -175,7 +200,6 @@ export function parseOfficialRawEpisode(markdown: string): OfficialRawEpisode {
     throw new Error(`raw episode ${year} is not ready for wiki refinement`);
   }
 
-  const transcript = markdown.split(/^# Transcript\s*$/m)[1]?.trim() ?? "";
   if (transcript.length < 1_000) {
     throw new Error(`raw episode ${year} transcript is too short`);
   }
@@ -183,11 +207,11 @@ export function parseOfficialRawEpisode(markdown: string): OfficialRawEpisode {
   return {
     year,
     episodeNo: year - 999,
-    title: readStringField(markdown, "title"),
-    duration: readStringField(markdown, "duration"),
-    publishDate: readStringField(markdown, "publishDate"),
+    title: readStringField(header, "title"),
+    duration: readStringField(header, "duration"),
+    publishDate: readStringField(header, "publishDate"),
     sourceUrls: {
-      officialCourse: readStringField(markdown, "sourceUrl"),
+      officialCourse: readStringField(header, "sourceUrl"),
       raw: `knowledge/raw/episodes/${year}.md`,
     },
     transcript,
@@ -212,9 +236,19 @@ function readNumberField(markdown: string, field: string): number {
   return Number(rawValue);
 }
 
+function rawParts(markdown: string) {
+  const match = markdown.match(/^---\r?\n([\s\S]+?)\r?\n---\r?\n\s*# Transcript\r?\n([\s\S]+)$/);
+  if (!match?.[1] || !match[2]) throw new Error("Invalid raw header or transcript");
+  const fields = [...match[1].matchAll(/^(\w+):/gm)].map((field) => field[1]);
+  if (new Set(fields).size !== fields.length) throw new Error("Duplicate raw metadata");
+  return { header: match[1], transcript: match[2].trim() };
+}
+
 export function shouldReplaceRawEpisode(markdown: string): boolean {
-  const sourceType = markdown.match(/^sourceType:\s*"([^"]+)"/m)?.[1];
-  return sourceType === "rss_metadata";
+  const header = markdown.match(/^---\r?\n([\s\S]+?)\r?\n---(?:\r?\n|$)/)?.[1] ??
+    (markdown.includes("\n") ? "" : markdown);
+  const sources = [...header.matchAll(/^sourceType:[ \t]*"([^"]+)"[ \t]*\r?$/gm)];
+  return sources.length === 1 && sources[0]?.[1] === "rss_metadata";
 }
 
 export function validateRawEpisodeSet(files: readonly RawEpisodeFile[]): RawEpisodeSetSummary {
@@ -231,17 +265,17 @@ export function validateRawEpisodeSet(files: readonly RawEpisodeFile[]): RawEpis
     if (file.year !== expectedYear) {
       throw new Error(`raw episode set is missing year ${expectedYear}`);
     }
-    if (!file.markdown.includes(`year: ${file.year}`)) {
+    const { header, transcript } = rawParts(file.markdown);
+    if (readNumberField(header, "year") !== file.year) {
       throw new Error(`raw episode ${file.year} has mismatched frontmatter year`);
     }
-    if (!file.markdown.includes('sourceType: "官方文稿"')) {
+    if (readStringField(header, "sourceType") !== "官方文稿") {
       throw new Error(`raw episode ${file.year} is not an official transcript`);
     }
-    if (!/^transcriptStatus:\s*"(?:source_synced|reviewed)"$/m.test(file.markdown)) {
+    if (!["source_synced", "reviewed"].includes(readStringField(header, "transcriptStatus"))) {
       throw new Error(`raw episode ${file.year} is not a usable official transcript`);
     }
 
-    const transcript = file.markdown.split(/^# Transcript\s*$/m)[1]?.trim() ?? "";
     if (transcript.length < 1000) {
       throw new Error(`raw episode ${file.year} transcript is too short`);
     }

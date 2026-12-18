@@ -223,12 +223,16 @@ function promoted(
   };
 }
 
-export function canonicalizeEntity(
-  type: EntityDefinitionType,
-  value: string,
-): string {
-  const definition = entityDefinitions.find(
-    (item) => item.type === type && (item.name === value || item.aliases.some((alias) => alias === value)),
-  );
-  return definition?.name ?? value;
+const canonicalNames = new Map<string, string>();
+for (const entity of entityDefinitions) {
+  for (const name of [entity.name, ...entity.aliases]) {
+    const key = entity.type + ":" + name;
+    const previous = canonicalNames.get(key);
+    if (previous && previous !== entity.name) throw new Error(`Conflicting entity alias ${key}`);
+    canonicalNames.set(key, entity.name);
+  }
+}
+
+export function canonicalizeEntity(type: EntityDefinitionType, value: string): string {
+  return canonicalNames.get(type + ":" + value) ?? value;
 }
