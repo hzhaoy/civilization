@@ -24,7 +24,9 @@ import type {
 } from "../src/types.ts";
 import {
   canonicalizeEntity,
-  entityDefinitions,
+  entityRegistry,
+  type EntityDefinition,
+  entityOccurrences,
   topicDefinitions,
 } from "./wiki-taxonomy.ts";
 
@@ -463,34 +465,13 @@ function buildTopics(rootDir: string, episodes: readonly Episode[]): Topic[] {
   });
 }
 
-function buildEntityIndex(episodes: readonly Episode[]): Entity[] {
-  const buckets = [
-    ["people", "人物"],
-    ["places", "地点"],
-    ["institutions", "制度"],
-    ["events", "事件"],
-  ] as const;
-  const byName = new Map<string, { name: string; type: string; years: number[] }>();
-
-  for (const episode of episodes) {
-    for (const [field, type] of buckets) {
-      for (const name of episode[field]) {
-        const key = `${type}:${name}`;
-        const current = byName.get(key) ?? { name, type, years: [] };
-        current.years.push(episode.year);
-        byName.set(key, current);
-      }
-    }
-  }
-
-  return [...byName.values()]
+function buildEntityIndex(episodes: readonly Episode[], registered: readonly EntityDefinition[]): Entity[] {
+  const byId = new Map(registered.map((item) => [item.type + ":" + item.name, item]));
+  return entityOccurrences(episodes)
     .map((entity) => {
-      const definition = entityDefinitions.find(
-        (item) => item.name === entity.name && item.type === entity.type,
-      );
+      const definition = byId.get(entity.type + ":" + entity.name);
       return {
         ...entity,
-        years: [...new Set(entity.years)].sort((a, b) => a - b),
         ...(definition
           ? {
               aliases: [...definition.aliases],
@@ -658,7 +639,7 @@ export function buildWikiData(rootDir: string): WikiData {
 
   const themes = readThemes(rootDir);
   const topics = buildTopics(rootDir, episodes);
-  const entities = buildEntityIndex(episodes);
+  const entities = buildEntityIndex(episodes, entityRegistry(rootDir).definitions);
 
   return {
     specials: readSpecials(rootDir, new Set(episodes.map(({ year }) => year))),

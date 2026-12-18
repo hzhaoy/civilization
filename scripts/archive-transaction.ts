@@ -4,8 +4,9 @@ import path from "node:path";
 
 import { commitFiles } from "./commit-files.ts";
 import { shouldReplaceRawEpisode } from "./episode-sync.ts";
+import { promotionFile } from "./entity-registry.ts";
 
-// Only Markdown and compiled data participate. Ignore local editor caches and media.
+// Only Markdown, the entity registry and compiled data participate.
 function snapshot(root: string): Map<string, string> {
   const files = new Map<string, string>();
   function walk(directory: string) {
@@ -15,7 +16,7 @@ function snapshot(root: string): Map<string, string> {
       if (entry.name.startsWith(".")) continue;
       const name = directory + "/" + entry.name;
       if (entry.isDirectory()) walk(name);
-      else if (name.endsWith(name.startsWith("data/") ? ".ts" : ".md")) {
+      else if (name === promotionFile || name.endsWith(name.startsWith("data/") ? ".ts" : ".md")) {
         if (!entry.isFile()) throw new Error(`Expected a regular file: ${name}`);
         files.set(name, fs.readFileSync(path.join(root, name), "utf8"));
       }

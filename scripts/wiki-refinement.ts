@@ -2,6 +2,7 @@ import { modelContext } from "./model-context.ts";
 import { createHash } from "node:crypto";
 
 import {
+  type EntityDefinition,
   canonicalizeEntity,
   entityDefinitions,
   episodeTopics,
@@ -85,6 +86,7 @@ export interface WikiCompoundingRefinement {
 }
 
 export interface WikiCompoundingContextInput {
+  readonly registered?: readonly EntityDefinition[];
   readonly citationScopes?: Readonly<Record<string, readonly number[]>>;
   readonly pages: Readonly<Record<string, string>>;
   readonly availableEntityPages: readonly string[];
@@ -221,7 +223,7 @@ const targetedSynthesisPatchSchema = {
   },
 } as const;
 
-const synthesisPatchSchema = {
+export const synthesisPatchSchema = {
   type: "object",
   additionalProperties: false,
   required: ["summary", "insights"],
@@ -527,7 +529,7 @@ export function validateCompoundingRefinement(
     transcript,
   );
   // A place and an institution can share a name. Apply only the registered type's patch.
-  const affectedEntityPages = entityDefinitions.filter(({ name, type }) => {
+  const affectedEntityPages = (context.registered ?? entityDefinitions).filter(({ name, type }) => {
     if (!context.availableEntityPages.includes(name)) return false;
     const values = { 人物: episode.people, 地点: episode.places, 制度: episode.institutions, 事件: episode.events };
     return values[type].some((value) => canonicalizeEntity(type, value) === name);
@@ -691,7 +693,7 @@ function expectTargetedSynthesisPatches(
   return patches;
 }
 
-function expectSynthesisPatch(
+export function expectSynthesisPatch(
   value: unknown,
   field: string,
   episodeYear: number,

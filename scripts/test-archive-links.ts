@@ -97,7 +97,11 @@ export async function checkArchiveLinks(browser: Browser, origin: string) {
             if (required("#review details p").textContent !== thesis) throw new Error("Review answer " + year);
           } else if (route === "journey") {
             location.hash = "read/" + year;
-            await waitUntil(() => document.querySelector("#main h1")?.textContent === title, year);
+            // Consecutive years can share a title. Wait for the requested
+            // route to finish, then verify the title and source separately.
+            await waitUntil(() => document.querySelector("#main:not([aria-busy]) .mapLinks a")
+              ?.getAttribute("href") === "./atlas#local/" + year, year);
+            if (required("#main h1").textContent !== title) throw new Error("Reading title " + year);
             link("#body a.inline", source);
             link(".mapLinks a", "./atlas#local/" + year);
             if (document.querySelectorAll("#main [data-step]").length !== steps) throw new Error("Reading steps " + year);

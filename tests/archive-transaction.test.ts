@@ -12,6 +12,8 @@ import { syncEpisodes } from "../scripts/sync-episodes.ts";
 import { updateLatest } from "../scripts/update-latest.ts";
 import { buildCompoundingContext } from "../scripts/wiki-compounding.ts";
 import { buildWikiData } from "../scripts/wiki-data.ts";
+import { entityRegistry } from "../scripts/wiki-taxonomy.ts";
+import { toGeminiRequest } from "../scripts/wiki-gemini.ts";
 
 const project = path.resolve(import.meta.dir, "..");
 const scratch: string[] = [];
@@ -71,7 +73,7 @@ function source(newCount: number, failLast = false): Download {
     ...data.episodes.map((e) => ({ ...e, title: `公元${e.year}年：${e.title}`, sourceUrl: e.sourceUrls.officialCourse! })),
     ...data.specials,
     ...Array.from({ length: newCount }, (_, i) => ({
-      ...template, title: `公元${next + i}年：测试单集`, sourceUrl: "https://example.test?id=test" + i,
+      ...template, title: `公元${next + i}年：测试单集`, sourceUrl: "https://example.test?id=test" + (next + i),
     })),
   ].map((e, i) => ({
     title: e.title, order_num: i + 1, id: i + 1,
@@ -85,7 +87,7 @@ function source(newCount: number, failLast = false): Download {
       return JSON.stringify({ ptype: 24, pid: 13, class_id: 892, article_list: entries.slice(max_id, max_id + 20) });
     }
     if (!url.includes("?id=test")) throw new Error("Unexpected download of a protected episode");
-    if (failLast && url.endsWith("test" + (newCount - 1))) throw new Error("last download failed");
+    if (failLast && url.endsWith("test" + (next + newCount - 1))) throw new Error("last download failed");
     const state = { packetInfo: { enid: new URL(url).searchParams.get("id") }, articleInfo: { content: JSON.stringify([{ text: raw.transcript }]) } };
     return `<script>window.__INITIAL_STATE__=${JSON.stringify(state)};</script>`;
   };
@@ -154,3 +156,61 @@ test("preview is read-only, a new release publishes with navigation, a repeat ha
   expect(fs.readFileSync(path.join(root, "data/graph-page-data.ts"), "utf8")).toContain("episode:" + next);
   expect(await updateLatest(root, { get: source(1), env: {} })).toBe(0);
 }, 30_000);
+
+test("a fourth occurrence creates an evidence-backed page once, and the next release updates it", async () => {
+  const root = copyArchive();
+  const person = "测试人物甲";
+  const years = [next, next + 1, next + 2, next + 3];
+  const indexFile = path.join(root, "knowledge/wiki/entity-promotions.json");
+  const pageFile = path.join(root, "knowledge/wiki/entities", person + ".md");
+  const before = fs.readFileSync(indexFile, "utf8");
+  const summary = "测试人物经历朝廷议和与军队调动的数次转折。";
+  const lens = "比较承诺、军令和实际兵力怎样影响不同阶段的选择。";
+  let pageCalls = 0;
+  let chapterCalls = 0;
+  let invalid = true;
+  async function generate(request: Record<string, unknown>) {
+    if (JSON.stringify(request.text).includes("civilization_entity_pages")) {
+      pageCalls++;
+      expect(request.store).toBeFalse();
+      const converted = toGeminiRequest(request);
+      expect(JSON.stringify(converted.contents)).toContain(person);
+      const sources = JSON.parse((request as { input: { content: string }[] }).input[1]!.content);
+      expect(sources).toHaveLength(1);
+      expect(sources[0].sources.map((entry: { year: number }) => entry.year)).toEqual(years);
+      return { output: { pages: [{
+        target: person, summary, lens,
+        synthesis: {
+          summary: { text: summary + lens, relatedYears: years },
+          insights: [{ text: lens, relatedYears: [invalid ? 1000 : next] }],
+        },
+      }] }, usage: {} };
+    }
+    const year = next + chapterCalls++;
+    const output = simulatedOutput(year);
+    output.episode.people.push(person);
+    if (year === next + 4) {
+      expect(JSON.stringify(request.input)).toContain(person);
+      output.entityPatches.push({ ...output.entityPatches[0]!, target: person });
+    }
+    return { output, usage: {} };
+  }
+
+  await expect(updateLatest(root, { get: source(4), env, generate })).rejects.toThrow(/1000/);
+  expect(fs.readFileSync(indexFile, "utf8")).toBe(before);
+  expect(fs.existsSync(pageFile)).toBeFalse();
+  expect(fs.existsSync(path.join(root, "knowledge/raw/episodes", next + ".md"))).toBeFalse();
+  invalid = false;
+  chapterCalls = 0;
+  expect(await updateLatest(root, { get: source(4), env, generate })).toBeGreaterThan(10);
+  expect(entityRegistry(root).additions.at(-1)).toMatchObject({ name: person, summary, lens });
+  const entry = buildWikiData(root).overview.entities.find((e) => e.name === person);
+  expect(entry).toMatchObject({ years, summary, lens, type: "人物", wikiPath: "knowledge/wiki/entities/" + person + ".md" });
+  expect(fs.readFileSync(pageFile, "utf8")).toContain(summary + lens);
+  expect(fs.readFileSync(path.join(root, "knowledge/wiki/compounding-ledger.md"), "utf8")).toContain(person);
+  expect(await updateLatest(root, { get: source(5), env, generate })).toBeGreaterThan(10);
+  expect(fs.readFileSync(pageFile, "utf8")).toContain("COMPOUND-UPDATED-THROUGH:" + (next + 4));
+  expect(pageCalls).toBe(2);
+  expect(chapterCalls).toBe(5);
+  expect(await updateLatest(root, { get: source(5), env: {} })).toBe(0);
+}, 60_000);

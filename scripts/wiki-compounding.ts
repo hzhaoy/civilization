@@ -6,27 +6,30 @@ import type {
   WikiIssue,
   WikiSynthesisPatch,
 } from "./wiki-refinement.ts";
-import { canonicalizeEntity, entityDefinitions, episodeTopics, topicDefinitions } from "./wiki-taxonomy.ts";
+import {
+  entityDefinitions, entityOccurrences, entityRegistry, episodeTopics, topicDefinitions, type EntityDefinition,
+} from "./wiki-taxonomy.ts";
 import { generatedBacklinksEnd, generatedBacklinksStart, type NavigationEpisode } from "./wiki-navigation.ts";
 
 export const compoundSynthesisStart = "<!-- COMPOUND-SYNTHESIS:START -->";
 export const compoundSynthesisEnd = "<!-- COMPOUND-SYNTHESIS:END -->";
 
-export function citationScopes(episodes: readonly NavigationEpisode[]): Record<string, number[]> {
+export function citationScopes(episodes: readonly NavigationEpisode[], registered = entityDefinitions): Record<string, number[]> {
   const result: Record<string, number[]> = {};
   for (const episode of episodes) {
     const add = (target: string) => (result[target] ??= []).push(episode.year);
     for (const theme of episode.themes) add(`themes/${theme}.md`);
     for (const topic of episodeTopics(episode)) add(`topics/${topic}.md`);
-    const values = { 人物: episode.people, 地点: episode.places, 制度: episode.institutions, 事件: episode.events };
-    for (const { type, name } of entityDefinitions) {
-      if (values[type]?.some((value) => canonicalizeEntity(type, value) === name)) add(`entities/${name}.md`);
-    }
+  }
+  const identities = new Set(registered.map(({ type, name }) => type + ":" + name));
+  for (const { name, years } of entityOccurrences(episodes, identities)) {
+    result[`entities/${name}.md`] = years;
   }
   return result;
 }
 
 export interface CompoundingContext {
+  readonly registered: readonly EntityDefinition[];
   readonly pages: Readonly<Record<string, string>>;
   readonly availableEntityPages: readonly string[];
   readonly existingContradictionTitles: readonly string[];
@@ -43,10 +46,11 @@ export function buildCompoundingContext(
   overlays: ReadonlyMap<string, string> = new Map(),
 ): CompoundingContext {
   const wikiDir = path.join(rootDir, "knowledge/wiki");
+  const { definitions: registered } = entityRegistry(rootDir);
   const relativePages = [
     ...Object.keys(themePagePaths()),
     ...topicDefinitions.map((topic) => `topics/${topic.name}.md`),
-    ...entityDefinitions.map((entity) => `entities/${entity.name}.md`),
+    ...registered.map((entity) => `entities/${entity.name}.md`),
     "overview.md",
     "synthesis.md",
     "contradictions.md",
@@ -61,7 +65,8 @@ export function buildCompoundingContext(
 
   return {
     pages,
-    availableEntityPages: entityDefinitions.map((entity) => entity.name),
+    registered,
+    availableEntityPages: registered.map((entity) => entity.name),
     existingContradictionTitles: extractIssueTitles(pages["contradictions.md"] ?? ""),
     existingOpenQuestionTitles: extractIssueTitles(pages["open-questions.md"] ?? ""),
   };
@@ -181,7 +186,7 @@ export function extractIssueTitles(markdown: string): string[] {
   return [...markdown.matchAll(/^- \*\*(.+?)\*\*：/gm)].map((match) => match[1] ?? "").filter(Boolean);
 }
 
-function renderSynthesisPatch(patch: WikiSynthesisPatch): string {
+export function renderSynthesisPatch(patch: WikiSynthesisPatch): string {
   const claims = [patch.summary, ...patch.insights];
   const updatedThrough = Math.max(...claims.flatMap((claim) => claim.relatedYears));
   return [
