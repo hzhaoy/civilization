@@ -1,30 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { chromium, type Page } from "playwright-core";
+import type { Page } from "playwright-core";
+import { launchReaderBrowser, serveReader } from "./browser-runtime.ts";
 import { catalog } from "../data/catalog.ts";
-import { checkArchiveLinks } from "./test-archive-links.ts";
+import { checkArchiveLinks, checkVolumeRecovery } from "./test-archive-links.ts";
 
 const latest = catalog.at(-1)!;
-const root = path.join(import.meta.dir, "..", "dist");
-const files = new Set(fs.readdirSync(root, { withFileTypes: true })
-  .filter((file) => file.isFile()).map((file) => file.name));
-for (const name of ["index.html", "journey", "graph", "atlas"]) {
-  assert(files.has(name), "Run bun run build first. Missing dist/" + name);
-}
-const executablePath = process.env.CHROME_PATH || Bun.which("google-chrome") || Bun.which("chromium");
-assert(executablePath, "Set CHROME_PATH to a locally installed Chromium or Google Chrome.");
-const server = Bun.serve({
-  hostname: "127.0.0.1", port: 0,
-  fetch(request) {
-    const name = new URL(request.url).pathname.slice(1) || "index.html";
-    if (!files.has(name)) return new Response("Missing asset", { status: 404 });
-    const html = !name.includes(".") || name.endsWith(".html");
-    return new Response(Bun.file(path.join(root, name)), {
-      headers: html ? { "content-type": "text/html; charset=utf-8" } : {},
-    });
-  },
-});
+const server = serveReader(process.argv[2]);
 
 const screenshotRoot = process.env.BROWSER_SCREENSHOTS;
 if (screenshotRoot) fs.mkdirSync(screenshotRoot, { recursive: true });
@@ -121,6 +104,7 @@ async function reader(page: Page) {
   await page.locator("#episode-graph").scrollIntoViewIfNeeded();
   await page.waitForSelector("[data-local-radial-node]");
   await checkNodes(page, ".local-radial-field");
+  await snapshot(page, "reader-1115");
   await checkAccessibility(page);
   await page.click("#episode-detail [data-entity-inline]");
   await page.waitForSelector('#entity-drawer[aria-hidden="false"]');
@@ -199,6 +183,8 @@ async function journey(page: Page) {
   await page.locator(".mapLinks a").last().click();
   await page.waitForSelector('[data-mode="argument"][aria-pressed="true"]');
   assert(page.url().endsWith("#argument/1115/2"));
+  await page.waitForSelector("#world [data-card]", { state: "attached" });
+  await snapshot(page, "argument-1115");
   await checkAccessibility(page);
   if (page.viewportSize()!.width <= 820) await page.click("#pull");
   await page.locator("#details .pair button").last().click();
@@ -282,8 +268,9 @@ async function atlas(page: Page) {
 }
 
 try {
-  const browser = await chromium.launch({ executablePath, headless: true });
+  const browser = await launchReaderBrowser();
   try {
+    await checkVolumeRecovery(browser, server.url.origin);
     await checkArchiveLinks(browser, server.url.origin);
     for (const [width, height] of [[390, 844], [1440, 960], [320, 680], [768, 1024]] as const) {
       const page = await browser.newPage({ viewport: { width, height }, locale: "zh-CN",

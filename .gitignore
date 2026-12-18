@@ -4,6 +4,7 @@
 docs/sources/research.md
 node_modules/
 dist/
+/browser-checks/
 .env
 .env.local
 

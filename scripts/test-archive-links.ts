@@ -2,6 +2,37 @@ import assert from "node:assert/strict";
 import type { Browser } from "playwright-core";
 import { readerData } from "../data/reader-data.ts";
 
+// Fail only the first download. Clearing a rejected Promise must let the user
+// retry the same deep link without a page refresh or a change of year.
+export async function checkVolumeRecovery(browser: Browser, origin: string) {
+  const { year, title } = readerData.episodes.at(-1)!;
+  const volume = year - year % 10;
+  for (const [route, retry, loaded, expected] of [
+    ["/?year=" + year + "#reader", "#episode-detail [role=alert]+button", "#episode-detail:not([aria-busy]) h2", String(year)],
+    ["/journey#read/" + year, "#main [role=alert] button", "#main h1", title],
+    ["/atlas#local/" + year, "#atlas-retry:not([hidden])", "#details .sub", year + " 年"],
+  ] as const) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: "zh-CN" });
+    page.setDefaultTimeout(10_000);
+    const failures: string[] = [];
+    page.on("pageerror", (error) => failures.push(error.message));
+    let attempts = 0;
+    try {
+      await page.route(new RegExp("/" + volume + "-[\\w-]+\\.js$"),
+        (request) => ++attempts === 1 ? request.abort("failed") : request.continue());
+      await page.goto(origin + route);
+      await page.click(retry);
+      await page.locator(loaded).filter({ hasText: expected }).first().waitFor({ state: "attached" });
+      assert.equal(attempts, 2, "Expected one retry in " + route);
+      assert.equal(await page.locator(retry).isVisible(), false);
+      assert.deepEqual(failures, []);
+    } finally {
+      await page.close();
+    }
+  }
+  console.log("Recovered interrupted downloads on three direct links to", year);
+}
+
 // Run in an isolated profile. This deliberately visits every chapter without
 // making any model calls, touching the publisher, or polluting a real bookshelf.
 export async function checkArchiveLinks(browser: Browser, origin: string) {
