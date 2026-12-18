@@ -10,6 +10,7 @@ export async function checkVolumeRecovery(browser: Browser, origin: string) {
   for (const [route, retry, loaded, expected] of [
     ["/?year=" + year + "#reader", "#episode-detail [role=alert]+button", "#episode-detail:not([aria-busy]) h2", String(year)],
     ["/journey#read/" + year, "#main [role=alert] button", "#main h1", title],
+    ["/journey#study/" + year, "#review [role=alert] button", "#review h3", title],
     ["/atlas#local/" + year, "#atlas-retry:not([hidden])", "#details .sub", year + " 年"],
   ] as const) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: "zh-CN" });
@@ -30,7 +31,7 @@ export async function checkVolumeRecovery(browser: Browser, origin: string) {
       await page.close();
     }
   }
-  console.log("Recovered interrupted downloads on three direct links to", year);
+  console.log("Recovered interrupted downloads on four direct links to", year);
 }
 
 // Run in an isolated profile. This deliberately visits every chapter without
@@ -44,11 +45,11 @@ export async function checkArchiveLinks(browser: Browser, origin: string) {
   page.on("response", (response) => {
     if (response.status() >= 400) failures.push(response.status() + " " + response.url());
   });
-  const expected = readerData.episodes.map(({ year, title, sourceUrls, argumentSteps }) => ({
-    year, title, source: sourceUrls.officialCourse!, steps: argumentSteps.length,
+  const expected = readerData.episodes.map(({ year, title, sourceUrls, argumentSteps, reviewPrompts, thesis }) => ({
+    year, title, source: sourceUrls.officialCourse!, steps: argumentSteps.length, reviewPrompts, thesis,
   }));
   try {
-    for (const route of ["", "graph", "journey", "atlas#local/1115", "atlas#argument/1115/3"]) {
+    for (const route of ["", "graph", "journey", "journey#study", "atlas#local/1115", "atlas#argument/1115/3"]) {
       await page.goto(origin + "/" + route);
       const checked = await page.evaluate(async ({ route, expected }) => {
         const required = <T extends HTMLElement = HTMLElement>(selector: string) => {
@@ -72,7 +73,7 @@ export async function checkArchiveLinks(browser: Browser, origin: string) {
           const actual = required<HTMLAnchorElement>(selector).href;
           if (actual !== new URL(expected, location.href).href) throw new Error(actual + " should link to " + expected);
         };
-        for (const { year, title, source, steps } of expected) {
+        for (const { year, title, source, steps, reviewPrompts, thesis } of expected) {
           if (!route) {
             input("#episode-search", year);
             required('[data-hero-year="' + year + '"]').click();
@@ -85,6 +86,15 @@ export async function checkArchiveLinks(browser: Browser, origin: string) {
             input("#graph-year-from", year);
             input("#graph-year-to", year);
             required('[data-graph-node="episode:' + year + '"]');
+          } else if (route === "journey#study") {
+            input("#review-year", year, "change");
+            await waitUntil(() => document.querySelector(".review-source h3")?.textContent === title, year);
+            link("#review details a", source);
+            link("#review .actions .primary", "#read/" + year + "/notes");
+            link("#review .actions .inline", "./atlas#argument/" + year);
+            const questions = [...document.querySelectorAll("#review li")].map((item) => item.textContent);
+            if (JSON.stringify(questions) !== JSON.stringify(reviewPrompts)) throw new Error("Review prompts " + year);
+            if (required("#review details p").textContent !== thesis) throw new Error("Review answer " + year);
           } else if (route === "journey") {
             location.hash = "read/" + year;
             await waitUntil(() => document.querySelector("#main h1")?.textContent === title, year);
