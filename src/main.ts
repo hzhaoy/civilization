@@ -129,6 +129,7 @@ const overviewDescription = requiredElement<HTMLElement>("#overview-description"
 const episodeDetail = requiredElement<HTMLElement>("#episode-detail");
 const relationGraph = requiredElement<HTMLElement>("#relation-graph");
 const localGraphDetail = requiredElement<HTMLElement>("#local-graph-detail");
+const atlasLink = requiredElement<HTMLAnchorElement>("#atlas-link");
 const globalGraphLink = requiredElement<HTMLAnchorElement>("#global-graph-link");
 const localGraphHome = requiredElement<HTMLButtonElement>("[data-local-graph-home]");
 const themeMap = requiredElement<HTMLElement>("#theme-map");
@@ -167,6 +168,7 @@ const entityFields = [
 const heroBaseYears = [firstPublishedYear, 1025, 1050, 1075, 1100, latestPublishedYear];
 
 let activeYear: number = initialEpisode.year;
+atlasLink.href = `./atlas#local/${activeYear}`;
 let activeEntity: string | null = null;
 let localGraphFocusId: string | null = null;
 let expandedGraphType: GraphNodeType | null = null;
@@ -280,6 +282,7 @@ function setActiveYear(
   const episode = selectInitialEpisode(episodes, year);
   const yearChanged = episode.year !== activeYear;
   activeYear = episode.year;
+  atlasLink.href = `./atlas#local/${activeYear}`;
   if (options.updateHistory !== false && yearChanged) updateYearHistory(activeYear);
   localGraphFocusId = null;
   expandedGraphType = null;
