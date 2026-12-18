@@ -5,14 +5,16 @@ function record(value: unknown): ObjectMap | undefined {
     ? value as ObjectMap : undefined;
 }
 
-// Gemini's schema subset does not document uniqueItems. The existing local
-// validator still checks uniqueness; don't remove application-side checks.
+// Keep the API schema small enough for Gemini's grammar compiler.
+// The full semantic contract remains in the prompts and local validator.
 function geminiSchema(value: unknown): unknown {
   const node = record(value);
   if (!node) return value;
-  const { uniqueItems: _uniqueItems, properties, items, ...rest } = node;
+  const { type, required, description, properties, items } = node;
   return {
-    ...rest,
+    type,
+    ...(Array.isArray(required) ? { required } : {}),
+    ...(typeof description === "string" ? { description } : {}),
     ...(properties ? { properties: Object.fromEntries(
       Object.entries(record(properties) ?? {}).map(([key, child]) => [key, geminiSchema(child)]),
     ) } : {}),

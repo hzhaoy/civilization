@@ -29,3 +29,5 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
 
 # One diagnostic retry after HTTP 400; provider details are classified before logging.
+
+# Verify a compact Gemini schema after the provider rejected the original grammar.
