@@ -376,7 +376,7 @@ body { --page-pad: max(clamp(24px, 5.6vw, 96px), (100vw - 1500px) / 2); }
 }
 
 .theme-card span {
-  color: var(--mineral);
+  color: #365e5f;
   font-weight: 700;
 }
 
@@ -386,6 +386,7 @@ body { --page-pad: max(clamp(24px, 5.6vw, 96px), (100vw - 1500px) / 2); }
 }
 
 .theme-card p {
+  color: var(--ink-soft);
   margin: 12px 0 0;
   font-size: 13px;
   line-height: 1.65;
@@ -656,6 +657,7 @@ body { --page-pad: max(clamp(24px, 5.6vw, 96px), (100vw - 1500px) / 2); }
 }
 
 .local-radial-node small {
+  color: var(--ink-soft);
   margin-inline: -4px;
   font-size: 10px;
   margin-top: 2px;

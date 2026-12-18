@@ -164,6 +164,7 @@
 .graph-detail h3 { font-size: 16px; }
 .graph-detail p { color: var(--ink-soft); font-size: 15px; line-height: 1.85; }
 .graph-detail .explore, .graph-mobile-list-intro a { color: var(--cinnabar); font-size: 14px; }
+.graph-mobile-list-intro a { text-decoration: underline; text-underline-offset: 3px; }
 .graph-detail-links { display: grid; border-top: 1px solid var(--line); }
 .graph-detail-links a {
   padding: 12px 0;

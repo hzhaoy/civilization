@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium, type Page } from "playwright-core";
 import { catalog } from "../data/catalog.ts";
+import { checkArchiveLinks } from "./test-archive-links.ts";
 
 const latest = catalog.at(-1)!;
 const root = path.join(import.meta.dir, "..", "dist");
@@ -32,6 +33,26 @@ async function snapshot(page: Page, name: string) {
   await page.screenshot({ path: path.join(screenshotRoot, name + "-" + page.viewportSize()!.width + ".png") });
 }
 
+async function checkAccessibility(page: Page) {
+  const width = page.viewportSize()!.width;
+  if (width !== 390 && width !== 1440) return;
+  if (!await page.evaluate(() => "axe" in window)) {
+    await page.addScriptTag({ path: Bun.resolveSync("axe-core/axe.min.js", import.meta.dir) });
+  }
+  const violations = await page.evaluate(async () => {
+    const { axe } = window as unknown as { axe: typeof import("axe-core") };
+    const result = await axe.run(document, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] },
+      resultTypes: ["violations"],
+    });
+    return result.violations.map((issue) => ({
+      rule: issue.id, help: issue.help,
+      examples: issue.nodes.slice(0, 3).map(({ target, failureSummary }) => ({ target, failureSummary })),
+    }));
+  });
+  assert.deepEqual(violations, []);
+}
+
 async function checkPage(page: Page, route: string, ready: string, budget: number) {
   await page.goto(server.url.origin + "/" + route);
   await page.locator(ready).first().waitFor({ state: "visible" });
@@ -52,6 +73,7 @@ async function checkPage(page: Page, route: string, ready: string, budget: numbe
   assert(stats.elements < 1250, "Unexpectedly large initial DOM on " + route);
   assert(stats.cls < 0.1, "Unexpected initial layout shift on " + route);
   await snapshot(page, route || "index");
+  await checkAccessibility(page);
 }
 
 async function checkNodes(page: Page, selector: string) {
@@ -99,6 +121,7 @@ async function reader(page: Page) {
   await page.locator("#episode-graph").scrollIntoViewIfNeeded();
   await page.waitForSelector("[data-local-radial-node]");
   await checkNodes(page, ".local-radial-field");
+  await checkAccessibility(page);
   await page.click("#episode-detail [data-entity-inline]");
   await page.waitForSelector('#entity-drawer[aria-hidden="false"]');
   assert(await page.locator("main").evaluate((el) => el instanceof HTMLElement && el.inert));
@@ -139,6 +162,7 @@ async function graph(page: Page) {
   await page.click('[data-graph-node="episode:' + latest.year + '"]');
   await page.waitForSelector("#graph-detail.is-open");
   assert.equal(await page.locator("#graph-detail h2").innerText(), String(latest.year));
+  await checkAccessibility(page);
   await page.click("#graph-reset");
   const query = page.locator("#graph-search");
   await query.fill("王荆公");
@@ -161,6 +185,7 @@ async function journey(page: Page) {
   await page.click('dialog a[href="#read/1115"]');
   await page.waitForSelector("textarea");
   assert.equal(await page.locator("[data-step]").count(), 5);
+  await checkAccessibility(page);
   await page.click("#mark");
   const note = "汴梁 </textarea><img onerror=x>";
   await page.fill("textarea", note);
@@ -173,6 +198,7 @@ async function journey(page: Page) {
   await page.locator(".mapLinks a").last().click();
   await page.waitForSelector('[data-mode="argument"][aria-pressed="true"]');
   assert(page.url().endsWith("#argument/1115/2"));
+  await checkAccessibility(page);
   if (page.viewportSize()!.width <= 820) await page.click("#pull");
   await page.locator("#details .pair button").last().click();
   await page.waitForSelector(".lineBtn.current");
@@ -184,6 +210,7 @@ async function journey(page: Page) {
   assert((await page.locator(".note").innerText()).includes(note));
   assert.equal(await page.locator(".note img").count(), 0);
   await page.click('a[href="#study"]');
+  await checkAccessibility(page);
   await page.click('a[href="#guess/1115"]');
   await page.click('[data-answer="1"]');
   assert((await page.locator("#feedback").innerText()).includes("抓住"));
@@ -194,8 +221,43 @@ async function journey(page: Page) {
   assert.equal(await page.locator("[data-step]").count(), 5);
 }
 
+async function exerciseCamera(page: Page) {
+  const anchor = page.locator('#world [aria-label="人物 王安石"]');
+  await anchor.focus();
+  const x = (await anchor.boundingBox())!.x;
+  await page.keyboard.press("ArrowRight");
+  await page.waitForFunction(() => {
+    const art = document.querySelector<SVGElement>("#atlas-art");
+    return !art?.style.transform && document.activeElement?.getAttribute("aria-label") === "人物 王安石";
+  });
+  await page.waitForFunction((start) => {
+    const hub = document.querySelector('#world [aria-label="人物 王安石"]');
+    const art = document.querySelector<SVGElement>("#atlas-art");
+    return hub && !art?.style.transform && Math.abs(hub.getBoundingClientRect().x - start + 45) < 1;
+  }, x);
+  assert(await anchor.evaluate((node) => node === document.activeElement));
+
+  // Send a wheel gesture and click the actual transformed point within the
+  // preview frame, before the high-detail SVG replaces it.
+  const active = await page.evaluate(async () => {
+    const view = document.getElementById("universe")!;
+    const art = document.querySelector<SVGElement>("#atlas-art")!;
+    const box = view.getBoundingClientRect();
+    const clientX = box.x + box.width / 2, clientY = box.y + box.height / 2;
+    view.dispatchEvent(new WheelEvent("wheel", { deltaY: -165, clientX, clientY, cancelable: true }));
+    await new Promise<void>((r) => requestAnimationFrame(() => r()));
+    return Boolean(art.style.transform);
+  });
+  assert(active);
+  await anchor.click({ force: true });
+  await page.waitForFunction(() => decodeURIComponent(location.hash).includes("person:王安石"));
+  assert.equal(await page.locator("#details h2").textContent(), "王安石");
+  await page.click("#all");
+}
+
 async function atlas(page: Page) {
   await checkPage(page, "atlas", "#world > *", 270_000);
+  await exerciseCamera(page);
   const search = page.locator("#query");
   await search.fill("王荆公");
   await search.press("Enter");
@@ -203,6 +265,7 @@ async function atlas(page: Page) {
   await page.click('[data-mode="local"]');
   await page.selectOption("#year", "1115");
   await page.waitForSelector("#world [data-card]", { state: "attached" });
+  await checkAccessibility(page);
   await page.click("#older");
   assert.equal(await page.inputValue("#year"), "1114");
   await page.click("#newer");
@@ -220,6 +283,7 @@ async function atlas(page: Page) {
 try {
   const browser = await chromium.launch({ executablePath, headless: true });
   try {
+    await checkArchiveLinks(browser, server.url.origin);
     for (const [width, height] of [[390, 844], [1440, 960], [320, 680], [768, 1024]] as const) {
       const page = await browser.newPage({ viewport: { width, height }, locale: "zh-CN",
         hasTouch: width <= 768, reducedMotion: width <= 390 ? "reduce" : "no-preference" });

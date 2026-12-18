@@ -38,7 +38,11 @@ function nodeRelationCopy(node: GraphNode, focus: GraphNode | null): string {
     ? node.linkedEpisodeYears.filter((year) => focus.linkedEpisodeYears.includes(year))
     : [];
   const years = sharedYears.length > 0 ? sharedYears : node.linkedEpisodeYears;
-  if (years.length > 0) return `共同出现于 ${years.join("、")}`;
+  if (years.length > 0) {
+    const prefix = sharedYears.length ? "共同出现于" : "关联年份";
+    const suffix = years.length > 4 ? " 等 " + years.length + " 集" : "";
+    return prefix + " " + years.slice(0, 4).join("、") + suffix;
+  }
   return node.subtitle;
 }
 
@@ -121,7 +125,7 @@ function renderLocalRadialNode(
       type="button"
       data-graph-node="${id}"
       data-local-radial-node="${id}"
-      aria-label="${label}，${subtitle}"
+      title="${label}，${subtitle}"
       ${node.id === focus?.id ? 'aria-current="true"' : ""}
       ${localRadialStyle(position.x, position.y)}
     >
@@ -192,7 +196,7 @@ function renderNodeButton(
       class="knowledge-node knowledge-node-${node.type}${activeClass}${listClass}"
       type="button"
       data-graph-node="${id}"
-      aria-label="${label}，${subtitle}"
+      title="${label}，${subtitle}"
       ${node.id === focus?.id ? 'aria-current="true"' : ""}
       ${inList ? "" : positionStyle(node, positions)}
     >

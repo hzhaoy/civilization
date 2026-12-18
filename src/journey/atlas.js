@@ -1,3 +1,4 @@
+import { cameraChange } from "./camera.ts";
 import { escapeHtml as esc, officialLink } from "./state.ts";
 import face0 from "../../assets/journey/face0.webp";
 import face1 from "../../assets/journey/face1.webp";
@@ -21,6 +22,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     stage = $("#stage"),
     svg = $("#universe"),
     world = $("#world"),
+    artLayer = $("#atlas-art"),
     side = $("#details");
   const shapes = {
     logic: "M3 4h6v6H3ZM15 14h6v6h-6ZM10 7h8v4m-3-3 3 3 3-3M6 13v4h6",
@@ -284,15 +286,47 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     draw();
   }
 
-  let frame = 0,
-    screen = [];
-  function redraw() {
-    if (!frame)
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        draw();
-      });
+  const camera = () => ({ tx, ty, scale });
+  const padding = () => Math.min(260, Math.max(120, Math.round(Math.max(W, H) / 4)));
+  let frame = 0, settle = 0, needsLayout = false, painted = null, projected = null;
+  let screen = [];
+
+  function redraw(changedNode = false) {
+    needsLayout ||= changedNode;
+    clearTimeout(settle);
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!painted || needsLayout) return draw();
+      const delta = cameraChange(painted, camera());
+      // Only the world map culls off-screen objects. Refresh the geometry
+      // before any clipped boundary would become visible during a gesture.
+      if (mode === "all" && !delta.covers(W, H, padding())) return draw();
+      projected = delta;
+      artLayer.style.transform = delta.transform;
+      $("#zoom").textContent = Math.round(scale / view * 100) + "%";
+      settle = setTimeout(draw, 130);
+    });
   }
+
+  function draw() {
+    cancelAnimationFrame(frame);
+    clearTimeout(settle);
+    frame = 0;
+    needsLayout = false;
+    projected = null;
+    painted = camera();
+    artLayer.style.transform = "";
+    const active = document.activeElement;
+    const key = world.contains(active) && (active.dataset.idx ?? active.dataset.card);
+    renderWorld();
+    if (key) {
+      const restored = [...world.querySelectorAll("[data-idx], [data-card]")]
+        .find((node) => (node.dataset.idx ?? node.dataset.card) === key);
+      (restored ?? svg).focus({ preventScroll: true });
+    }
+  }
+
   const path = (d, c, o, w = 1, dash = "") =>
     '<path fill="none" stroke="' +
     c +
@@ -359,8 +393,9 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
         '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>';
     return str;
   }
-  function draw() {
+  function renderWorld() {
     const z = scale / view;
+    const pad = padding();
     $("#zoom").textContent = Math.round(z * 100) + "%";
     if (mode !== "all") {
       detailDraw();
@@ -382,14 +417,15 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
         on = isLit(n);
       const p = { n, x, y, r, on };
       coords.set(n, p);
-      if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
+      if (x < -pad || x > W + pad || y < -pad || y > H + pad) continue;
       if (on) screen.push(p);
     }
     for (const [a, b] of links) {
       const p = coords.get(a),
         q = coords.get(b);
       if (!p || !q || (!p.on && !q.on)) continue;
-      if ((p.x < 0 && q.x < 0) || (p.y < 0 && q.y < 0) || (p.x > W && q.x > W) || (p.y > H && q.y > H))
+      if ((p.x < -pad && q.x < -pad) || (p.y < -pad && q.y < -pad) ||
+          (p.x > W + pad && q.x > W + pad) || (p.y > H + pad && q.y > H + pad))
         continue;
       const d = "M" + p.x + " " + p.y + "L" + q.x + " " + q.y;
       if (expanded) {
@@ -490,6 +526,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
         const k = n.c + ":" + d.toFixed(1);
         dots.set(k, (dots.get(k) || "") + "M" + x + " " + y + "h.01");
       }
+      if (x < -r || x > W + r || y < -r || y > H + r) continue;
       if (!p.big && z < 1.38 && filter === "all" && !sel) continue;
       if (!p.big && placedLabels.length > 90) continue;
       if (!p.big && z < 0.54) continue;
@@ -543,7 +580,8 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     });
     world.innerHTML = parts.join("") + field.join("") + hero.join("") + captions.join("");
   }
-  function hit(p) {
+  function hit(point) {
+    const p = projected ? projected.inverse(point) : point;
     const l = placedLabels.find((b) => Math.abs(b.x - p.x) < b.w / 2 && Math.abs(b.y - p.y) < b.h / 2);
     if (l) return l.n;
     let best = null,
@@ -1082,7 +1120,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
       tx = g.tx + dx;
       ty = g.ty + dy;
     }
-    redraw();
+    redraw(Boolean(g.n && g.n.edge == null));
   };
   function release(e) {
     if (!pointers.delete(e.pointerId)) return;
@@ -1330,6 +1368,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     },
   };
   function evidenceSteps(n) {
+    if (n.type === "episode") return [];
     return details(year)
       .argumentSteps.map((s, i) => (s.detail.includes(n.name) || s.label.includes(n.name) ? i + 1 : 0))
       .filter(Boolean);
@@ -1767,7 +1806,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
       bodies.push(
         '<g role="button" tabindex="0" data-card="n' +
           i +
-          '" aria-label="' +
+          '" aria-description="' +
           esc(p.n.name) +
           '" transform="translate(' +
           x +
@@ -1790,6 +1829,11 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
       tags.join("") +
       bodies.join("") +
       "</g>";
+    // SVG buttons expose the words shown in the diagram to speech input.
+    for (const card of world.querySelectorAll("[data-card^=n]")) {
+      const words = [...card.querySelectorAll("text")].map((node) => node.textContent);
+      card.setAttribute("aria-label", words.join(" "));
+    }
   }
   function stepChip(k) {
     return (
@@ -1819,7 +1863,9 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
       : edge
         ? "关系依据"
         : types[n.type] + " · 单集图谱";
-    const k = logic ? currentStep : edge ? edge.step : evidenceSteps(n)[0] || 0;
+    // The default local view represents the whole episode. A year inside a
+    // quote or the first illustrated person is not a selected argument step.
+    const k = logic ? currentStep : edge ? edge.step : focus ? evidenceSteps(n)[0] || 0 : 0;
     const intro = logic
       ? stepText(k)
       : edge

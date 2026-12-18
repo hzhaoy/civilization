@@ -8,6 +8,7 @@ import { readerData } from "../data/reader-data.ts";
 import { catalog, loadEpisode, searchCatalog } from "../src/library.ts";
 import { volumes } from "../data/catalog.ts";
 import { wikiData } from "../data/wiki-data.ts";
+import { renderReaderModules } from "../scripts/wiki-data.ts";
 
 const rootDir = path.resolve(import.meta.dir, "..");
 const buildDir = fs.mkdtempSync(path.join(os.tmpdir(), "civilization-data-split-"));
@@ -57,6 +58,23 @@ describe("browser data splitting", () => {
       catalog.filter(({ year }) => year === 1135),
     );
     expect((await searchCatalog({ theme: "全部", searchTerm: "王荆公" })).map((episode) => episode.year)).toContain(1069);
+  });
+
+  test("a decade boundary creates one new volume and leaves previous volumes untouched", () => {
+    const before = renderReaderModules(readerData);
+    const episode = readerData.episodes.at(-1)!;
+    const year = episode.year - episode.year % 10 + 10;
+    const after = renderReaderModules({
+      ...readerData, episodes: [...readerData.episodes, { ...episode, year }],
+    });
+    expect(after.size).toBe(before.size + 1);
+    const file = "volumes/" + year + ".ts";
+    expect(after.has("data/" + file)).toBeTrue();
+    expect(after.get("data/catalog.ts")).toContain('() => import("./' + file + '")');
+    expect(after.get("data/reader-data.ts")).toContain('from "./' + file + '"');
+    for (const [path, body] of before) {
+      if (path.startsWith("data/volumes/")) expect(after.get(path)).toBe(body);
+    }
   });
 
   test("uses split generated modules from all four browser entry points", () => {
@@ -123,6 +141,9 @@ describe("browser data splitting", () => {
     expect(verify).toContain("pull_request:");
     expect(verify).toContain("contents: read");
     expect(verify).toContain("bun run check");
+    expect(verify).toContain("bun run test:browser");
+    expect(publish).toContain("bun run test:browser");
+    expect(publish!.indexOf("bun run test:browser")).toBeLessThan(publish!.indexOf("git add"));
     expect(verify).not.toContain("secrets.");
     for (const file of [verify, workflow]) {
       const uses = file.match(/uses: [^\n]+/g) ?? [];
