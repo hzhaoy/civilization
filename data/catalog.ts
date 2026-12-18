@@ -2103,3 +2103,22 @@ export const volumes: Readonly<Record<number, () => Promise<{ volume: Volume }>>
   1120: () => import("./volumes/1120.ts"),
   1130: () => import("./volumes/1130.ts"),
 };
+
+export const searchShards = [
+  () => import("./search/terms-0.ts"),
+  () => import("./search/terms-1.ts"),
+  () => import("./search/terms-2.ts"),
+  () => import("./search/terms-3.ts"),
+  () => import("./search/terms-4.ts"),
+  () => import("./search/terms-5.ts"),
+  () => import("./search/terms-6.ts"),
+  () => import("./search/terms-7.ts"),
+  () => import("./search/terms-8.ts"),
+  () => import("./search/terms-9.ts"),
+  () => import("./search/terms-10.ts"),
+  () => import("./search/terms-11.ts"),
+  () => import("./search/terms-12.ts"),
+  () => import("./search/terms-13.ts"),
+  () => import("./search/terms-14.ts"),
+  () => import("./search/terms-15.ts"),
+];

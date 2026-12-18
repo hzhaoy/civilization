@@ -3,6 +3,7 @@ import { placeAtlas } from "./atlas-layout.ts";
 import fs from "node:fs";
 import path from "node:path";
 
+import { renderSearchModules } from "./reader-search.ts";
 import { readSpecials } from "./wiki-specials.ts";
 
 import type {
@@ -739,6 +740,10 @@ export function renderReaderModules(data: ReaderData): Map<string, string> {
     "export const volumes: Readonly<Record<number, () => Promise<{ volume: Volume }>>> = {",
     ...keys.map((key) => `  ${key}: () => import("./volumes/${key}.ts"),`),
     "};",
+    "",
+    "export const searchShards = [",
+    ...renderSearchModules(data, files),
+    "];",
     "",
   ].join("\n"));
   files.set("data/reader-context.ts", [

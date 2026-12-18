@@ -48,6 +48,35 @@ async function coldPage(browser: Browser, width: number, height: number, route: 
   }
 }
 
+async function firstSearch(browser: Browser, width: number, height: number) {
+  const page = await browser.newPage({ viewport: { width, height }, locale: "zh-CN" });
+  try {
+    await page.goto(server.url.origin + "/journey#years");
+    await page.waitForSelector(".results .entry");
+    return await page.evaluate(async () => {
+      const panel = document.querySelector(".results")!;
+      const input = document.querySelector<HTMLInputElement>(".filters input")!;
+      performance.clearResourceTimings();
+      const start = performance.now();
+      input.value = "王安石";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      do {
+        if (performance.now() > start + 10_000) throw new Error("Catalog search timed out");
+        await new Promise(requestAnimationFrame);
+      } while (panel.getAttribute("aria-busy") === "true");
+      const scripts = (performance.getEntriesByType("resource") as PerformanceResourceTiming[])
+        .filter((entry) => entry.name.endsWith(".js"));
+      if (!panel.querySelector('[href="#read/1069"]')) throw new Error("Search did not find the reform chapter");
+      return {
+        scripts: scripts.length, bytes: scripts.reduce((sum, entry) => sum + entry.decodedBodySize, 0),
+        hits: panel.querySelectorAll(".entry").length, elapsedMs: Math.round(performance.now() - start),
+      };
+    });
+  } finally {
+    await page.close();
+  }
+}
+
 async function exercise(page: Page, gesture: "pan" | "zoom") {
   return page.evaluate(async (gesture) => {
     const view = document.querySelector("#universe")!;
@@ -97,6 +126,11 @@ try {
         const result = Object.fromEntries(keys.map((key) => [key, median(stats.map((value) => value[key]))]));
         console.log(JSON.stringify({ width, route: route || "index", ...result }));
       }
+      const lookups: Awaited<ReturnType<typeof firstSearch>>[] = [];
+      for (let i = 0; i < 3; i++) lookups.push(await firstSearch(browser, width, height));
+      const keys = ["scripts", "bytes", "hits", "elapsedMs"] as const;
+      const search = Object.fromEntries(keys.map((key) => [key, median(lookups.map((row) => row[key]))]));
+      console.log(JSON.stringify({ width, search: "王安石", ...search }));
       const page = await browser.newPage({ viewport: { width, height }, locale: "zh-CN" });
       try {
         await page.goto(server.url.origin + "/atlas");

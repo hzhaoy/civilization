@@ -1,8 +1,9 @@
+import { bindFilters } from "./filters.ts";
 import { mountReview } from "./study.ts";
 import { createShelf, shelfKey } from "./shelf.ts";
 import { bindNoteEditor, downloadNotes } from "./notes.ts";
 import { readStep, escapeHtml as esc, officialLink } from "./state.ts";
-import { catalog as episodes, loadEpisode, searchCatalog } from "../library.ts";
+import { catalog as episodes, loadEpisode } from "../library.ts";
 import jin from "../../assets/journey/jin.webp";
 import scene0 from "../../assets/journey/scene0.webp";
 import scene1 from "../../assets/journey/scene1.webp";
@@ -248,6 +249,7 @@ function home() {
 }
 function choose(y) {
   if (!ep(y)) return;
+  const button = document.activeElement?.id;
   current = y;
   try {
     history.replaceState(null, "", "#home/" + y);
@@ -255,6 +257,8 @@ function choose(y) {
     location.hash = "home/" + y;
   }
   home();
+  const control = button === "prev" || button === "next" ? $("#" + button) : null;
+  (control && !control.disabled ? control : $(".track .tick.on"))?.focus({ preventScroll: true });
 }
 function drawTrack() {
   if (!$(".track")) return;
@@ -281,23 +285,10 @@ function drawTrack() {
     .join("");
 }
 addEventListener("resize", drawTrack);
-function renderResults(target, term, topic, decade = "") {
-  const version = (target.requestId ?? 0) + 1;
-  target.requestId = version;
-  const render = (entries) => {
-    if (!target.isConnected || target.requestId !== version) return;
-    target.removeAttribute("aria-busy");
-    target.innerHTML = rows(entries.filter((e) => !decade || e.year - e.year % 10 === Number(decade)).reverse());
-  };
-  const result = searchCatalog({ theme: "全部", searchTerm: term, topic });
-  if (Array.isArray(result)) return render(result);
-  target.setAttribute("aria-busy", "true");
-  result.then(render).catch(() => {
-    if (target.requestId !== version) return;
-    target.removeAttribute("aria-busy");
-    target.textContent = "全文暂时无法载入，请重试或输入四位年份。";
-  });
-}
+const resultsPanel =
+  '<div class="row directory-actions"><span role="status" data-result-count></span>' +
+  '<button type="button" class="inline" data-reset-search hidden>清除筛选</button></div>' +
+  '<div class="results"></div>';
 function years() {
   main.innerHTML =
     '<div class="wrap page">' +
@@ -316,11 +307,8 @@ function years() {
     ).join("") +
     '</select><select aria-label="选择专题"><option value="">全部专题</option>' +
     [...new Set(episodes.map((e) => e.primaryTopic))].map((t) => "<option>" + esc(t) + "</option>").join("") +
-    '</select></div><div class="results"></div></div>';
-  const [input, decade, topic] = document.querySelectorAll(".filters>*");
-  const filter = () => renderResults($(".results"), input.value, topic.value, decade.value);
-  $(".filters").oninput = filter;
-  filter();
+    '</select></div>' + resultsPanel + '</div>';
+  bindFilters(main, rows, true);
 }
 function popup(html) {
   box.innerHTML = '<button aria-label="关闭" class="close">' + icon("close") + "</button>" + html;
@@ -332,15 +320,19 @@ box.onclick = (e) => {
 };
 $("#search").onclick = () => {
   popup(
-    '<h2>搜索文明之旅</h2><input aria-label="搜索" type="search" autofocus placeholder="试试「猛安谋克」「苏轼」或「1115」"><div class="results"></div>',
+    '<h2 id="search-title">搜索文明之旅</h2><input aria-label="搜索" type="search" autofocus placeholder="试试「猛安谋克」「苏轼」或「1115」">' +
+    resultsPanel,
   );
-  const input = $("dialog input");
-  input.oninput = () => {
-    renderResults($("dialog .results"), input.value);
-  };
-  input.oninput();
-  input.focus();
+  bindFilters(box, rows);
+  $("dialog input").focus();
 };
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || box.open ||
+      (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]"))) return;
+  event.preventDefault();
+  if (view === "years") $(".filters input").focus();
+  else $("#search").click();
+});
 function study() {
   main.innerHTML =
     '<div class="wrap page">' +
@@ -408,7 +400,7 @@ function answer(i) {
 }
 
 const saveLabel = () => icon("bookmark") + (state.saved.includes(year) ? "已收藏" : "收藏");
-function read(e, index) {
+function read(e, index, notes = false) {
   const y = e.year,
     steps = e.argumentSteps,
     q = quiz[y];
@@ -435,8 +427,10 @@ function read(e, index) {
     '</div><div id="body"></div></div>';
   function body() {
     if (view === "read") {
-      const hash = "#read/" + y + (mode === "step" ? "/" + k : "");
-      if (location.hash !== hash) history.replaceState(null, "", hash);
+      const hash = "#read/" + y + (mode === "step" ? "/" + k : notes ? "/notes" : "");
+      try {
+        if (location.hash !== hash) history.replaceState(null, "", hash);
+      } catch { /* Browsers may restrict updates to the address bar. */ }
     }
     document
       .querySelectorAll("[data-mode]")
@@ -521,11 +515,14 @@ function read(e, index) {
     k += n;
     save((current) => { current.steps[y] = k; });
     body();
+    const button = n > 0 ? $("#after") : $("#before");
+    (button.disabled ? (n > 0 ? $("#before") : $("#after")) : button).focus({ preventScroll: true });
     $(".control").scrollIntoView({ block: "start" });
   }
   $(".tabs").onclick = (ev) => {
     const tab = ev.target.closest("button[data-mode]");
     if (tab) {
+      notes = false;
       mode = tab.dataset.mode;
       body();
       if (mode === "read")
@@ -608,7 +605,7 @@ function navigate(url) {
       location.hash = url;
     } catch {}
   }
-  route(url);
+  route(url, true);
 }
 function setChapterLinks() {
   $("#navGraph").href = "./atlas#all/" + year;
@@ -616,7 +613,7 @@ function setChapterLinks() {
 }
 
 let routeVersion = 0;
-async function route(url = currentPage()) {
+async function route(url = currentPage(), moveFocus = false) {
   const version = ++routeVersion;
   refreshEditor = undefined;
   library.refresh();
@@ -648,7 +645,7 @@ async function route(url = currentPage()) {
     main.removeAttribute("aria-busy");
     const step = readStep(k, entry.argumentSteps.length);
     mode = k === "notes" ? "read" : step !== undefined ? "step" : state.lastMode;
-    read(entry, step);
+    read(entry, step, k === "notes");
     if (k === "notes") {
       $(".reflection").scrollIntoView({ block: "start" });
       $("#my-note").focus({ preventScroll: true });
@@ -666,15 +663,21 @@ async function route(url = currentPage()) {
   }
   document
     .querySelectorAll("nav a,.tools a")
-    .forEach((a) =>
-      a.classList.toggle(
-        "on",
-        (view === "graph" && a.id === "navGraph") ||
-          (a.dataset.route || a.hash.slice(1)).split("/")[0] ===
-            ({ guess: "study", read: "years" }[view] || view),
-      ),
-    );
+    .forEach((a) => {
+      const active = (a.dataset.route || a.hash.slice(1)).split("/")[0] ===
+        ({ guess: "study", read: "years" }[view] || view);
+      a.classList.toggle("on", active);
+      if (active) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
 
+  if (moveFocus && !main.contains(document.activeElement)) {
+    const title = main.querySelector("h1");
+    if (title) {
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
+  }
   document.title =
     (view === "home" ? "岁月长卷" : main.querySelector("h1")?.textContent || "阅读") + " · 文明之旅";
 }
@@ -703,6 +706,7 @@ document.addEventListener("click", (ev) => {
   if (d.shelf) {
     shelf = d.shelf;
     bookcase();
+    $("[data-shelf].active")?.focus({ preventScroll: true });
   }
   if (d.mode) {
     save((current) => { current.lastMode = d.mode; });

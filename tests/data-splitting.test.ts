@@ -107,6 +107,7 @@ describe("browser data splitting", () => {
       "data/catalog.ts",
       "data/reader-context.ts",
       "data/volumes/[0-9][0-9][0-9][0-9].ts",
+      "data/search/terms-[0-9]*.ts",
     ]) {
       expect(workflow).toContain(generatedPath);
     }
@@ -181,6 +182,13 @@ describe("browser data splitting", () => {
       expect(chunk?.text).not.toContain("related_episode");
       expect(chunk?.text).not.toContain("evidenceQuote");
       expect(chunk?.text).not.toContain("evidenceHash");
+    }
+    const indices = contents.filter((file) => /^terms-\d+-/.test(file.name));
+    expect(indices).toHaveLength(16);
+    for (const file of indices) {
+      expect(file.text).not.toContain("worldContext");
+      expect(file.text).not.toContain("related_episode");
+      expect(file.name).not.toBe(readerEntryName);
     }
     for (const file of contents) {
       expect(file.text).not.toContain("knowledge/raw/");
