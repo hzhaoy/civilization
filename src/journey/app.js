@@ -1,4 +1,7 @@
-import { restoreJourney, readStep, escapeHtml as esc, officialLink } from "./state.ts";
+import { mountReview } from "./study.ts";
+import { createShelf, shelfKey } from "./shelf.ts";
+import { bindNoteEditor, downloadNotes } from "./notes.ts";
+import { readStep, escapeHtml as esc, officialLink } from "./state.ts";
 import { catalog as episodes, loadEpisode, searchCatalog } from "../library.ts";
 import jin from "../../assets/journey/jin.webp";
 import scene0 from "../../assets/journey/scene0.webp";
@@ -30,23 +33,42 @@ const icon = (i) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[i] + 
 document.querySelectorAll("[data-i]").forEach((i) => (i.outerHTML = icon(i.dataset.i)));
 const byYear = new Map(episodes.map((episode) => [episode.year, episode]));
 const ep = (y) => byYear.get(Number(y));
-let stored = null;
-try {
-  stored = localStorage.getItem("journey-v1");
-} catch {}
-const state = restoreJourney(stored, episodes);
+// Accessing the Storage object itself can fail on a restricted origin.
+const adapter = (kind) => ({
+  getItem: (key) => window[kind].getItem(key),
+  setItem: (key, text) => window[kind].setItem(key, text),
+});
+const library = createShelf(episodes, adapter("localStorage"), adapter("sessionStorage"));
+const { state } = library;
+let refreshEditor;
+const notice = () => { $("#shelf-warning").hidden = library.persistent; };
+notice();
+addEventListener("storage", (event) => {
+  if (event.key === null || event.key === shelfKey) refreshShelf();
+});
+addEventListener("pageshow", (event) => { if (event.persisted) refreshShelf(); });
+function refreshShelf() {
+  library.refresh();
+  notice();
+  if (view === "shelf") {
+    const selected = document.activeElement?.dataset?.shelf;
+    bookcase();
+    if (selected) $('[data-shelf="' + selected + '"]')?.focus({ preventScroll: true });
+  } else if (view === "read" && $("#mark")) {
+    $("#mark").innerHTML = saveLabel();
+    if ($("#finish")) $("#finish").textContent = state.done.includes(year) ? "已读完 · 撤销" : "标记读完";
+    refreshEditor?.();
+  }
+}
 let timeout;
 function toast(s) {
   $("#toast").textContent = s;
   clearTimeout(timeout);
   timeout = setTimeout(() => ($("#toast").textContent = ""), 2200);
 }
-function save() {
-  try {
-    localStorage.setItem("journey-v1", JSON.stringify(state));
-  } catch {
-    toast("浏览器未允许保存，本次进度仅在当前页面保留");
-  }
+function save(change) {
+  library.update(change);
+  notice();
 }
 const quiz = {
   1114: {
@@ -322,7 +344,8 @@ $("#search").onclick = () => {
 function study() {
   main.innerHTML =
     '<div class="wrap page">' +
-    heading("研习室", "先选一个解释，再用节目里的线索检验自己的判断。") +
+    heading("研习室", "从 " + episodes.length + " 集中挑一年，先凭记忆作答，再回到节目核对。") +
+    '<section id="review" aria-label="逐年复习"></section>' +
     head("北宋末年 · 三道情境题") +
     '<div class="cards triple">' +
     [1114, 1115, 1116]
@@ -339,10 +362,14 @@ function study() {
           "</p></div>",
       )
       .join("") +
-    "</div>" +
-    head("更多思考题", link("years", "全部篇章" + icon("right"), "mini")) +
-    rows(episodes.filter((e) => !quiz[e.year]).slice(-6).reverse()) +
-    "</div>";
+    "</div></div>";
+  mountReview($("#review"), year, (nextYear) => {
+    year = nextYear;
+    setChapterLinks();
+    try {
+      history.replaceState(null, "", "#study/" + year);
+    } catch { /* The picker still works when an embedded browser limits history changes. */ }
+  });
 }
 function guess(e) {
   const q = quiz[e.year];
@@ -366,8 +393,7 @@ function guess(e) {
 }
 function answer(i) {
   const q = quiz[year];
-  state.answers[year] = i;
-  save();
+  save((current) => { current.answers[year] = i; });
   document.querySelectorAll(".answer").forEach((a, n) => {
     a.classList.toggle("chosen", i === n);
     a.setAttribute("aria-pressed", i === n);
@@ -386,13 +412,12 @@ function read(e, index) {
   const y = e.year,
     steps = e.argumentSteps,
     q = quiz[y];
-  state.read = [y, ...state.read.filter((n) => n !== y)];
-  if (index !== undefined) {
-    state.steps[y] = index;
-    mode = "step";
-  }
+  save((current) => {
+    current.read = [y, ...current.read.filter((n) => n !== y)];
+    if (index !== undefined) current.steps[y] = index;
+  });
+  if (index !== undefined) mode = "step";
   let k = state.steps[y] || 0;
-  save();
   main.innerHTML =
     '<div class="narrow page"><div class="row">' +
     meta(e) +
@@ -456,11 +481,14 @@ function read(e, index) {
           officialLink(e.sourceUrls.officialCourse) +
           '">核对第 ' +
           e.episodeNo +
-          ' 集节目原稿 ↗</a></section><section class="passage"><h2>读完想一想</h2><p>' +
-          esc(e.reviewPrompts[0]) +
-          '</p><textarea placeholder="写下你的想法，自动保存到我的书房…" aria-label="我的笔记">' +
-          esc(state.notes[y] || "") +
-          "</textarea></section>"
+          ' 集节目原稿 ↗</a></section><section class="passage reflection"><h2>读完想一想</h2><ol>' +
+          e.reviewPrompts.map((text) => "<li>" + esc(text) + "</li>").join("") +
+          '</ol><label for="my-note">我的笔记</label>' +
+          '<textarea id="my-note" placeholder="写下你的想法…" aria-describedby="note-status"></textarea>' +
+          '<small id="note-status" role="status" data-note-status></small>' +
+          '<div data-note-conflict hidden><h3>另一页保存的版本</h3><p class="note" data-note-saved></p>' +
+          '<div class="actions"><button class="btn primary" data-resolve-note="merge">保留两份内容</button>' +
+          '<button class="btn" data-resolve-note="discard">放弃草稿，使用已保存版本</button></div></div></section>'
         : "") +
       '<div class="actions">' +
       (last
@@ -480,11 +508,9 @@ function read(e, index) {
       $("#before").onclick = () => move(-1);
       $("#after").onclick = () => move(1);
     }
+    refreshEditor = undefined;
     if (last) {
-      $("textarea").oninput = (ev) => {
-        state.notes[y] = ev.target.value;
-        save();
-      };
+      refreshEditor = bindNoteEditor(main, library, y, notice);
       $("#finish").onclick = () => {
         toggle("done", y);
         $("#finish").textContent = state.done.includes(y) ? "已读完 · 撤销" : "标记读完";
@@ -493,8 +519,7 @@ function read(e, index) {
   }
   function move(n) {
     k += n;
-    state.steps[y] = k;
-    save();
+    save((current) => { current.steps[y] = k; });
     body();
     $(".control").scrollIntoView({ block: "start" });
   }
@@ -510,7 +535,7 @@ function read(e, index) {
   $("#mark").onclick = () => {
     toggle("saved", y);
     $("#mark").innerHTML = saveLabel();
-    toast(state.saved.includes(y) ? "已收藏到我的书房" : "已取消收藏");
+    if (library.persistent) toast(state.saved.includes(y) ? "已收藏到我的书房" : "已取消收藏");
   };
   body();
   if (index !== undefined) $(".control").scrollIntoView();
@@ -520,26 +545,29 @@ function read(e, index) {
   }
 }
 function toggle(key, y) {
-  const a = state[key];
-  state[key] = a.includes(y) ? a.filter((x) => x !== y) : [y, ...a];
-  save();
+  save((current) => {
+    const a = current[key];
+    current[key] = a.includes(y) ? a.filter((x) => x !== y) : [y, ...a];
+  });
 }
 function bookcase() {
   const lists = { read: "最近阅读", saved: "我的收藏", notes: "我的笔记", done: "已读完" };
-  const items = shelf === "notes" ? state.read.filter((y) => state.notes[y]?.trim()) : state[shelf];
+  const notes = library.noteYears();
+  const items = shelf === "notes" ? notes : state[shelf];
   main.innerHTML =
     '<div class="wrap page">' +
     heading(
       "我的书房",
-      "已读完 " + state.done.length + " / " + episodes.length + " 集　·　记录保存在当前浏览器中",
+      "已读完 " + state.done.length + " / " + episodes.length + " 集　·　" +
+      (library.persistent ? "记录保存在当前浏览器中" : "新记录暂存在本页"),
     ) +
-    '<div class="tabs">' +
+    '<div class="row shelf-tools"><div class="tabs">' +
     Object.entries(lists)
       .map(
         ([key, label]) =>
           '<button class="' +
           (shelf === key ? "active" : "") +
-          '" data-shelf="' +
+          '" aria-pressed="' + (shelf === key) + '" data-shelf="' +
           key +
           '">' +
           label +
@@ -547,15 +575,25 @@ function bookcase() {
       )
       .join("") +
     "</div>" +
+    (notes.length ? '<button class="btn export-notes">导出笔记 .txt</button>' : "") +
+    "</div>" +
     (items.length
       ? items
           .map(
             (y) =>
-              rows([ep(y)]) + (shelf === "notes" ? '<p class="note">' + esc(state.notes[y]) + "</p>" : ""),
+              rows([ep(y)]) + (shelf === "notes" ?
+                '<p class="note">' + esc(state.notes[y] || "") + "</p>" +
+                (library.drafts.has(y)
+                  ? '<p class="note">待合并草稿　' + esc(library.drafts.get(y)) + "</p>" +
+                    link("read/" + y + "/notes", "查看并合并", "inline")
+                  : "")
+                : ""),
           )
           .join("")
       : '<div class="empty">这里还没有记录。' + link("home", "去读一集", "inline") + "</div>") +
     "</div>";
+  const button = $(".export-notes");
+  if (button) button.onclick = () => downloadNotes(library);
 }
 function currentPage() {
   return location.hash.slice(1) || "home";
@@ -572,16 +610,23 @@ function navigate(url) {
   }
   route(url);
 }
+function setChapterLinks() {
+  $("#navGraph").href = "./atlas#all/" + year;
+  $("#readerHome").href = "./index.html?year=" + year + "#reader";
+}
+
 let routeVersion = 0;
 async function route(url = currentPage()) {
   const version = ++routeVersion;
+  refreshEditor = undefined;
+  library.refresh();
+  notice();
   main.removeAttribute("aria-busy");
   const [v, y, k] = url.split("/");
 
-  year = ep(y)?.year || 1115;
   view = v || "home";
-  $("#navGraph").href = "./atlas#all/" + year;
-  $("#readerHome").href = "./index.html?year=" + year + "#reader";
+  year = ep(y)?.year ?? (view === "study" ? state.read[0] ?? lastYear : 1115);
+  setChapterLinks();
   if (box.open) box.close();
   window.scrollTo(0, 0);
   if (view === "home") {
@@ -602,8 +647,12 @@ async function route(url = currentPage()) {
     if (version !== routeVersion) return;
     main.removeAttribute("aria-busy");
     const step = readStep(k, entry.argumentSteps.length);
-    mode = step !== undefined ? "step" : state.lastMode;
+    mode = k === "notes" ? "read" : step !== undefined ? "step" : state.lastMode;
     read(entry, step);
+    if (k === "notes") {
+      $(".reflection").scrollIntoView({ block: "start" });
+      $("#my-note").focus({ preventScroll: true });
+    }
   } else if (view === "years") years();
   else if (view === "graph" || view === "argument") {
     location.replace("./atlas#" + (view === "graph" ? "local" : "argument") + "/" + year);
@@ -656,8 +705,7 @@ document.addEventListener("click", (ev) => {
     bookcase();
   }
   if (d.mode) {
-    state.lastMode = d.mode;
-    save();
+    save((current) => { current.lastMode = d.mode; });
   }
 });
 let scrollTask;
@@ -672,9 +720,12 @@ addEventListener(
       const passed = [...document.querySelectorAll("[data-step]")].filter(
         (el) => el.getBoundingClientRect().top < innerHeight * 0.35,
       );
-      if (passed.length) state.places[y] = Number(passed.at(-1).dataset.step);
-      else delete state.places[y];
-      save();
+      const place = passed.length ? Number(passed.at(-1).dataset.step) : undefined;
+      if (state.places[y] === place) return;
+      save((current) => {
+        if (place === undefined) delete current.places[y];
+        else current.places[y] = place;
+      });
     }, 150);
   },
   { passive: true },

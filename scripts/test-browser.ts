@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Page } from "playwright-core";
 import { launchReaderBrowser, serveReader } from "./browser-runtime.ts";
+import { checkShelf } from "./test-shelf.ts";
 import { checkRotation } from "./test-atlas-rotation.ts";
 import { catalog } from "../data/catalog.ts";
 import { checkArchiveLinks, checkVolumeRecovery } from "./test-archive-links.ts";
@@ -198,7 +199,19 @@ async function journey(page: Page) {
   assert((await page.locator(".note").innerText()).includes(note));
   assert.equal(await page.locator(".note img").count(), 0);
   await page.click('a[href="#study"]');
+  await page.waitForSelector("#review li");
+  assert.equal(await page.inputValue("#review-year"), "1115");
+  await page.click('[aria-label="复习上一年"]');
+  await page.waitForFunction(() => location.hash === "#study/1114" && !!document.querySelector("#review li"));
+  await page.click('[aria-label="复习下一年"]');
+  await page.waitForFunction(() => location.hash === "#study/1115" && !!document.querySelector("#review li"));
+  await snapshot(page, "study");
+  await page.click("#review summary");
   await checkAccessibility(page);
+  await page.click("#review .primary");
+  await page.waitForSelector("#my-note");
+  assert.equal(await page.inputValue("#my-note"), note);
+  await page.click('a[href="#study"]');
   await page.click('a[href="#guess/1115"]');
   await page.click('[data-answer="1"]');
   assert((await page.locator("#feedback").innerText()).includes("抓住"));
@@ -271,6 +284,7 @@ async function atlas(page: Page) {
 try {
   const browser = await launchReaderBrowser();
   try {
+    await checkShelf(browser, server.url.origin);
     await checkVolumeRecovery(browser, server.url.origin);
     await checkArchiveLinks(browser, server.url.origin);
     for (const [width, height] of [[390, 844], [1440, 960], [320, 680], [768, 1024]] as const) {
