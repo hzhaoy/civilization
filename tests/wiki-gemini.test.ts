@@ -1,0 +1,39 @@
+import { expect, test } from "bun:test";
+import { parseGeminiResponse, toGeminiRequest } from "../scripts/wiki-gemini.ts";
+
+test("adapts the prompts and schema without mutating the OpenAI request", () => {
+  const schema = { properties: { list: { type: "array", uniqueItems: true, maxItems: 2 } }, additionalProperties: false };
+  const request = {
+    input: [{ role: "system", content: "rules" }, { role: "user", content: "transcript" }],
+    text: { format: { schema } },
+  };
+  expect(toGeminiRequest(request)).toEqual({
+    systemInstruction: { parts: [{ text: "rules" }] },
+    contents: [{ role: "user", parts: [{ text: "transcript" }] }],
+    generationConfig: { maxOutputTokens: 16_384, responseMimeType: "application/json",
+      responseJsonSchema: { properties: { list: { type: "array", maxItems: 2 } }, additionalProperties: false } },
+  });
+  expect(schema.properties.list.uniqueItems).toBe(true);
+});
+
+test("extracts successful non-thought JSON and usage", () => {
+  expect(parseGeminiResponse({
+    candidates: [{ finishReason: "STOP", content: { parts: [
+      { thought: true, text: "ignore" }, { text: '{"ok":' }, { text: "true}" },
+    ] } }],
+    usageMetadata: { totalTokenCount: 42 },
+  })).toEqual({ output: { ok: true }, usage: { totalTokenCount: 42 } });
+});
+
+test("rejects blocked, truncated, empty and malformed output", () => {
+  expect(() => parseGeminiResponse({ promptFeedback: { blockReason: "SAFETY" } })).toThrow("SAFETY");
+  for (const [reason, input, error] of [
+    ["MAX_TOKENS", "{}", "MAX_TOKENS"],
+    ["STOP", "", "did not return structured output"],
+    ["STOP", "{", "not valid JSON"],
+  ]) {
+    expect(() => parseGeminiResponse({
+      candidates: [{ finishReason: reason, content: { parts: [{ text: input }] } }],
+    })).toThrow(error);
+  }
+});

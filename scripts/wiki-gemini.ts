@@ -1,0 +1,60 @@
+type ObjectMap = Record<string, unknown>;
+
+function record(value: unknown): ObjectMap | undefined {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    ? value as ObjectMap : undefined;
+}
+
+// Gemini's schema subset does not document uniqueItems. The existing local
+// validator still checks uniqueness; don't remove application-side checks.
+function geminiSchema(value: unknown): unknown {
+  const node = record(value);
+  if (!node) return value;
+  const { uniqueItems: _uniqueItems, properties, items, ...rest } = node;
+  return {
+    ...rest,
+    ...(properties ? { properties: Object.fromEntries(
+      Object.entries(record(properties) ?? {}).map(([key, child]) => [key, geminiSchema(child)]),
+    ) } : {}),
+    ...(items ? { items: geminiSchema(items) } : {}),
+  };
+}
+
+export function toGeminiRequest(request: ObjectMap): ObjectMap {
+  const messages = Array.isArray(request.input) ? request.input : [];
+  const [system, user] = messages.map(record);
+  const schema = record(record(request.text)?.format)?.schema;
+  if (messages.length !== 2 || system?.role !== "system" || user?.role !== "user"
+    || typeof system.content !== "string" || typeof user.content !== "string" || !record(schema)) {
+    throw new Error("Invalid wiki refinement request for Gemini");
+  }
+  return {
+    systemInstruction: { parts: [{ text: system.content }] },
+    contents: [{ role: "user", parts: [{ text: user.content }] }],
+    generationConfig: {
+      maxOutputTokens: 16_384,
+      responseMimeType: "application/json",
+      responseJsonSchema: geminiSchema(schema),
+    },
+  };
+}
+
+export function parseGeminiResponse(value: unknown): { output: unknown; usage: ObjectMap } {
+  const response = record(value);
+  const candidates = response?.candidates;
+  const candidate = Array.isArray(candidates) ? record(candidates[0]) : undefined;
+  if (candidate?.finishReason !== "STOP") {
+    const reason = candidate?.finishReason ?? record(response?.promptFeedback)?.blockReason ?? "unknown";
+    throw new Error(`Gemini did not complete the Wiki response: ${String(reason)}`);
+  }
+  const parts = record(candidate.content)?.parts;
+  const text = Array.isArray(parts) ? parts.map(record)
+    .filter((part) => part?.thought !== true && typeof part?.text === "string")
+    .map((part) => part?.text).join("") : "";
+  if (!text.trim()) throw new Error("Gemini did not return structured output text");
+  try {
+    return { output: JSON.parse(text), usage: record(response?.usageMetadata) ?? {} };
+  } catch {
+    throw new Error("Gemini structured output was not valid JSON");
+  }
+}

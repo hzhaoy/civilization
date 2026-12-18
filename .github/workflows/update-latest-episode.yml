@@ -6,9 +6,21 @@ on:
     - cron: "0 4 * * 3"
     - cron: "0 8 * * 3"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Preview validates one episode without publishing. Publish runs the complete update on main."
+        type: choice
+        options:
+          - preview
+          - publish
+        default: preview
+      preview_year:
+        description: "Gemini no-write preview: one unpublished year (e.g. 1117). Leave blank in publish mode."
+        required: false
+        type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: update-latest-civilization-episode
@@ -16,6 +28,9 @@ concurrency:
 
 jobs:
   update:
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (inputs.mode == 'publish' && inputs.preview_year == '')) }}
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -34,6 +49,9 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          WIKI_MODEL_PROVIDER: ${{ vars.WIKI_MODEL_PROVIDER }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: bun run update:latest
 
       - name: Verify source data and production build
@@ -56,5 +74,25 @@ jobs:
             knowledge/wiki
           git commit \
             -m "chore(data): prevent the published archive from falling behind" \
-            -m "The scheduled source sync found a newer official episode, structured it with the configured OpenAI model, and rebuilt the reader data.\n\nConstraint: The program and official transcript are trusted as historically verified content; the model must stay grounded in that transcript\nConfidence: high\nScope-risk: narrow\nDirective: A raw episode without a wiki page is awaiting refinement; never commit a partial processing page when generation or validation fails\nTested: bun run check"
+            -m "The scheduled source sync found a newer official episode, structured it with the configured model, and rebuilt the reader data.\n\nConstraint: The program and official transcript are trusted as historically verified content; the model must stay grounded in that transcript\nConfidence: high\nScope-risk: narrow\nDirective: A raw episode without a wiki page is awaiting refinement; never commit a partial processing page when generation or validation fails\nTested: bun run check"
           git push
+
+  preview:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'preview' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.9
+      - run: bun install --frozen-lockfile
+      - name: Validate one Wiki episode without writing or publishing
+        env:
+          WIKI_MODEL_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          PREVIEW_YEAR: ${{ inputs.preview_year }}
+        run: bun run refine:wiki --preview-year "$PREVIEW_YEAR"

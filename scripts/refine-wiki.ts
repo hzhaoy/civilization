@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { parseOfficialRawEpisode, type OfficialRawEpisode } from "./episode-sync.ts";
 import { buildCompoundingContext, renderCompoundingOutputs } from "./wiki-compounding.ts";
+import { parseGeminiResponse, toGeminiRequest } from "./wiki-gemini.ts";
 import { buildWikiData } from "./wiki-data.ts";
 import {
   buildCompoundingRefinementRequest,
@@ -21,7 +22,24 @@ const rootDir = path.resolve(import.meta.dir, "..");
 const wikiDir = path.join(rootDir, "knowledge/wiki/episodes");
 const rawDir = path.join(rootDir, "knowledge/raw/episodes");
 const logPath = path.join(rootDir, "knowledge/wiki/log.md");
-const model = process.env.OPENAI_MODEL?.trim() || "gpt-5.6";
+const provider = process.env.WIKI_MODEL_PROVIDER?.trim() || "openai";
+if (provider !== "openai" && provider !== "gemini") {
+  throw new Error("WIKI_MODEL_PROVIDER must be openai or gemini");
+}
+const gemini = provider === "gemini";
+const keyName = gemini ? "GEMINI_API_KEY" : "OPENAI_API_KEY";
+const model = gemini
+  ? process.env.GEMINI_MODEL?.trim() || "gemini-4-hydrogen"
+  : process.env.OPENAI_MODEL?.trim() || "gpt-5.6";
+if (gemini && !/^gemini-[a-z0-9.-]+$/.test(model)) {
+  throw new Error("GEMINI_MODEL must be a Gemini model ID without the models/ prefix");
+}
+const args = process.argv.slice(2);
+if (args.length && (args.length !== 2 || args[0] !== "--preview-year" || !/^\d{4}$/.test(args[1] ?? ""))) {
+  throw new Error("Usage: bun run refine:wiki [--preview-year YYYY]");
+}
+const previewYear = args.length ? Number(args[1]) : undefined;
+const startedAt = Date.now();
 const baseUrl = (process.env.OPENAI_BASE_URL?.trim() || "https://api.openai.com/v1").replace(/\/$/, "");
 const attempts = 3;
 
@@ -34,15 +52,21 @@ const rawEpisodes = fs
   .map((fileName) => parseOfficialRawEpisode(fs.readFileSync(path.join(rawDir, fileName), "utf8")));
 const missingEpisodes = rawEpisodes.filter((episode) => !publishedYears.has(episode.year));
 
+const selectedEpisodes = previewYear === undefined
+  ? missingEpisodes : missingEpisodes.filter((episode) => episode.year === previewYear);
+if (previewYear !== undefined && selectedEpisodes.length !== 1) {
+  throw new Error(`Preview year ${previewYear} must have a raw transcript and no published Wiki page`);
+}
+
 if (missingEpisodes.length === 0) {
   console.log("wiki refinement is current; every official raw episode has a published wiki page");
   process.exit(0);
 }
 
-const apiKey = process.env.OPENAI_API_KEY?.trim();
+const apiKey = process.env[keyName]?.trim();
 if (!apiKey) {
   throw new Error(
-    `OPENAI_API_KEY is required to refine ${missingEpisodes.length} official raw episode(s) without wiki pages`,
+    `${keyName} is required to refine ${selectedEpisodes.length} official raw episode(s) without wiki pages`,
   );
 }
 
@@ -62,7 +86,7 @@ const refinedNavigationEpisodes: {
   readonly events: readonly string[];
 }[] = [];
 
-for (const episode of missingEpisodes) {
+for (const episode of selectedEpisodes) {
   console.log(`refining wiki episode ${episode.year} with ${model}`);
   const context = buildCompoundingContext(rootDir, stagedOutputs);
   const request = buildCompoundingRefinementRequest(
@@ -73,8 +97,14 @@ for (const episode of missingEpisodes) {
     context,
   );
   const response = await createResponse(request, apiKey);
+  const result = gemini ? parseGeminiResponse(response) : undefined;
+  if (previewYear !== undefined && result) {
+    const usage = Object.fromEntries(["promptTokenCount", "candidatesTokenCount", "thoughtsTokenCount", "totalTokenCount"]
+      .flatMap((key) => typeof result.usage[key] === "number" ? [[key, result.usage[key]]] : []));
+    console.log(`Gemini usage: ${JSON.stringify(usage)}`);
+  }
   const refinement = validateCompoundingRefinement(
-    extractStructuredOutput(response),
+    result ? result.output : extractStructuredOutput(response),
     episode.year,
     publishableYears,
     episode.transcript,
@@ -114,7 +144,7 @@ const log = fs.readFileSync(logPath, "utf8");
 const entry = [
   `## [${runDate}] llm-wiki | 全自动精编公元${range}年新增单集`,
   "",
-  `- 使用 OpenAI Responses API 模型 \`${model}\` 对照官方文稿生成结构化单集知识页。`,
+  `- 使用 ${gemini ? "Gemini API" : "OpenAI Responses API"} 模型 \`${model}\` 对照官方文稿生成结构化单集知识页。`,
   "- 同一模型事务还生成受影响专题、核心实体、主题、全局 overview/synthesis 和问题登记表的完整补丁。",
   "- 所有输出通过严格 JSON Schema、覆盖范围、既有问题保留、五步论证和官方文稿逐字证据校验后，才原子写入。",
   "- 节目及官方文稿在本项目中作为已完成史料核验的可信内容依据，不生成额外的来源保留声明。",
@@ -139,6 +169,12 @@ stagedOutputs.set(
   ),
 );
 
+if (previewYear !== undefined) {
+  console.log(`Preview ${previewYear} validated with ${provider}/${model} in ${Math.round((Date.now() - startedAt) / 1000)} s; no Wiki files written.`);
+  for (const filePath of stagedOutputs.keys()) console.log(`Would update: ${path.relative(rootDir, filePath)}`);
+  process.exit(0);
+}
+
 for (const [filePath, markdown] of stagedOutputs) {
   writeFileAtomic(filePath, markdown);
 }
@@ -157,23 +193,27 @@ function buildCatalog(rawEpisodes: readonly OfficialRawEpisode[]) {
 }
 
 async function createResponse(request: Record<string, unknown>, key: string): Promise<unknown> {
+  const url = gemini
+    ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`
+    : `${baseUrl}/responses`;
+  const body = JSON.stringify(gemini ? toGeminiRequest(request) : request);
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  if (gemini) headers["x-goog-api-key"] = key;
+  else headers.authorization = `Bearer ${key}`;
   let lastError: unknown;
 
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      const response = await fetch(`${baseUrl}/responses`, {
+      const response = await fetch(url, {
         method: "POST",
-        headers: {
-          authorization: `Bearer ${key}`,
-          "content-type": "application/json",
-        },
-        body: JSON.stringify(request),
+        headers,
+        body,
         signal: AbortSignal.timeout(180_000),
       });
       const responseBody = await response.text();
       if (response.ok) return JSON.parse(responseBody) as unknown;
 
-      lastError = new Error(`OpenAI Responses API failed: ${response.status} ${responseBody}`);
+      lastError = new Error(`${provider} Wiki API failed: HTTP ${response.status}`);
       if (response.status !== 429 && response.status < 500) break;
     } catch (error) {
       lastError = error;
@@ -182,7 +222,7 @@ async function createResponse(request: Record<string, unknown>, key: string): Pr
     if (attempt < attempts) await Bun.sleep(1_000 * 2 ** (attempt - 1));
   }
 
-  throw lastError instanceof Error ? lastError : new Error("OpenAI Responses API request failed");
+  throw lastError instanceof Error ? lastError : new Error(`${provider} Wiki API request failed`);
 }
 
 function writeFileAtomic(filePath: string, content: string): void {
