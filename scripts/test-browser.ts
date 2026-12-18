@@ -162,6 +162,7 @@ async function graph(page: Page) {
   await page.click('[data-graph-node="episode:' + latest.year + '"]');
   await page.waitForSelector("#graph-detail.is-open");
   assert.equal(await page.locator("#graph-detail h2").innerText(), String(latest.year));
+  assert(await page.locator("#graph-back").isEnabled());
   await checkAccessibility(page);
   await page.click("#graph-reset");
   const query = page.locator("#graph-search");
