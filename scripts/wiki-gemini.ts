@@ -5,14 +5,16 @@ function record(value: unknown): ObjectMap | undefined {
     ? value as ObjectMap : undefined;
 }
 
-// Gemini's schema subset does not document uniqueItems. The existing local
-// validator still checks uniqueness; don't remove application-side checks.
+// Keep the API schema small enough for Gemini's grammar compiler.
+// The full semantic contract remains in the prompts and local validator.
 function geminiSchema(value: unknown): unknown {
   const node = record(value);
   if (!node) return value;
-  const { uniqueItems: _uniqueItems, properties, items, ...rest } = node;
+  const { type, required, description, properties, items } = node;
   return {
-    ...rest,
+    type,
+    ...(Array.isArray(required) ? { required } : {}),
+    ...(typeof description === "string" ? { description } : {}),
     ...(properties ? { properties: Object.fromEntries(
       Object.entries(record(properties) ?? {}).map(([key, child]) => [key, geminiSchema(child)]),
     ) } : {}),
@@ -29,10 +31,15 @@ export function toGeminiRequest(request: ObjectMap): ObjectMap {
     throw new Error("Invalid wiki refinement request for Gemini");
   }
   return {
-    systemInstruction: { parts: [{ text: system.content }] },
+    systemInstruction: { parts: [{ text: [
+      system.content,
+      "以下是本地严格校验的完整 JSON Schema。请遵守其中的长度、数量和枚举限制，尤其是所有综合补丁的 insights 必须包含 1 到 5 条；不得为了列出所有细节而超出上限。",
+      JSON.stringify(schema),
+    ].join("\n\n") }] },
     contents: [{ role: "user", parts: [{ text: user.content }] }],
     generationConfig: {
-      maxOutputTokens: 16_384,
+      maxOutputTokens: 24_576,
+      thinkingConfig: { thinkingLevel: "LOW" },
       responseMimeType: "application/json",
       responseJsonSchema: geminiSchema(schema),
     },
