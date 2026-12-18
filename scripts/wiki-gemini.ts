@@ -39,7 +39,9 @@ export function toGeminiRequest(request: ObjectMap): ObjectMap {
     contents: [{ role: "user", parts: [{ text: user.content }] }],
     generationConfig: {
       maxOutputTokens: 24_576,
-      thinkingConfig: { thinkingLevel: "LOW" },
+      // Gemini 2.5 accepts a thinking budget, not Gemini 3+ thinking levels.
+      ...(/^gemini-2\./.test(String(request.model))
+        ? {} : { thinkingConfig: { thinkingLevel: "LOW" } }),
       responseMimeType: "application/json",
       responseJsonSchema: geminiSchema(schema),
     },
@@ -52,7 +54,8 @@ export function parseGeminiResponse(value: unknown): { output: unknown; usage: O
   const candidate = Array.isArray(candidates) ? record(candidates[0]) : undefined;
   if (candidate?.finishReason !== "STOP") {
     const reason = candidate?.finishReason ?? record(response?.promptFeedback)?.blockReason ?? "unknown";
-    throw new Error(`Gemini did not complete the Wiki response: ${String(reason)}`);
+    const safeReason = typeof reason === "string" && /^[A-Z_]{2,40}$/.test(reason) ? reason : "unknown";
+    throw new Error(`Gemini did not complete the Wiki response: ${safeReason}`);
   }
   const parts = record(candidate.content)?.parts;
   const text = Array.isArray(parts) ? parts.map(record)

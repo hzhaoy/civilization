@@ -370,7 +370,8 @@ export function buildCompoundingRefinementRequest(
     "topicPatches 必须且只能覆盖 episode.primaryTopic 与 episode.secondaryTopics；themePatches 必须且只能覆盖 episode.themes 的每一个主题。",
     "entityPatches 必须且只能覆盖本集实体中已经存在独立页面的实体，候选名单由 wiki_context.availableEntityPages 提供。",
     "每个 synthesis patch 都是目标页面“累积综合”保护区块的完整替换内容，不是孤立追加；必须吸收既有综合并明确本集带来的新联系。",
-    "每条综合判断（summary 与每个 insight）必须分别列出精确支撑它的 relatedYears；不得用一个脚注笼统覆盖整页。",
+    "每条综合判断（summary 与每个 insight）必须分别列出精确支撑它的 relatedYears，只能选用属于该主题、专题或实体的年份。summary 至少 30 字，insights 1 到 5 条。",
+    "除逐字引文外，各字符串使用单行纯文本，不生成 Markdown 标记或脚注。人物、地点、制度和事件按类型区分同名实体。",
     "每个受影响页面、overviewPatch 和 synthesisPatch 至少有一条判断的 relatedYears 必须包含当前年份。",
     "contradictions 与 openQuestions 是完整登记表，必须保留 wiki_context 中已有标题；没有新条目时也不能删除旧条目。",
     "contradictions 记录单集之间值得解释的表面张力，不判定官方文稿有事实错误；openQuestions 记录尚未闭合、可由后续单集推进的问题。",
@@ -400,7 +401,7 @@ export function buildCompoundingRefinementRequest(
 export function extractStructuredOutput(value: unknown): unknown {
   const response = expectRecord(value, "OpenAI response");
   if (response.status === "incomplete") {
-    throw new Error(`OpenAI response was incomplete: ${JSON.stringify(response.incomplete_details)}`);
+    throw new Error("OpenAI response was incomplete");
   }
 
   if (typeof response.output_text === "string") {
@@ -415,7 +416,7 @@ export function extractStructuredOutput(value: unknown): unknown {
     if (!Array.isArray(item.content)) continue;
     for (const content of item.content as OpenAIResponseContent[]) {
       if (content.type === "refusal") {
-        throw new Error(`OpenAI refused the wiki refinement: ${String(content.refusal ?? "unknown reason")}`);
+        throw new Error("OpenAI refused the wiki refinement");
       }
       if (content.type === "output_text" && typeof content.text === "string") {
         return parseJson(content.text);
@@ -429,8 +430,8 @@ export function extractStructuredOutput(value: unknown): unknown {
 function parseJson(value: string): unknown {
   try {
     return JSON.parse(value);
-  } catch (error) {
-    throw new Error(`OpenAI structured output was not valid JSON: ${String(error)}`);
+  } catch {
+    throw new Error("OpenAI structured output was not valid JSON");
   }
 }
 
@@ -440,11 +441,12 @@ export function validateRefinement(
   publishedYears: ReadonlySet<number>,
   transcript: string,
 ): WikiRefinement {
-  const object = expectRecord(value, "refinement");
+  const object = expectRecord(value, "refinement", refinementJsonSchema.required);
+  const evidence = normalizeEvidence(transcript);
   const argumentSteps = expectArray(object.argumentSteps, "argumentSteps", 5, 5).map((item, index) => {
-    const step = expectRecord(item, `argumentSteps[${index}]`);
+    const step = expectRecord(item, `argumentSteps[${index}]`, refinementJsonSchema.properties.argumentSteps.items.required);
     const evidenceQuote = expectString(step.evidenceQuote, `argumentSteps[${index}].evidenceQuote`, 8);
-    if (!normalizeEvidence(transcript).includes(normalizeEvidence(evidenceQuote))) {
+    if (!evidence.includes(normalizeEvidence(evidenceQuote))) {
       throw new Error(`argumentSteps[${index}].evidenceQuote does not occur in the official transcript`);
     }
     return {
@@ -512,20 +514,19 @@ export function validateCompoundingRefinement(
   transcript: string,
   context: WikiCompoundingContextInput,
 ): WikiCompoundingRefinement {
-  const object = expectRecord(value, "compounding refinement");
+  const object = expectRecord(value, "compounding refinement", compoundingJsonSchema.required);
   const episode = validateRefinement(
     object.episode,
     episodeYear,
     publishedYears,
     transcript,
   );
-  const episodeEntities = new Set([
-    ...episode.people.map((name) => canonicalizeEntity("人物", name)),
-    ...episode.places.map((name) => canonicalizeEntity("地点", name)),
-    ...episode.institutions.map((name) => canonicalizeEntity("制度", name)),
-    ...episode.events.map((name) => canonicalizeEntity("事件", name)),
-  ]);
-  const affectedEntityPages = context.availableEntityPages.filter((name) => episodeEntities.has(name));
+  // A place and an institution can share a name. Apply only the registered type's patch.
+  const affectedEntityPages = entityDefinitions.filter(({ name, type }) => {
+    if (!context.availableEntityPages.includes(name)) return false;
+    const values = { 人物: episode.people, 地点: episode.places, 制度: episode.institutions, 事件: episode.events };
+    return values[type].some((value) => canonicalizeEntity(type, value) === name);
+  }).map(({ name }) => name);
 
   const topicPatches = expectTargetedSynthesisPatches(
     object.topicPatches,
@@ -585,9 +586,12 @@ export function validateCompoundingRefinement(
   };
 }
 
-function expectRecord(value: unknown, field: string): Record<string, unknown> {
+function expectRecord(value: unknown, field: string, allowed?: readonly string[]): Record<string, unknown> {
   if (!value || Array.isArray(value) || typeof value !== "object") {
     throw new Error(`${field} must be an object`);
+  }
+  if (allowed && Object.keys(value).some((key) => !allowed.includes(key))) {
+    throw new Error(`${field} contains unexpected properties`);
   }
   return value as Record<string, unknown>;
 }
@@ -595,6 +599,9 @@ function expectRecord(value: unknown, field: string): Record<string, unknown> {
 function expectString(value: unknown, field: string, minLength: number): string {
   if (typeof value !== "string" || value.trim().length < minLength) {
     throw new Error(`${field} must be a string with at least ${minLength} characters`);
+  }
+  if (/<!--|-->/.test(value) || (!field.endsWith(".evidenceQuote") && /[\r\n]/.test(value.trim()))) {
+    throw new Error(`${field} must contain plain text without markup or line breaks`);
   }
   return value.trim();
 }
@@ -649,10 +656,10 @@ function expectTargetedSynthesisPatches(
 ): WikiTargetedSynthesisPatch[] {
   const patches = expectArray(value, field, expectedTargets.length, expectedTargets.length).map(
     (item, index) => {
-      const object = expectRecord(item, `${field}[${index}]`);
+      const object = expectRecord(item, `${field}[${index}]`, targetedSynthesisPatchSchema.required);
       return {
         target: expectString(object.target, `${field}[${index}].target`, 2),
-        ...expectSynthesisPatch(object, `${field}[${index}]`, episodeYear, publishedYears),
+        ...expectSynthesisPatch({ summary: object.summary, insights: object.insights }, `${field}[${index}]`, episodeYear, publishedYears),
       };
     },
   );
@@ -672,7 +679,7 @@ function expectSynthesisPatch(
   episodeYear: number,
   publishedYears: ReadonlySet<number>,
 ): WikiSynthesisPatch {
-  const object = expectRecord(value, field);
+  const object = expectRecord(value, field, synthesisPatchSchema.required);
   const summary = expectEvidenceBackedClaim(object.summary, `${field}.summary`, publishedYears, 30);
   const insights = expectArray(object.insights, `${field}.insights`, 1, 5).map((item, index) =>
     expectEvidenceBackedClaim(item, `${field}.insights[${index}]`, publishedYears, 15),
@@ -689,7 +696,7 @@ function expectEvidenceBackedClaim(
   publishedYears: ReadonlySet<number>,
   minLength: number,
 ): WikiEvidenceBackedClaim {
-  const object = expectRecord(value, field);
+  const object = expectRecord(value, field, evidenceBackedClaimSchema.required);
   const relatedYears = expectNumberArray(object.relatedYears, `${field}.relatedYears`, 1, 12);
   validatePublishedYears(relatedYears, `${field}.relatedYears`, publishedYears);
   return {
@@ -705,7 +712,7 @@ function expectIssues(
   publishedYears: ReadonlySet<number>,
 ): WikiIssue[] {
   const issues = expectArray(value, field, 0, 30).map((item, index) => {
-    const object = expectRecord(item, `${field}[${index}]`);
+    const object = expectRecord(item, `${field}[${index}]`, issueSchema.required);
     const relatedYears = expectNumberArray(object.relatedYears, `${field}[${index}].relatedYears`, 1, 12);
     validatePublishedYears(relatedYears, `${field}[${index}].relatedYears`, publishedYears);
     return {
@@ -837,5 +844,6 @@ export function renderRefinedWikiEpisode(episode: WikiEpisodeSource, refinement:
 }
 
 function renderStringArray(field: string, values: readonly string[]): string[] {
+  if (!values.length) return [`${field}: []`];
   return [`${field}:`, ...values.map((value) => `  - ${JSON.stringify(value)}`)];
 }

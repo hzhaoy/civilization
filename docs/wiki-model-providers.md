@@ -1,9 +1,21 @@
 # Wiki 精编模型与单期预览
 
-- 默认仍走 OpenAI Responses API（`OPENAI_API_KEY` 和可选的 `OPENAI_MODEL`）。
-- 要使用 Gemini，在 GitHub Actions 的 **Secrets** 设置 `GEMINI_API_KEY`。如需覆盖默认模型，在 **Variables** 设置 `GEMINI_MODEL`（默认 `gemini-4-hydrogen`）。
-- 先在 **Update latest Civilization Journey episode** 工作流里选择包含本变更的分支，在 **Run workflow** 填入尚待精编的年份，例如 `1117`。预览固定用 Gemini，可能消耗 API 配额或产生费用。它会验证同一份精编结果和原文引证，并在日志中列出耗时、可用的 token 用量和计划变更的文件；不会同步原文、写入 Wiki 或推送。非 main 分支不能触发正常发布。
-- 预览通过后，只有在明确要切换正式发布模型时，才把 **Variables** 中的 `WIKI_MODEL_PROVIDER` 设为 `gemini`。留空或设为 `openai` 则继续使用 OpenAI。
-- 在 main 手动运行时，显式选择 `publish` 并将年份留空才会执行完整更新：可能处理全部待精编原文并消耗相应配额，验证和 RSS 检查通过后才推送。
+将密钥放在本地未跟踪的 `.env` 或 GitHub Actions 的 **Secrets**。不要把它填进普通变量、命令行、提交或日志。只有出现待精编文稿或主动预览时才会调用模型，可能使用付费额度。
 
-本地预览：在受信任的本地终端设置 `WIKI_MODEL_PROVIDER=gemini` 和 `GEMINI_API_KEY`（不要提交到 Git），再运行 `bun run refine:wiki --preview-year 1117`。
+| WIKI_MODEL_PROVIDER | 密钥 | 可选模型变量 |
+| --- | --- | --- |
+| `openai`（本地默认） | `OPENAI_API_KEY` | `OPENAI_MODEL`（默认 `gpt-5.6`） |
+| `gemini` | `GEMINI_API_KEY` | `GEMINI_MODEL`（默认 `gemini-4-hydrogen`，不加 `models/`） |
+| `auto`（定时任务默认） | 优先 OpenAI，只有 Gemini 密钥时使用 Gemini | 由所选服务决定 |
+
+在 GitHub Actions **Variables** 中显式设置 `WIKI_MODEL_PROVIDER` 可锁定服务。模型请求一旦发出，失败后不会改用另一家服务。问答脚本仍使用 OpenAI。
+
+## 只读预览
+
+在 **Update latest Civilization Journey episode** 中选择 `main` 和 `preview`。输入四位节目年份，留空会选库内最后一篇原稿。已发布和未发布的年份都能验证。预览固定使用 Gemini，校验内容、五条原稿证据和受影响页面，在日志中显示用量、耗时和涉及的文件。它不抓取、不落盘、不推送。工作流结束前还会检查 Git 工作区。
+
+本地在配置好密钥后运行 `WIKI_MODEL_PROVIDER=gemini bun run refine:wiki --preview-year 1117`。
+
+## 发布
+
+仅 `main` 的定时任务或手动选择 `publish` 且年份留空时才发布。依次同步官方文稿、精编全部缺失年份、更新导航、编译数据并执行全量检查和在线核对。任一环节失败都不会推送，内容不变时不会提交。整批通过后，如主分支已前移，普通 Git 推送会拒绝覆盖新提交，此时请在最新 main 重跑。

@@ -2,83 +2,90 @@ name: Update latest Civilization Journey episode
 
 on:
   schedule:
-    # GitHub Actions uses UTC. Run after the usual Wednesday release, then retry four hours later.
+    # UTC. Check after Wednesday's release and retry four hours later.
     - cron: "0 4 * * 3"
     - cron: "0 8 * * 3"
   workflow_dispatch:
     inputs:
       mode:
-        description: "Preview validates one episode without publishing. Publish runs the complete update on main."
+        description: "Preview one transcript with Gemini or publish the full update on main"
         type: choice
+        required: true
         options:
           - preview
           - publish
         default: preview
       preview_year:
-        description: "Gemini no-write preview: one unpublished year (e.g. 1117). Leave blank in publish mode."
+        description: "Preview only. Enter the four-digit episode year, or leave blank for the latest."
         required: false
         type: string
 
 permissions:
   contents: read
 
+# A preview must never displace a pending scheduled publication.
 concurrency:
-  group: update-latest-civilization-episode
+  group: update-latest-civilization-episode-${{ inputs.mode || 'publish' }}
   cancel-in-progress: false
 
 jobs:
   update:
-    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (inputs.mode == 'publish' && inputs.preview_year == '')) }}
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'publish') }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
+      - name: Reject a preview year in publish mode
+        if: ${{ inputs.preview_year != '' }}
+        run: |
+          echo "::error::Publish mode requires an empty preview_year"
+          exit 1
 
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.9
+      - run: bun install --frozen-lockfile
 
-      - name: Install locked dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Sync, refine, and rebuild the published archive
+      # Keep the same order as bun run update:latest. Pass secrets only to refinement.
+      - run: bun run sync:episodes
+      - name: Refine unpublished episodes
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
-          WIKI_MODEL_PROVIDER: ${{ vars.WIKI_MODEL_PROVIDER }}
+          WIKI_MODEL_PROVIDER: ${{ vars.WIKI_MODEL_PROVIDER || 'auto' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-        run: bun run update:latest
-
+        run: bun run refine:wiki
+      - run: bun run sync:wiki-nav && bun run build:data
       - name: Verify source data and production build
         run: bun run check && bun run check:health:online
 
-      - name: Commit a real content update
+      - name: Commit only verified archive changes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet; then
-            echo "No new episode was published."
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add \
+          git add -- \
             data/wiki-data.ts \
             data/reader-data.ts \
             data/graph-page-data.ts \
             knowledge/raw/episodes \
             knowledge/wiki
-          git commit \
-            -m "chore(data): prevent the published archive from falling behind" \
-            -m "The scheduled source sync found a newer official episode, structured it with the configured model, and rebuilt the reader data.\n\nConstraint: The program and official transcript are trusted as historically verified content; the model must stay grounded in that transcript\nConfidence: high\nScope-risk: narrow\nDirective: A raw episode without a wiki page is awaiting refinement; never commit a partial processing page when generation or validation fails\nTested: bun run check"
-          git push
+          if git diff --cached --quiet; then
+            echo "Archive is current. Nothing to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): publish validated Civilization Journey episodes"
+          gh auth setup-git
+          git push origin HEAD:main
 
   preview:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'preview' }}
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'preview' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -89,10 +96,18 @@ jobs:
         with:
           bun-version: 1.3.9
       - run: bun install --frozen-lockfile
-      - name: Validate one Wiki episode without writing or publishing
+      - name: Validate one episode without publishing
         env:
           WIKI_MODEL_PROVIDER: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           PREVIEW_YEAR: ${{ inputs.preview_year }}
-        run: bun run refine:wiki --preview-year "$PREVIEW_YEAR"
+        run: |
+          if [[ -z "$PREVIEW_YEAR" ]]; then
+            transcript=$(git ls-files 'knowledge/raw/episodes/[0-9][0-9][0-9][0-9].md' | tail -n 1)
+            PREVIEW_YEAR=$(basename "$transcript" .md)
+          fi
+          bun run refine:wiki --preview-year "$PREVIEW_YEAR"
+      - name: Confirm the working tree stayed clean
+        if: always()
+        run: test -z "$(git status --porcelain --untracked-files=all)"

@@ -287,3 +287,24 @@ describe("automatic wiki refinement", () => {
     expect(markdown).not.toContain("待精编");
   });
 });
+
+test("enforces additionalProperties locally even for simplified provider schemas", () => {
+  const injected = {
+    ...compoundingRefinement,
+    synthesisPatch: { ...compoundingRefinement.synthesisPatch, unexpected: true },
+  };
+  expect(() => validateCompoundingRefinement(injected, 1115, new Set([1114, 1115]), transcript, context))
+    .toThrow("unexpected properties");
+  expect(() => validateRefinement({ ...refinement, title: "wrong" }, 1115, new Set([1114]), transcript))
+    .toThrow("unexpected properties");
+  expect(() => validateRefinement({ ...refinement, thesis: refinement.thesis + "\n<!-- marker -->" }, 1115, new Set([1114]), transcript))
+    .toThrow("plain text");
+});
+
+test("entity coverage is keyed by the registered type and normalized aliases", () => {
+  const result = validateCompoundingRefinement({
+    ...compoundingRefinement,
+    episode: { ...refinement, people: ["赵佶"], places: ["科举"] },
+  }, 1115, new Set([1114, 1115]), transcript, context);
+  expect(result.entityPatches.map((p) => p.target)).toEqual(["宋徽宗"]);
+});
