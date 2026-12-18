@@ -1,3 +1,5 @@
+import { atlasNetwork } from "../src/journey/network.ts";
+import { placeAtlas } from "./atlas-layout.ts";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -13,6 +15,8 @@ import type {
   GraphNodeType,
   GraphPageData,
   ReaderData,
+  EpisodeHeading,
+  EpisodeDetail,
   Theme,
   Topic,
   WikiData,
@@ -688,7 +692,7 @@ export function renderWikiDataModule(data: WikiData): string {
   return [
     'import type { WikiData } from "../src/types.ts";',
     "",
-    `export const wikiData = ${JSON.stringify(data, null, 2)} as const satisfies WikiData;`,
+    `export const wikiData: WikiData = ${JSON.stringify(data, null, 2)} as const;`,
     "",
   ].join("\n");
 }
@@ -698,8 +702,8 @@ export function buildReaderData(data: WikiData): ReaderData {
     program: data.program,
     specials: data.specials,
     episodes: data.episodes.map(
-      ({ wikiPath: _wikiPath, sections: _sections, argumentSteps, ...episode }) => ({
-        ...episode,
+      ({ wikiPath: _wikiPath, sections: _sections, sourceUrls: { raw: _raw, ...sourceUrls }, argumentSteps, ...episode }) => ({
+        ...episode, sourceUrls,
         argumentSteps: argumentSteps.map(({ label, detail }) => ({ label, detail })),
       }),
     ),
@@ -724,20 +728,94 @@ export function buildGraphPageData(data: WikiData): GraphPageData {
   };
 }
 
-export function renderReaderDataModule(data: ReaderData): string {
-  return [
+export function renderReaderModules(data: ReaderData): Map<string, string> {
+  const files = new Map<string, string>();
+  const { episodes, log, entities: _entities, ...context } = data;
+  const headings: EpisodeHeading[] = [];
+  const volumes = new Map<number, Record<number, EpisodeDetail>>();
+  for (const entry of episodes) {
+    const { year, episodeNo, title, coreQuestion, duration, themes, primaryTopic, secondaryTopics, ...detail } = entry;
+    headings.push({ year, episodeNo, title, coreQuestion, duration, themes, primaryTopic, secondaryTopics });
+    const key = year - year % 10;
+    const volume = volumes.get(key) ?? {};
+    volume[year] = detail;
+    volumes.set(key, volume);
+  }
+  for (const [key, detail] of volumes) {
+    files.set(`data/volumes/${key}.ts`, [
+      'import type { Volume } from "../../src/types.ts";',
+      "",
+      `export const volume: Volume = ${JSON.stringify(detail, null, 2)};`,
+      "",
+    ].join("\n"));
+  }
+  const keys = [...volumes.keys()];
+  files.set("data/catalog.ts", [
+    'import type { EpisodeHeading, Volume } from "../src/types.ts";',
+    "",
+    `export const catalog: readonly EpisodeHeading[] = ${JSON.stringify(headings, null, 2)};`,
+    "",
+    "export const volumes: Readonly<Record<number, () => Promise<{ volume: Volume }>>> = {",
+    ...keys.map((key) => `  ${key}: () => import("./volumes/${key}.ts"),`),
+    "};",
+    "",
+  ].join("\n"));
+  files.set("data/reader-context.ts", [
     'import type { ReaderData } from "../src/types.ts";',
     "",
-    `export const readerData = ${JSON.stringify(data, null, 2)} as const satisfies ReaderData;`,
+    `export const readerContext: Omit<ReaderData, "episodes" | "log" | "entities"> = ${JSON.stringify(context, null, 2)};`,
     "",
-  ].join("\n");
+  ].join("\n"));
+  // The complete synchronous contract is for tooling. Browser pages import the
+  // catalog and individual volumes. Never send the maintenance log to a reader.
+  files.set("data/reader-data.ts", [
+    'import type { ReaderData, Volume } from "../src/types.ts";',
+    'import { catalog } from "./catalog.ts";',
+    'import { readerContext } from "./reader-context.ts";',
+    'import { readEntities } from "./graph-page-data.ts";',
+    ...keys.map((key) => `import { volume as v${key} } from "./volumes/${key}.ts";`),
+    "",
+    `const all: Volume = { ${keys.map((key) => "...v" + key).join(", ")} };`,
+    "export const readerData: ReaderData = {",
+    "  ...readerContext,",
+    "  entities: readEntities(),",
+    "  episodes: catalog.map((entry) => ({ ...entry, ...all[entry.year]! })),",
+    `  log: ${JSON.stringify(log, null, 2)},`,
+    "};",
+    "",
+  ].join("\n"));
+  return files;
 }
 
-export function renderGraphPageDataModule(data: GraphPageData): string {
+export function renderGraphPageDataModule(data: GraphPageData, entities: readonly Entity[]): string {
+  const { graph, ...metadata } = data;
+  const { nodes, edges } = atlasNetwork(graph, entities);
+  const byEntity = new Map(graph.nodes.map((node, index) => [node.subtitle + ":" + node.label, index]));
+  const extras: Record<number, Pick<Entity, "lens" | "includes" | "relatedConcepts">> = {};
+  const order = entities.map(({ type, name, lens, includes, relatedConcepts }) => {
+    const index = byEntity.get(type + ":" + name);
+    if (index === undefined) throw new Error("No graph node for " + type + ":" + name);
+    if (lens || includes || relatedConcepts) extras[index] = { lens, includes, relatedConcepts };
+    return index;
+  });
+  const packed = nodes.map(([id, summary, aliases]) => aliases.length ? [id, summary, aliases] : summary ? [id, summary] : [id]);
+  const rows = (values: readonly unknown[]) => "[\n  " + values.map((item) => JSON.stringify(item)).join(",\n  ") + "\n]";
   return [
     'import type { GraphPageData } from "../src/types.ts";',
+    'import { expandNetwork, expandEntities, type Network } from "../src/network-codec.ts";',
     "",
-    `export const graphPageData = ${JSON.stringify(data, null, 2)} as const satisfies GraphPageData;`,
+    `export const network: Network = { nodes: ${rows(packed)}, edges: ${rows(edges)} };`,
+    `export const positions: readonly (readonly number[])[] = ${rows(placeAtlas(graph))};`,
+    "",
+    'let expanded: GraphPageData["graph"] | undefined;',
+    "export const graphPageData: GraphPageData = {",
+    `  ...${JSON.stringify(metadata)},`,
+    "  get graph() { return expanded ??= expandNetwork(network); },",
+    "};",
+    "",
+    "export function readEntities() {",
+    `  return expandEntities(network, graphPageData.graph, ${JSON.stringify(order)}, ${JSON.stringify(extras)});`,
+    "}",
     "",
   ].join("\n");
 }

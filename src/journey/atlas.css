@@ -61,7 +61,8 @@ h3,
 [hidden] {
   display: none !important;
 }
-.ico {
+[data-i], .ico {
+  display: inline-block;
   height: 19px;
   width: 19px;
   flex: none;
@@ -906,11 +907,9 @@ body.immersive main {
 #filters {
   padding-top: 8px;
 }
-#filters:empty {
-  display: none;
-}
+#filters { min-height: 43px; flex-shrink: 0; }
 .board:not([data-view="all"]) #filters {
-  min-height: 25px;
+  min-height: 43px;
   font-size: 13px;
   color: #abbfae;
   gap: 14px;
@@ -1026,7 +1025,7 @@ aside .rel > a {
     font-size: 14px;
     padding: 9px 10px;
   }
-  .switch .ico {
+  .switch [data-i], .switch .ico {
     width: 16px;
   }
   .chapter #stats {
@@ -1038,7 +1037,7 @@ aside .rel > a {
   }
 }
 @media (min-width: 821px) and (max-width: 1000px) {
-  .switch .ico {
+  .switch [data-i], .switch .ico {
     display: none;
   }
   .chapter #stats {
@@ -1116,7 +1115,9 @@ aside .rel > a {
     padding-top: 7px;
     gap: 8px;
   }
-  #filters {
+  aside:not(.open) { min-height: 82px; }
+  #filters, .board:not([data-view="all"]) #filters {
+    min-height: 39px;
     padding-top: 5px;
   }
   .top #matches {
@@ -1163,4 +1164,15 @@ aside .rel > a {
   #filters button .dot { width: 6px; height: 6px; }
   .top { gap: 6px; padding-inline: 9px; }
   .switch button { letter-spacing: 0; font-size: 13px; }
+}
+#atlas-retry:not([hidden]) {
+  position: absolute;
+  z-index: 12;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px;
+  border-radius: 8px;
+  color: #372816;
+  background: #f6e6c5;
 }

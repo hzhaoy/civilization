@@ -4,6 +4,7 @@ import type { GraphNode, GraphNodeType } from "./types.ts";
 
 export interface GraphMarkupOptions {
   readonly mode: "local" | "global";
+  readonly surface?: "list" | "canvas";
   readonly positions?: readonly PositionedGraphNode[];
 }
 
@@ -51,20 +52,48 @@ function formatPercent(value: number): string {
   return value.toFixed(2).replace(/\.?0+$/, "");
 }
 
+// Twelve perimeter slots leave a clear central cell and a margin around
+// the focus, even inside the narrow reader sidebar on a small phone.
+const perimeter = [
+  [50, 10], [84, 10], [84, 30], [84, 50], [84, 70], [84, 90],
+  [50, 90], [16, 90], [16, 70], [16, 50], [16, 30], [16, 10],
+] as const;
+
+export function compactNeighborhood(view: GraphView): GraphView {
+  const focus = view.focus ?? view.nodes[0];
+  if (!focus || view.nodes.length <= perimeter.length + 1) return view;
+  const groups = new Map<GraphNodeType, GraphNode[]>();
+  for (const node of view.nodes) {
+    if (node.id === focus.id) continue;
+    const group = groups.get(node.type) ?? [];
+    group.push(node);
+    groups.set(node.type, group);
+  }
+  const selected = new Set([focus]);
+  const hiddenCounts = { ...view.hiddenCounts };
+  // Include at least one neighbor of each type before filling remaining slots.
+  for (let rank = 0; rank < view.nodes.length && selected.size <= perimeter.length; rank++) {
+    for (const group of groups.values()) {
+      const candidate = group[rank];
+      if (candidate) selected.add(candidate);
+      if (selected.size > perimeter.length) break;
+    }
+  }
+  const ids = new Set([...selected].map((node) => node.id));
+  for (const node of view.nodes) {
+    if (!selected.has(node)) hiddenCounts[node.type] = (hiddenCounts[node.type] ?? 0) + 1;
+  }
+  return {
+    ...view, hiddenCounts,
+    nodes: view.nodes.filter((node) => selected.has(node)),
+    edges: view.edges.filter(({ source, target }) => ids.has(source) && ids.has(target)),
+  };
+}
+
 function localRadialPositions(nodes: readonly GraphNode[]): LocalRadialPosition[] {
-  if (nodes.length === 0) return [];
-
-  const step = 360 / nodes.length;
   return nodes.map((node, index) => {
-    const angle = (-96 + index * step) * (Math.PI / 180);
-    const radiusX = nodes.length < 4 ? 31 : 39;
-    const radiusY = nodes.length < 4 ? 29 : 37;
-
-    return {
-      node,
-      x: 50 + Math.cos(angle) * radiusX,
-      y: 50 + Math.sin(angle) * radiusY,
-    };
+    const [x, y] = perimeter[Math.floor(index * perimeter.length / nodes.length)]!;
+    return { node, x, y };
   });
 }
 
@@ -153,7 +182,8 @@ function renderNodeButton(
   const subtitle = escapeHtml(node.subtitle);
   const id = escapeHtml(node.id);
   const episodeCount = node.linkedEpisodeYears.length;
-  const relationCopy = escapeHtml(nodeRelationCopy(node, focus));
+  const meta = node.type === "episode" ? (inList ? subtitle : "剧集")
+    : TYPE_LABELS[node.type] + " · " + episodeCount + "集";
   const activeClass = node.id === focus?.id ? " is-active" : "";
   const listClass = inList ? " graph-list-node" : "";
 
@@ -167,8 +197,8 @@ function renderNodeButton(
       ${inList ? "" : positionStyle(node, positions)}
     >
       <span>${label}</span>
-      <small>${subtitle} · ${episodeCount} 集</small>
-      ${inList ? `<em>${relationCopy}</em>` : ""}
+      <small>${meta}</small>
+      ${inList && focus ? `<em>${escapeHtml(nodeRelationCopy(node, focus))}</em>` : ""}
     </button>
   `;
 }
@@ -242,29 +272,24 @@ export function renderGraphMarkup(view: GraphView, options: GraphMarkupOptions):
       <div class="empty-state graph-empty-state">
         <strong>暂无可展示关系</strong>
         <span>当前节点没有可见的一层关系。</span>
-        <button type="button" data-graph-reset>返回本集</button>
+        <button type="button" data-graph-reset>${options.mode === "global" ? "清除筛选" : "返回本集"}</button>
       </div>
     `;
   }
 
-  if (options.mode === "local") return renderLocalGraphMarkup(view);
+  if (options.mode === "local") return renderLocalGraphMarkup(compactNeighborhood(view));
 
   const positions = new Map((options.positions ?? []).map((node) => [node.id, node]));
-  const canvasNodes = view.nodes
-    .map((node) => renderNodeButton(node, view.focus, positions))
-    .join("");
-  const listNodes = view.nodes
-    .map((node) => renderNodeButton(node, view.focus, positions, true))
-    .join("");
-
-  return `
+  const canvas = options.surface === "list" ? "" : `
     <div class="relation-canvas graph-canvas graph-canvas-${options.mode}" data-draggable-graph="${options.mode}">
       ${renderEdges(view, positions)}
-      ${canvasNodes}
-    </div>
-    ${renderHiddenCounts(view.hiddenCounts)}
-    <div class="graph-equivalent-list" aria-label="图谱节点列表">
-      ${listNodes}
+      ${view.nodes.map((node) => renderNodeButton(node, view.focus, positions)).join("")}
     </div>
   `;
+  const list = options.surface === "canvas" ? "" : `
+    <div class="graph-equivalent-list" aria-label="图谱节点列表">
+      ${view.nodes.map((node) => renderNodeButton(node, view.focus, positions, true)).join("")}
+    </div>
+  `;
+  return canvas + (options.surface ? "" : renderHiddenCounts(view.hiddenCounts)) + list;
 }

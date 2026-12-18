@@ -62,7 +62,9 @@ button:hover:not(:disabled) {
   outline: 3px solid #bf6031;
   outline-offset: 4px;
 }
-svg {
+main { min-height: calc(100dvh - 74px); }
+i[data-i], svg {
+  display: inline-block;
   width: 20px;
   height: 20px;
   fill: none;
@@ -161,7 +163,7 @@ nav a.on:after {
   z-index: -1;
   background-image:
     linear-gradient(90deg, #faf3e5 0%, #faf2e3ec 23%, #f9efdd80 38%, transparent 55%),
-    url(../../assets/journey/jin.webp);
+    var(--image);
   background-size:
     100% 100%,
     auto 105%;
@@ -816,7 +818,7 @@ aside h2 {
       15% center;
     background-image:
       linear-gradient(90deg, #faf2e4 15%, #faf2e4ed 36%, #faf2e455 59%, transparent 80%),
-      url(../../assets/journey/jin.webp);
+      var(--image);
   }
   .copy {
     max-width: 51%;
@@ -895,10 +897,10 @@ aside h2 {
     background-position:
       center,
       82% center;
-    background-image: linear-gradient(#f8eedb, transparent 31%), url(../../assets/journey/jin.webp);
+    background-image: linear-gradient(#f8eedb, transparent 31%), var(--mobile-image);
   }
   .hero.alt .cover {
-    background-image: linear-gradient(#f8eedb, transparent 35%), var(--image);
+    background-image: linear-gradient(#f8eedb, transparent 35%), var(--mobile-image);
     background-size:
       100% 100%,
       cover;

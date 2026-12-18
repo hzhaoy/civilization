@@ -4,7 +4,7 @@ import path from "node:path";
 
 const rootDir = path.resolve(import.meta.dir, "..");
 
-test("keeps shared page data split and serves the compatible optimized hero asset", () => {
+test("serves a small mobile hero with a separate high-resolution desktop preload", () => {
   const packageJson = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8")) as {
     scripts: Record<string, string>;
   };
@@ -14,6 +14,11 @@ test("keeps shared page data split and serves the compatible optimized hero asse
   expect(packageJson.scripts.build).toContain("--splitting");
   expect(html).toContain("./assets/civilization-map-hero.webp");
   expect(html).toContain('type="image/webp"');
-  expect(html).toContain("./assets/civilization-map-hero.png");
+  expect(html).toContain('media="(min-width: 761px)"');
+  expect(html).toContain('media="(max-width: 760px)" srcset="./assets/map-compact.webp"');
+  expect(html).not.toContain("./assets/civilization-map-hero.png");
+  const small = fs.statSync(path.join(rootDir, "assets/map-compact.webp"));
+  expect(small.size).toBeLessThan(110_000);
+  expect(small.size).toBeLessThan(optimizedHero.size / 3);
   expect(optimizedHero.size).toBeLessThan(500_000);
 });

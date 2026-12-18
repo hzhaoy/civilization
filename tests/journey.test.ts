@@ -54,6 +54,7 @@ test("invalid reading positions, stale years and malformed local state cannot br
 test("journey renders content as text and only links to the official HTTPS course", () => {
   expect(escapeHtml('"<测试>&')).toBe("&quot;&lt;测试&gt;&amp;");
   const source = readerData.episodes[0]!.sourceUrls.officialCourse;
+  if (!source) throw new Error("Expected the official course URL");
   expect(officialLink(source)).toBe(source);
   for (const value of ["javascript:alert(0)", "https://www.dedao.cn.example.com", "https://user@www.dedao.cn/fake"]) {
     expect(officialLink(value)).toBe("https://www.dedao.cn/");

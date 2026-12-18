@@ -147,6 +147,6 @@ test("preview is read-only, a new release publishes with navigation, a repeat ha
   expect(await updateLatest(root, { get: source(1), env, generate })).toBeGreaterThan(10);
   expect(buildWikiData(root).episodes.at(-1)?.year).toBe(next);
   expect(fs.readFileSync(path.join(root, "knowledge/wiki/episodes/1100.md"), "utf8")).toContain(`[[${next}]]`);
-  expect(fs.readFileSync(path.join(root, "data/reader-data.ts"), "utf8")).toContain("测试单集");
+  expect(fs.readFileSync(path.join(root, "data/catalog.ts"), "utf8")).toContain("测试单集");
   expect(await updateLatest(root, { get: source(1), env: {} })).toBe(0);
 }, 30_000);

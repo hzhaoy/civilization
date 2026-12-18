@@ -1,10 +1,10 @@
-import { graphPageData } from "../data/graph-page-data.ts";
+import { graphPageData, network } from "../data/graph-page-data.ts";
 import { enableDraggableGraphs } from "./graph-drag.ts";
+import { fitGraphToGrid, graphGrid } from "./graph-fit.ts";
 import { layoutRadialGraph, layoutThemeOverview } from "./graph-layout.ts";
 import { renderGraphMarkup } from "./graph-markup.ts";
 import {
   buildGraphIndex,
-  filterGraphView,
   getFocusedNeighborhood,
   getThemeOverview,
   searchGraphNodes,
@@ -32,7 +32,13 @@ const graphNodeTypes: readonly GraphNodeType[] = [
   "event",
 ];
 
-const index = buildGraphIndex(graphPageData.graph);
+const aliases = new Map<string, readonly string[]>();
+const descriptions = new Map<string, string>();
+for (const [id, summary, names] of network.nodes) {
+  if (names?.length) aliases.set(id, names);
+  if (summary) descriptions.set(id, summary);
+}
+const index = buildGraphIndex(graphPageData.graph, aliases);
 const themeAnchors = index.data.nodes.filter((node) => node.type === "theme");
 
 function requiredElement<T extends Element>(selector: string): T {
@@ -96,6 +102,14 @@ const graphBack = requiredElement<HTMLButtonElement>("#graph-back");
 const graphStatus = requiredElement<HTMLElement>("#graph-status");
 const graphCanvas = requiredElement<HTMLElement>("#graph-canvas");
 const graphDetail = requiredElement<HTMLElement>("#graph-detail");
+const toggle = requiredElement<HTMLButtonElement>("#toggle-filters");
+const controls = requiredElement<HTMLElement>(".graph-controls");
+const previous = requiredElement<HTMLButtonElement>("#graph-prev");
+const next = requiredElement<HTMLButtonElement>("#graph-next");
+const counter = requiredElement<HTMLElement>("#graph-page");
+const phone = window.matchMedia("(max-width: 760px)");
+yearFrom.placeholder = String(graphPageData.yearBounds.first);
+yearTo.placeholder = String(graphPageData.yearBounds.last);
 for (const input of [yearFrom, yearTo]) {
   input.min = String(graphPageData.yearBounds.first);
   input.max = String(graphPageData.yearBounds.last);
@@ -103,7 +117,8 @@ for (const input of [yearFrom, yearTo]) {
 
 let statusNotice: string | null = null;
 let state: GraphPageState = validateInitialState(parseGraphState(window.location.search));
-let focusHistory: string[] = [];
+let renderedGrid = "";
+let depth = Number(history.state?.depth) || 0;
 
 function graphFilters(): GraphFilters {
   return {
@@ -114,14 +129,11 @@ function graphFilters(): GraphFilters {
   };
 }
 
-function baseView(): GraphView {
+function currentVisibleView(limit: number): GraphView {
+  const filters = graphFilters();
   return state.focus
-    ? getFocusedNeighborhood(index, state.focus, 40)
-    : getThemeOverview(index, 80);
-}
-
-function currentVisibleView(): GraphView {
-  return filterGraphView(index, baseView(), graphFilters());
+    ? getFocusedNeighborhood(index, state.focus, limit - 1, filters, state.page)
+    : getThemeOverview(index, limit, filters, state.page);
 }
 
 function currentPositions(view: GraphView) {
@@ -133,14 +145,14 @@ function currentPositions(view: GraphView) {
 
 function replaceUrl(): void {
   const query = serializeGraphState(state);
-  history.replaceState(null, "", `${window.location.pathname}${query}`);
+  history.replaceState({ depth }, "", `${window.location.pathname}${query}`);
 }
 
 function renderTypeFilters(): void {
   const selectedTypes = new Set(state.types);
   const everyType = allTypesSelected(selectedTypes);
   typeFilters.innerHTML = `
-    <legend>节点类型</legend>
+    <legend>关联类型</legend>
     ${graphNodeTypes
       .map((type) => {
         const checked = everyType || selectedTypes.has(type);
@@ -192,7 +204,7 @@ function renderControls(): void {
 function renderSearchResults(): void {
   const term = graphSearch.value.trim();
   if (!term) {
-    searchResults.innerHTML = '<p class="graph-empty-note">输入关键词后可直接跳转到节点。</p>';
+    searchResults.replaceChildren();
     return;
   }
 
@@ -215,21 +227,20 @@ function renderSearchResults(): void {
 }
 
 function renderStatus(view: GraphView): void {
-  const focus = state.focus ? index.nodesById.get(state.focus) : null;
-  const activeFilters = [
-    state.theme ? `主题：${state.theme}` : "",
-    effectiveTypes() ? `类型：${[...state.types].map((type) => graphTypeLabels[type]).join("、")}` : "",
-    state.from !== undefined || state.to !== undefined
-      ? `年份：${state.from ?? "最早"}-${state.to ?? "最新"}`
-      : "",
-  ].filter(Boolean);
-  graphStatus.textContent =
-    statusNotice ??
-    `${focus ? `焦点：${focus.label}` : "主题总览"} · ${view.nodes.length} 个节点 · ${
-      view.edges.length
-    } 条关系${activeFilters.length > 0 ? ` · ${activeFilters.join(" · ")}` : ""}`;
+  const page = view.pagination?.page ?? 1;
+  const pages = view.pagination?.pages ?? 1;
+  state = { ...state, page: page > 1 ? page : undefined };
+  const filters = [state.theme, effectiveTypes() && "类型", (state.from || state.to) && "年份"].filter(Boolean);
+  toggle.textContent = filters.length ? "筛选 (" + filters.length + ")" : "筛选";
+  const label = state.focus ? "一层关联" : filters.length ? "筛选结果" : "主题总览";
+  graphStatus.textContent = statusNotice ?? (state.from && state.to && state.from > state.to
+    ? "起始年份应早于或等于结束年份"
+    : `${label} · ${view.nodes.length} 个节点`);
   statusNotice = null;
-  graphBack.disabled = focusHistory.length === 0 && !state.focus;
+  graphBack.disabled = depth === 0 && !state.focus;
+  previous.disabled = page === 1;
+  next.disabled = page === pages;
+  counter.textContent = page + " / " + pages;
 }
 
 function renderEpisodeLinks(node: GraphNode): string {
@@ -248,69 +259,63 @@ function renderEpisodeLinks(node: GraphNode): string {
 
 function renderDetail(): void {
   const focus = state.focus ? index.nodesById.get(state.focus) : null;
+  graphDetail.classList.toggle("is-open", !!focus);
+  graphDetail.scrollTop = 0;
   if (!focus) {
     graphDetail.innerHTML = `
       <section class="graph-detail-section">
-        <h2>从主题总览开始</h2>
-        <p>点击任意节点可进入一层邻域；筛选条件会同步到 URL，便于刷新或分享。</p>
+        <small>探索线索</small>
+        <h2>从一个节点出发</h2>
+        <p>选择一个年份，看看当年登场的人物。再点一个人，沿着他的一生读下去。</p>
+        <a class="explore" href="./atlas">浏览全景图谱 ↗</a>
       </section>
       <section class="graph-detail-section">
-        <h3>当前范围</h3>
-        <p>剧集、主题、人物、地点、制度和事件之间的双向链接。</p>
+        <h3>从这里开始</h3>
+        <div class="graph-detail-links">
+          ${["person:王安石", "event:靖康之变", "episode:" + graphPageData.yearBounds.last]
+            .map((id) => index.nodesById.get(id))
+            .filter((node): node is GraphNode => !!node)
+            .map((node) => `<button type="button" data-search-focus="${escapeHtml(node.id)}">${escapeHtml(node.label)}<small>${graphTypeLabels[node.type]} →</small></button>`).join("")}
+        </div>
       </section>
     `;
     return;
   }
-
+  const description = descriptions.get(focus.id);
+  const names = aliases.get(focus.id);
+  const link = focus.year ? "./atlas#local/" + focus.year : "./atlas";
   graphDetail.innerHTML = `
     <section class="graph-detail-section">
-      <p>${escapeHtml(graphTypeLabels[focus.type])}</p>
+      <small>${graphTypeLabels[focus.type]} · ${focus.linkedEpisodeYears.length} 集</small>
       <h2>${escapeHtml(focus.label)}</h2>
-      <p>${escapeHtml(focus.subtitle)}</p>
+      ${names ? `<p>别名 · ${escapeHtml(names.join("、"))}</p>` : ""}
+      ${description ? `<p>${escapeHtml(description)}</p>` : ""}
+      <a class="explore" href="${link}">${focus.year ? "探索本集图谱" : "浏览全景图谱"} ↗</a>
     </section>
     <section class="graph-detail-section">
-      <h3>${focus.type === "episode" ? "阅读入口" : "共同出现于"}</h3>
+      <h3>${focus.year ? "阅读本集" : "关联剧集"}</h3>
       <div class="graph-detail-links">${renderEpisodeLinks(focus)}</div>
     </section>
-    ${
-      focus.type === "episode" && focus.year !== undefined
-        ? `
-          <section class="graph-detail-section">
-            <a href="${readerUrl(focus.year)}">回到 ${focus.year} 年阅读页</a>
-          </section>
-        `
-        : ""
-    }
   `;
 }
 
-function centerGraphOnNode(nodeId: string | undefined): void {
-  if (!nodeId) return;
-  window.requestAnimationFrame(() => {
-    const graph = graphCanvas.querySelector<HTMLElement>("[data-draggable-graph]");
-    const node = [...graphCanvas.querySelectorAll<HTMLElement>("[data-graph-node]")]
-      .find((candidate) => candidate.dataset.graphNode === nodeId);
-    if (!graph || !node) return;
-
-    const maximumLeft = Math.max(0, graphCanvas.scrollWidth - graphCanvas.clientWidth);
-    const maximumTop = Math.max(0, graphCanvas.scrollHeight - graphCanvas.clientHeight);
-    graphCanvas.scrollTo({
-      left: Math.min(maximumLeft, Math.max(0, node.offsetLeft - graphCanvas.clientWidth / 2)),
-      top: Math.min(maximumTop, Math.max(0, node.offsetTop - graphCanvas.clientHeight / 2)),
-      behavior: "auto",
-    });
-  });
+function grid() {
+  return graphGrid(graphCanvas.clientWidth, graphCanvas.clientHeight, !!state.focus);
 }
 
 function renderGraph(): void {
-  const view = currentVisibleView();
-  const positions = currentPositions(view);
-  graphCanvas.innerHTML = renderGraphMarkup(view, { mode: "global", positions });
-  enableDraggableGraphs(graphCanvas);
+  const size = grid();
+  renderedGrid = phone.matches ? "mobile" : JSON.stringify(size);
+  const view = currentVisibleView(phone.matches ? 20 : size.capacity);
+  graphCanvas.innerHTML = renderGraphMarkup(view, {
+    mode: "global",
+    surface: phone.matches ? "list" : "canvas",
+    positions: phone.matches ? [] : fitGraphToGrid(currentPositions(view), size),
+  });
+  if (!phone.matches) enableDraggableGraphs(graphCanvas);
   renderDetail();
   renderStatus(view);
   replaceUrl();
-  centerGraphOnNode(view.focus?.id);
 }
 
 function renderAll(): void {
@@ -319,30 +324,52 @@ function renderAll(): void {
   renderGraph();
 }
 
-function setFocus(focusId: string, recordHistory = true): void {
+function showFilters(open: boolean): void {
+  controls.classList.toggle("is-open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+}
+
+function setFocus(focusId: string): void {
   if (!index.nodesById.has(focusId)) {
     statusNotice = "节点不存在或已更名。";
     renderGraph();
     return;
   }
-  if (recordHistory && state.focus && state.focus !== focusId) {
-    focusHistory = [...focusHistory, state.focus];
+  if (state.focus !== focusId) {
+    history.pushState({ depth: ++depth }, "", location.href);
+    state = { ...state, focus: focusId, page: undefined };
   }
-  state = { ...state, focus: focusId };
+  graphSearch.value = "";
+  searchResults.replaceChildren();
+  showFilters(false);
   renderGraph();
+  if (matchMedia("(max-width: 980px)").matches) {
+    graphDetail.focus({ preventScroll: true });
+    graphBack.scrollIntoView({ block: "start", behavior: "instant" });
+  } else {
+    graphCanvas.querySelector<HTMLElement>('[aria-current="true"]')?.focus({ preventScroll: true });
+  }
 }
 
 function resetGraph(): void {
   state = { types: new Set<GraphNodeType>() };
-  focusHistory = [];
+  depth = 0;
+  showFilters(false);
   graphSearch.value = "";
   renderAll();
 }
 
 function goBack(): void {
-  const previous = focusHistory.at(-1);
-  focusHistory = focusHistory.slice(0, -1);
-  state = { ...state, focus: previous };
+  if (depth > 0) return history.back();
+  state = { ...state, focus: undefined, page: undefined };
+  renderGraph();
+}
+
+function refreshFilters(): void {
+  for (const input of controls.querySelectorAll<HTMLInputElement>(".graph-filter-option input")) {
+    input.closest("label")?.classList.toggle("is-active", input.checked);
+  }
+  state = { ...state, page: undefined };
   renderGraph();
 }
 
@@ -352,17 +379,23 @@ function updateTypesFromControls(): void {
   ]
     .map((input) => input.value as GraphNodeType)
     .filter((type) => graphNodeTypes.includes(type));
+  if (!checked.length) {
+    statusNotice = "请至少保留一种关联类型";
+    renderTypeFilters();
+    renderGraph();
+    return;
+  }
   state = {
     ...state,
     types: checked.length === graphNodeTypes.length ? new Set() : new Set(checked),
   };
-  renderAll();
+  refreshFilters();
 }
 
 function updateThemeFromControls(): void {
   const checked = themeFilters.querySelector<HTMLInputElement>('input[name="graph-theme"]:checked');
   state = { ...state, theme: checked?.value || undefined };
-  renderAll();
+  refreshFilters();
 }
 
 function updateYearRange(): void {
@@ -370,6 +403,7 @@ function updateYearRange(): void {
     ...state,
     from: parseInputYear(yearFrom.value),
     to: parseInputYear(yearTo.value),
+    page: undefined,
   };
   renderGraph();
 }
@@ -400,29 +434,21 @@ graphCanvas.addEventListener("click", (event) => {
     return;
   }
 
-  const expandButton = closestButton(event, "[data-graph-expand-type]");
-  if (expandButton) {
-    state = {
-      ...state,
-      types: new Set([dataValue(expandButton, "graphExpandType") as GraphNodeType]),
-    };
-    renderAll();
-    return;
-  }
-
   if (closestButton(event, "[data-graph-reset]")) resetGraph();
 });
 
 graphCanvas.addEventListener("keydown", moveGraphKeyboardFocus);
 
-searchResults.addEventListener("click", (event) => {
+document.addEventListener("click", (event) => {
   const button = closestButton(event, "[data-search-focus]");
   if (button) setFocus(dataValue(button, "searchFocus"));
+  else if (!(event.target instanceof Element && event.target.closest(".graph-search-box"))) searchResults.replaceChildren();
 });
 
 graphSearch.addEventListener("input", renderSearchResults);
+graphSearch.addEventListener("focus", renderSearchResults);
 graphSearch.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter") return;
+  if (event.key !== "Enter" || event.isComposing) return;
   const firstResult = searchResults.querySelector<HTMLButtonElement>("[data-search-focus]");
   if (!firstResult) return;
   event.preventDefault();
@@ -436,4 +462,25 @@ yearTo.addEventListener("input", updateYearRange);
 graphReset.addEventListener("click", resetGraph);
 graphBack.addEventListener("click", goBack);
 
+toggle.addEventListener("click", () => showFilters(!controls.classList.contains("is-open")));
+requiredElement("#apply-filters").addEventListener("click", () => {
+  showFilters(false);
+  toggle.focus();
+});
+for (const [button, step] of [[previous, -1], [next, 1]] as const) {
+  button.addEventListener("click", () => {
+    state = { ...state, page: (state.page ?? 1) + step };
+    renderGraph();
+  });
+}
+window.addEventListener("popstate", () => {
+  depth = Number(history.state?.depth) || 0;
+  state = validateInitialState(parseGraphState(location.search));
+  graphSearch.value = "";
+  renderAll();
+});
 renderAll();
+new ResizeObserver(() => {
+  const key = phone.matches ? "mobile" : JSON.stringify(grid());
+  if (key !== renderedGrid) renderGraph();
+}).observe(graphCanvas);

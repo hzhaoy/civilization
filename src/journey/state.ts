@@ -1,7 +1,7 @@
 import type { ReaderEpisode } from "../types.ts";
 
 type StoredMap<T> = Record<number, T>;
-type Entry = Pick<ReaderEpisode, "year" | "argumentSteps">;
+type Entry = Pick<ReaderEpisode, "year"> & Partial<Pick<ReaderEpisode, "argumentSteps">>;
 
 export function restoreJourney(raw: string | null, episodes: readonly Entry[]) {
   let data: unknown;
@@ -10,7 +10,7 @@ export function restoreJourney(raw: string | null, episodes: readonly Entry[]) {
   } catch {
     data = null;
   }
-  const known = new Map(episodes.map(({ year, argumentSteps }) => [year, argumentSteps.length]));
+  const known = new Map(episodes.map(({ year, argumentSteps }) => [year, argumentSteps?.length ?? 5]));
   const stored = data && typeof data === "object" ? data as Record<string, unknown> : {};
   const list = (values: unknown): number[] =>
     Array.isArray(values) ? Array.from(new Set(values.filter((year) => known.has(year)))) : [];

@@ -1,13 +1,16 @@
+import { normalizeSearch } from "./search.ts";
 import type { GraphData, GraphEdge, GraphNode, GraphNodeType } from "./types.ts";
 
 export interface GraphIndex {
   readonly data: GraphData;
+  readonly aliases: ReadonlyMap<string, readonly string[]>;
   readonly nodesById: ReadonlyMap<string, GraphNode>;
   readonly edgesByNodeId: ReadonlyMap<string, readonly GraphEdge[]>;
 }
 
 export interface GraphView {
   readonly focus: GraphNode | null;
+  readonly pagination?: { page: number; pages: number; total: number };
   readonly nodes: readonly GraphNode[];
   readonly edges: readonly GraphEdge[];
   readonly hiddenCounts: Readonly<Partial<Record<GraphNodeType, number>>>;
@@ -117,7 +120,10 @@ function emptyView(): GraphView {
   return { focus: null, nodes: [], edges: [], hiddenCounts: {} };
 }
 
-export function buildGraphIndex(data: GraphData): GraphIndex {
+export function buildGraphIndex(
+  data: GraphData,
+  aliases: ReadonlyMap<string, readonly string[]> = new Map(),
+): GraphIndex {
   const nodesById = new Map(data.nodes.map((node) => [node.id, node]));
   const mutableEdges = new Map<string, GraphEdge[]>();
 
@@ -135,7 +141,7 @@ export function buildGraphIndex(data: GraphData): GraphIndex {
     );
   }
 
-  return { data, nodesById, edgesByNodeId };
+  return { data, nodesById, edgesByNodeId, aliases };
 }
 
 export function getEpisodeNeighborhood(index: GraphIndex, year: number): GraphView {
@@ -170,31 +176,45 @@ export function getEpisodeNeighborhood(index: GraphIndex, year: number): GraphVi
   };
 }
 
+function pageOf(nodes: readonly GraphNode[], size: number, requested: number) {
+  const pages = size === 0 ? 1 : Math.max(1, Math.ceil(nodes.length / size));
+  const page = Math.min(pages, Math.max(1, normalizeLimit(requested, 1)));
+  const pagination = pages > 1 ? { page, pages, total: nodes.length } : undefined;
+  return { nodes: nodes.slice((page - 1) * size, page * size), pagination };
+}
+
 export function getFocusedNeighborhood(
   index: GraphIndex,
   focusId: string,
   limit?: number,
+  filters: GraphFilters = {},
+  page = 1,
 ): GraphView {
   const focus = index.nodesById.get(focusId);
   if (!focus) return emptyView();
 
+  // Pin the focus and apply type filters to neighbors only.
+  const accept = graphPredicate(index, filters);
   const neighbors = (index.data.adjacency[focus.id] ?? [])
     .map((nodeId) => index.nodesById.get(nodeId))
-    .filter((node): node is GraphNode => node !== undefined)
+    .filter((node): node is GraphNode => node !== undefined && accept(node))
     .toSorted(compareFocusedNodes);
   const boundedLimit = normalizeBoundedLimit(limit, 40, 40);
-  const visibleNeighbors = neighbors.slice(0, boundedLimit);
+  const visible = pageOf(neighbors, boundedLimit, page);
   const hiddenCounts: Partial<Record<GraphNodeType, number>> = {};
 
-  for (const node of neighbors.slice(boundedLimit)) {
+  const ids = new Set(visible.nodes.map((node) => node.id));
+  for (const node of neighbors) {
+    if (ids.has(node.id)) continue;
     hiddenCounts[node.type] = (hiddenCounts[node.type] ?? 0) + 1;
   }
 
-  const nodes = [focus, ...visibleNeighbors];
+  const nodes = [focus, ...visible.nodes];
   const nodeIds = new Set(nodes.map((node) => node.id));
   return {
     focus,
     nodes,
+    pagination: visible.pagination,
     edges: directFocusEdges(index, nodeIds, focus.id),
     hiddenCounts,
   };
@@ -212,7 +232,7 @@ function interleave<T>(left: readonly T[], right: readonly T[]): T[] {
   return result;
 }
 
-function overviewCandidates(index: GraphIndex, theme: GraphNode): GraphNode[] {
+function overviewCandidates(index: GraphIndex, theme: GraphNode) {
   const episodes = (index.data.adjacency[theme.id] ?? [])
     .map((nodeId) => index.nodesById.get(nodeId))
     .filter((node): node is GraphNode => node?.type === "episode")
@@ -226,78 +246,111 @@ function overviewCandidates(index: GraphIndex, theme: GraphNode): GraphNode[] {
     }
   }
 
-  return interleave(
-    episodes,
-    [...entities.values()].toSorted(compareOverviewNodes),
-  );
+  return { episodes, entities: [...entities.values()].toSorted(compareOverviewNodes) };
 }
 
-export function getThemeOverview(index: GraphIndex, limit?: number): GraphView {
-  const themes = index.data.nodes
-    .filter((node) => node.type === "theme")
-    .toSorted(compareLabels)
-    .slice(0, 80);
-  const boundedLimit = Math.min(80, Math.max(themes.length, normalizeLimit(limit, 80)));
-  const queues = themes.map((theme) => overviewCandidates(index, theme));
-  const selected = [...themes];
-  const selectedIds = new Set(selected.map((node) => node.id));
-  let added = true;
+// A theme's candidates never change for the lifetime of an immutable index.
+// Keep each queue intact, then filter before pagination, including late years.
+const overviewQueues = new WeakMap<GraphIndex, Map<GraphNode, ReturnType<typeof overviewCandidates>>>();
 
-  while (selected.length < boundedLimit && added) {
-    added = false;
-    for (const queue of queues) {
-      let candidate = queue.shift();
-      while (candidate && selectedIds.has(candidate.id)) candidate = queue.shift();
-      if (!candidate) continue;
-
-      selected.push(candidate);
-      selectedIds.add(candidate.id);
-      added = true;
-      if (selected.length >= boundedLimit) break;
+export function getThemeOverview(
+  index: GraphIndex,
+  limit?: number,
+  filters: GraphFilters = {},
+  page = 1,
+): GraphView {
+  let queues = overviewQueues.get(index);
+  if (!queues) {
+    const themes = index.data.nodes.filter((node) => node.type === "theme").toSorted(compareLabels);
+    queues = new Map(themes.map((theme) => [theme, overviewCandidates(index, theme)]));
+    overviewQueues.set(index, queues);
+  }
+  const accept = graphPredicate(index, filters);
+  const themes = [...queues.keys()].filter(accept).slice(0, 80);
+  const capacity = Math.max(0, normalizeBoundedLimit(limit, 80, 80) - themes.length);
+  const groups: GraphNode[][] = [];
+  for (const [theme, group] of queues) {
+    if (filters.theme && filters.theme !== theme.label) continue;
+    // Interleave after eligibility so a narrow year range still begins with
+    // that year's episode, even when many high-weight entities match.
+    groups.push(interleave(group.episodes.filter(accept), group.entities.filter(accept)));
+  }
+  const ranked = new Set<GraphNode>();
+  const longest = Math.max(0, ...groups.map((group) => group.length));
+  for (let rank = 0; rank < longest; rank++) {
+    for (const group of groups) {
+      const node = group[rank];
+      if (node) ranked.add(node);
     }
   }
-
+  // Include entries with no theme too, so new data remains discoverable.
+  for (const node of index.data.nodes) {
+    if (node.type !== "theme" && !ranked.has(node) && accept(node)) ranked.add(node);
+  }
+  const visible = pageOf([...ranked], capacity, page);
+  const nodes = [...themes, ...visible.nodes];
   return {
     focus: null,
-    nodes: selected,
-    edges: visibleEdges(index, selectedIds),
+    nodes,
+    pagination: visible.pagination,
+    edges: visibleEdges(index, new Set(nodes.map((node) => node.id))),
     hiddenCounts: {},
   };
 }
 
-function normalizedSearchFields(node: GraphNode): string[] {
-  const fields = [node.label, node.subtitle];
-  if (node.year !== undefined) fields.push(String(node.year));
-  if (node.linkedEpisodeYears.length > 0) fields.push(node.linkedEpisodeYears.join(" "));
-  return fields.map((field) => field.toLocaleLowerCase("zh-CN"));
+interface SearchTable {
+  readonly rows: { node: GraphNode; fields: string[]; text: string }[];
+  readonly recent: Map<string, GraphNode[]>;
+}
+const searchTables = new WeakMap<GraphIndex, SearchTable>();
+
+function searchTable(index: GraphIndex): SearchTable {
+  const existing = searchTables.get(index);
+  if (existing) return existing;
+  const rows = index.data.nodes.map((node) => {
+    const fields = [node.label, node.subtitle, ...(index.aliases.get(node.id) ?? [])];
+    if (node.year !== undefined) fields.push(String(node.year));
+    if (node.linkedEpisodeYears.length) fields.push(node.linkedEpisodeYears.join(" "));
+    const normalized = fields.map(normalizeSearch);
+    return { node, fields: normalized, text: normalized.join("\u0000") };
+  });
+  rows.sort((a, b) => b.node.weight - a.node.weight || compareLabels(a.node, b.node));
+  const table = { rows, recent: new Map<string, GraphNode[]>() };
+  searchTables.set(index, table);
+  return table;
 }
 
 export function searchGraphNodes(index: GraphIndex, term: string, limit?: number): GraphNode[] {
-  const normalizedTerm = term.trim().toLocaleLowerCase("zh-CN");
-  if (!normalizedTerm) return [];
+  const query = normalizeSearch(term);
+  if (!query) return [];
+  const max = normalizeBoundedLimit(limit, 20, 20);
+  const { rows, recent } = searchTable(index);
+  const cached = recent.get(query);
+  if (cached) return cached.slice(0, max);
 
-  const matches: { readonly node: GraphNode; readonly rank: number }[] = [];
-  for (const node of index.data.nodes) {
-    const fields = normalizedSearchFields(node);
-    const rank = fields.some((field) => field === normalizedTerm)
-      ? 0
-      : fields.some((field) => field.startsWith(normalizedTerm))
-        ? 1
-        : fields.some((field) => field.includes(normalizedTerm))
-          ? 2
-          : -1;
-    if (rank >= 0) matches.push({ node, rank });
+  const exact: GraphNode[] = [], prefix: GraphNode[] = [], partial: GraphNode[] = [];
+  for (const { node, fields, text } of rows) {
+    if (!text.includes(query)) continue;
+    let rank = 3;
+    for (const field of fields) {
+      if (field === query) { rank = 0; break; }
+      const at = field.indexOf(query);
+      if (at === 0) rank = 1;
+      else if (at > 0 && rank === 3) rank = 2;
+    }
+    if (rank === 0) exact.push(node);
+    else if (rank === 1 && prefix.length < 20) prefix.push(node);
+    else if (rank === 2 && partial.length < 20) partial.push(node);
+    if (exact.length === 20) break;
   }
-
-  return matches
-    .toSorted(
-      (left, right) =>
-        left.rank - right.rank ||
-        right.node.weight - left.node.weight ||
-        compareLabels(left.node, right.node),
-    )
-    .slice(0, normalizeBoundedLimit(limit, 20, 20))
-    .map(({ node }) => node);
+  const episode = index.nodesById.get("episode:" + query);
+  const matches = [...exact, ...prefix, ...partial];
+  const result = (episode ? [episode, ...matches.filter((node) => node !== episode)] : matches).slice(0, 20);
+  if (query.length <= 128) {
+    if (recent.size >= 48) recent.delete(recent.keys().next().value!);
+    recent.set(query, result);
+  }
+  return result.slice(0, max);
 }
 
 export function filterGraphNodes(
@@ -335,16 +388,15 @@ function episodeMatchesRange(node: GraphNode, filters: GraphFilters): boolean {
   );
 }
 
-export function filterGraphView(
-  index: GraphIndex,
-  view: GraphView,
-  filters: GraphFilters,
-): GraphView {
+function graphPredicate(index: GraphIndex, filters: GraphFilters): (node: GraphNode) => boolean {
+  if (!filters.theme && filters.from === undefined && filters.to === undefined) {
+    return filters.types ? (node) => filters.types!.has(node.type) : () => true;
+  }
   const themeCandidate = filters.theme
     ? index.nodesById.get(`theme:${filters.theme}`)
     : undefined;
   const theme = themeCandidate?.type === "theme" ? themeCandidate : undefined;
-  if (filters.theme && !theme) return emptyView();
+  if (filters.theme && !theme) return () => false;
 
   const candidateEpisodeIds = theme
     ? index.data.adjacency[theme.id] ?? []
@@ -357,15 +409,22 @@ export function filterGraphView(
       return node !== undefined && episodeMatchesRange(node, filters);
     }),
   );
-  const nodes = view.nodes.filter((node) => {
+  return (node) => {
     if (filters.types && !filters.types.has(node.type)) return false;
-    if (!theme && filters.from === undefined && filters.to === undefined) return true;
     if (node.type === "episode") return eligibleEpisodeIds.has(node.id);
     if (node.type === "theme" && theme && node.id !== theme.id) return false;
     return (index.data.adjacency[node.id] ?? []).some((nodeId) =>
       eligibleEpisodeIds.has(nodeId),
     );
-  });
+  };
+}
+
+export function filterGraphView(
+  index: GraphIndex,
+  view: GraphView,
+  filters: GraphFilters,
+): GraphView {
+  const nodes = view.nodes.filter(graphPredicate(index, filters));
   const nodeIds = new Set(nodes.map((node) => node.id));
 
   return {

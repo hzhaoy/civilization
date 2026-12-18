@@ -1,6 +1,6 @@
 import type { WikiData } from "../src/types.ts";
 
-export const wikiData = {
+export const wikiData: WikiData = {
   "specials": [
     {
       "slug": "guide",
@@ -73984,4 +73984,4 @@ export const wikiData = {
       }
     }
   ]
-} as const satisfies WikiData;
+} as const;

@@ -6,7 +6,8 @@ import { selectInitialEpisode } from "../src/main.ts";
 
 const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 const graphStyles = readFileSync(new URL("../graph.css", import.meta.url), "utf8");
-const desktopStyles = styles.split("@media")[0] ?? styles;
+const landing = readFileSync(new URL("../src/landing.css", import.meta.url), "utf8");
+const desktopStyles = [styles, landing].map((css) => css.split("@media")[0]).join("\n");
 const indexHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const graphHtml = readFileSync(new URL("../graph.html", import.meta.url), "utf8");
 const packageJson = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
@@ -133,8 +134,9 @@ test("supports reduced motion and a single-column global graph", () => {
   expect(graphStyles).toMatch(/\.graph-shell\s*\{[^}]*minmax\(0,\s*1fr\)/s);
   expect(graphStyles).toMatch(/@media\s*\(max-width:\s*980px\)/);
   expect(graphStyles).toMatch(/grid-template-columns:\s*1fr/);
-  expect(graphStyles).toMatch(/#graph-canvas\s+\.knowledge-node\s*\{[^}]*width:\s*62px[^}]*height:\s*62px/s);
-  expect(graphStyles).toMatch(/#graph-canvas\s+\.knowledge-node\.is-active\s*\{[^}]*width:\s*88px[^}]*height:\s*88px/s);
+  expect(graphHtml).toContain('aria-controls="graph-filters"');
+  expect(graphStyles).toMatch(/\.graph-controls:not\(\.is-open\) #graph-filters\s*\{[^}]*display:\s*none/);
+  expect(graphStyles).toMatch(/\.graph-equivalent-list\s+\.knowledge-node-theme\s*\{[^}]*min-height:\s*80px/s);
 });
 
 test("renders graph positions in a responsive force-directed stage", () => {

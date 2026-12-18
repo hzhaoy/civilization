@@ -98,7 +98,7 @@ class ForceGraphSimulation {
   private readonly graph: HTMLElement;
   private readonly nodes = new Map<string, SimulationNode>();
   private readonly links: SimulationLink[];
-  private alpha = 0.9;
+  private alpha = 0;
   private frame = 0;
   private frameId = 0;
   private dragState: DragState | null = null;
@@ -108,14 +108,6 @@ class ForceGraphSimulation {
     this.links = this.collectLinks();
     this.bindEvents();
     this.updateEdges();
-    this.start();
-  }
-
-  start(): void {
-    this.graph.classList.add("is-settling");
-    this.alpha = Math.max(this.alpha, 0.78);
-    this.frame = 0;
-    this.schedule();
   }
 
   dispose(): void {
@@ -161,9 +153,11 @@ class ForceGraphSimulation {
   }
 
   private schedule(): void {
-    if (this.frameId !== 0) return;
+    if (this.frameId !== 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.graph.classList.add('is-settling');
     this.frameId = window.requestAnimationFrame(() => {
       this.frameId = 0;
+      if (!this.graph.isConnected) return;
       this.tick();
       if (this.alpha > MINIMUM_ALPHA && this.frame < FRAME_LIMIT) this.schedule();
       else this.graph.classList.remove("is-settling");
@@ -310,6 +304,7 @@ class ForceGraphSimulation {
     );
 
     this.graph.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0 || this.dragState) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
       const element = target.closest<HTMLElement>("[data-graph-node]");
@@ -329,8 +324,7 @@ class ForceGraphSimulation {
     node.element.focus({ preventScroll: true });
     node.fixed = true;
     this.dragState = { node, pointerId: event.pointerId, moved: false };
-    this.alpha = Math.max(this.alpha, 0.32);
-    this.schedule();
+    this.frame = 0;
 
     const start = pointerPosition(event, this.graph);
     const startNode = { x: node.x, y: node.y };
@@ -339,7 +333,8 @@ class ForceGraphSimulation {
       const current = pointerPosition(moveEvent, this.graph);
       const dx = current.x - start.x;
       const dy = current.y - start.y;
-      if (Math.hypot(dx, dy) >= DRAG_THRESHOLD_PERCENT) this.dragState.moved = true;
+      if (!this.dragState.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD_PERCENT) return;
+      this.dragState.moved = true;
       this.moveNode(node, startNode.x + dx, startNode.y + dy);
       writeNodePosition(node);
       this.updateEdges();
@@ -362,17 +357,16 @@ class ForceGraphSimulation {
 
   private finishDrag(node: SimulationNode, pointerId: number, moved: boolean): void {
     node.element.classList.remove("is-dragging");
-    node.element.classList.add("is-user-pinned");
+    if (moved) node.element.classList.add("is-user-pinned");
     this.graph.classList.remove("is-node-dragging");
     if (node.element.hasPointerCapture(pointerId)) node.element.releasePointerCapture(pointerId);
     this.dragState = null;
+    if (!moved) return;
 
-    if (moved) {
-      this.graph.dataset.graphSuppressClick = "true";
-      window.setTimeout(() => {
-        delete this.graph.dataset.graphSuppressClick;
-      }, 0);
-    }
+    this.graph.dataset.graphSuppressClick = "true";
+    window.setTimeout(() => {
+      delete this.graph.dataset.graphSuppressClick;
+    }, 0);
     this.alpha = Math.max(this.alpha, 0.2);
     this.schedule();
   }
