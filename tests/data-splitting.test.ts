@@ -95,7 +95,17 @@ describe("browser data splitting", () => {
     const packageJson = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8")) as {
       scripts: Record<string, string>;
     };
-    expect(packageJson.scripts["update:latest"]).toContain("bun run refine:wiki");
+    expect(packageJson.scripts["update:latest"]).toBe("bun scripts/update-latest.ts");
+    const verify = fs.readFileSync(path.join(rootDir, ".github/workflows/check.yml"), "utf8");
+    expect(verify).toContain("pull_request:");
+    expect(verify).toContain("contents: read");
+    expect(verify).toContain("bun run check");
+    expect(verify).not.toContain("secrets.");
+    for (const file of [verify, workflow]) {
+      const uses = file.match(/uses: [^\n]+/g) ?? [];
+      expect(uses.length).toBeGreaterThan(1);
+      for (const use of uses) expect(use).toMatch(/@[0-9a-f]{40}\b/);
+    }
   });
 
   test("keeps reader and graph payloads in separate production artifacts", async () => {

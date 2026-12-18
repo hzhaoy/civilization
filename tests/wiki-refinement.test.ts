@@ -308,3 +308,17 @@ test("entity coverage is keyed by the registered type and normalized aliases", (
   }, 1115, new Set([1114, 1115]), transcript, context);
   expect(result.entityPatches.map((p) => p.target)).toEqual(["宋徽宗"]);
 });
+
+test("citation scope rejects a genuine published year outside the target", () => {
+  const validate = (citationScopes: Record<string, number[]>) => validateCompoundingRefinement(
+    compoundingRefinement, 1115, new Set([1114, 1115]), transcript, { ...context, citationScopes },
+  );
+  expect(() => validate({})).toThrow("out-of-scope year 1114");
+  const scopes = Object.fromEntries([
+    ...compoundingRefinement.topicPatches.map(({ target }) => [`topics/${target}.md`, [1114]]),
+    ...compoundingRefinement.entityPatches.map(({ target }) => [`entities/${target}.md`, [1114]]),
+    ...compoundingRefinement.themePatches.map(({ target }) => [`themes/${target}.md`, [1114]]),
+  ]);
+  expect(validate(scopes).episode.primaryTopic).toBe(refinement.primaryTopic);
+  expect(() => validate({ ...scopes, "entities/宋徽宗.md": [1000] })).toThrow("out-of-scope");
+});

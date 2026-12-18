@@ -12,7 +12,7 @@
     "check:health": "bun scripts/check-wiki-health.ts",
     "check:health:online": "bun scripts/check-wiki-health.ts --online",
     "query:wiki": "bun scripts/query-wiki.ts",
-    "update:latest": "bun run sync:episodes && bun run refine:wiki && bun run sync:wiki-nav && bun run build:data",
+    "update:latest": "bun scripts/update-latest.ts",
     "check:raw": "bun scripts/check-raw-episodes.ts",
     "build:data": "bun scripts/build-wiki-data.ts",
     "check:data": "bun scripts/build-wiki-data.ts --check",
@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.3.9",
+    "sax": "2.0.0",
     "typescript": "^5.9.3"
   }
 }

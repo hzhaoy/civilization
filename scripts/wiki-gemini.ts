@@ -30,15 +30,17 @@ export function toGeminiRequest(request: ObjectMap): ObjectMap {
     || typeof system.content !== "string" || typeof user.content !== "string" || !record(schema)) {
     throw new Error("Invalid wiki refinement request for Gemini");
   }
+  const query = record(record(request.text)?.format)?.name === "civilization_wiki_query";
   return {
     systemInstruction: { parts: [{ text: [
       system.content,
+      query ? "请严格遵守下列 JSON Schema，使用单行纯文本和所给目录中的年份。" :
       "以下是本地严格校验的完整 JSON Schema。请遵守其中的长度、数量和枚举限制，尤其是所有综合补丁的 insights 必须包含 1 到 5 条；不得为了列出所有细节而超出上限。",
       JSON.stringify(schema),
     ].join("\n\n") }] },
     contents: [{ role: "user", parts: [{ text: user.content }] }],
     generationConfig: {
-      maxOutputTokens: 24_576,
+      maxOutputTokens: query ? 8_192 : 24_576,
       // Gemini 2.5 accepts a thinking budget, not Gemini 3+ thinking levels.
       ...(/^gemini-2\./.test(String(request.model))
         ? {} : { thinkingConfig: { thinkingLevel: "LOW" } }),

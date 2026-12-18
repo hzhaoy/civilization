@@ -6,11 +6,25 @@ import type {
   WikiIssue,
   WikiSynthesisPatch,
 } from "./wiki-refinement.ts";
-import { entityDefinitions, topicDefinitions } from "./wiki-taxonomy.ts";
-import { generatedBacklinksEnd, generatedBacklinksStart } from "./wiki-navigation.ts";
+import { canonicalizeEntity, entityDefinitions, episodeTopics, topicDefinitions } from "./wiki-taxonomy.ts";
+import { generatedBacklinksEnd, generatedBacklinksStart, type NavigationEpisode } from "./wiki-navigation.ts";
 
 export const compoundSynthesisStart = "<!-- COMPOUND-SYNTHESIS:START -->";
 export const compoundSynthesisEnd = "<!-- COMPOUND-SYNTHESIS:END -->";
+
+export function citationScopes(episodes: readonly NavigationEpisode[]): Record<string, number[]> {
+  const result: Record<string, number[]> = {};
+  for (const episode of episodes) {
+    const add = (target: string) => (result[target] ??= []).push(episode.year);
+    for (const theme of episode.themes) add(`themes/${theme}.md`);
+    for (const topic of episodeTopics(episode)) add(`topics/${topic}.md`);
+    const values = { 人物: episode.people, 地点: episode.places, 制度: episode.institutions, 事件: episode.events };
+    for (const { type, name } of entityDefinitions) {
+      if (values[type]?.some((value) => canonicalizeEntity(type, value) === name)) add(`entities/${name}.md`);
+    }
+  }
+  return result;
+}
 
 export interface CompoundingContext {
   readonly pages: Readonly<Record<string, string>>;

@@ -116,7 +116,7 @@ export function validateWikiQueryResult(
   requestedType: WikiQueryPageType,
   publishedYears: ReadonlySet<number>,
 ): WikiQueryResult {
-  const object = record(value, "query result");
+  const object = record(value, "query result", wikiQueryJsonSchema.required);
   if (object.pageType !== requestedType) throw new Error(`pageType must be ${requestedType}`);
   if (typeof object.durableValue !== "boolean") throw new Error("durableValue must be a boolean");
   const summary = claim(object.summary, "summary", publishedYears);
@@ -200,7 +200,7 @@ function renderClaim(value: WikiQueryClaim): string {
 }
 
 function claim(value: unknown, field: string, publishedYears: ReadonlySet<number>): WikiQueryClaim {
-  const object = record(value, field);
+  const object = record(value, field, claimSchema.required);
   const years = array(object.relatedYears, `${field}.relatedYears`, 1, 8).map((year, index) => {
     if (!Number.isInteger(year)) throw new Error(`${field}.relatedYears[${index}] must be an integer`);
     if (!publishedYears.has(year as number)) throw new Error(`${field} cites unpublished year ${year}`);
@@ -210,8 +210,9 @@ function claim(value: unknown, field: string, publishedYears: ReadonlySet<number
   return { text: string(object.text, `${field}.text`, 15), relatedYears: years };
 }
 
-function record(value: unknown, field: string): Record<string, unknown> {
+function record(value: unknown, field: string, keys: readonly string[]): Record<string, unknown> {
   if (!value || Array.isArray(value) || typeof value !== "object") throw new Error(`${field} must be an object`);
+  if (Object.keys(value).some((key) => !keys.includes(key))) throw new Error(`${field} contains unexpected properties`);
   return value as Record<string, unknown>;
 }
 
@@ -225,6 +226,9 @@ function array(value: unknown, field: string, min: number, max: number): unknown
 function string(value: unknown, field: string, min: number): string {
   if (typeof value !== "string" || value.trim().length < min) {
     throw new Error(`${field} must contain at least ${min} characters`);
+  }
+  if (/[\r\n]|\[\[|\[\^|<!--|-->|<\/?[a-zA-Z]/.test(value.trim())) {
+    throw new Error(`${field} must be plain text`);
   }
   return value.trim();
 }

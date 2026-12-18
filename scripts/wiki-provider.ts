@@ -29,6 +29,7 @@ export function wikiProvider(env: Environment): ProviderConfig {
   if (gemini && !/^gemini-[a-z0-9.-]+$/.test(model)) {
     throw new Error("GEMINI_MODEL must be a Gemini model ID without the models/ prefix");
   }
+  if (!gemini && !/^[a-zA-Z0-9._:/-]+$/.test(model)) throw new Error("Invalid OPENAI_MODEL");
   const base = (env.OPENAI_BASE_URL?.trim() || "https://api.openai.com/v1").replace(/\/$/, "");
   const url = gemini
     ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`
