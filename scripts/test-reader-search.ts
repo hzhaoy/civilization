@@ -45,6 +45,7 @@ export async function checkReaderSearch(browser: Browser, origin: string) {
     await input.press("Enter");
     await page.waitForSelector("#main h1:focus");
     assert(page.url().endsWith("#read/1115"));
+    await page.fill("#my-note", "记住这一处");
     await page.click('[data-mode="step"]');
     await page.focus("#after");
     await page.keyboard.press("Enter");
@@ -58,8 +59,13 @@ export async function checkReaderSearch(browser: Browser, origin: string) {
     await page.click("[data-reset-search]");
     assert.equal(await page.locator(".results a").count(), catalog.length);
 
-    await page.goto(origin + "/journey#read/1115/notes");
+    await page.click('a[href="#shelf"]');
+    await page.click('[data-shelf="notes"]');
+    await page.reload();
+    await page.waitForSelector('[data-shelf="notes"][aria-pressed="true"]');
+    await page.click('.entry[href="#read/1115/notes"]');
     await page.waitForSelector("#my-note:focus");
+    assert.equal(await page.inputValue("#my-note"), "记住这一处");
     await page.reload();
     await page.waitForSelector("#my-note:focus");
     assert(page.url().endsWith("#read/1115/notes"));

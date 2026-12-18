@@ -170,11 +170,11 @@ const card = (e, route = "read") =>
       "</p>",
     "card",
   );
-const rows = (es, route = "read") =>
+const rows = (es, notes = false) =>
   es
     .map((e) =>
       link(
-        route + "/" + e.year,
+        "read/" + e.year + (notes ? "/notes" : ""),
         "<b>" +
           e.year +
           "</b><span>" +
@@ -547,8 +547,8 @@ function toggle(key, y) {
     current[key] = a.includes(y) ? a.filter((x) => x !== y) : [y, ...a];
   });
 }
+const lists = { read: "最近阅读", saved: "我的收藏", notes: "我的笔记", done: "已读完" };
 function bookcase() {
-  const lists = { read: "最近阅读", saved: "我的收藏", notes: "我的笔记", done: "已读完" };
   const notes = library.noteYears();
   const items = shelf === "notes" ? notes : state[shelf];
   main.innerHTML =
@@ -578,7 +578,7 @@ function bookcase() {
       ? items
           .map(
             (y) =>
-              rows([ep(y)]) + (shelf === "notes" ?
+              rows([ep(y)], shelf === "notes") + (shelf === "notes" ?
                 '<p class="note">' + esc(state.notes[y] || "") + "</p>" +
                 (library.drafts.has(y)
                   ? '<p class="note">待合并草稿　' + esc(library.drafts.get(y)) + "</p>" +
@@ -654,8 +654,10 @@ async function route(url = currentPage(), moveFocus = false) {
   else if (view === "graph" || view === "argument") {
     location.replace("./atlas#" + (view === "graph" ? "local" : "argument") + "/" + year);
     return;
-  } else if (view === "shelf") bookcase();
-  else if (view === "guess" && quiz[year]) guess(ep(year));
+  } else if (view === "shelf") {
+    if (Object.hasOwn(lists, y)) shelf = y;
+    bookcase();
+  } else if (view === "guess" && quiz[year]) guess(ep(year));
   else if (view === "study") study();
   else {
     location.replace("#home");
@@ -703,8 +705,11 @@ document.addEventListener("click", (ev) => {
   if (!d) return;
   if (d.select) choose(+d.select);
   if (d.answer !== undefined) answer(+d.answer);
-  if (d.shelf) {
+  if (d.shelf && Object.hasOwn(lists, d.shelf)) {
     shelf = d.shelf;
+    try {
+      history.replaceState(null, "", "#shelf/" + shelf);
+    } catch { /* Switching tabs also works without history access. */ }
     bookcase();
     $("[data-shelf].active")?.focus({ preventScroll: true });
   }
