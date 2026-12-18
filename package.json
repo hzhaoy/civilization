@@ -16,13 +16,16 @@
     "check:raw": "bun scripts/check-raw-episodes.ts",
     "build:data": "bun scripts/build-wiki-data.ts",
     "check:data": "bun scripts/build-wiki-data.ts --check",
-    "build": "rm -rf dist && bun build ./index.html ./graph.html ./journey.html ./atlas.html --outdir dist --target browser --production --splitting && cp dist/graph.html dist/graph && cp dist/journey.html dist/journey && cp dist/atlas.html dist/atlas",
+    "build": "rm -rf dist && bun build ./index.html ./graph.html ./journey.html ./atlas.html --outdir dist --target browser --production --splitting && bun scripts/prerender.ts && cp dist/graph.html dist/graph && cp dist/journey.html dist/journey && cp dist/atlas.html dist/atlas",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
+    "test:browser": "bun scripts/test-browser.ts",
+    "bench:reader": "bun scripts/benchmark-reader.ts",
     "check": "bun run check:raw && bun run check:wiki && bun run check:health && bun run check:wiki-nav && bun run check:data && bun run typecheck && bun test && bun run build"
   },
   "devDependencies": {
     "@types/bun": "^1.3.9",
+    "playwright-core": "1.66.1",
     "sax": "2.0.0",
     "typescript": "^5.9.3"
   }

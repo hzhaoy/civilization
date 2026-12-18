@@ -1,5 +1,8 @@
-import { readerData } from "../data/reader-data.ts";
-import { buildCoverageCopy } from "./coverage.ts";
+import { readerContext as readerData } from "../data/reader-context.ts";
+import { createEntityIndex } from "./entity-index.ts";
+import { catalog as episodes, searchCatalog, loadEpisode, peekEpisode, loadEntities } from "./library.ts";
+import { displayTitle, heroContent, landingOptions, milestoneYears, programSpecials, yearCards } from "./landing.ts";
+import { escapeHtml, officialLink } from "./journey/state.ts";
 import { enableDraggableGraphs } from "./graph-drag.ts";
 import { renderGraphMarkup } from "./graph-markup.ts";
 import {
@@ -8,25 +11,12 @@ import {
   getFocusedNeighborhood,
   type GraphIndex,
 } from "./graph-query.ts";
-import { filterEpisodes } from "./search.ts";
-import type { Entity, GraphNode, GraphNodeType, ReaderEpisode, Theme, Topic } from "./types.ts";
+import type { Entity, GraphNode, GraphNodeType, EpisodeHeading, Theme, Topic } from "./types.ts";
 
-interface EntityItem {
-  readonly name: string;
-  readonly type: string;
-  readonly field?: "people" | "places" | "institutions" | "events";
-  readonly kind: "entity" | "theme" | "year";
-  readonly year?: number;
-}
-
-interface RelatedEntityItem extends EntityItem {
-  readonly years: readonly number[];
-}
-
-export function selectInitialEpisode(
-  episodes: readonly ReaderEpisode[],
+export function selectInitialEpisode<T extends EpisodeHeading>(
+  episodes: readonly T[],
   requestedYear?: string | number | null,
-): ReaderEpisode {
+): T {
   const latestEpisode = episodes.at(-1);
   if (!latestEpisode) throw new Error("The wiki must contain at least one episode");
 
@@ -108,24 +98,19 @@ function moveGraphKeyboardFocus(event: KeyboardEvent, container: HTMLElement): v
 }
 
 function initializeReader(): void {
-const programMeta = requiredElement<HTMLElement>("#program-meta");
+const earlier = requiredElement<HTMLButtonElement>("#earlier");
+const later = requiredElement<HTMLButtonElement>("#later");
 const programStats = requiredElement<HTMLElement>("#program-stats");
 const programScreenContent = requiredElement<HTMLElement>("#program-screen-content");
-const programRange = requiredElement<HTMLElement>("#program-range");
+const episodeDecade = requiredElement<HTMLSelectElement>("#episode-decade");
 const programYearAxis = requiredElement<HTMLElement>("#program-year-axis");
 const episodeSearch = requiredElement<HTMLInputElement>("#episode-search");
 const episodeThemeFilter = requiredElement<HTMLSelectElement>("#episode-theme-filter");
 const episodeFilterClear = requiredElement<HTMLButtonElement>("#episode-filter-clear");
 const episodeFilterStatus = requiredElement<HTMLElement>("#episode-filter-status");
 const episodeTopicFilter = requiredElement<HTMLButtonElement>("#episode-topic-filter");
-const heroBrowserYear = requiredElement<HTMLElement>("#hero-browser-year");
-const heroBrowserTitle = requiredElement<HTMLElement>("#hero-browser-title");
-const heroBrowserMeta = requiredElement<HTMLElement>("#hero-browser-meta");
-const heroBrowserRead = requiredElement<HTMLButtonElement>("#hero-browser-read");
-const heroQuestionTiles = requiredElement<HTMLElement>("#hero-question-tiles");
-const heroAxisEnd = requiredElement<HTMLElement>("#hero-axis-end");
 const heroMiniTimeline = requiredElement<HTMLElement>("#hero-mini-timeline");
-const overviewDescription = requiredElement<HTMLElement>("#overview-description");
+const entitySearch = requiredElement<HTMLInputElement>("#entity-search");
 const episodeDetail = requiredElement<HTMLElement>("#episode-detail");
 const relationGraph = requiredElement<HTMLElement>("#relation-graph");
 const localGraphDetail = requiredElement<HTMLElement>("#local-graph-detail");
@@ -144,10 +129,9 @@ const backgroundRoots = [
   requiredElement<HTMLElement>("footer.site-footer"),
 ];
 
-const episodes: readonly ReaderEpisode[] = readerData.episodes;
+const byYear = new Map(episodes.map((entry) => [entry.year, entry]));
 const themes: readonly Theme[] = readerData.themes;
 const topics: readonly Topic[] = readerData.topics;
-const entities: readonly Entity[] = readerData.entities;
 const firstPublishedEpisode = episodes[0];
 if (!firstPublishedEpisode) throw new Error("The wiki must contain at least one episode");
 const initialEpisode = selectInitialEpisode(
@@ -157,38 +141,22 @@ const initialEpisode = selectInitialEpisode(
 const firstPublishedYear = firstPublishedEpisode.year;
 const latestPublishedYear = episodes.at(-1)?.year ?? firstPublishedYear;
 
-const hiddenSourceKeys = new Set(["raw"]);
-const entityFields = [
-  ["people", "人物"],
-  ["places", "地点"],
-  ["institutions", "制度"],
-  ["events", "事件"],
-] as const;
-
-const heroBaseYears = [firstPublishedYear, 1025, 1050, 1075, 1100, latestPublishedYear];
-
+let directory: ReturnType<typeof createEntityIndex> | undefined;
+let pendingDirectory: Promise<void> | undefined;
+let drawerRequest = 0;
 let activeYear: number = initialEpisode.year;
 atlasLink.href = `./atlas#local/${activeYear}`;
-let activeEntity: string | null = null;
+let activeEntity: Entity | null = null;
 let localGraphFocusId: string | null = null;
 let expandedGraphType: GraphNodeType | null = null;
 let drawerReturnFocus: HTMLElement | null = null;
 let selectedTheme = "全部";
 let selectedTopic: string | null = null;
 let searchTerm = "";
-let entityIndexExpanded = false;
+let entityLimit = 6;
 let graphIndex: GraphIndex | null = null;
 let graphLoadPromise: Promise<GraphIndex> | null = null;
 let graphObserver: IntersectionObserver | null = null;
-
-function escapeHtml(value: unknown): string {
-  return String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
 
 function truncateText(value: string, maxLength = 42): string {
   const normalized = value.replace(/\s+/g, " ").trim();
@@ -204,347 +172,195 @@ function formatSourceLabel(key: string): string {
   return labels[key] ?? key;
 }
 
-function getEpisode(year: string | number): ReaderEpisode {
-  const episode = episodes.find((item) => item.year === Number(year)) ?? episodes[0];
-  if (!episode) throw new Error("The wiki must contain at least one episode");
-  return episode;
+function getEpisode(year: string | number): EpisodeHeading {
+  return byYear.get(Number(year)) ?? initialEpisode;
 }
 
-function getTheme(name: string): Theme | undefined {
-  return themes.find((theme) => theme.name === name);
-}
-
-function getEpisodeEntityItems(episode: ReaderEpisode | undefined): EntityItem[] {
-  if (!episode) return [];
-  return entityFields.flatMap(([field, type]) =>
-    episode[field].map((name): EntityItem => ({ name, type, field, kind: "entity" })),
-  );
-}
-
-function getEntityType(name: string): string {
-  if (getTheme(name)) return "主题";
-  const entity = entities.find((item) => item.name === name);
-  return entity?.type ?? "线索";
-}
-
-function getEpisodesForEntity(name: string): ReaderEpisode[] {
-  return episodes.filter((episode) => {
-    if (episode.themes.includes(name)) return true;
-    return getEpisodeEntityItems(episode).some((item) => item.name === name);
-  });
-}
-
-function getRelatedEntityItems(name: string): RelatedEntityItem[] {
-  const byName = new Map<string, RelatedEntityItem>();
-
-  for (const episode of getEpisodesForEntity(name)) {
-    const linkedItems: EntityItem[] = [
-      ...episode.themes.map((theme): EntityItem => ({ name: theme, type: "主题", kind: "theme" })),
-      ...getEpisodeEntityItems(episode),
-    ];
-
-    for (const item of linkedItems) {
-      if (item.name === name) continue;
-      const current = byName.get(item.name);
-      byName.set(item.name, {
-        ...item,
-        years: [...(current?.years ?? []), episode.year],
-      });
-    }
-  }
-
-  return [...byName.values()]
-    .map((item) => ({
-      ...item,
-      years: [...new Set(item.years)].sort((a, b) => a - b),
-    }))
-    .sort((a, b) => b.years.length - a.years.length || a.name.localeCompare(b.name, "zh-CN"));
-}
-
-function updateYearHistory(year: number): void {
+function updateYearHistory(year: number, target: string): void {
   const search = buildYearSearch(window.location.search, year);
-  window.history.pushState({ year }, "", `${window.location.pathname}${search}${window.location.hash}`);
-}
-
-function scrollActiveYearIntoView(behavior: ScrollBehavior): void {
-  window.requestAnimationFrame(() => {
-    const activeCard = programYearAxis.querySelector<HTMLElement>(".program-year-card.is-active");
-    if (!activeCard) return;
-    const centeredLeft = activeCard.offsetLeft - (programYearAxis.clientWidth - activeCard.offsetWidth) / 2;
-    programYearAxis.scrollTo({ left: Math.max(0, centeredLeft), behavior });
-  });
+  if (window.location.search === search && window.location.hash === target) return;
+  window.history.pushState({ year }, "", window.location.pathname + search + target);
 }
 
 function setActiveYear(
   year: string | number,
-  options: { readonly updateHistory?: boolean; readonly scrollBehavior?: ScrollBehavior } = {},
+  target: "#top" | "#reader" | "#program-timeline" | null = "#reader",
 ): void {
   const episode = selectInitialEpisode(episodes, year);
-  const yearChanged = episode.year !== activeYear;
   activeYear = episode.year;
   atlasLink.href = `./atlas#local/${activeYear}`;
-  if (options.updateHistory !== false && yearChanged) updateYearHistory(activeYear);
+  if (target) updateYearHistory(activeYear, target);
   localGraphFocusId = null;
   expandedGraphType = null;
   renderHeroBrowser();
   renderProgramTimeline();
-  scrollActiveYearIntoView(options.scrollBehavior ?? "smooth");
   renderRelationGraph();
   renderDetail();
+  if (target === "#reader") episodeDetail.focus({ preventScroll: true });
+  if (target && target !== "#top") document.querySelector(target)?.scrollIntoView({ block: "start" });
 }
 
 function focusTheme(themeName: string): void {
   const theme = themes.find((item) => item.name === themeName);
-  const year = theme?.linkedYears[0];
+  if (!theme) return;
+  const year = theme.linkedYears.includes(activeYear) ? activeYear : theme.linkedYears[0];
   if (year === undefined) return;
+  selectedTheme = episodeThemeFilter.value = theme.name;
+  searchTerm = episodeSearch.value = episodeDecade.value = "";
+  selectedTopic = null;
   if (activeEntity) closeEntityDrawer({ restoreFocus: false });
-  setActiveYear(year);
-  document.querySelector("#reader")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  setActiveYear(year, "#program-timeline");
 }
 
 function focusTopic(topicName: string): void {
   const topic = topics.find((item) => item.name === topicName);
   if (!topic) return;
   if (activeEntity) closeEntityDrawer({ restoreFocus: false });
+  searchTerm = episodeSearch.value = episodeDecade.value = "";
+  selectedTheme = episodeThemeFilter.value = "全部";
   selectedTopic = topic.name;
   const targetYear = topic.linkedYears.includes(activeYear) ? activeYear : topic.linkedYears[0];
-  if (targetYear !== undefined && targetYear !== activeYear) {
-    setActiveYear(targetYear);
-  } else {
-    renderProgramTimeline();
-    renderDetail();
-  }
-  document.querySelector("#program-timeline")?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function focusYearInTheme(year: string | number): void {
-  if (activeEntity) closeEntityDrawer({ restoreFocus: false });
-  setActiveYear(year);
-  document.querySelector("#reader")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  setActiveYear(targetYear ?? activeYear, "#program-timeline");
 }
 
 function selectHeroYear(year: string | number): void {
   if (activeEntity) closeEntityDrawer({ restoreFocus: false });
   setActiveYear(year);
-  document.querySelector("#reader")?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function getHeroTimelineYears(episode: ReaderEpisode): number[] {
-  return [...new Set([...heroBaseYears, episode.year])]
-    .filter((year) => year >= firstPublishedYear && year <= latestPublishedYear)
-    .sort((a, b) => a - b);
 }
 
 function renderHeroBrowser(): void {
   const episode = getEpisode(activeYear);
-  const themeLabel = episode.themes.slice(0, 2).join(" / ") || "文明现场";
-
-  heroBrowserYear.textContent = String(episode.year);
-  heroBrowserTitle.textContent = episode.title;
-  heroBrowserMeta.textContent = `第 ${episode.episodeNo} 集 · ${themeLabel}`;
-  heroBrowserRead.textContent = "进入本年全部单集";
-  heroAxisEnd.textContent = String(latestPublishedYear);
-
-  const questionTiles = [
-    { label: "看问题", text: episode.coreQuestion, target: "#reader" },
-    { label: "看摘要", text: episode.summary, target: "#episode-summary" },
-    { label: "看走向", text: episode.thesis, target: "#episode-argument" },
-  ];
-
-  heroQuestionTiles.innerHTML = questionTiles
-    .map(
-      (tile) => `
-        <button class="hero-question-tile" type="button" data-hero-anchor="${escapeHtml(tile.target)}">
-          <span>${escapeHtml(tile.label)}</span>
-          <strong>${escapeHtml(truncateText(tile.text))}</strong>
-        </button>
-      `,
-    )
-    .join("");
-
-  heroMiniTimeline.innerHTML = getHeroTimelineYears(episode)
-    .map((year) => {
-      const item = getEpisode(year);
-      const isActive = item.year === activeYear;
-      return `
-        <button
-          class="hero-mini-year${isActive ? " is-active" : ""}"
-          type="button"
-          data-hero-preview-year="${item.year}"
-          ${isActive ? 'aria-current="true"' : ""}
-        >
-          <span>公元</span>
-          <strong>${item.year}</strong>
-          <small>${escapeHtml(truncateText(item.title, 16))}</small>
-        </button>
-      `;
-    })
-    .join("");
-
-  heroMiniTimeline.querySelectorAll<HTMLButtonElement>("[data-hero-preview-year]").forEach((button) => {
-    button.addEventListener("click", () => setActiveYear(dataValue(button, "heroPreviewYear")));
-  });
-
-  heroQuestionTiles.querySelectorAll<HTMLButtonElement>("[data-hero-anchor]").forEach((button) => {
-    button.addEventListener("click", () => {
-      document.querySelector(dataValue(button, "heroAnchor"))?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
-}
-
-function renderSpecials() {
-  const target = document.getElementById("program-specials");
-  if (!target) return;
-  target.innerHTML = readerData.specials.map((entry) => `
-    <details id="special-${entry.slug}">
-      <summary>${escapeHtml(entry.title)} <small>${entry.duration}</small></summary>
-      <h3>${escapeHtml(entry.coreQuestion)}</h3>
-      <p>${escapeHtml(entry.summary)}</p>
-      <ol>${entry.argumentSteps.map(({ label, detail }) =>
-        `<li><strong>${escapeHtml(label)}</strong>　${escapeHtml(detail)}</li>`).join("")}</ol>
-      <div class="special-links">
-        <a href="${escapeHtml(entry.sourceUrl)}" target="_blank" rel="noopener noreferrer">得到原文 ↗</a>
-        ${entry.relatedYears.map((year) => `<a href="?year=${year}#reader" title="${escapeHtml(getEpisode(year).title)}">${year} 年</a>`).join("")}
-      </div>
-    </details>`).join("");
+  if (programScreenContent.dataset.year !== String(activeYear)) {
+    programScreenContent.innerHTML = heroContent(episode, latestPublishedYear);
+    programScreenContent.dataset.year = String(activeYear);
+    heroMiniTimeline.innerHTML = milestoneYears(episodes, activeYear);
+  }
+  const chosen = heroMiniTimeline.querySelector<HTMLElement>('[aria-current="true"]');
+  if (chosen) heroMiniTimeline.scrollLeft = chosen.offsetLeft - (heroMiniTimeline.clientWidth - chosen.offsetWidth) / 2;
+  document.title = `${episode.year} 年 · ${episode.title} | 文明之旅`;
 }
 
 function renderProgramHero() {
-  const latest = episodes.at(-1);
-  if (!latest) return;
-  const coverage = buildCoverageCopy(firstPublishedYear, latest.year, episodes.length);
-
-  const totalDurationMinutes = episodes.reduce((total, episode) => {
-    const match = String(episode.duration ?? "").match(/(\d+):(\d+):(\d+)/);
-    if (!match) return total;
-    const [, hours, minutes, seconds] = match;
-    return total + Number(hours) * 60 + Number(minutes) + Math.round(Number(seconds) / 60);
-  }, 0);
-  const approximateHours = Math.max(1, Math.round(totalDurationMinutes / 60));
-  const sourceCount = episodes.reduce(
-    (total, episode) => total + Object.keys(episode.sourceUrls).filter((key) => !hiddenSourceKeys.has(key)).length,
-    0,
-  );
-
-  programMeta.innerHTML = `
-    <span>更新至公元${latest.year}年</span>
-    <span>一集一问</span>
-    <span>每集约 1 小时</span>
-  `;
-
-  programStats.innerHTML = [
-    [readerData.program.seedRange, "已开放年份"],
-    [episodes.length, "可读单集"],
-    [themes.length, "长期主题"],
-    [entities.length, "人物制度"],
-    [sourceCount, "收听入口"],
-    [`${approximateHours}+`, "小时内容"],
-  ]
-    .map(
-      ([value, label]) => `
-        <div>
-          <strong>${escapeHtml(value)}</strong>
-          <span>${escapeHtml(label)}</span>
-        </div>
-      `,
-    )
-    .join("");
-
-  programScreenContent.innerHTML = `
-    <span class="editorial-kicker">公元 · ${escapeHtml(latest.year)}</span>
-    <strong>${latest.year}</strong>
-    <h1>${escapeHtml(latest.title)}</h1>
-    <p>${escapeHtml(latest.coreQuestion)}</p>
-    <div class="editorial-actions">
-      <button type="button" data-hero-latest="${latest.year}">阅读本年</button>
-      <a href="./graph?focus=${encodeURIComponent(`episode:${latest.year}`)}">查看关系图</a>
-    </div>
-  `;
-
-  const latestButton = programScreenContent.querySelector<HTMLButtonElement>("[data-hero-latest]");
-  latestButton?.addEventListener("click", () => selectHeroYear(dataValue(latestButton, "heroLatest")));
-
-  programRange.textContent = `（${readerData.program.seedRange}）`;
-  overviewDescription.textContent = coverage.overview;
-  heroBrowserRead.addEventListener("click", () => selectHeroYear(activeYear));
-  episodeThemeFilter.innerHTML = ["全部", ...themes.map((theme) => theme.name)]
-    .map((theme) => `<option value="${escapeHtml(theme)}">${escapeHtml(theme)}</option>`)
-    .join("");
-  episodeThemeFilter.value = selectedTheme;
+  // Production HTML contains the latest cover and program guides. In dev,
+  // assemble the same markup directly from the generated catalog.
+  if (!programStats.textContent?.trim()) {
+    const options = landingOptions(episodes, themes);
+    programStats.textContent = options.stats;
+    episodeThemeFilter.innerHTML = options.themes;
+    episodeDecade.innerHTML = options.decades;
+    requiredElement("#program-specials").innerHTML = programSpecials(readerData.specials, episodes);
+  }
+  programScreenContent.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest("[data-hero-latest]") ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    selectHeroYear(activeYear);
+  });
+  heroMiniTimeline.addEventListener("click", (event) => {
+    const button = closestButton(event, "[data-hero-preview-year]");
+    if (!button) return;
+    setActiveYear(dataValue(button, "heroPreviewYear"), "#top");
+    heroMiniTimeline.querySelector<HTMLElement>('[aria-current="true"]')?.focus({ preventScroll: true });
+  });
   renderHeroBrowser();
   renderProgramTimeline();
-  scrollActiveYearIntoView("auto");
+}
+
+let results: readonly EpisodeHeading[] = [];
+let start = 0;
+let searchVersion = 0;
+const pageSize = () => window.innerWidth < 561 ? 2 : window.innerWidth < 820 ? 3 : window.innerWidth < 1180 ? 4 : 6;
+let size = pageSize();
+
+function showYears(offset?: number) {
+  const selected = results.findIndex(({ year }) => year === activeYear);
+  const max = Math.max(0, results.length - size);
+  start = Math.max(0, Math.min(offset ?? (selected < 0 ? 0 : selected - Math.floor(size / 2)), max));
+  const visible = results.slice(start, start + size);
+  const filter = searchTerm.trim() || selectedTheme !== "全部" || selectedTopic || episodeDecade.value;
+  const count = filter ? `${results.length} 集符合条件` : "按年份选读";
+  episodeFilterStatus.textContent = visible.length
+    ? `${count} · ${visible[0]!.year} — ${visible.at(-1)!.year} 年` : "未找到匹配的节目";
+  earlier.disabled = start === 0;
+  later.disabled = start >= max;
+  programYearAxis.innerHTML = yearCards(visible, activeYear) ||
+    '<div class="episode-filter-empty"><p>换个关键词，或清除筛选后查看全部节目。</p></div>';
 }
 
 function renderProgramTimeline() {
-  const visibleEpisodes = filterEpisodes(episodes, {
-    theme: selectedTheme,
-    searchTerm,
-    topic: selectedTopic,
-  });
-  const hasFilters = selectedTheme !== "全部" || selectedTopic !== null || searchTerm.trim() !== "";
-  episodeFilterClear.hidden = !hasFilters;
-  episodeTopicFilter.hidden = selectedTopic === null;
-  episodeTopicFilter.textContent = selectedTopic ? `专题：${selectedTopic} ×` : "";
-  episodeTopicFilter.setAttribute(
-    "aria-label",
-    selectedTopic ? `清除专题筛选：${selectedTopic}` : "清除专题筛选",
-  );
-  episodeFilterStatus.textContent = hasFilters
-    ? `找到 ${visibleEpisodes.length} 集（全部 ${episodes.length} 集）${selectedTopic ? ` · 当前专题：${selectedTopic}` : ""}`
-    : `共 ${episodes.length} 集，可按标题、问题、专题、人物或主题查找`;
-
-  programYearAxis.innerHTML = visibleEpisodes
-    .map(
-      (episode) => `
-        <button class="program-year-card${episode.year === activeYear ? " is-active" : ""}" type="button" data-hero-year="${episode.year}">
-          <span>公元${episode.year}年</span>
-          <strong>${escapeHtml(episode.title)}</strong>
-          <small>${escapeHtml(episode.themes.slice(0, 2).join(" / ") || "未分类")}</small>
-          <i aria-hidden="true">▶</i>
-        </button>
-      `,
-    )
-    .join("") || `
-      <div class="episode-filter-empty" role="status">
-        <strong>没有找到匹配的节目</strong>
-        <span>换个关键词或清除主题筛选后再试。</span>
-      </div>
-    `;
-
-  programYearAxis.querySelectorAll<HTMLButtonElement>("[data-hero-year]").forEach((button) => {
-    button.addEventListener("click", () => selectHeroYear(dataValue(button, "heroYear")));
+  const token = ++searchVersion;
+  episodeFilterClear.hidden = selectedTheme === "全部" && !selectedTopic && !episodeDecade.value && !searchTerm.trim();
+  episodeTopicFilter.hidden = !selectedTopic;
+  episodeTopicFilter.textContent = selectedTopic ? `${selectedTopic} ×` : "";
+  episodeTopicFilter.setAttribute("aria-label", selectedTopic ? "清除专题筛选 " + selectedTopic : "清除专题筛选");
+  const show = (items: EpisodeHeading[]) => {
+    if (token !== searchVersion) return;
+    programYearAxis.removeAttribute("aria-busy");
+    const from = Number(episodeDecade.value);
+    results = from ? items.filter(({ year }) => year >= from && year < from + 10) : items;
+    showYears();
+  };
+  const filtered = searchCatalog({ theme: selectedTheme, searchTerm, topic: selectedTopic });
+  if (Array.isArray(filtered)) return show(filtered);
+  programYearAxis.setAttribute("aria-busy", "true");
+  episodeFilterStatus.textContent = "正在检索全文…";
+  filtered.then(show).catch(() => {
+    if (token !== searchVersion) return;
+    show([]);
+    episodeFilterStatus.textContent = "全文未能载入";
+    programYearAxis.innerHTML = '<button type="button" data-retry-search>重新加载全文</button>';
   });
 }
 
-function bindEpisodeFilters(): void {
-  episodeSearch.addEventListener("input", () => {
+function bindEpisodeFilters() {
+  const jump = () => {
+    document.getElementById("program-timeline")?.scrollIntoView({ block: "start" });
+    episodeSearch.focus({ preventScroll: true });
+  };
+  requiredElement("#jump-search").addEventListener("click", jump);
+  document.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.metaKey || event.altKey || event.ctrlKey || event.key !== "/" || activeEntity ||
+        (event.target instanceof Element && event.target.closest("input,textarea,select,[contenteditable]"))) return;
+    event.preventDefault();
+    jump();
+  });
+  earlier.addEventListener("click", () => showYears(start - size));
+  later.addEventListener("click", () => showYears(start + size));
+  window.addEventListener("resize", () => {
+    if (size === pageSize()) return;
+    size = pageSize();
+    showYears(start);
+  });
+  programYearAxis.addEventListener("click", (event) => {
+    const button = closestButton(event, "[data-hero-year]");
+    if (button) selectHeroYear(dataValue(button, "heroYear"));
+    if (closestButton(event, "[data-retry-search]")) renderProgramTimeline();
+  });
+  const searchChanged = (event: Event) => {
+    if (event instanceof InputEvent && event.isComposing) return;
+    if (searchTerm === episodeSearch.value) return;
     searchTerm = episodeSearch.value;
     renderProgramTimeline();
-  });
-
+  };
+  episodeSearch.addEventListener("input", searchChanged);
+  episodeSearch.addEventListener("compositionend", searchChanged);
   episodeThemeFilter.addEventListener("change", () => {
     selectedTheme = episodeThemeFilter.value;
     renderProgramTimeline();
   });
-
+  episodeDecade.addEventListener("change", renderProgramTimeline);
   episodeFilterClear.addEventListener("click", () => {
-    searchTerm = "";
-    selectedTheme = "全部";
+    searchTerm = episodeSearch.value = episodeDecade.value = "";
+    selectedTheme = episodeThemeFilter.value = "全部";
     selectedTopic = null;
-    episodeSearch.value = "";
-    episodeThemeFilter.value = "全部";
     renderProgramTimeline();
     renderDetail();
-    scrollActiveYearIntoView("auto");
     episodeSearch.focus();
   });
-
   episodeTopicFilter.addEventListener("click", () => {
     selectedTopic = null;
     renderProgramTimeline();
     renderDetail();
-    scrollActiveYearIntoView("auto");
     episodeSearch.focus();
   });
 }
@@ -618,7 +434,7 @@ function initializeLazyRelationGraph(): void {
       graphObserver?.disconnect();
       requestRelationGraphLoad();
     },
-    { rootMargin: "240px 0px" },
+    { rootMargin: "0px" },
   );
   graphObserver.observe(relationGraph);
 }
@@ -771,7 +587,7 @@ localGraphHome.addEventListener("click", resetLocalGraph);
 function renderThemePaths() {
   themePaths.innerHTML = themes
     .map((theme) => {
-      const years = theme.linkedYears
+      const years = theme.linkedYears.slice(0, 5)
         .map((year) => {
           const episode = getEpisode(year);
           return `
@@ -788,6 +604,7 @@ function renderThemePaths() {
           <div>
             <span>${escapeHtml(theme.name)}</span>
             <p>${escapeHtml(theme.summary)}</p>
+            <button class="topic-filter-button" type="button" data-theme-filter="${escapeHtml(theme.name)}">筛选全部 ${theme.linkedYears.length} 集</button>
           </div>
           <div class="theme-path-years">${years}</div>
         </article>
@@ -795,15 +612,18 @@ function renderThemePaths() {
     })
     .join("");
 
+  themePaths.querySelectorAll<HTMLButtonElement>("[data-theme-filter]").forEach((button) => {
+    button.addEventListener("click", () => focusTheme(dataValue(button, "themeFilter")));
+  });
   themePaths.querySelectorAll<HTMLButtonElement>("[data-path-year]").forEach((button) => {
-    button.addEventListener("click", () => focusYearInTheme(dataValue(button, "pathYear")));
+    button.addEventListener("click", () => selectHeroYear(dataValue(button, "pathYear")));
   });
 }
 
 function renderTopicPaths() {
   topicPaths.innerHTML = topics
     .map((topic) => {
-      const visibleYears = topic.linkedYears.slice(0, 8);
+      const visibleYears = topic.linkedYears.slice(0, 4);
       const years = visibleYears
         .map((year) => {
           const episode = getEpisode(year);
@@ -829,7 +649,7 @@ function renderTopicPaths() {
           </div>
           <div class="theme-path-years">
             ${years}
-            ${hiddenCount > 0 ? `<small>另有 ${hiddenCount} 集，可用专题名搜索。</small>` : ""}
+            ${hiddenCount > 0 ? `<small>另有 ${hiddenCount} 集</small>` : ""}
           </div>
         </article>
       `;
@@ -837,23 +657,51 @@ function renderTopicPaths() {
     .join("");
 
   topicPaths.querySelectorAll<HTMLButtonElement>("[data-topic-year]").forEach((button) => {
-    button.addEventListener("click", () => focusYearInTheme(dataValue(button, "topicYear")));
+    button.addEventListener("click", () => selectHeroYear(dataValue(button, "topicYear")));
   });
   topicPaths.querySelectorAll<HTMLButtonElement>("[data-topic-filter]").forEach((button) => {
     button.addEventListener("click", () => focusTopic(dataValue(button, "topicFilter")));
   });
 }
 
+function requestDirectory(): Promise<void> {
+  if (directory) return Promise.resolve();
+  if (pendingDirectory) return pendingDirectory;
+  entityIndex.setAttribute("aria-busy", "true");
+  pendingDirectory = loadEntities().then((entities) => {
+    directory = createEntityIndex(entities);
+    renderEntityIndex();
+  }).catch(() => {
+    entityIndex.innerHTML = '<button type="button" data-load-directory>实体索引加载失败，点击重试</button>';
+  }).finally(() => {
+    entityIndex.removeAttribute("aria-busy");
+    pendingDirectory = undefined;
+  });
+  return pendingDirectory;
+}
+
+function initializeDirectory() {
+  if (!("IntersectionObserver" in window)) return void requestDirectory();
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    void requestDirectory();
+  }, { rootMargin: "250px" });
+  observer.observe(entitySearch);
+}
+
 function renderEntityIndex() {
+  const current = directory;
+  if (!current) return void requestDirectory();
   const entityTypes = ["人物", "地点", "制度", "事件"];
-  const defaultLimit = 6;
-  const perTypeLimit = entityIndexExpanded ? 12 : defaultLimit;
+  const perTypeLimit = entityLimit;
   const groups = entityTypes.map((type) => ({
     type,
-    items: entities.filter((entity) => entity.type === type),
+    items: current.group(type, entitySearch.value),
   }));
   const visibleCount = groups.reduce((count, group) => count + Math.min(group.items.length, perTypeLimit), 0);
-  const canExpand = groups.some((group) => group.items.length > defaultLimit);
+  const canExpand = groups.some((group) => group.items.length > perTypeLimit);
+  const total = groups.reduce((n, group) => n + group.items.length, 0);
 
   entityIndex.innerHTML = `
       <div class="entity-directory">
@@ -870,7 +718,7 @@ function renderEntityIndex() {
                     .slice(0, perTypeLimit)
                     .map(
                       (entity) => `
-                        <button class="entity-directory-item" type="button" data-entity="${escapeHtml(entity.name)}">
+                        <button class="entity-directory-item" type="button" data-entity="${escapeHtml(entity.name)}" data-entity-type="${escapeHtml(type)}">
                           <span>${escapeHtml(entity.name)}</span>
                           <small>${entity.years.length} 集</small>
                         </button>
@@ -884,37 +732,57 @@ function renderEntityIndex() {
           .join("")}
       </div>
       <div class="list-disclosure-row">
-        <p>按类型展示高频实体，当前显示 ${visibleCount} 项；点击名称查看相关年份与节目。</p>
-        ${
-          canExpand
-            ? `<button type="button" data-toggle-entities aria-expanded="${entityIndexExpanded}">
-                ${entityIndexExpanded ? "收起" : "每类显示更多"}
-              </button>`
-            : ""
-        }
+        <p role="status">找到 ${total} 项，已显示 ${visibleCount} 项。</p>
+        ${canExpand ? '<button type="button" data-toggle-entities>显示更多</button>' : ""}
+        ${perTypeLimit > 6 ? '<button type="button" data-collapse-entities>收起</button>' : ""}
       </div>
     `;
 
-  entityIndex.querySelectorAll<HTMLButtonElement>("[data-entity]").forEach((button) => {
-    button.addEventListener("click", () => openEntityDrawer(dataValue(button, "entity")));
-  });
-
-  entityIndex.querySelector<HTMLButtonElement>("[data-toggle-entities]")?.addEventListener("click", () => {
-    entityIndexExpanded = !entityIndexExpanded;
-    renderEntityIndex();
-    if (!entityIndexExpanded) entityIndex.closest(".knowledge-entities")?.scrollIntoView({ block: "start" });
-  });
 }
+entitySearch.addEventListener("input", () => {
+  entityLimit = 6;
+  renderEntityIndex();
+});
+entityIndex.addEventListener("click", (event) => {
+  if (closestButton(event, "[data-load-directory]")) void requestDirectory();
+  const button = closestButton(event, "[data-entity]");
+  if (button) openEntityDrawer(dataValue(button, "entity"), dataValue(button, "entityType"));
+  if (closestButton(event, "[data-toggle-entities]")) {
+    entityLimit += 12;
+    renderEntityIndex();
+    entityIndex.querySelector<HTMLElement>("[data-toggle-entities], [data-collapse-entities]")?.focus({ preventScroll: true });
+  }
+  if (closestButton(event, "[data-collapse-entities]")) {
+    entityLimit = 6;
+    renderEntityIndex();
+    entitySearch.focus();
+  }
+});
 
 function renderDetail() {
-  const episode = getEpisode(activeYear);
+  const episode = peekEpisode(activeYear);
+  if (!episode) {
+    const year = activeYear;
+    episodeDetail.setAttribute("aria-busy", "true");
+    episodeDetail.dataset.requested = String(year);
+    episodeDetail.innerHTML = `<div class="detail-top"><h2>${year} 年 · ${escapeHtml(getEpisode(year).title)}</h2><p>正在载入本集…</p></div>`;
+    void loadEpisode(year).then(() => {
+      if (year === activeYear) renderDetail();
+    }).catch(() => {
+      if (year !== activeYear) return;
+      episodeDetail.removeAttribute("aria-busy");
+      episodeDetail.innerHTML = '<p role="alert">本集暂时无法载入。</p><button type="button">重新加载</button>';
+      episodeDetail.querySelector("button")!.onclick = renderDetail;
+    });
+    return;
+  }
+  episodeDetail.removeAttribute("aria-busy");
   const contentBasis = getContentBasis();
   const officialCourse = episode.sourceUrls.officialCourse;
   const sources = Object.entries(episode.sourceUrls)
-    .filter(([key]) => !hiddenSourceKeys.has(key))
     .map(
       ([key, url]) => `
-        <a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(formatSourceLabel(key))}</a>
+        <a href="${key === "officialCourse" ? officialLink(url) : escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(formatSourceLabel(key))}</a>
       `,
     )
     .join("");
@@ -924,7 +792,7 @@ function renderDetail() {
       <div class="detail-meta">
         <span class="eyebrow">第 ${episode.episodeNo} 集</span>
       </div>
-      <h2>公元${episode.year}年：${escapeHtml(episode.title)}</h2>
+      <h2>公元${episode.year}年 · ${escapeHtml(displayTitle(episode.title))}</h2>
       <p>${escapeHtml(episode.coreQuestion)}</p>
       <div class="episode-topics" aria-label="二级专题">
         ${[episode.primaryTopic, ...episode.secondaryTopics]
@@ -949,7 +817,7 @@ function renderDetail() {
       <p>${escapeHtml(contentBasis.description)}</p>
       ${
         officialCourse
-          ? `<a href="${escapeHtml(officialCourse)}" target="_blank" rel="noreferrer">查看本集官方文稿</a>`
+          ? `<a href="${officialLink(officialCourse)}" target="_blank" rel="noreferrer">查看本集官方文稿</a>`
           : ""
       }
     </section>
@@ -1022,7 +890,7 @@ function renderDetail() {
   `;
 
   episodeDetail.querySelectorAll<HTMLButtonElement>("[data-related-year]").forEach((button) => {
-    button.addEventListener("click", () => setActiveYear(dataValue(button, "relatedYear")));
+    button.addEventListener("click", () => selectHeroYear(dataValue(button, "relatedYear")));
   });
 }
 
@@ -1030,7 +898,7 @@ function renderEntityBlock(label: string, values: readonly string[]): string {
   return `
     <div>
       <span>${escapeHtml(label)}</span>
-      <p>${values.map((value) => `<button type="button" data-entity-inline="${escapeHtml(value)}">${escapeHtml(value)}</button>`).join("")}</p>
+      <p>${values.map((value) => `<button type="button" data-entity-type="${escapeHtml(label)}" data-entity-inline="${escapeHtml(value)}">${escapeHtml(value)}</button>`).join("")}</p>
     </div>
   `;
 }
@@ -1045,7 +913,7 @@ function bindInlineEntitySearch(): void {
 
     const button = closestButton(event, "[data-entity-inline]");
     if (!button) return;
-    openEntityDrawer(dataValue(button, "entityInline"));
+    openEntityDrawer(dataValue(button, "entityInline"), dataValue(button, "entityType"));
   });
 }
 
@@ -1054,6 +922,7 @@ function setBackgroundInert(inert: boolean): void {
 }
 
 function closeEntityDrawer({ restoreFocus = true }: { readonly restoreFocus?: boolean } = {}): void {
+  drawerRequest++;
   activeEntity = null;
   entityDrawer.setAttribute("aria-hidden", "true");
   entityDrawer.innerHTML = "";
@@ -1064,11 +933,24 @@ function closeEntityDrawer({ restoreFocus = true }: { readonly restoreFocus?: bo
   drawerReturnFocus = null;
 }
 
-function openEntityDrawer(name: string): void {
+async function openEntityDrawer(name: string, type: string): Promise<void> {
+  const request = ++drawerRequest;
+  const source = document.activeElement;
+  if (!directory) {
+    await requestDirectory();
+    if (drawerRequest !== request || (source && !source.isConnected)) return;
+    if (!directory) {
+      entityIndex.querySelector<HTMLElement>("[data-load-directory]")?.focus();
+      return;
+    }
+  }
+  const entity = directory.get(type, name);
+  if (!entity) return;
   if (!activeEntity && document.activeElement instanceof HTMLElement) {
     drawerReturnFocus = document.activeElement;
   }
-  activeEntity = name;
+  activeEntity = entity;
+  entityDrawer.scrollTop = 0;
   renderEntityDrawer();
   drawerBackdrop.hidden = false;
   entityDrawer.setAttribute("aria-hidden", "false");
@@ -1078,10 +960,11 @@ function openEntityDrawer(name: string): void {
 }
 
 function renderEntityDrawer(): void {
-  if (!activeEntity) return;
+  if (!activeEntity || !directory) return;
 
-  const matchedEpisodes = getEpisodesForEntity(activeEntity);
-  const relatedItems = getRelatedEntityItems(activeEntity).slice(0, 18);
+  const entity = activeEntity;
+  const matchedEpisodes = entity.years.map(getEpisode);
+  const relatedItems = directory.related(entity).slice(0, 18);
   const relatedThemes = themes.filter((theme) => matchedEpisodes.some((episode) => episode.themes.includes(theme.name)));
   const relatedTopics = topics.filter((topic) =>
     matchedEpisodes.some(
@@ -1089,14 +972,13 @@ function renderEntityDrawer(): void {
         episode.primaryTopic === topic.name || episode.secondaryTopics.includes(topic.name),
     ),
   );
-  const type = getEntityType(activeEntity);
-  const entity = entities.find((item) => item.name === activeEntity);
+  const type = entity.type;
 
   entityDrawer.innerHTML = `
     <div class="drawer-header">
       <div>
         <span class="eyebrow">${escapeHtml(type)}</span>
-        <h2 id="entity-drawer-title">${escapeHtml(activeEntity)}</h2>
+        <h2 id="entity-drawer-title">${escapeHtml(entity.name)}</h2>
       </div>
       <button class="drawer-close" type="button" data-drawer-close aria-label="关闭实体关系详情">×</button>
     </div>
@@ -1126,8 +1008,8 @@ function renderEntityDrawer(): void {
       <span>内容依据 · ${matchedEpisodes.length} 个关联单集</span>
       <p>${
         entity?.summary
-          ? `本页综合说明来自以下关联单集及其官方文稿。它们把“${escapeHtml(activeEntity)}”放进不同问题现场，实体页据此建立跨集理解。`
-          : `以下单集记录了“${escapeHtml(activeEntity)}”的出现位置，可从具体问题和官方文稿继续核对。`
+          ? `本页综合说明来自以下关联单集及其官方文稿。它们把“${escapeHtml(entity.name)}”放进不同问题现场，实体页据此建立跨集理解。`
+          : `以下单集记录了“${escapeHtml(entity.name)}”的出现位置，可从具体问题和官方文稿继续核对。`
       }</p>
       <div class="drawer-year-list">
         ${matchedEpisodes
@@ -1171,7 +1053,7 @@ function renderEntityDrawer(): void {
         ${relatedItems
           .map(
             (item) => `
-              <button type="button" data-drawer-entity="${escapeHtml(item.name)}">
+              <button type="button" data-entity-type="${escapeHtml(item.type)}" data-drawer-entity="${escapeHtml(item.name)}">
                 ${escapeHtml(item.name)}
                 <small>${escapeHtml(item.type)} · ${item.years.join("/")}</small>
               </button>
@@ -1214,7 +1096,7 @@ function bindEntityDrawer(): void {
     if (yearButton) {
       const year = dataValue(yearButton, "drawerYear");
       closeEntityDrawer({ restoreFocus: false });
-      focusYearInTheme(year);
+      selectHeroYear(year);
       return;
     }
 
@@ -1236,7 +1118,7 @@ function bindEntityDrawer(): void {
 
     const entityButton = closestButton(event, "[data-drawer-entity]");
     if (entityButton) {
-      openEntityDrawer(dataValue(entityButton, "drawerEntity"));
+      openEntityDrawer(dataValue(entityButton, "drawerEntity"), dataValue(entityButton, "entityType"));
       return;
     }
 
@@ -1271,21 +1153,51 @@ function bindEntityDrawer(): void {
 bindInlineEntitySearch();
 bindEntityDrawer();
 bindEpisodeFilters();
-renderSpecials();
 renderProgramHero();
 initializeLazyRelationGraph();
 renderThemeMap();
 renderThemePaths();
 renderTopicPaths();
-renderEntityIndex();
+initializeDirectory();
 renderDetail();
+
+// Fragment targets below an asynchronous article can move during startup.
+// Repeat the native jump once data has arrived, unless the reader has moved.
+async function restoreFragment() {
+  const hash = location.hash;
+  if (!/^#(?:episode-|entity-section|themes|topic-section|sources|special-)/.test(hash)) return;
+  const controller = new AbortController();
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    window.addEventListener(event, () => controller.abort(), { once: true, signal: controller.signal });
+  }
+  const requests: Promise<unknown>[] = [loadEpisode(activeYear)];
+  if (!hash.startsWith("#episode-") || hash === "#episode-graph") requests.push(loadRelationGraphData());
+  if (hash === "#entity-section" || hash === "#sources" || hash.startsWith("#special-")) requests.push(requestDirectory());
+  await Promise.allSettled(requests);
+  // Let the browser commit the article's layout before jumping to its fragment.
+  await new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
+  if (hash === location.hash && !controller.signal.aborted) {
+    const target = document.getElementById(hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    if (target) {
+      const top = target.getBoundingClientRect().top;
+      if (top < 0 || top > 190) target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }
+  controller.abort();
+}
+void restoreFragment();
 
 window.addEventListener("popstate", () => {
   const episode = selectInitialEpisode(
     episodes,
     new URLSearchParams(window.location.search).get("year"),
   );
-  setActiveYear(episode.year, { updateHistory: false, scrollBehavior: "auto" });
+  if (activeEntity) closeEntityDrawer({ restoreFocus: false });
+  if (episode.year !== activeYear) {
+    setActiveYear(episode.year, null);
+    void restoreFragment();
+  }
 });
 }
 

@@ -31,9 +31,17 @@ export interface Episode {
   readonly sections: Readonly<Record<string, string>>;
 }
 
-export type ReaderEpisode = Omit<Episode, "wikiPath" | "sections" | "argumentSteps"> & {
+export type ReaderEpisode = Omit<Episode, "wikiPath" | "sections" | "argumentSteps" | "sourceUrls"> & {
+  readonly sourceUrls: Readonly<Record<string, string>>;
   readonly argumentSteps: readonly Pick<ArgumentStep, "label" | "detail">[];
 };
+
+export type EpisodeHeading = Pick<ReaderEpisode,
+  "year" | "episodeNo" | "title" | "coreQuestion" | "duration" | "themes" | "primaryTopic" | "secondaryTopics"
+>;
+
+export type EpisodeDetail = Omit<ReaderEpisode, keyof EpisodeHeading>;
+export type Volume = Readonly<Record<number, EpisodeDetail>>;
 
 export interface Theme {
   readonly name: string;

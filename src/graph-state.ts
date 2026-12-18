@@ -2,6 +2,7 @@ import type { GraphNodeType } from "./types.ts";
 
 export interface GraphPageState {
   readonly focus?: string;
+  readonly page?: number;
   readonly theme?: string;
   readonly types: ReadonlySet<GraphNodeType>;
   readonly from?: number;
@@ -49,10 +50,12 @@ function sortedTypes(types: ReadonlySet<GraphNodeType>): GraphNodeType[] {
 export function parseGraphState(search: string): GraphPageState {
   const params = new URLSearchParams(search);
   const focus = params.get("focus")?.trim() || undefined;
+  const page = parseOptionalInteger(params.get("page"));
   const theme = params.get("theme")?.trim() || undefined;
 
   return {
     focus,
+    ...(page && page > 1 ? { page } : {}),
     theme,
     types: parseTypes(params.get("types")),
     from: parseOptionalInteger(params.get("from")),
@@ -75,6 +78,9 @@ export function serializeGraphState(state: GraphPageState): string {
     params.set("to", String(state.to));
   }
 
+  if (state.page && Number.isSafeInteger(state.page) && state.page > 1) {
+    params.set("page", String(state.page));
+  }
   const serialized = params.toString();
   return serialized ? `?${serialized}` : "";
 }

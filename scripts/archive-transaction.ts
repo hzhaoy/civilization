@@ -15,7 +15,7 @@ function snapshot(root: string): Map<string, string> {
       if (entry.name.startsWith(".")) continue;
       const name = directory + "/" + entry.name;
       if (entry.isDirectory()) walk(name);
-      else if (name.endsWith(directory === "data" ? ".ts" : ".md")) {
+      else if (name.endsWith(name.startsWith("data/") ? ".ts" : ".md")) {
         if (!entry.isFile()) throw new Error(`Expected a regular file: ${name}`);
         files.set(name, fs.readFileSync(path.join(root, name), "utf8"));
       }

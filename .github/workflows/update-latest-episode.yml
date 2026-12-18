@@ -64,6 +64,9 @@ jobs:
       - name: Verify source data and production build
         run: bun run check && bun run check:health:online
 
+      - name: Verify the published reader in Chrome before committing
+        run: bun run test:browser
+
       - name: Commit only verified archive changes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -71,6 +74,9 @@ jobs:
           git add -- \
             data/wiki-data.ts \
             data/reader-data.ts \
+            data/reader-context.ts \
+            data/catalog.ts \
+            'data/volumes/[0-9][0-9][0-9][0-9].ts' \
             data/graph-page-data.ts \
             knowledge/raw/episodes \
             knowledge/wiki

@@ -8,99 +8,67 @@
       content="《文明之旅》节目导览：按年份、主题、人物与论证线索进入宋代和欧亚文明现场。"
     />
     <title>文明之旅 | 节目导览</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3eee2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34' fill='%23a33a2b' font-family='serif'%3E%E6%96%87%3C/text%3E%3C/svg%3E" />
-    <link rel="preload" href="./assets/civilization-map-hero.webp" as="image" type="image/webp" />
+    <meta name="theme-color" content="#faf7f0" />
+    <link rel="icon" href="./assets/journey/seal.svg" />
+    <link rel="preload" href="./assets/civilization-map-hero.webp" as="image" type="image/webp" media="(min-width: 761px)" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./src/landing.css" />
   </head>
   <body>
-    <header class="site-header" aria-label="主导航">
+    <a href="#reader" class="skip-link">跳到本集正文</a>
+    <header class="site-header">
       <a class="brand" href="#top">
+        <img src="./assets/journey/seal.svg" alt="" width="34" height="37" />
         <strong>文明之旅</strong>
-        <small>从公元 1000 年出发，逐年讲述文明史</small>
       </a>
-      <nav class="desktop-nav">
+      <nav class="desktop-nav" aria-label="主导航">
         <a href="#program-timeline">编年</a>
         <a href="#themes">主题</a>
         <a href="./graph">知识图谱</a>
         <a href="./journey">岁月长卷</a>
-        <a href="#sources">关于</a>
+        <a href="#sources">节目入口</a>
       </nav>
+      <button id="jump-search" type="button" aria-label="搜索节目" aria-keyshortcuts="/">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span>搜索</span><kbd>/</kbd>
+      </button>
     </header>
 
     <main id="top">
       <section class="program-landing" aria-label="文明之旅节目首页">
-        <div class="program-hero-copy">
-          <span class="eyebrow">从一年进入文明</span>
-          <h1 class="program-overview-title">每一集，都是一个历史问题的现场。</h1>
-          <p class="program-overview-copy" id="overview-description"></p>
-          <ul class="story-hooks program-story-hooks">
-            <li>看问题：这一年真正卡住什么？</li>
-            <li>看现场：世界局势和中国现场如何互相照亮？</li>
-            <li>看走向：一个选择怎样影响之后的秩序？</li>
-          </ul>
-          <div class="program-stats" id="program-stats"></div>
-          <section class="program-latest-card" aria-label="最新一集入口">
-            <div class="program-meta" id="program-meta"></div>
-            <div class="editorial-year" id="program-screen-content"></div>
-          </section>
-        </div>
-
-        <figure class="editorial-hero-art">
-          <picture>
-            <source srcset="./assets/civilization-map-hero.webp" type="image/webp" />
-            <img src="./assets/civilization-map-hero.png" alt="公元 1000 年欧亚文明地图意象" />
+        <div class="program-hero">
+          <picture class="editorial-hero-art">
+            <source media="(max-width: 760px)" srcset="./assets/map-compact.webp" type="image/webp" />
+            <img src="./assets/civilization-map-hero.webp" alt="" width="1672" height="941" fetchpriority="high" />
           </picture>
-          <div class="hero-route-layer" aria-hidden="true">
-            <span class="hero-route-point hero-route-point-a"></span>
-            <span class="hero-route-point hero-route-point-b"></span>
-            <span class="hero-route-point hero-route-point-c"></span>
+          <div class="hero-inner">
+            <div class="editorial-year" id="program-screen-content" aria-live="polite">
+              <p id="overview-description">每年一集，从公元 1000 年读起。</p>
+            </div>
+            <nav class="hero-mini-timeline" id="hero-mini-timeline" aria-label="重要年份"></nav>
           </div>
-          <section class="hero-year-browser" aria-label="首页年份浏览">
-            <div class="hero-browser-summary">
-              <span>年度档案</span>
-              <strong id="hero-browser-year"></strong>
-              <div>
-                <p id="hero-browser-title"></p>
-                <small id="hero-browser-meta"></small>
-              </div>
-              <button type="button" id="hero-browser-read">进入本年</button>
-            </div>
-            <div class="hero-question-tiles" id="hero-question-tiles"></div>
-            <div class="hero-axis-shell">
-              <div class="hero-axis-labels">
-                <span>1000</span>
-                <span>文明时间线</span>
-                <span id="hero-axis-end"></span>
-              </div>
-              <div class="hero-mini-timeline" id="hero-mini-timeline"></div>
-            </div>
-          </section>
-        </figure>
+        </div>
 
         <section class="program-timeline" id="program-timeline" aria-label="文明时间线">
           <div class="program-section-title">
-            <h2>文明时间线 <span id="program-range"></span></h2>
-            <a href="./graph">进入全局图谱</a>
+            <h2>编年目录</h2>
+            <span id="program-stats"></span>
+            <div class="episode-filter" role="search" aria-label="查找节目">
+              <label class="episode-search-field" for="episode-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input id="episode-search" aria-label="搜索节目" type="search" inputmode="search" autocomplete="off" placeholder="年份、人物、问题或地点" />
+              </label>
+              <select id="episode-theme-filter" aria-label="按主题筛选"></select>
+              <select id="episode-decade" aria-label="按年代筛选"></select>
+            </div>
           </div>
-          <div class="episode-filter" role="search" aria-label="查找节目">
-            <label class="episode-search-field" for="episode-search">
-              <span>搜索节目</span>
-              <input
-                id="episode-search"
-                type="search"
-                inputmode="search"
-                autocomplete="off"
-                placeholder="标题、问题、专题、人物或地点"
-              />
-            </label>
-            <label class="episode-theme-field" for="episode-theme-filter">
-              <span>主题</span>
-              <select id="episode-theme-filter"></select>
-            </label>
+          <div class="timeline-controls">
+            <span id="episode-filter-status" role="status"></span>
+            <button id="episode-topic-filter" type="button" hidden></button>
             <button id="episode-filter-clear" type="button" hidden>清除筛选</button>
-            <div class="episode-filter-feedback">
-              <p id="episode-filter-status" aria-live="polite"></p>
-              <button id="episode-topic-filter" type="button" hidden></button>
+            <div class="timeline-pager">
+              <button type="button" id="earlier" aria-label="前一组年份">←</button>
+              <button type="button" id="later" aria-label="后一组年份">→</button>
             </div>
           </div>
           <div class="program-year-axis" id="program-year-axis"></div>
@@ -115,7 +83,7 @@
           <a href="#entity-section">实体</a>
         </nav>
         <section class="reader-focus" aria-label="本年阅读主线">
-          <article class="episode-detail" id="episode-detail" aria-live="polite"></article>
+          <article class="episode-detail" id="episode-detail" tabindex="-1" aria-live="polite"></article>
 
           <aside class="reader-companion" aria-label="本年关系与上下文">
             <section class="overview-section relation-section" id="episode-graph">
@@ -140,7 +108,7 @@
           <header class="knowledge-explorer-heading">
             <span>知识探索</span>
             <h2>从本年出发，继续追踪长期问题</h2>
-            <p>主题、专题与实体不再挤在单集旁边，而是在阅读主线之后展开成完整的跨集知识入口。</p>
+            <p>沿着一个问题读几集，看看同一人物或制度在不同年份怎样改变了局面。</p>
           </header>
 
           <section class="overview-section knowledge-themes" id="themes">
@@ -162,16 +130,17 @@
           <section class="overview-section knowledge-topics" id="topic-section">
             <div class="section-title">
               <span>二级专题</span>
-              <strong>把重复问题聚成稳定入口</strong>
+              <strong>按问题选读</strong>
             </div>
             <div class="theme-paths topic-paths" id="topic-paths"></div>
           </section>
 
           <section class="overview-section knowledge-entities" id="entity-section">
             <div class="section-title">
-              <span>实体索引</span>
+              <span>人物与事物索引</span>
               <strong>人物 / 地点 / 制度 / 事件</strong>
             </div>
+            <input type="search" id="entity-search" placeholder="在全部人物、地点、制度和事件中搜索" aria-label="搜索人物、地点、制度和事件" />
             <div class="entity-index" id="entity-index"></div>
           </section>
         </section>

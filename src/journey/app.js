@@ -1,12 +1,15 @@
 import { restoreJourney, readStep, escapeHtml as esc, officialLink } from "./state.ts";
-import { filterEpisodes } from "../search.ts";
+import { catalog as episodes, loadEpisode, searchCatalog } from "../library.ts";
 import jin from "../../assets/journey/jin.webp";
 import scene0 from "../../assets/journey/scene0.webp";
 import scene1 from "../../assets/journey/scene1.webp";
 import scene2 from "../../assets/journey/scene2.webp";
 import scene3 from "../../assets/journey/scene3.webp";
-import { readerData } from "../../data/reader-data.ts";
-const { episodes } = readerData;
+import thumb0 from "../../assets/journey/thumb0.webp";
+import thumb1 from "../../assets/journey/thumb1.webp";
+import thumb2 from "../../assets/journey/thumb2.webp";
+import thumb3 from "../../assets/journey/thumb3.webp";
+import thumbJin from "../../assets/journey/jin-compact.webp";
 const firstYear = episodes[0].year,
   lastYear = episodes.at(-1).year;
 const $ = (s) => document.querySelector(s),
@@ -88,10 +91,10 @@ const quiz = {
   },
 };
 const shorts = ["唐宋钱荒", "古文运动", "千里江山", "汴京盛景", "金朝崛起", "大辽崩盘"];
-const art = (e) =>
+const art = (e, small = false) =>
   e.year === 1115
-    ? jin
-    : [scene0, scene1, scene2, scene3][
+    ? (small ? thumbJin : jin)
+    : (small ? [thumb0, thumb1, thumb2, thumb3] : [scene0, scene1, scene2, scene3])[
         { 1113: 1, 1114: 0, 1116: 2, 1109: 3 }[e.year] ??
           (/战争|秩序/.test(e.primaryTopic)
             ? 2
@@ -134,7 +137,7 @@ const card = (e, route = "read") =>
   link(
     route + "/" + e.year,
     '<div class="thumb"><img loading="lazy" decoding="async" alt="" src="' +
-      art(e) +
+      art(e, true) +
       '"><b>' +
       e.year +
       " 年</b></div><h3>" +
@@ -173,12 +176,15 @@ function home() {
     q = quiz[current],
     last = state.read[0];
   const title = current === 1115 ? "金朝崛起，<br>为什么这么快？" : esc(e.title);
-  const others = [1114, 1113, 1116, 1109, 1115].filter((y) => y !== current).slice(0, 4);
+  const others = [...new Set([lastYear, 1114, 1113, 1116, 1109, 1115])]
+    .filter((y) => y !== current && ep(y)).slice(0, 4);
   main.innerHTML =
     '<section class="hero ' +
     (current === 1115 ? "" : "alt") +
     '"><div class="cover" style="--image:url(' +
     art(e) +
+    ');--mobile-image:url(' +
+    art(e, true) +
     ')"></div><div class="wrap"><div class="copy">' +
     meta(e) +
     '<h1 class="' +
@@ -210,7 +216,7 @@ function home() {
     (last && last !== current && !state.done.includes(last)
       ? link("read/" + last, "继续上次阅读　" + last + " 年 · " + esc(ep(last).title) + icon("right"), "resume")
       : "") +
-    head("精选篇章", link("years", "全部 " + episodes.length + " 集 " + icon("right"), "mini")) +
+    head("新篇与精选", link("years", "全部 " + episodes.length + " 集 " + icon("right"), "mini")) +
     '<div class="cards">' +
     others.map((y) => card(ep(y))).join("") +
     "</div></div>";
@@ -253,8 +259,23 @@ function drawTrack() {
     .join("");
 }
 addEventListener("resize", drawTrack);
-const resultsFor = (term, topic) =>
-  filterEpisodes(episodes, { theme: "全部", searchTerm: term, topic }).reverse();
+function renderResults(target, term, topic, decade = "") {
+  const version = (target.requestId ?? 0) + 1;
+  target.requestId = version;
+  const render = (entries) => {
+    if (!target.isConnected || target.requestId !== version) return;
+    target.removeAttribute("aria-busy");
+    target.innerHTML = rows(entries.filter((e) => !decade || e.year - e.year % 10 === Number(decade)).reverse());
+  };
+  const result = searchCatalog({ theme: "全部", searchTerm: term, topic });
+  if (Array.isArray(result)) return render(result);
+  target.setAttribute("aria-busy", "true");
+  result.then(render).catch(() => {
+    if (target.requestId !== version) return;
+    target.removeAttribute("aria-busy");
+    target.textContent = "全文暂时无法载入，请重试或输入四位年份。";
+  });
+}
 function years() {
   main.innerHTML =
     '<div class="wrap page">' +
@@ -275,13 +296,7 @@ function years() {
     [...new Set(episodes.map((e) => e.primaryTopic))].map((t) => "<option>" + esc(t) + "</option>").join("") +
     '</select></div><div class="results"></div></div>';
   const [input, decade, topic] = document.querySelectorAll(".filters>*");
-  const filter = () => {
-    $(".results").innerHTML = rows(
-      resultsFor(input.value, topic.value).filter(
-        (e) => !decade.value || e.year - (e.year % 10) === Number(decade.value),
-      ),
-    );
-  };
+  const filter = () => renderResults($(".results"), input.value, topic.value, decade.value);
   $(".filters").oninput = filter;
   filter();
 }
@@ -299,7 +314,7 @@ $("#search").onclick = () => {
   );
   const input = $("dialog input");
   input.oninput = () => {
-    $("dialog .results").innerHTML = rows(resultsFor(input.value));
+    renderResults($("dialog .results"), input.value);
   };
   input.oninput();
   input.focus();
@@ -557,7 +572,10 @@ function navigate(url) {
   }
   route(url);
 }
-function route(url = currentPage()) {
+let routeVersion = 0;
+async function route(url = currentPage()) {
+  const version = ++routeVersion;
+  main.removeAttribute("aria-busy");
   const [v, y, k] = url.split("/");
 
   year = ep(y)?.year || 1115;
@@ -570,9 +588,22 @@ function route(url = currentPage()) {
     current = year;
     home();
   } else if (view === "read") {
-    const step = readStep(k, ep(year).argumentSteps.length);
+    main.setAttribute("aria-busy", "true");
+    let entry;
+    try {
+      entry = await loadEpisode(year);
+    } catch {
+      if (version !== routeVersion) return;
+      main.removeAttribute("aria-busy");
+      main.innerHTML = '<div class="narrow page" role="alert">篇章暂时无法载入。<button class="btn">重试</button></div>';
+      main.querySelector("button").onclick = () => route(url);
+      return;
+    }
+    if (version !== routeVersion) return;
+    main.removeAttribute("aria-busy");
+    const step = readStep(k, entry.argumentSteps.length);
     mode = step !== undefined ? "step" : state.lastMode;
-    read(ep(year), step);
+    read(entry, step);
   } else if (view === "years") years();
   else if (view === "graph" || view === "argument") {
     location.replace("./atlas#" + (view === "graph" ? "local" : "argument") + "/" + year);

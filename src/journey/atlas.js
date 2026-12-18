@@ -8,13 +8,10 @@ import face5 from "../../assets/journey/face5.webp";
 import face6 from "../../assets/journey/face6.webp";
 import face7 from "../../assets/journey/face7.webp";
 import face8 from "../../assets/journey/face8.webp";
-import { readerData } from "../../data/reader-data.ts";
-const { episodes } = readerData;
+import { catalog as episodes, loadEpisode, peekEpisode } from "../library.ts";
 const firstYear = episodes[0].year,
   lastYear = episodes.at(-1).year;
-import { graphPageData } from "../../data/graph-page-data.ts";
-import { atlasNetwork } from "./network.ts";
-const ATLAS = atlasNetwork(graphPageData.graph, readerData.entities);
+import { network as ATLAS, positions } from "../../data/graph-page-data.ts";
 const portraits = [face0, face1, face2, face3, face4, face5, face6, face7, face8];
 const byYear = new Map(episodes.map((e) => [e.year, e]));
 document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
@@ -67,7 +64,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
   };
   const faces = ["王安石", "苏轼", "司马光", "宋神宗", "范仲淹", "宋徽宗", "欧阳修", "宋仁宗", "完颜阿骨打"];
   const art = (i) => portraits[i];
-  const N = ATLAS.nodes.map(([key, summary, aliases], i) => {
+  const N = ATLAS.nodes.map(([key, summary = "", aliases = []], i) => {
     const split = key.indexOf(":");
     const type = key.slice(0, split), name = key.slice(split + 1);
     return {
@@ -84,7 +81,6 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     };
   });
   const byKey = new Map(N.map((n) => [n.key, n]));
-  const find = (name) => N.find((n) => n.name === name);
   const edges = ATLAS.edges.map(([i, j]) => {
     const a = N[i],
       b = N[j];
@@ -97,7 +93,15 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     if (n.type === "episode") n.years = [+n.name];
   });
   const episode = (y) => byKey.get("episode:" + y);
-  const details = (y) => byYear.get(y);
+  const details = (y) => peekEpisode(y) ?? byYear.get(y);
+  function evidence(y) {
+    if (peekEpisode(y)) return peekEpisode(y);
+    const token = navigation;
+    void loadEpisode(y).then(() => {
+      if (token === navigation && mode === "all") dossier();
+    }).catch(() => {}); // The question and original reading link are always available.
+    return byYear.get(y);
+  }
   const label = (n) => n.name + (n.type === "episode" ? " 年" : "");
   const dot = (n) => '<i class="dot" style="--tone:' + n.c + '"></i>';
   const common = (a, b) => a.years.filter((y) => b.years.includes(y));
@@ -154,84 +158,14 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     a.cache = [...new Set([...first, ...ranked])];
     return a.cache;
   }
-  // Hubs are editorial anchor positions. Other records cluster around episodes that mention them.
-  const anchors = [
-    ["王安石", 500, 307, 45],
-    ["苏轼", 762, 221, 37],
-    ["司马光", 313, 270, 34],
-    ["宋神宗", 492, 102, 32],
-    ["范仲淹", 146, 158, 30],
-    ["宋徽宗", 726, 478, 31],
-    ["欧阳修", 664, 75, 28],
-    ["宋仁宗", 166, 416, 31],
-    ["完颜阿骨打", 905, 422, 29],
-    ["庆历新政", 272, 72, 15],
-    ["青苗法", 356, 429, 18],
-    ["王安石变法", 544, 488, 20],
-    ["科举", 359, 146, 16],
-    ["乌台诗案", 875, 105, 17],
-    ["开封", 635, 221, 17],
-    ["黄州", 915, 290, 14],
-    ["新旧党争", 652, 363, 16],
-    ["保甲法", 455, 556, 13],
-    ["洛阳", 218, 540, 14],
-    ["澶渊之盟", 72, 298, 15],
-    ["金朝建国", 855, 551, 16],
-    ["宋夏和议", 72, 529, 13],
-    ["雕版印刷", 800, 340, 12],
-  ];
-  const hubs = anchors.flatMap(([name, x, y, r]) => {
-    const node = find(name);
-    return node ? [Object.assign(node, { x, y, r, major: true })] : [];
-  });
-  let seed = 319;
-  function random() {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  }
-  const placed = [...hubs];
+  // Layout is deterministic and compiled once with the graph.
+  const hubs = [];
   for (const n of N) {
-    if (n.major) continue;
-    const targets = [...n.adj].filter((a) => a.major && a.name !== "开封");
-    const a =
-      n.type === "episode"
-        ? targets[Math.floor(random() * targets.length)] || {
-            x: 100 + random() * 800,
-            y: 100 + random() * 420,
-          }
-        : episode(n.years[Math.floor(random() * n.years.length)]);
-    let best = -Infinity;
-    for (let j = 0; j < 35; j++) {
-      const angle = random() * 6.283,
-        dist = 18 + random() * (j < 26 ? 111 : 265);
-      const x = a.x + Math.cos(angle) * dist,
-        y = a.y + Math.sin(angle) * dist;
-      if (x < 17 || x > 983 || y < 14 || y > 606) continue;
-      let gap = 1000;
-      for (const b of placed) {
-        const dx = x - b.x,
-          dy = y - b.y,
-          d = dx * dx + dy * dy;
-        if (b.major && (d < (b.r + 16) ** 2 || (Math.abs(dx) < 52 && dy >= b.r && dy <= b.r + 35))) {
-          gap = -500;
-          break;
-        }
-        if (d < gap) gap = d;
-      }
-      const score = Math.min(310, gap) - dist * 0.35;
-      if (score > best) {
-        n.x = x;
-        n.y = y;
-        best = score;
-      }
-      if (score > 180) break;
-    }
-    if (!Number.isFinite(n.x)) {
-      n.x = 500;
-      n.y = 340;
-    }
-    n.r = Math.min(5.5, 1.65 + Math.sqrt(n.years.length) * 0.69 + (n.type === "episode" ? 1.4 : 0));
-    placed.push(n);
+    const [x, y, radius] = positions[n.i];
+    n.x = x / 10;
+    n.y = y / 10;
+    n.r = radius ?? Math.min(5.5, 1.65 + Math.sqrt(n.years.length) * 0.69 + (n.type === "episode" ? 1.4 : 0));
+    if (radius) { n.major = true; hubs.push(n); }
   }
   const bridges = [];
   for (const a of hubs)
@@ -660,8 +594,8 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
         : "";
     const insight = note(n, old);
     const y = insight?.[2] || ys.find((y) => details(y).title.includes(n.name)) || ys[0];
-    const e = details(y);
-    const step = e.argumentSteps.find((s) => s.detail.includes(n.name) && s.detail.includes(old.name));
+    const e = insight ? details(y) : evidence(y);
+    const step = e.argumentSteps?.find((s) => s.detail.includes(n.name) && s.detail.includes(old.name));
     const reason =
       insight?.[3] ||
       step?.detail ||
@@ -693,7 +627,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
           : a.years;
     const summary =
       a.summary ||
-      details(a.years[0]).argumentSteps.find((s) => s.detail.includes(a.name))?.detail ||
+      evidence(a.years[0]).argumentSteps?.find((s) => s.detail.includes(a.name))?.detail ||
       "在 " + a.years[0] + " 年篇章中出现。" + details(a.years[0]).coreQuestion;
     const items = related(a).filter((n) => category === "all" || n.type === category);
     const count = tab === "relations" ? items.length : eps.length;
@@ -831,8 +765,15 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     input.value = "";
     side.scrollTop = 0;
   }
+  let navigation = 0;
+  function nextNavigation() {
+    stage.removeAttribute("aria-busy");
+    $("#atlas-retry").hidden = true;
+    return ++navigation;
+  }
   function selectNode(a, relatedLink = false) {
     if (!a) return;
+    nextNavigation();
     if (mode === "all" && expanded && selected === a) {
       dossier(true);
       return;
@@ -858,6 +799,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     sync();
   }
   function overview(clear = true) {
+    nextNavigation();
     mode = "all";
     expanded = false;
     filter = "all";
@@ -872,6 +814,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     sync();
   }
   function undo() {
+    nextNavigation();
     const s = trail.pop();
     if (!s) return;
     ({ mode, year, focus, currentStep, selected, expanded, part, previous, filter, moved, scale, tx, ty } =
@@ -2012,8 +1955,26 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
       '<p class="muted">内容据节目笔记整理。图中年份为节目编年，人物画像为示意。</p></div>';
   }
 
-  function switchView(next, y = year, key, open = false, remember = true) {
+  async function switchView(next, y = year, key, open = false, remember = true) {
     if (!details(y)) return;
+    const token = nextNavigation();
+    if (next !== "all" && !peekEpisode(y)) {
+      stage.setAttribute("aria-busy", "true");
+      which.value = y;
+      try {
+        await loadEpisode(y);
+      } catch {
+        if (token !== navigation) return;
+        which.value = year;
+        const retry = $("#atlas-retry");
+        retry.hidden = false;
+        retry.onclick = () => switchView(next, y, key, open, remember);
+        return;
+      } finally {
+        if (token === navigation) stage.removeAttribute("aria-busy");
+      }
+      if (token !== navigation) return;
+    }
     if (remember) snapshot();
     const retain = mode === next && year === y;
     if (year !== y) {
@@ -2063,7 +2024,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
   }
   $(".switch").onclick = (e) => {
     const t = e.target.closest("[data-mode]")?.dataset.mode;
-    if (!t || mode === t) return;
+    if (!t || (mode === t && !stage.hasAttribute("aria-busy"))) return;
     if (t === "argument" && mode === "local" && focus) {
       const node = byKey.get(focus);
       const step = focusedEdge()?.step ?? (node ? evidenceSteps(node)[0] : null);
@@ -2071,8 +2032,8 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     } else switchView(t);
   };
   which.onchange = () => changeYear(+which.value);
-  $("#older").onclick = () => changeYear(year - 1);
-  $("#newer").onclick = () => changeYear(year + 1);
+  $("#older").onclick = () => changeYear(+which.value - 1);
+  $("#newer").onclick = () => changeYear(+which.value + 1);
 
   function start() {
     let key = [];
@@ -2082,8 +2043,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     const [v, y, k] = key;
     const valid = episode(+y) ? +y : 1115;
     if (v === "argument" || v === "local") {
-      switchView(v, valid, k || "", false, false);
-      return;
+      return switchView(v, valid, k || "", false, false);
     }
     year = valid;
     const n = byKey.get(v);
@@ -2091,8 +2051,9 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     else overview();
   }
   addEventListener("hashchange", start);
-  start();
-  new ResizeObserver(() => {
-    if (stage.clientWidth !== W || stage.clientHeight !== H) layout();
-  }).observe(stage);
+  Promise.resolve(start()).then(() => {
+    new ResizeObserver(() => {
+      if (stage.clientWidth !== W || stage.clientHeight !== H) layout();
+    }).observe(stage);
+  });
 })();
