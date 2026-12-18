@@ -4,7 +4,7 @@ import path from "node:path";
 import type { Page } from "playwright-core";
 import { launchReaderBrowser, serveReader } from "./browser-runtime.ts";
 import { catalog } from "../data/catalog.ts";
-import { checkArchiveLinks } from "./test-archive-links.ts";
+import { checkArchiveLinks, checkVolumeRecovery } from "./test-archive-links.ts";
 
 const latest = catalog.at(-1)!;
 const server = serveReader(process.argv[2]);
@@ -270,6 +270,7 @@ async function atlas(page: Page) {
 try {
   const browser = await launchReaderBrowser();
   try {
+    await checkVolumeRecovery(browser, server.url.origin);
     await checkArchiveLinks(browser, server.url.origin);
     for (const [width, height] of [[390, 844], [1440, 960], [320, 680], [768, 1024]] as const) {
       const page = await browser.newPage({ viewport: { width, height }, locale: "zh-CN",

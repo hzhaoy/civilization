@@ -44,6 +44,15 @@ test("the deploy gate detects missing chapters, cover images and stylesheet asse
   expect(verify).toThrow("1130-xyz.js");
 });
 
+test("responsive and clean links resolve even with multiple candidates or a hash", () => {
+  const { put, verify } = reader();
+  put("index.html", '<source srcset="./a.webp 400w, ./b.webp 800w"><a href="/journey#years">索引</a>');
+  put("a.webp", "small");
+  expect(verify).toThrow("b.webp");
+  put("b.webp", "large");
+  expect(verify().files.size).toBe(8);
+});
+
 test("source paths, evidence, credential material and extraneous files cannot be distributed", () => {
   const { root, put, verify } = reader();
   for (const value of ["knowledge/raw/episodes/1115.md", "evidenceQuote", "evidenceHash",
@@ -52,6 +61,10 @@ test("source paths, evidence, credential material and extraneous files cannot be
     expect(verify).toThrow("Private material");
   }
   put("asset.js", "export {}");
+  expect(verify).toThrow("Unreferenced public file");
+  put("asset.js", "import './unused.js'");
+  put("unused.js", "import './asset.js'");
+  expect(verify).toThrow("Unreferenced public file");
   put(".env", "private");
   expect(verify).toThrow("Unexpected or empty public file");
   fs.unlinkSync(path.join(root, ".env"));

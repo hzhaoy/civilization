@@ -21,6 +21,7 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "test:browser": "bun scripts/test-browser.ts",
+    "bench:pages": "bun scripts/benchmark-pages.ts",
     "bench:reader": "bun scripts/benchmark-reader.ts",
     "check": "bun run check:raw && bun run check:wiki && bun run check:health && bun run check:wiki-nav && bun run check:data && bun run typecheck && bun test && bun run build"
   },
