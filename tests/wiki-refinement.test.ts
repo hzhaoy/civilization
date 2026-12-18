@@ -240,6 +240,33 @@ describe("automatic wiki refinement", () => {
     ).toThrow("must preserve existing entry");
   });
 
+  test("keeps synthesis insight bounds and reports the actual count or type", () => {
+    const validate = (insights: unknown) =>
+      validateCompoundingRefinement(
+        { ...compoundingRefinement, synthesisPatch: { ...compoundingRefinement.synthesisPatch, insights } },
+        1115,
+        new Set([1114, 1115]),
+        transcript,
+        context,
+      );
+    const insights = (length: number) => Array.from({ length }, () => ({
+      text: "当前单集为既有解释增加了新的结构联系。",
+      relatedYears: [1115],
+    }));
+
+    for (const count of [1, 5]) {
+      expect(validate(insights(count)).synthesisPatch.insights).toHaveLength(count);
+    }
+    for (const count of [0, 6]) {
+      expect(() => validate(insights(count))).toThrow(
+        `synthesisPatch.insights must contain between 1 and 5 items (received ${count})`,
+      );
+    }
+    for (const [value, type] of [[undefined, "missing"], [null, "null"], [{}, "object"], ["not an array", "string"]]) {
+      expect(() => validate(value)).toThrow(`synthesisPatch.insights must be an array (received ${type})`);
+    }
+  });
+
   test("renders a complete page only after validation without persisting processing state", () => {
     const validated = validateRefinement(refinement, 1115, new Set([1114, 1115]), transcript);
     const markdown = renderRefinedWikiEpisode(episode, validated);
@@ -259,4 +286,25 @@ describe("automatic wiki refinement", () => {
     expect(markdown.match(/^    evidenceHash:/gm)).toHaveLength(5);
     expect(markdown).not.toContain("待精编");
   });
+});
+
+test("enforces additionalProperties locally even for simplified provider schemas", () => {
+  const injected = {
+    ...compoundingRefinement,
+    synthesisPatch: { ...compoundingRefinement.synthesisPatch, unexpected: true },
+  };
+  expect(() => validateCompoundingRefinement(injected, 1115, new Set([1114, 1115]), transcript, context))
+    .toThrow("unexpected properties");
+  expect(() => validateRefinement({ ...refinement, title: "wrong" }, 1115, new Set([1114]), transcript))
+    .toThrow("unexpected properties");
+  expect(() => validateRefinement({ ...refinement, thesis: refinement.thesis + "\n<!-- marker -->" }, 1115, new Set([1114]), transcript))
+    .toThrow("plain text");
+});
+
+test("entity coverage is keyed by the registered type and normalized aliases", () => {
+  const result = validateCompoundingRefinement({
+    ...compoundingRefinement,
+    episode: { ...refinement, people: ["赵佶"], places: ["科举"] },
+  }, 1115, new Set([1114, 1115]), transcript, context);
+  expect(result.entityPatches.map((p) => p.target)).toEqual(["宋徽宗"]);
 });

@@ -72,7 +72,22 @@ describe("browser data splitting", () => {
 
     expect(workflow).toContain("OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}");
     expect(workflow).toContain("OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}");
-    expect(workflow).toContain("bun run update:latest");
+    expect(workflow).toContain("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}");
+    expect(workflow).toContain("WIKI_MODEL_PROVIDER: ${{ vars.WIKI_MODEL_PROVIDER || 'auto' }}");
+    expect(workflow).toContain("git diff --cached --quiet");
+    expect(workflow).toContain("git push origin HEAD:main");
+    const [publish, preview] = workflow.split("\n  preview:");
+    expect(preview).toContain("github.ref == 'refs/heads/main'");
+    expect(preview).toContain("git status --porcelain");
+    expect(preview).not.toContain("git push");
+    expect(preview).not.toContain("contents: write");
+    const stages = ["sync:episodes", "refine:wiki", "sync:wiki-nav", "build:data", "check &&", "check:health:online"];
+    let position = 0;
+    for (const stage of stages) {
+      const next = publish!.indexOf("bun run " + stage);
+      expect(next).toBeGreaterThan(position);
+      position = next;
+    }
     expect(workflow).toContain('- cron: "0 4 * * 3"');
     expect(workflow).toContain('- cron: "0 8 * * 3"');
     expect(workflow).not.toContain('- cron: "0 17 * * 2"');

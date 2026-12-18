@@ -3,10 +3,10 @@ import path from "node:path";
 
 import { parseOfficialRawEpisode, type OfficialRawEpisode } from "./episode-sync.ts";
 import { buildCompoundingContext, renderCompoundingOutputs } from "./wiki-compounding.ts";
+import { requestWikiOutput, wikiProvider } from "./wiki-provider.ts";
 import { buildWikiData } from "./wiki-data.ts";
 import {
   buildCompoundingRefinementRequest,
-  extractStructuredOutput,
   renderRefinedWikiEpisode,
   validateCompoundingRefinement,
 } from "./wiki-refinement.ts";
@@ -21,10 +21,12 @@ const rootDir = path.resolve(import.meta.dir, "..");
 const wikiDir = path.join(rootDir, "knowledge/wiki/episodes");
 const rawDir = path.join(rootDir, "knowledge/raw/episodes");
 const logPath = path.join(rootDir, "knowledge/wiki/log.md");
-const model = process.env.OPENAI_MODEL?.trim() || "gpt-5.6";
-const baseUrl = (process.env.OPENAI_BASE_URL?.trim() || "https://api.openai.com/v1").replace(/\/$/, "");
-const attempts = 3;
-
+const args = process.argv.slice(2);
+if (args.length && (args.length !== 2 || args[0] !== "--preview-year" || !/^\d{4}$/.test(args[1] ?? ""))) {
+  throw new Error("Usage: bun run refine:wiki [--preview-year YYYY]");
+}
+const previewYear = args.length ? Number(args[1]) : undefined;
+const startedAt = Date.now();
 const wikiData = buildWikiData(rootDir);
 const publishedYears = new Set(wikiData.episodes.map((episode) => episode.year));
 const rawEpisodes = fs
@@ -34,20 +36,22 @@ const rawEpisodes = fs
   .map((fileName) => parseOfficialRawEpisode(fs.readFileSync(path.join(rawDir, fileName), "utf8")));
 const missingEpisodes = rawEpisodes.filter((episode) => !publishedYears.has(episode.year));
 
-if (missingEpisodes.length === 0) {
+const selectedEpisodes = previewYear === undefined
+  ? missingEpisodes : rawEpisodes.filter((episode) => episode.year === previewYear);
+if (previewYear !== undefined && selectedEpisodes.length !== 1) {
+  throw new Error(`Preview year ${previewYear} must have a usable raw transcript`);
+}
+
+if (selectedEpisodes.length === 0) {
   console.log("wiki refinement is current; every official raw episode has a published wiki page");
   process.exit(0);
 }
 
-const apiKey = process.env.OPENAI_API_KEY?.trim();
-if (!apiKey) {
-  throw new Error(
-    `OPENAI_API_KEY is required to refine ${missingEpisodes.length} official raw episode(s) without wiki pages`,
-  );
-}
-
-const publishableYears = new Set(rawEpisodes.map((episode) => episode.year));
-const catalog = buildCatalog(rawEpisodes);
+const config = wikiProvider(process.env);
+const { model, provider } = config;
+// A preview must never rely on other raw-only episodes or produce dangling references.
+const publishableYears = new Set([...publishedYears, ...selectedEpisodes.map(({ year }) => year)]);
+const catalog = buildCatalog(rawEpisodes.filter(({ year }) => publishableYears.has(year)));
 const stagedOutputs = new Map<string, string>();
 const refinedYears: number[] = [];
 const refinedNavigationEpisodes: {
@@ -62,7 +66,7 @@ const refinedNavigationEpisodes: {
   readonly events: readonly string[];
 }[] = [];
 
-for (const episode of missingEpisodes) {
+for (const episode of selectedEpisodes) {
   console.log(`refining wiki episode ${episode.year} with ${model}`);
   const context = buildCompoundingContext(rootDir, stagedOutputs);
   const request = buildCompoundingRefinementRequest(
@@ -72,9 +76,12 @@ for (const episode of missingEpisodes) {
     model,
     context,
   );
-  const response = await createResponse(request, apiKey);
+  const result = await requestWikiOutput(request, config);
+  if (previewYear !== undefined && provider === "gemini") {
+    console.log(`Gemini usage: ${JSON.stringify(result.usage)}`);
+  }
   const refinement = validateCompoundingRefinement(
-    extractStructuredOutput(response),
+    result.output,
     episode.year,
     publishableYears,
     episode.transcript,
@@ -86,6 +93,11 @@ for (const episode of missingEpisodes) {
   );
   for (const output of renderCompoundingOutputs(rootDir, refinement, stagedOutputs)) {
     stagedOutputs.set(output.filePath, output.markdown);
+  }
+  if (previewYear !== undefined) {
+    console.log(`Preview ${previewYear} validated with ${provider}/${model} in ${Math.round((Date.now() - startedAt) / 1000)} s; no Wiki files written.`);
+    for (const filePath of stagedOutputs.keys()) console.log(`Validated: ${path.relative(rootDir, filePath)}`);
+    process.exit(0);
   }
   refinedYears.push(episode.year);
   refinedNavigationEpisodes.push({
@@ -114,7 +126,7 @@ const log = fs.readFileSync(logPath, "utf8");
 const entry = [
   `## [${runDate}] llm-wiki | 全自动精编公元${range}年新增单集`,
   "",
-  `- 使用 OpenAI Responses API 模型 \`${model}\` 对照官方文稿生成结构化单集知识页。`,
+  `- 使用 ${provider === "gemini" ? "Gemini API" : "OpenAI Responses API"} 模型 \`${model}\` 对照官方文稿生成结构化单集知识页。`,
   "- 同一模型事务还生成受影响专题、核心实体、主题、全局 overview/synthesis 和问题登记表的完整补丁。",
   "- 所有输出通过严格 JSON Schema、覆盖范围、既有问题保留、五步论证和官方文稿逐字证据校验后，才原子写入。",
   "- 节目及官方文稿在本项目中作为已完成史料核验的可信内容依据，不生成额外的来源保留声明。",
@@ -154,35 +166,6 @@ function buildCatalog(rawEpisodes: readonly OfficialRawEpisode[]) {
     title: episode.title,
     themes: existingByYear.get(episode.year)?.themes ?? [],
   }));
-}
-
-async function createResponse(request: Record<string, unknown>, key: string): Promise<unknown> {
-  let lastError: unknown;
-
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      const response = await fetch(`${baseUrl}/responses`, {
-        method: "POST",
-        headers: {
-          authorization: `Bearer ${key}`,
-          "content-type": "application/json",
-        },
-        body: JSON.stringify(request),
-        signal: AbortSignal.timeout(180_000),
-      });
-      const responseBody = await response.text();
-      if (response.ok) return JSON.parse(responseBody) as unknown;
-
-      lastError = new Error(`OpenAI Responses API failed: ${response.status} ${responseBody}`);
-      if (response.status !== 429 && response.status < 500) break;
-    } catch (error) {
-      lastError = error;
-    }
-
-    if (attempt < attempts) await Bun.sleep(1_000 * 2 ** (attempt - 1));
-  }
-
-  throw lastError instanceof Error ? lastError : new Error("OpenAI Responses API request failed");
 }
 
 function writeFileAtomic(filePath: string, content: string): void {
