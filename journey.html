@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf7ef" />
+    <title>文明之旅 · 岁月长卷</title>
+    <link rel="icon" href="./assets/journey/seal.svg" />
+    <link rel="stylesheet" href="./src/journey/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"><img src="./assets/journey/seal.svg" alt="" />文明之旅</a>
+        <nav aria-label="主导航">
+          <a href="#home">首页</a><a href="#years">纪年长卷</a><a id="navGraph" href="./atlas">文明图谱</a
+          ><a href="#study">研习室</a>
+        </nav>
+        <div class="tools">
+          <button id="search" aria-label="搜索"><i data-i="search"></i><span>搜索</span></button
+          ><a href="#shelf"><i data-i="bookmark"></i>我的书房</a>
+        </div>
+      </div>
+    </header>
+    <main id="main"></main>
+    <footer>
+      <div class="wrap">
+        <span>文明之旅　·　个人学习笔记</span><span>内容据罗振宇《文明之旅》整理　·　插画为 AI 创作</span
+        ><a id="readerHome" href="./index.html">节目导览</a><a href="https://github.com/hzhaoy/civilization" target="_blank" rel="noopener">项目资料 ↗</a>
+      </div>
+    </footer>
+    <dialog id="dialog"></dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="./src/journey/app.js"></script>
+  </body>
+</html>
