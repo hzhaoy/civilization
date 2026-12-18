@@ -1,3 +1,4 @@
+import { createAtlasSearch } from "./atlas-search.ts";
 import { cameraChange } from "./camera.ts";
 import { escapeHtml as esc, officialLink } from "./state.ts";
 import face0 from "../../assets/journey/face0.webp";
@@ -200,7 +201,8 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     placedLabels = [],
     moved = new Map(),
     activeList = [];
-  const compact = () => innerWidth <= 820;
+  const compactView = matchMedia("(max-width: 820px), (min-width: 480px) and (max-height: 609px)");
+  const compact = () => compactView.matches;
   const origin = () => ({ x: W / 2, y: H / 2 });
   const pt = (p) => ({ x: (p.x - tx) / scale, y: (p.y - ty) / scale });
   const limit = (v, min, max) => Math.max(min, Math.min(max, v));
@@ -368,9 +370,9 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
   function emblem(n, r, chosen) {
     const c = n.c;
     let str = chosen
-      ? circle(r + 40, "url(#halo)") +
+      ? '<g pointer-events="none">' + circle(r + 40, "url(#halo)") +
         circle(r + 10, "none", 0.63, "#e7c180") +
-        circle(r + 6, "none", 0.8, "#ffe2a5", 1.3)
+        circle(r + 6, "none", 0.8, "#ffe2a5", 1.3) + "</g>"
       : "";
     if (n.face >= 0)
       str +=
@@ -580,6 +582,12 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     });
     world.innerHTML = parts.join("") + field.join("") + hero.join("") + captions.join("");
   }
+  function cardAt(target) {
+    const code = target.closest("[data-card]")?.dataset.card;
+    if (!code) return;
+    const i = +code.slice(1);
+    return code[0] === "r" ? { edge: i, name: wires[i]?.text } : pool[i];
+  }
   function hit(point) {
     const p = projected ? projected.inverse(point) : point;
     const l = placedLabels.find((b) => Math.abs(b.x - p.x) < b.w / 2 && Math.abs(b.y - p.y) < b.h / 2);
@@ -694,7 +702,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     side.innerHTML =
       '<div class="dossier"><div class="cap"><span>节点档案</span><button class="sideAll" data-do="all">' +
       (expanded ? "返回全局" : "全图概览") +
-      '</button><button id="pull" data-do="pull">' +
+      '</button><button id="pull" data-do="pull" aria-expanded="' + open + '">' +
       (open ? "收起" : "看详情") +
       ico(open ? "close" : "next") +
       '</button></div><div class="ident">' +
@@ -788,6 +796,8 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
       previous,
       filter,
       moved,
+      width: W,
+      height: H,
       scale,
       tx,
       ty,
@@ -858,7 +868,11 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     ({ mode, year, focus, currentStep, selected, expanded, part, previous, filter, moved, scale, tx, ty } =
       s);
     resetPanel();
-    layout(false);
+    // A snapshot uses the original stage's pixel coordinates. A phone may
+    // have rotated since then, changing both the camera and the node layout.
+    const resized = s.width !== stage.clientWidth || s.height !== stage.clientHeight;
+    if (resized) moved = new Map();
+    layout(resized);
     dossier(false);
     sync();
   }
@@ -890,8 +904,10 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     }
     const op = el.dataset.do;
     if (op === "pull") {
+      const restore = el === document.activeElement;
       dossier(!side.classList.contains("open"));
       side.scrollTop = 0;
+      if (restore) $("#pull").focus({ preventScroll: true });
     }
     if (op === "episode") switchView("local");
     if (op === "expand") selectNode(selected);
@@ -925,24 +941,15 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
       }
     }
   };
+  const searchNodes = createAtlasSearch(N);
   function search() {
-    const query = input.value.trim().toLowerCase();
-    if (!query) {
+    if (!input.value.trim()) {
       matches.hidden = true;
       return;
     }
-    const score = (n) =>
-      n.name === query || n.aliases.includes(query) ? 0 : n.name.startsWith(query) ? 1 : 2;
-    const results = N.filter(
-      (n) =>
-        n.name.toLowerCase().includes(query) ||
-        n.aliases.some((t) => t.includes(query)) ||
-        (n.type === "episode" && n.summary.includes(query)),
-    );
-    results.sort((a, b) => score(a) - score(b) || b.years.length - a.years.length);
+    const results = searchNodes(input.value);
     matches.innerHTML =
       results
-        .slice(0, 60)
         .map(
           (n) =>
             '<button data-pick="' +
@@ -972,6 +979,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
   input.onkeydown = (e) => {
     if (e.isComposing) return;
     if (e.key === "Escape") {
+      e.stopPropagation();
       input.blur();
       matches.hidden = true;
     }
@@ -986,6 +994,12 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     }
   };
   matches.onkeydown = (e) => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      input.focus();
+      matches.hidden = true;
+      return;
+    }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       (e.key === "ArrowDown"
@@ -1066,7 +1080,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
       gesture = { pinch: pinch(), drag: true };
       return;
     }
-    const n = hit(p),
+    const n = cardAt(e.target) ?? hit(p),
       q = pt(p);
     gesture = {
       p,
@@ -1082,7 +1096,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     const p = local(e);
     if (!pointers.has(e.pointerId) || !gesture) {
       if (e.pointerType === "touch") return;
-      const a = hit(p);
+      const a = cardAt(e.target) ?? hit(p);
       svg.style.cursor = a ? "pointer" : "grab";
       tip.hidden = !a;
       if (a) {
@@ -1145,12 +1159,17 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     if (e.key === "Escape") {
       matches.hidden = true;
       document.body.classList.remove("immersive");
-      if (side.classList.contains("open")) dossier(false);
+      if (side.classList.contains("open")) {
+        const restore = side.contains(document.activeElement);
+        dossier(false);
+        if (restore) $("#pull").focus({ preventScroll: true });
+      }
       return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "/") {
       e.preventDefault();
+      if (compact() && side.classList.contains("open")) dossier(false);
       input.focus();
     }
     if (e.key === "+" || e.key === "=") magnify(1.3);
@@ -1167,8 +1186,8 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
         e.preventDefault();
         if (mode === "all") selectNode(N[Number(e.target.closest("[data-idx]")?.dataset.idx)] || selected);
         else {
-          const code = e.target.closest("[data-card]")?.dataset.card;
-          if (code) detailPick(code[0] === "r" ? { edge: +code.slice(1) } : pool[+code.slice(1)]);
+          const item = cardAt(e.target);
+          if (item) detailPick(item);
         }
       }
     }
@@ -1537,7 +1556,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     return coords;
   }
   function detailLayout(reset = true) {
-    const narrow = W < 610 || H > W * 1.1;
+    const narrow = (W < 610 && H >= W) || H > W * 1.1;
     if (sectionW && sectionW < 600 !== narrow) moved = new Map();
     const logic = mode === "argument";
     const coords = logic
@@ -1702,7 +1721,9 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
             /同集|同段|视角|第 /.test(w.text) ? "6 5" : "",
           ),
         );
-        const width = w.text.length * (narrow ? 14 : 15) + 20;
+        const marker = scale < 0.64 && center !== w;
+        const typeSize = Math.min(24, Math.max(narrow ? 14 : 15, Math.ceil(10 / scale)));
+        const width = marker ? 24 : w.text.length * typeSize + 20;
         const target = { edge: i, name: w.text };
         const m = { x: midX, y: middle.y };
         if (Math.abs(a.x - b.x) < 110) m.y += 8;
@@ -1711,7 +1732,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
         if (narrow && year === 1115 && i === 6) m.y += 12;
         if (narrow && year !== 1115 && curated[year] && w.a === 5 && w.b === 6) m.y += 11;
         m.x = limit(m.x, width / 2 + 5, sectionW - width / 2 - 5);
-        addHit(target, m, width, 33);
+        addHit(target, m, Math.max(width, 22 / scale), Math.max(33, 22 / scale)); // Touch target around the marker.
         if (bend)
           edgeHit.push({ a: point(a), b: point(m), n: target }, { a: point(m), b: point(b), n: target });
         else edgeHit.push({ a: point(a), b: point(b), n: target });
@@ -1725,16 +1746,14 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
             " " +
             m.y +
             ')">' +
-            box(
-              -width / 2,
-              -14,
-              width,
-              28,
-              center === w ? "#72532c" : "#132928",
-              adjacent ? "#bc9354" : "#527166",
-              14,
-            ) +
-            font(w.text, 0, 5, narrow ? 14 : 15, adjacent ? "#ffe1a0" : "#d4e0cd") +
+            (marker
+              ? circle(11, "#102827", 1, adjacent ? cGold : "#85ada1") +
+                circle(4, adjacent ? cGold : "#85ada1")
+              : box(
+                  -width / 2, -14, width, 28,
+                  center === w ? "#72532c" : "#132928",
+                  adjacent ? "#bc9354" : "#527166", 14,
+                ) + font(w.text, 0, typeSize * 0.35, typeSize, adjacent ? "#ffe1a0" : "#d4e0cd")) +
             "</g>",
         );
       }
@@ -1773,7 +1792,20 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
           i === 0 ? details(year).title : i === 6 && year === 1115 ? "多重因素共同作用" : stepTitle(i);
         const sub = year === 1115 ? prompts[i] : stepText(i);
         const short = (s, n) => (s.length <= n ? s : s.slice(0, n - 1) + "…");
-        if (narrow) {
+        if (scale < 0.75) {
+          // A short viewport leaves too little room for multi-line excerpts.
+          // Reserve the card for the step and title. Its content is in the dossier.
+          const size = Math.min(31, Math.ceil(13 / scale));
+          if (narrow) {
+            html += font(code, -136, 7, size, c, 700) +
+              font(short(title, Math.floor(258 / size)), 19, 7, size, "#fff1d2", 700);
+          } else {
+            const heading = i === 0 ? "问 · " : i === 6 ? "论" : "第 " + code + " 步";
+            if (i) html += font(heading, 0, -10, size * 0.85, c, 600);
+            const text = (i ? "" : heading) + title;
+            html += font(short(text, Math.floor((bw - 18) / size)), 0, i ? 30 : 9, size, "#fff1d2", 700);
+          }
+        } else if (narrow) {
           html +=
             '<g transform="translate(-136 0)">' +
             circle(19, "#122320", 1, c) +
@@ -1795,12 +1827,13 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
         const r = (narrow ? 0.82 : 1) * (i === 0 ? 43 : n.face >= 0 ? 33 : 25);
         html = emblem(n, r, isActive);
         const title = label(n),
-          cap = narrow ? 7 : 10,
-          size = narrow ? 16 : i === 0 ? 22 : 18;
+          size = Math.min(35, Math.max(narrow ? 16 : i === 0 ? 22 : 18, Math.ceil(12 / scale))),
+          cap = Math.min(narrow ? 7 : 10, Math.floor((narrow ? 152 : 207) / size));
         const name = title.length > cap ? title.slice(0, cap - 1) + "…" : title;
         const dx = limit(x, (name.length * size) / 2 + 6, sectionW - (name.length * size) / 2 - 6) - x;
-        html += txt(name, dx, r + (isActive ? 31 : 25), size, isActive ? "#ffe0a0" : n.c, 700);
-        addHit(p.n, { x: x + dx, y: y + r + 20 }, size * name.length + 6, 27);
+        const dy = Math.min(sectionH - y - size * 0.35, r + Math.max(isActive ? 31 : 25, size));
+        html += txt(name, dx, dy, size, isActive ? "#ffe0a0" : n.c, 700);
+        addHit(p.n, { x: x + dx, y: y + dy - size * 0.35 }, size * name.length + 6, Math.max(27, size + 4));
         screen.push({ ...point(p), n: p.n, r: r * scale + 1, big: true });
       }
       bodies.push(
@@ -1970,7 +2003,7 @@ document.querySelector("#bounds").textContent = firstYear + " 至 " + lastYear;
     side.innerHTML =
       '<div class="dossier"><div class="cap"><span>' +
       caption +
-      '</span><button class="sideAll" data-do="copy">复制链接</button><button id="pull" data-do="pull">' +
+      '</span><button class="sideAll" data-do="copy">复制链接</button><button id="pull" data-do="pull" aria-expanded="' + open + '">' +
       (open ? "收起" : "看详情") +
       ico(open ? "close" : "next") +
       '</button></div><div class="ident">' +
