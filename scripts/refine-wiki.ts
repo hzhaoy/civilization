@@ -213,21 +213,6 @@ async function createResponse(request: Record<string, unknown>, key: string): Pr
       const responseBody = await response.text();
       if (response.ok) return JSON.parse(responseBody) as unknown;
 
-      if (gemini && response.status === 400) {
-        // Log only recognized diagnostic categories, not the provider body or request.
-        const checks = {
-          invalid_key: /API_KEY_INVALID|API key not valid/i,
-          location: /user location|not (?:available|supported) in (?:your|this) (?:country|region|location)|FAILED_PRECONDITION/i,
-          schema_complexity: /too many states|too complex|schema.{0,50}(?:complex|limit|size)/i,
-          schema: /schema|additionalProperties|minLength|maxLength|uniqueItems/i,
-          model_or_method: /not supported for generateContent|model.{0,100}(?:not found|unsupported|not available)/i,
-          billing: /billing|paid tier/i,
-          token_limit: /token.{0,30}(?:limit|maximum)|maxOutputTokens/i,
-          invalid_argument: /INVALID_ARGUMENT/i,
-        };
-        console.log("Gemini 400 categories: " + Object.entries(checks)
-          .filter(([, pattern]) => pattern.test(responseBody)).map(([label]) => label).join(", "));
-      }
       lastError = new Error(`${provider} Wiki API failed: HTTP ${response.status}`);
       if (response.status !== 429 && response.status < 500) break;
     } catch (error) {

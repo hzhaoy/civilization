@@ -19,6 +19,10 @@ jobs:
         with:
           bun-version: 1.3.9
       - run: bun install --frozen-lockfile
+      - name: Verify validation and provider unit tests
+        run: |
+          bun run typecheck
+          bun test tests/wiki-refinement.test.ts tests/wiki-gemini.test.ts
       - name: Verify Gemini against episode 1117 without writeback
         env:
           WIKI_MODEL_PROVIDER: gemini
@@ -26,10 +30,8 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
           bun run refine:wiki --preview-year 1117
-          test -z "$(git status --porcelain --untracked-files=all)"
+      - name: Confirm no files changed
+        if: always()
+        run: test -z "$(git status --porcelain --untracked-files=all)"
 
-# One diagnostic retry after HTTP 400; provider details are classified before logging.
-
-# Verify a compact Gemini schema after the provider rejected the original grammar.
-
-# Final bounded retry after MAX_TOKENS with Gemini thinking set to LOW.
+# Recheck with the full contract in the prompt and more precise local diagnostics.

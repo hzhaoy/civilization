@@ -31,7 +31,11 @@ export function toGeminiRequest(request: ObjectMap): ObjectMap {
     throw new Error("Invalid wiki refinement request for Gemini");
   }
   return {
-    systemInstruction: { parts: [{ text: system.content }] },
+    systemInstruction: { parts: [{ text: [
+      system.content,
+      "以下是本地严格校验的完整 JSON Schema。请遵守其中的长度、数量和枚举限制，尤其是所有综合补丁的 insights 必须包含 1 到 5 条；不得为了列出所有细节而超出上限。",
+      JSON.stringify(schema),
+    ].join("\n\n") }] },
     contents: [{ role: "user", parts: [{ text: user.content }] }],
     generationConfig: {
       maxOutputTokens: 24_576,

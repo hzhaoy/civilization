@@ -613,8 +613,12 @@ function expectEpisodeSummary(value: unknown): string {
 }
 
 function expectArray(value: unknown, field: string, min: number, max: number): unknown[] {
-  if (!Array.isArray(value) || value.length < min || value.length > max) {
-    throw new Error(`${field} must contain between ${min} and ${max} items`);
+  if (!Array.isArray(value)) {
+    const received = value === null ? "null" : value === undefined ? "missing" : typeof value;
+    throw new Error(`${field} must be an array (received ${received})`);
+  }
+  if (value.length < min || value.length > max) {
+    throw new Error(`${field} must contain between ${min} and ${max} items (received ${value.length})`);
   }
   return value;
 }
