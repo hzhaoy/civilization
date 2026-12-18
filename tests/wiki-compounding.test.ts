@@ -55,3 +55,30 @@ describe("compounding wiki patches", () => {
     ).toEqual(["中心越强，国家越稳还是越脆弱", "组织规模究竟是优势还是负担"]);
   });
 });
+
+import { buildCompoundingContext } from "../scripts/wiki-compounding.ts";
+import { modelContext } from "../scripts/model-context.ts";
+import path from "node:path";
+
+test("model input preserves historical claims, issue titles and exact years without Wiki markup", () => {
+  const original = buildCompoundingContext(path.resolve(import.meta.dir, ".."));
+  const context = modelContext(original);
+  expect(Object.keys(context.pages)).toEqual(Object.keys(original.pages));
+  const all = JSON.stringify(context.pages);
+  expect(all).not.toMatch(/\[\[|\[\^episodes\]|<!--|\*\*|AUTO-GENERATED/);
+  expect(all.length).toBeLessThan(JSON.stringify(original.pages).length * 0.8);
+  for (const [name, entries] of Object.entries(context.pages)) {
+    const previous = original.pages[name]!.split(compoundSynthesisStart)[1]!.split(compoundSynthesisEnd)[0]!;
+    expect(entries).toHaveLength(previous.match(/\[\^episodes\]/g)?.length ?? 0);
+    expect(entries.every((item) => item.relatedYears.length > 0)).toBeTrue();
+  }
+  for (const title of [...original.existingOpenQuestionTitles, ...original.existingContradictionTitles]) {
+    expect(all).toContain(title);
+  }
+  expect(context.entityTypes["开封"]).toContain("汴梁");
+  const example = modelContext({
+    ...original,
+    pages: { "overview.md": "查看 [[compounding-ledger|覆盖账本]]，对照 [[1115]] 的变化。（依据：[[1115]]、[[1120]]） [^episodes]" },
+  });
+  expect(example.pages["overview.md"]).toEqual([{ text: "查看 覆盖账本，对照 1115 的变化。", relatedYears: [1115, 1120] }]);
+});
