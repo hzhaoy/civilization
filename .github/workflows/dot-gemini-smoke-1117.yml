@@ -27,3 +27,5 @@ jobs:
         run: |
           bun run refine:wiki --preview-year 1117
           test -z "$(git status --porcelain --untracked-files=all)"
+
+# One diagnostic retry after HTTP 400; provider details are classified before logging.
