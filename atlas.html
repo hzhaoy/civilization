@@ -21,6 +21,7 @@
       </div>
     </header>
     <main>
+      <h1 class="visually-hidden">文明图谱</h1>
       <section class="board">
         <div class="top">
           <div class="switch" aria-label="图谱视图">
@@ -49,32 +50,23 @@
         </div>
         <div id="filters" aria-label="节点类型"></div>
         <div id="stage">
-          <svg
+          <div
             id="universe"
             tabindex="0"
             role="group"
             aria-label="可拖拽和缩放的知识图谱，方向键平移，加减键缩放，回车展开节点"
-            xmlns="http://www.w3.org/2000/svg"
-            xmlns:xlink="http://www.w3.org/1999/xlink"
           >
-            <defs>
-              <pattern width="32" height="32" id="dots" patternUnits="userSpaceOnUse">
-                <circle cx="1" cy="1" r=".8" fill="#d5cc99" opacity=".16" />
-              </pattern>
-              <radialGradient id="halo">
-                <stop stop-color="#d7ab59" stop-opacity=".29" />
-                <stop offset="1" stop-color="#d7ab59" stop-opacity="0" />
-              </radialGradient>
-              <radialGradient id="sea">
-                <stop stop-color="#203a36" />
-                <stop offset=".98" stop-color="#102323" />
-              </radialGradient>
-              <clipPath id="crop"><circle r="1" /></clipPath>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#sea)" />
-            <rect width="100%" height="100%" fill="url(#dots)" />
-            <g id="world"></g>
-          </svg>
+            <svg id="atlas-art" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <defs>
+                <radialGradient id="halo">
+                  <stop stop-color="#d7ab59" stop-opacity=".29" />
+                  <stop offset="1" stop-color="#d7ab59" stop-opacity="0" />
+                </radialGradient>
+                <clipPath id="crop"><circle r="1" /></clipPath>
+              </defs>
+              <g id="world"></g>
+            </svg>
+          </div>
           <div id="tip" hidden></div>
           <button type="button" hidden id="atlas-retry">篇章载入失败，点击重试</button>
         </div>

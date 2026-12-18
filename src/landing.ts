@@ -42,7 +42,7 @@ export function milestoneYears(episodes: readonly EpisodeHeading[], active: numb
       const label = milestones.get(year) ?? (year === latest ? "最新一集" : "当前单集");
       const selected = year === active;
       return `<button type="button" class="hero-mini-year" title="${esc(title)}"
-        data-hero-preview-year="${year}" aria-label="公元${year}年，${esc(title)}"${selected ? ' aria-current="true"' : ""}>
+        data-hero-preview-year="${year}"${selected ? ' aria-current="true"' : ""}>
         <strong>${year}</strong><span>${label}</span>
       </button>`;
     }).join("");

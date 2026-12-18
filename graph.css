@@ -113,7 +113,12 @@
 .graph-year-filter input { margin-top: 6px; font-variant-numeric: tabular-nums; }
 .global-graph-stage { padding: 20px; min-width: 0; }
 .global-graph-toolbar { margin-bottom: 16px; justify-content: space-between; }
-.global-graph-toolbar button:disabled { opacity: .48; cursor: default; }
+.global-graph-toolbar button:disabled {
+  color: #655f56;
+  background: transparent;
+  border-style: dashed;
+  cursor: not-allowed;
+}
 .graph-pagination { flex-shrink: 0; }
 #graph-page { min-width: 48px; text-align: center; font: 14px/1 system-ui, sans-serif; }
 .graph-pagination button { width: 36px; padding: 0; font-size: 24px; }
@@ -164,6 +169,7 @@
 .graph-detail h3 { font-size: 16px; }
 .graph-detail p { color: var(--ink-soft); font-size: 15px; line-height: 1.85; }
 .graph-detail .explore, .graph-mobile-list-intro a { color: var(--cinnabar); font-size: 14px; }
+.graph-mobile-list-intro a { text-decoration: underline; text-underline-offset: 3px; }
 .graph-detail-links { display: grid; border-top: 1px solid var(--line); }
 .graph-detail-links a {
   padding: 12px 0;

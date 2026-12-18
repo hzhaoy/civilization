@@ -56,7 +56,9 @@ test("renders local graph as a museum-style radial relation map", () => {
   expect(markup).toContain('marker-end="url(#local-radial-arrow)"');
   expect(markup).toContain('data-graph-node="person:吕端"');
   expect(markup).toContain('data-local-radial-node="person:吕端"');
-  expect(markup).toContain('aria-label="吕端，人物"');
+  expect(markup).toContain('title="吕端，人物"');
+  expect(markup).toContain("<span>吕端</span>");
+  expect(markup).not.toContain('aria-label="吕端，人物"');
   expect(markup).toContain("共同出现于 1000");
   expect(markup).not.toContain("local-relation-group");
   expect(markup).not.toContain("relation-canvas");
