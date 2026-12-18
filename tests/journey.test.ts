@@ -1,3 +1,4 @@
+import { createAtlasSearch } from "../src/journey/atlas-search.ts";
 import { expect, test } from "bun:test";
 import { readerData } from "../data/reader-data.ts";
 import { graphPageData } from "../data/graph-page-data.ts";
@@ -14,6 +15,22 @@ test("atlas preserves every episode and all graph endpoints", () => {
   expect(network.edges.map(([i, j]) => [keys[i], keys[j]])).toEqual(
     graph.edges.map((e) => [e.source, e.target]),
   );
+});
+
+test("atlas ranks exact names and aliases above prefixes, and supports full-width years", () => {
+  const item = (name: string, aliases: string[] = [], years = [1000], type = "person", summary = "") =>
+    ({ name, aliases, years, type, summary });
+  const person = item("王安石", ["王荆公"]);
+  const event = item("王荆公的著作", [], [1001, 1002], "event");
+  const episode = item("1115", [], [1115], "episode", "金朝崛起为什么这么快？");
+  const names = Array.from({ length: 80 }, (_, i) => item("提到王荆公" + i));
+  const find = createAtlasSearch([...names, episode, event, person]);
+  expect(find(" １１１５ ")).toEqual([episode]);
+  expect(find("金朝崛起")).toEqual([episode]);
+  expect(find("王荆公").slice(0, 2)).toEqual([person, event]);
+  expect(find("王荆公")).toHaveLength(60);
+  expect(find("安石")[0]).toBe(person);
+  expect(find(" ")).toEqual([]);
 });
 
 test("atlas keeps aliases and separates names shared by multiple entity types", () => {

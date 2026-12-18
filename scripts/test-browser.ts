@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Page } from "playwright-core";
 import { launchReaderBrowser, serveReader } from "./browser-runtime.ts";
+import { checkRotation } from "./test-atlas-rotation.ts";
 import { catalog } from "../data/catalog.ts";
 import { checkArchiveLinks, checkVolumeRecovery } from "./test-archive-links.ts";
 
@@ -18,7 +19,7 @@ async function snapshot(page: Page, name: string) {
 
 async function checkAccessibility(page: Page) {
   const width = page.viewportSize()!.width;
-  if (width !== 390 && width !== 1440) return;
+  if (width !== 390 && width !== 1440 && width !== 844) return;
   if (!await page.evaluate(() => "axe" in window)) {
     await page.addScriptTag({ path: Bun.resolveSync("axe-core/axe.min.js", import.meta.dir) });
   }
@@ -186,7 +187,7 @@ async function journey(page: Page) {
   await page.waitForSelector("#world [data-card]", { state: "attached" });
   await snapshot(page, "argument-1115");
   await checkAccessibility(page);
-  if (page.viewportSize()!.width <= 820) await page.click("#pull");
+  if (await page.locator("#pull").isVisible()) await page.click("#pull");
   await page.locator("#details .pair button").last().click();
   await page.waitForSelector(".lineBtn.current");
   assert((await page.locator(".lineBtn.current").innerText()).includes("03"));
@@ -296,6 +297,12 @@ try {
         await graph(page);
         await journey(page);
         await atlas(page);
+        if (width === 390) {
+          await checkRotation(page, server.url.origin, async (screen, name) => {
+            await snapshot(screen, name);
+            await checkAccessibility(screen);
+          });
+        }
         assert.deepEqual(errors, []);
         console.log("Verified all pages at", width, "×", height);
       } catch (error) {
