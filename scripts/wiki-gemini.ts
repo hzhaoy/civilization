@@ -34,7 +34,8 @@ export function toGeminiRequest(request: ObjectMap): ObjectMap {
     systemInstruction: { parts: [{ text: system.content }] },
     contents: [{ role: "user", parts: [{ text: user.content }] }],
     generationConfig: {
-      maxOutputTokens: 16_384,
+      maxOutputTokens: 24_576,
+      thinkingConfig: { thinkingLevel: "LOW" },
       responseMimeType: "application/json",
       responseJsonSchema: geminiSchema(schema),
     },

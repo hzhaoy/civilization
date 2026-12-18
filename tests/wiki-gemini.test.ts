@@ -10,7 +10,7 @@ test("adapts the prompts and schema without mutating the OpenAI request", () => 
   expect(toGeminiRequest(request)).toEqual({
     systemInstruction: { parts: [{ text: "rules" }] },
     contents: [{ role: "user", parts: [{ text: "transcript" }] }],
-    generationConfig: { maxOutputTokens: 16_384, responseMimeType: "application/json",
+    generationConfig: { maxOutputTokens: 24_576, thinkingConfig: { thinkingLevel: "LOW" }, responseMimeType: "application/json",
       responseJsonSchema: { type: "object", properties: { list: { type: "array" } } } },
   });
   expect(schema.properties.list.uniqueItems).toBe(true);
