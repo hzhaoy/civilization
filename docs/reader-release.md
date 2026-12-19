@@ -1,5 +1,17 @@
 # 阅读器的发布与复测
 
+## GitHub Pages 正式站点
+
+项目地址为 <https://hzhaoy.github.io/civilization/>。在 [Settings → Pages](https://github.com/hzhaoy/civilization/settings/pages) 的 **Build and deployment** 下，将 **Source** 设为 **GitHub Actions**。仓库已有工作流，无需创建模板、另建分支或配置个人访问令牌。这个设置只需做一次。
+
+- 代码进入 `main` 后，[Verify archive and reader](https://github.com/hzhaoy/civilization/actions/workflows/check.yml) 在数据检查、构建和浏览器测试成功后发布。也可以在这里选择 **Run workflow → main** 重建当前版。
+- [节目更新任务](https://github.com/hzhaoy/civilization/actions/workflows/update-latest-episode.yml) 用内置令牌推送，推送不会再次触发普通 CI。只有推送成功才会把新的提交 ID 和同一次运行验证过的静态包交给发布任务。没有新内容、PR 和 Gemini 只读预览都不会更新站点。
+- [发布工作流](../.github/workflows/pages.yml) 通过产物编号取回阅读器，独立打包和部署。发布任务没有模型密钥，不检出仓库。多个发布串行处理，轮到部署时再次核对 `main`，旧任务不会主动回退站点。
+- 以 **pages / deploy** 的部署记录和线上校验为准。若日志提示尚未设置发布源，先在上面的设置页选好 Source，再手动运行主分支检查。若目标版本已过期，请查看后续运行。若站点已部署但校验失败，查看页面响应和缓存，必要时重跑主分支检查。
+- 如需回滚，请在主分支通过审查撤销有问题的变更，按相同流程发布新提交。不要靠重跑旧提交覆盖当前内容。GitHub Pages 与 Sites 分属不同站点，书房记录不会自动迁移，换站前可在原站的「我的书房」导出笔记。
+
+浏览器回归使用 `/civilization/` 子路径，防止绝对路径误指向域名根目录。上线后，工作流会下载首页、长卷、知识图谱和文明图谱四个入口，将它们与已测试的 HTML 比对。可打开 [最新一集](https://hzhaoy.github.io/civilization/)、[逐年研习](https://hzhaoy.github.io/civilization/journey#study/1135) 和 [论证图谱](https://hzhaoy.github.io/civilization/atlas#argument/1135/3) 检查交互。
+
 ## 选择部署包
 
 普通验证成功后，GitHub Actions 在运行页保留七天的 `reader-<提交 SHA>` 和 `screenshots-<提交 SHA>`。上线时选择目标 `main` 提交的成功运行。PR 的合并测试提交只供预览。
@@ -20,7 +32,7 @@ bun run test:browser /path/to/unpacked-reader
 - 文件名升序排列。对每个文件拼接文件名、空字节、文件内容 SHA-256 的小写十六进制值、换行，再取整体 SHA-256。结果与 ZIP 时间戳无关。兼容旧服务器的无扩展名 HTML 副本不参与计算。
 - 将完整包作为同一个静态版本发布。托管平台需把 `/`、`/journey`、`/graph`、`/atlas` 分别解析为同名 HTML（根为 `index.html`），保留查询参数。缺失资源应返回 404。所有路由指向同一个首页的重写会破坏长卷和图谱。
 - 建议 HTML 每次重新校验，带内容指纹的文件可长期缓存。切换版本后打开 `/?year=1115#reader`、`/journey#read/1115` 和 `/atlas#argument/1115/3`，确认深链接、原稿入口和图片正常。独立 Sites 预览需要另行部署每个新版本。
-- 保留上一个成功版本及摘要。回滚时恢复完整静态版本，再次检查上述链接。无需回退原稿或知识库。
+- 对于手动托管的副本，保留上一个成功版本及摘要。回滚时恢复完整静态版本，再次检查上述链接。无需回退原稿或知识库。
 
 ## 测量方法
 

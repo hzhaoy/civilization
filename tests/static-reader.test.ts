@@ -46,11 +46,13 @@ test("the deploy gate detects missing chapters, cover images and stylesheet asse
 
 test("responsive and clean links resolve even with multiple candidates or a hash", () => {
   const { put, verify } = reader();
-  put("index.html", '<source srcset="./a.webp 400w, ./b.webp 800w"><a href="/journey#years">索引</a>');
+  put("index.html", '<source srcset="./a.webp 400w, ./b.webp 800w"><a href="./journey#years">索引</a>');
   put("a.webp", "small");
   expect(verify).toThrow("b.webp");
   put("b.webp", "large");
   expect(verify().files.size).toBe(8);
+  put("index.html", '<a href="/journey#years">索引</a>');
+  expect(verify).toThrow("escapes the project path");
 });
 
 test("source paths, evidence, credential material and extraneous files cannot be distributed", () => {

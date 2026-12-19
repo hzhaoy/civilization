@@ -146,10 +146,13 @@ describe("browser data splitting", () => {
     expect(publish).toContain("bun run test:browser");
     expect(publish!.indexOf("bun run test:browser")).toBeLessThan(publish!.indexOf("git add"));
     expect(verify).not.toContain("secrets.");
-    for (const file of [verify, workflow]) {
+    const pages = fs.readFileSync(path.join(rootDir, ".github/workflows/pages.yml"), "utf8");
+    for (const file of [verify, workflow, pages]) {
       const uses = file.match(/uses: [^\n]+/g) ?? [];
       expect(uses.length).toBeGreaterThan(1);
-      for (const use of uses) expect(use).toMatch(/@[0-9a-f]{40}\b/);
+      for (const use of uses) {
+        if (use !== "uses: ./.github/workflows/pages.yml") expect(use).toMatch(/@[0-9a-f]{40}\b/);
+      }
     }
   });
 

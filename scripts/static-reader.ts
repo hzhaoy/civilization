@@ -46,7 +46,8 @@ export function validateStaticReader(root: string) {
           for (const item of key === "srcset" ? value!.split(",") : [value!]) {
             const url = item.trim().split(/[?#\s]/, 1)[0]!;
             if (!url || /^(?:https?:|data:|\/\/)/i.test(url)) continue;
-            const file = url.replace(/^\.?\//, "");
+            if (url.startsWith("/")) throw new Error("Reader URL escapes the project path: " + url);
+            const file = url.replace(/^\.\//, "");
             if (file) assets.add(pages.includes(file) ? file + ".html" : file);
           }
         }

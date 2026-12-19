@@ -32,7 +32,8 @@ export async function checkReaderSearch(browser: Browser, origin: string) {
     await page.waitForSelector('.results:not([aria-busy]) a[href="#read/1069"]');
     assert.equal(attempts, 2);
     assert.equal(scripts.length, 1, "Searching by alias and canonical name should load one shard");
-    assert.match(scripts[0]!, /^\/terms-\d+-/);
+    assert(scripts[0]!.startsWith(new URL(origin + "/terms-").pathname));
+    assert.match(scripts[0]!, /\/terms-\d+-/);
 
     const year = 1115;
     const topic = catalog.find((row) => row.year === year)!.primaryTopic;
