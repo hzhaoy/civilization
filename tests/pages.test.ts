@@ -1,5 +1,7 @@
 import { expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 type Job = {
@@ -55,8 +57,84 @@ test("the Pages publisher only accepts a same-run bundle and never checks out so
   expect(fetch.with).not.toHaveProperty("github-token");
   const upload = pack.steps.find((step) => step.uses?.startsWith("actions/upload-pages-artifact@"))!;
   expect(upload.with!.path).toBe(fetch.with!.path);
-  expect(JSON.stringify(pages)).not.toMatch(/secrets\.|actions\/checkout|contents":"write/);
+  expect(JSON.stringify(pages)).not.toMatch(/secrets\.|actions\/checkout/);
+  const branch = pages.jobs.branch!;
+  expect(branch.permissions).toEqual({ contents: "write", pages: "write" });
+  expect(branch.if).toContain("needs.package.outputs.mode == 'branch'");
+  expect(deploy.if).toContain("needs.package.outputs.mode == 'workflow'");
+  expect(branch.steps.find((step) => step.uses?.startsWith("actions/download-artifact@"))).toEqual(fetch);
+  expect(pages.jobs.live!.permissions).toEqual({});
   expect(deploy.steps.filter((step) => step.uses).map((step) => step.uses)).toEqual([
     expect.stringMatching(/^actions\/deploy-pages@[a-f\d]{40}$/),
   ]);
+});
+test("the branch publisher fast-forwards only verified files and recovers an interrupted build", () => {
+  const root = mkdtempSync(join(tmpdir(), "pages-test-"));
+  const remote = join(root, "example.git");
+  const revision = "a".repeat(40);
+  const env = {
+    PATH: process.env.PATH, HOME: root, GIT_ALLOW_PROTOCOL: "file", GIT_CONFIG_NOSYSTEM: "1",
+    GIT_CONFIG_GLOBAL: "/dev/null", GITHUB_SERVER_URL: "file://" + root, GITHUB_REPOSITORY: "example",
+    GITHUB_OUTPUT: join(root, "output"), GITHUB_STEP_SUMMARY: join(root, "summary"), REVISION: revision,
+  };
+  const git = (...args: string[]) => execFileSync("git", args, { env, cwd: root, encoding: "utf8" }).trim();
+  const head = () => git("-C", remote, "rev-parse", "gh-pages");
+  // Use the actual workflow script with an isolated Git remote. Only the
+  // Pages API, primary branch and waiting are simulated. No tokens are read.
+  const publish = pages.jobs.branch!.steps.find((step) => step.id === "publish")!.run!;
+  const mock = `
+    gh() {
+      case "$*" in
+        "auth setup-git") ;;
+        "api repos/example/git/ref/heads/main "*) echo "$MAIN" ;;
+        "api repos/example/pages/builds/latest "*) cat "$HOME/status" ;;
+        "api --method POST repos/example/pages/builds --silent")
+          echo request >> "$HOME/attempts"
+          if [[ "$OFFLINE" == yes ]]; then return 1; fi
+          echo "$(git -C "$HOME/example.git" rev-parse gh-pages):built" > "$HOME/status" ;;
+        "api repos/example/pages "*) echo "https://example.invalid/" ;;
+        *) echo "unexpected API call" >&2; return 1 ;;
+      esac
+    }
+    sleep() { return 0; }
+  `;
+  function run(text: string, main = revision, offline = false) {
+    const cwd = mkdtempSync(join(root, "release-"));
+    writeFileSync(join(cwd, "index.html"), text);
+    writeFileSync(env.GITHUB_OUTPUT, "");
+    return Bun.spawnSync(["bash", "-eo", "pipefail", "-c", mock + publish], {
+      cwd, env: { ...env, MAIN: main, OFFLINE: offline ? "yes" : "no" },
+    });
+  }
+  try {
+    git("init", "-q", "-b", "gh-pages", remote);
+    git("-C", remote, "config", "user.name", "Test");
+    git("-C", remote, "config", "user.email", "test@example.invalid");
+    writeFileSync(join(remote, ".nojekyll"), "");
+    git("-C", remote, "add", ".nojekyll");
+    git("-C", remote, "commit", "-qm", "Publish verified static reader from " + revision + " for GitHub Pages");
+    git("-C", remote, "switch", "--quiet", "--detach");
+    const first = head();
+    writeFileSync(join(root, "status"), first + ":built");
+    expect(run("old", "b".repeat(40)).exitCode).toBe(0);
+    expect(head()).toBe(first);
+    expect(run("new", revision, true).exitCode).not.toBe(0);
+    const second = head();
+    expect(second).not.toBe(first);
+    expect(git("-C", remote, "rev-parse", "gh-pages^")).toBe(first);
+    expect(git("-C", remote, "ls-tree", "--name-only", "gh-pages")).toBe(".nojekyll\nindex.html");
+    expect(run("new").exitCode).toBe(0);
+    expect(readFileSync(env.GITHUB_OUTPUT, "utf8")).toBe("url=https://example.invalid/\n");
+    expect(run("new").exitCode).toBe(0);
+    expect(head()).toBe(second);
+    expect(readFileSync(join(root, "attempts"), "utf8")).toBe("request\nrequest\n");
+    git("-C", remote, "switch", "--quiet", "gh-pages");
+    git("-C", remote, "commit", "-q", "--allow-empty", "-m", "Manual changes");
+    git("-C", remote, "switch", "--quiet", "--detach");
+    const manual = head();
+    expect(run("different").exitCode).not.toBe(0);
+    expect(head()).toBe(manual);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

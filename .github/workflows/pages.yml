@@ -12,6 +12,11 @@ on:
 
 permissions: {}
 
+# Serialize the complete release, including the post-deploy checks.
+concurrency:
+  group: civilization-pages
+  cancel-in-progress: false
+
 jobs:
   package:
     if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
@@ -21,7 +26,7 @@ jobs:
       contents: read
       pages: read
     outputs:
-      enabled: ${{ steps.target.outputs.enabled }}
+      mode: ${{ steps.target.outputs.mode }}
       digest: ${{ steps.reader.outputs.digest }}
       artifact: github-pages-${{ github.run_attempt }}
     steps:
@@ -63,18 +68,21 @@ jobs:
           repo="repos/$GITHUB_REPOSITORY"
           enabled=$(gh api "$repo" --jq '.has_pages')
           if [[ "$enabled" == true ]]; then
-            source=$(gh api "$repo/pages" --jq '.build_type')
-            if [[ "$source" == workflow ]]; then
-              echo "enabled=true" >> "$GITHUB_OUTPUT"
+            mode=$(gh api "$repo/pages" --jq '
+              if .build_type == "workflow" then "workflow"
+              elif .build_type == "legacy" and .source.branch == "gh-pages" and .source.path == "/" then "branch"
+              else "unknown" end')
+            if [[ "$mode" == workflow || "$mode" == branch ]]; then
+              echo "mode=$mode" >> "$GITHUB_OUTPUT"
               exit 0
             fi
           fi
-          echo "::warning::Pages is not configured for GitHub Actions. The verified artifact was saved but not published."
-          echo "Choose **GitHub Actions** under [Settings → Pages]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/settings/pages), then run **Verify archive and reader** on main." >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::Pages is disabled or has an unmanaged source. Saved without publishing."
+          echo "Check [Settings → Pages]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/settings/pages), then run **Verify archive and reader** on main." >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
     needs: package
-    if: ${{ needs.package.outputs.enabled == 'true' }}
+    if: ${{ needs.package.outputs.mode == 'workflow' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -84,9 +92,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
-      group: civilization-pages
-      cancel-in-progress: false
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Do not replace a newer publication with an old rerun
         id: current
@@ -107,10 +114,93 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         with:
           artifact_name: ${{ needs.package.outputs.artifact }}
-      - name: Check the four live routes against the deployed HTML
-        if: ${{ steps.current.outputs.ready == 'true' }}
+
+  # The repository can also use GitHub's stock branch publisher. The built-in
+  # Pages deployment then originates from gh-pages, as required by its protection
+  # rule. This job has no OIDC grant and never checks out application code.
+  branch:
+    needs: package
+    if: ${{ needs.package.outputs.mode == 'branch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pages: write
+    outputs:
+      url: ${{ steps.publish.outputs.url }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ inputs.reader-id }}
+          merge-multiple: true
+          path: reader
+          digest-mismatch: error
+      - name: Fast-forward the managed static branch and wait for its Pages build
+        id: publish
+        working-directory: reader
         env:
-          SITE: ${{ steps.deployment.outputs.page_url }}
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ inputs.revision }}
+        shell: bash
+        run: |
+          repo="repos/$GITHUB_REPOSITORY"
+          git init -q -b gh-pages
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git fetch -q --no-tags --depth=1 origin refs/heads/gh-pages
+          previous=$(git rev-parse FETCH_HEAD)
+          # Never replace a hand-authored site or publish a checkout of main.
+          if ! git log -1 --format=%s "$previous" | grep -Eq '^Publish verified static reader from [0-9a-f]{40} for GitHub Pages$'; then
+            echo "::error::Unrecognized gh-pages commit. Inspect it before updating the managed site."
+            exit 1
+          fi
+          git cat-file -e "$previous:.nojekyll"
+          printf 'Managed by %s/.github/workflows/pages.yml\n' "$GITHUB_REPOSITORY" > .nojekyll
+          git add -f -- .nojekyll *.*
+          tree=$(git write-tree)
+          head=$(gh api "$repo/git/ref/heads/main" --jq '.object.sha')
+          if [[ "$head" != "$REVISION" ]]; then
+            echo "Skipping outdated revision $REVISION. Current main is $head." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          target=$previous
+          if [[ "$tree" != "$(git rev-parse "$previous^{tree}")" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            target=$(git commit-tree "$tree" -p "$previous" -m "Publish verified static reader from $REVISION for GitHub Pages")
+            git push origin "$target:refs/heads/gh-pages"
+          fi
+          # A push made with GITHUB_TOKEN does not itself trigger a Pages build.
+          # Reuse an existing build, or retry an interrupted release on rerun.
+          builds="$repo/pages/builds"
+          latest=$(gh api "$builds/latest" --jq '.commit + ":" + .status')
+          case "$latest" in
+            "$target:built"|"$target:building"|"$target:queued") ;;
+            *) gh api --method POST "$builds" --silent ;;
+          esac
+          for attempt in {1..60}; do
+            status=$(gh api "$builds/latest" --jq '.commit + ":" + .status')
+            if [[ "$status" == "$target:built" ]]; then
+              url=$(gh api "$repo/pages" --jq '.html_url')
+              echo "url=$url" >> "$GITHUB_OUTPUT"
+              echo "Published $REVISION from gh-pages commit $target." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error::Expected Pages build for $target, last saw $status"
+          exit 1
+
+  live:
+    needs: [package, deploy, branch]
+    if: ${{ !cancelled() && !failure() && (needs.deploy.outputs.url != '' || needs.branch.outputs.url != '') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - name: Check the four live routes against the deployed HTML
+        env:
+          SITE: ${{ needs.deploy.outputs.url || needs.branch.outputs.url }}
           EXPECTED: ${{ needs.package.outputs.digest }}
           REVISION: ${{ inputs.revision }}
         shell: bash

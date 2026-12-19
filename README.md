@@ -45,5 +45,5 @@ bun run test:browser
 
 - [Verify archive and reader](.github/workflows/check.yml) 在面向 `main` 的 PR 和 `main` 更新时检查数据、构建及浏览器效果，保存截图和静态包。
 - [Update latest Civilization Journey episode](.github/workflows/update-latest-episode.yml) 计划在每周三北京时间 12:00 及 16:00 检查新节目。也可手动选择 `preview` 只读验证单集或演练实体建页，或在 `main` 选择 `publish` 并留空两个预览输入。没有变更就不提交。
-- [GitHub Pages](.github/workflows/pages.yml) 发布地址为 <https://hzhaoy.github.io/civilization/>。首次使用需在 [Settings → Pages](https://github.com/hzhaoy/civilization/settings/pages) 将 Source 设为 **GitHub Actions**。主分支检查成功或节目任务推送新内容后，直接部署同一次运行中验证过的静态包。PR、模型预览和无变化的节目检查不会发布。
+- [GitHub Pages](.github/workflows/pages.yml) 发布地址为 <https://hzhaoy.github.io/civilization/>。仓库当前从 `gh-pages` 分支根目录提供网站。主分支检查成功或节目任务推送新内容后，GitHub Actions 只把同一次运行中验证过的静态文件同步到发布分支，随后核对线上页面。PR、模型预览和无变化的节目检查不会发布。
 - 在 [Verify archive and reader](https://github.com/hzhaoy/civilization/actions/workflows/check.yml) 选择 **Run workflow → main** 可以重新部署，无需调用模型。独立的 Sites 预览保持原样。见 [部署、回滚和性能复测](docs/reader-release.md)。
