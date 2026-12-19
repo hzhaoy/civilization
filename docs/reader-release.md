@@ -2,12 +2,14 @@
 
 ## GitHub Pages 正式站点
 
-项目地址为 <https://hzhaoy.github.io/civilization/>。在 [Settings → Pages](https://github.com/hzhaoy/civilization/settings/pages) 的 **Build and deployment** 下，将 **Source** 设为 **GitHub Actions**。仓库已有工作流，无需创建模板、另建分支或配置个人访问令牌。这个设置只需做一次。
+正式站为 <https://hzhaoy.github.io/civilization/>。[Settings → Pages](https://github.com/hzhaoy/civilization/settings/pages) 当前使用 **Deploy from a branch**，分支为 `gh-pages`，目录为 `/ (root)`。自动化已接入现有来源，无需另建工作流或配置个人令牌。日常改动提交到 `main`，不要直接编辑发布分支。
 
 - 代码进入 `main` 后，[Verify archive and reader](https://github.com/hzhaoy/civilization/actions/workflows/check.yml) 在数据检查、构建和浏览器测试成功后发布。也可以在这里选择 **Run workflow → main** 重建当前版。
 - [节目更新任务](https://github.com/hzhaoy/civilization/actions/workflows/update-latest-episode.yml) 用内置令牌推送，推送不会再次触发普通 CI。只有推送成功才会把新的提交 ID 和同一次运行验证过的静态包交给发布任务。没有新内容、PR 和 Gemini 只读预览都不会更新站点。
-- [发布工作流](../.github/workflows/pages.yml) 通过产物编号取回阅读器，独立打包和部署。发布任务没有模型密钥，不检出仓库。多个发布串行处理，轮到部署时再次核对 `main`，旧任务不会主动回退站点。
-- 以 **pages / deploy** 的部署记录和线上校验为准。若日志提示尚未设置发布源，先在上面的设置页选好 Source，再手动运行主分支检查。若目标版本已过期，请查看后续运行。若站点已部署但校验失败，查看页面响应和缓存，必要时重跑主分支检查。
+- [发布工作流](../.github/workflows/pages.yml) 从同一次运行按产物编号取回阅读器。它不检出应用代码，不传递模型密钥，串行处理多个发布请求。与推送目标不一致的旧任务会跳过。
+- 当前分支模式下，只有静态文件和 `.nojekyll` 标记进入 `gh-pages`。写入前核对 `main`、上次发布的提交信息和标记，仅允许快进。若上次提交来自手工修改，先检查差异，避免丢失内容。内置令牌推送不会自动触发 Pages 构建，因此工作流通过 Pages API 请求构建，等对应提交成功后再访问正式网站。重试会复用相同的文件树。
+- 若维护者将 Source 改为 **GitHub Actions**，发布流程改用官方 `deploy-pages`，不再写发布分支。这种模式下，`github-pages` 环境的保护规则需要允许 `main`。
+- 以 **pages / live** 的线上校验为准。在当前模式下，可从 **pages / branch** 查看发布提交，并在 **pages build and deployment** 查看对应部署。若日志提示尚未设置发布源，先在设置页核对 Source，再手动运行主分支检查。若目标版本已过期，请查看后续运行。若站点已部署但校验失败，查看页面响应和缓存，必要时重跑主分支检查。
 - 如需回滚，请在主分支通过审查撤销有问题的变更，按相同流程发布新提交。不要靠重跑旧提交覆盖当前内容。GitHub Pages 与 Sites 分属不同站点，书房记录不会自动迁移，换站前可在原站的「我的书房」导出笔记。
 
 浏览器回归使用 `/civilization/` 子路径，防止绝对路径误指向域名根目录。上线后，工作流会下载首页、长卷、知识图谱和文明图谱四个入口，将它们与已测试的 HTML 比对。可打开 [最新一集](https://hzhaoy.github.io/civilization/)、[逐年研习](https://hzhaoy.github.io/civilization/journey#study/1135) 和 [论证图谱](https://hzhaoy.github.io/civilization/atlas#argument/1135/3) 检查交互。
