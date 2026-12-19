@@ -10,7 +10,11 @@ import { catalog } from "../data/catalog.ts";
 import { checkArchiveLinks, checkVolumeRecovery } from "./test-archive-links.ts";
 
 const latest = catalog.at(-1)!;
-const server = serveReader(process.argv[2]);
+// Exercise all navigation under the Pages project path. An absolute URL must
+// fail here instead of silently reading an asset from the domain root.
+const prefix = "/civilization";
+const server = serveReader(process.argv[2], prefix);
+const base = server.url.origin + prefix;
 
 const screenshotRoot = process.env.BROWSER_SCREENSHOTS;
 if (screenshotRoot) fs.mkdirSync(screenshotRoot, { recursive: true });
@@ -40,7 +44,7 @@ async function checkAccessibility(page: Page) {
 }
 
 async function checkPage(page: Page, route: string, ready: string, budget: number) {
-  await page.goto(server.url.origin + "/" + route);
+  await page.goto(base + "/" + route);
   await page.locator(ready).first().waitFor({ state: "visible" });
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
@@ -291,10 +295,10 @@ async function atlas(page: Page) {
 try {
   const browser = await launchReaderBrowser();
   try {
-    await checkShelf(browser, server.url.origin);
-    await checkReaderSearch(browser, server.url.origin);
-    await checkVolumeRecovery(browser, server.url.origin);
-    await checkArchiveLinks(browser, server.url.origin);
+    await checkShelf(browser, base);
+    await checkReaderSearch(browser, base);
+    await checkVolumeRecovery(browser, base);
+    await checkArchiveLinks(browser, base);
     for (const [width, height] of [[390, 844], [1440, 960], [320, 680], [768, 1024]] as const) {
       const page = await browser.newPage({ viewport: { width, height }, locale: "zh-CN",
         hasTouch: width <= 768, reducedMotion: width <= 390 ? "reduce" : "no-preference" });
@@ -320,7 +324,7 @@ try {
         await journey(page);
         await atlas(page);
         if (width === 390) {
-          await checkRotation(page, server.url.origin, async (screen, name) => {
+          await checkRotation(page, base, async (screen, name) => {
             await snapshot(screen, name);
             await checkAccessibility(screen);
           });

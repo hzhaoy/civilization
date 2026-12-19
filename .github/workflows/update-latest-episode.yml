@@ -34,6 +34,9 @@ concurrency:
 
 jobs:
   update:
+    outputs:
+      reader-id: ${{ steps.reader.outputs.artifact-id }}
+      revision: ${{ steps.commit.outputs.revision }}
     if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'publish') }}
     permissions:
       contents: write
@@ -72,6 +75,7 @@ jobs:
         run: bun run test:browser
 
       - name: Commit only verified archive changes
+        id: commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -94,15 +98,31 @@ jobs:
           git commit -m "chore(data): publish validated Civilization Journey episodes"
           gh auth setup-git
           git push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       # Commits made with GITHUB_TOKEN do not trigger the regular push workflow.
       - name: Save the verified static reader for this publication
+        id: reader
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reader-publish-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist/*.*
           if-no-files-found: error
           retention-days: 7
+
+  # The push above uses GITHUB_TOKEN. Deploy this run's checked artifact
+  # directly, and only when the commit succeeded and actually changed main.
+  pages:
+    needs: update
+    if: ${{ needs.update.outputs.revision != '' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      reader-id: ${{ needs.update.outputs.reader-id }}
+      revision: ${{ needs.update.outputs.revision }}
 
   preview:
     if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'preview' }}
