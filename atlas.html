@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>文明图谱 · 文明之旅</title>
+    <meta name="theme-color" content="#101f20" />
+    <link rel="icon" href="./seal-fhx3ns63.svg" />
+    
+  <link rel="stylesheet" crossorigin href="./atlas-48jf7654.css"><script type="module" crossorigin src="./atlas-wyevnt8v.js"></script></head>
+  <body>
+    <header>
+      <a class="brand" href="./journey#home"><img src="./seal-fhx3ns63.svg" alt="" />文明之旅</a>
+      <nav>
+        <a href="./journey#home">首页</a><a href="./journey#years">纪年长卷</a
+        ><a aria-current="page" href="./atlas">文明图谱</a><a href="./journey#study">研习室</a>
+      </nav>
+      <div class="right">
+        <button id="help"><i data-i="help"></i>使用指南</button
+        ><a href="./journey#shelf"><i data-i="bookmark"></i>我的书房</a>
+      </div>
+    </header>
+    <main>
+      <h1 class="visually-hidden">文明图谱</h1>
+      <section class="board">
+        <div class="top">
+          <div class="switch" aria-label="图谱视图">
+            <button data-mode="all"><i data-i="globe"></i>全局图谱</button
+            ><button data-mode="local"><i data-i="expand"></i>单集图谱</button
+            ><button data-mode="argument"><i data-i="logic"></i>论证图谱</button>
+          </div>
+          <div class="search">
+            <i data-i="search"></i
+            ><input
+              id="query"
+              placeholder="搜索人物、事件、制度、年份…"
+              aria-label="图谱搜索"
+              autocomplete="off"
+            /><kbd>/</kbd>
+            <div id="matches" hidden></div>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="picker">
+            <button id="older" aria-label="上一年">‹</button
+            ><select id="year" aria-label="选择篇章年份"></select
+            ><button id="newer" aria-label="下一年">›</button>
+          </div>
+          <span id="stats"></span>
+        </div>
+        <div id="filters" aria-label="节点类型"></div>
+        <div id="stage">
+          <div
+            id="universe"
+            tabindex="0"
+            role="group"
+            aria-label="可拖拽和缩放的知识图谱，方向键平移，加减键缩放，回车展开节点"
+          >
+            <svg id="atlas-art" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <defs>
+                <radialGradient id="halo">
+                  <stop stop-color="#d7ab59" stop-opacity=".29" />
+                  <stop offset="1" stop-color="#d7ab59" stop-opacity="0" />
+                </radialGradient>
+                <clipPath id="crop"><circle r="1" /></clipPath>
+              </defs>
+              <g id="world"></g>
+            </svg>
+          </div>
+          <div id="tip" hidden></div>
+          <button type="button" hidden id="atlas-retry">篇章载入失败，点击重试</button>
+        </div>
+        <div class="bottom">
+          <div class="controls">
+            <button id="all" title="返回全局图谱"><i data-i="globe"></i>全局</button
+            ><button id="back" title="上一个节点" aria-label="上一个节点"><i data-i="back"></i></button>
+          </div>
+          <span class="hint">拖动画布或节点　·　滚轮缩放　·　点击展开</span>
+          <div class="controls">
+            <button id="minus" aria-label="缩小"><i data-i="minus"></i></button
+            ><button id="zoom" title="恢复默认缩放">100%</button
+            ><button id="plus" aria-label="放大"><i data-i="plus"></i></button
+            ><button id="fit" title="适应画布" aria-label="适应画布"><i data-i="fit"></i></button
+            ><button id="full" title="切换沉浸模式" aria-label="切换沉浸模式"><i data-i="full"></i></button>
+          </div>
+        </div>
+      </section>
+      <aside id="details" aria-label="节点档案"></aside>
+    </main>
+    <dialog id="manual">
+      <button id="close" aria-label="关闭"><i data-i="close"></i></button>
+      <h2>怎样读这张图</h2>
+      <p>
+        <b>三种视图</b
+        >　从全图选篇章，切到单集看人物、制度与事件。点连线上的文字查看依据。在论证图中，从问题沿箭头读到结论，点任一步可读分析和原稿。
+      </p>
+      <p>
+        <b>探索全图</b>　拖动空白处平移，滚轮或双指缩放。可直接拖动一个节点。放大后会显示更多名称，也可以按 /
+        搜索。
+      </p>
+      <p>
+        <b>查看关系</b
+        >　点一个节点展开围绕它的线索。再点相邻节点，查看两者共同出现的篇章。用「上一节点」回退，用「全局」回到总图。
+      </p>
+      <p>
+        <b>读懂连线</b
+        >　细线是节目提及、主题与篇章关联，金色虚线连接在同一集出现的条目。共同出现只提供对读线索，不能单凭它判断历史因果。
+      </p>
+      <p>
+        年份为节目编年。图中位置仅为排版，人物画像为 AI 示意。资料来自
+        <a href="https://github.com/hzhaoy/civilization" target="_blank" rel="noopener">文明之旅项目 ↗</a
+        >，覆盖公元 <span id="bounds"></span> 年。
+      </p>
+    </dialog>
+    
+  </body>
+</html>

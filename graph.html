@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="探索《文明之旅》剧集、主题、人物、地点、制度和事件之间的关系。" />
+    <title>知识图谱 | 文明之旅</title>
+    <link rel="icon" href="./seal-fhx3ns63.svg" />
+    <meta name="theme-color" content="#faf7f0" />
+    
+    
+  <link rel="stylesheet" crossorigin href="./graph-4c601bs5.css"><script type="module" crossorigin src="./graph-nv8xb0ha.js"></script></head>
+  <body class="graph-page">
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img src="./seal-fhx3ns63.svg" alt="" width="34" height="37" />
+        <strong>文明之旅</strong>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="./index.html#program-timeline">编年</a>
+        <a href="./index.html#themes">主题</a>
+        <a aria-current="page" href="./graph">知识图谱</a>
+        <a href="./journey">岁月长卷</a>
+        <a href="./atlas">文明图谱</a>
+      </nav>
+    </header>
+    <main class="graph-shell">
+      <aside class="graph-controls" aria-label="图谱筛选">
+        <div class="graph-title">
+          <h1>知识图谱</h1>
+          <button id="graph-reset" type="button">重置</button>
+          <button id="toggle-filters" type="button" aria-expanded="false" aria-controls="graph-filters">筛选</button>
+        </div>
+        <div class="graph-search-box">
+          <input id="graph-search" type="search" maxlength="120" aria-label="搜索年份、剧集或节点" placeholder="搜索年份、人物或别名…" autocomplete="off" />
+          <div id="graph-search-results" aria-live="polite"></div>
+        </div>
+        <div id="graph-filters">
+          <fieldset id="graph-type-filters"><legend>关联类型</legend></fieldset>
+          <fieldset id="graph-theme-filters"><legend>主题</legend></fieldset>
+          <div class="graph-year-filter">
+            <label>起始年份<input id="graph-year-from" type="number" inputmode="numeric" /></label>
+            <label>结束年份<input id="graph-year-to" type="number" inputmode="numeric" /></label>
+          </div>
+          <button id="apply-filters" type="button">查看结果</button>
+        </div>
+      </aside>
+      <section class="global-graph-stage">
+        <div class="global-graph-toolbar">
+          <button id="graph-back" type="button" disabled>← 返回</button>
+          <p id="graph-status" aria-live="polite"></p>
+          <div class="graph-pagination">
+            <button id="graph-prev" type="button" aria-label="上一页" disabled>‹</button>
+            <span id="graph-page"></span>
+            <button id="graph-next" type="button" aria-label="下一页" disabled>›</button>
+          </div>
+        </div>
+        <p id="graph-mobile-list-intro" class="graph-mobile-list-intro">
+          轻触节点查看关联，或进入<a href="./atlas">全景图谱 ↗</a>
+        </p>
+        <div id="graph-canvas" aria-describedby="graph-mobile-list-intro"></div>
+      </section>
+      <aside id="graph-detail" class="graph-detail" aria-live="polite" tabindex="-1"></aside>
+    </main>
+    
+  </body>
+</html>
